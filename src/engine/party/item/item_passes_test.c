@@ -39,7 +39,7 @@ MATCH bool Item_PassesTest(u8 test, u8 character_id, u8 category, u8 item_id) {
             }
             return false;
         case ITEM_TEST_EQUIPPABLE:
-            if (((Item_GetEquipability(category, item_id) & BYTE_MASK) >> Seam_SafeShiftCount(character_id)) & 0x1) {
+            if (((Item_GetEquipability(category, item_id) & BYTE_MASK) >> ShiftMask(character_id)) & 0x1) {
                 break;
             }
             return false;

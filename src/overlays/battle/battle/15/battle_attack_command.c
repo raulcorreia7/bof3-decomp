@@ -1603,7 +1603,7 @@ MATCH static void Battle_PreviewEquipment(void) {
     save_buffer = g_UIPanelTasks[17].flags;
     select_bit  = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]];
     if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >>
-         Seam_SafeShiftCount(select_bit)) &
+         ShiftMask(select_bit)) &
         0x1) {
         g_UIPanelTasks[18].flags = 0;
         bit_index                = select_bit & BYTE_MASK;

@@ -31,7 +31,7 @@ MATCH void Menu_DrawEquipStatWindow(u16 x, u16 y, u8 character_index, u8 item_ty
             category = ITEM_CATEGORY_ACCESSORY;
             break;
     }
-    shaded = ((Item_GetEquipability(category, item_id) >> Seam_SafeShiftCount(character_index)) ^ 1) & 1;
+    shaded = ((Item_GetEquipability(category, item_id) >> ShiftMask(character_index)) ^ 1) & 1;
     UI_WindowDraw((x + MENU_EQUIP_STAT_INSET) & HALF_MASK, (y + MENU_EQUIP_STAT_INSET) & HALF_MASK,
                   MENU_EQUIP_STAT_WINDOW_WIDTH, MENU_EQUIP_STAT_WINDOW_HEIGHT, shaded, g_SaveData.window_style);
     if (shaded == 0) {

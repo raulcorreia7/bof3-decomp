@@ -1183,7 +1183,7 @@ static inline void Fishing_DrawCue(u8 accessory_cue) {
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
-        mask   = BIT(Seam_SafeShiftCount(record->cue_index)) & BYTE_MASK;
+        mask   = BIT(ShiftMask(record->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     Fishing_ShopDrawEquipment(FISHING_EQUIP_PANEL_X, FISHING_PANEL_CONTENT_Y);

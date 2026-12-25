@@ -287,7 +287,7 @@ MATCH void Party_JumpLaunch(void) {
 
     if (Script_AnimStepOnce() & BYTE_MASK) {
         rate               = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
-        SELF(Actor)->timer = Seam_SafeDiv(32, rate);
+        SELF(Actor)->timer = DivSafe(32, rate);
         SELF(Actor)->vel.x =
             g_FacingOffsets[SELF(Actor)->direction].x * rate * (SELF(Actor)->voice_flags.scene_flag + 1);
         SELF(Actor)->vel.y =

@@ -43,7 +43,7 @@ MATCH void GFX_PaletteFreeFade(u8 index) {
     PaletteOwner* target;
     u8            saved;
 
-    Seam_ReturnIfOutOfBounds(index, PALETTE_FADE_COUNT);
+    ReturnIfOob(index, PALETTE_FADE_COUNT);
     if ((g_PaletteFades[index].flags & PALETTE_FADE_ACTIVE) == 0u) {
         return;
     }
@@ -83,7 +83,7 @@ MATCH u8 GFX_PaletteMarkCells(u8 mode, u8 value, u8 search) {
         value  = 0xFF;
     }
 
-    Seam_ReturnValueIfOutOfBounds(result, 0xFFu, result);
+    ReturnValueIfOob(result, 0xFFu, result);
 
     row    = g_ScratchPad.cells.bytes[0];
     column = g_ScratchPad.cells.bytes[1];

@@ -49,8 +49,8 @@ MATCH void Party_MemberRemove(s32 character_id) {
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] != (u8)character_id) {
         slot++;
     }
-    Seam_ReturnIfOutOfBounds(slot, g_PartySize);
-    Seam_ReturnIfOutOfBounds(slot, PARTY_SLOT_COUNT);
+    ReturnIfOob(slot, g_PartySize);
+    ReturnIfOob(slot, PARTY_SLOT_COUNT);
     g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] = GAME_NONE;
     for (; slot < g_PartySize - 1; slot++) {
         if (g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] == GAME_NONE) {
@@ -62,8 +62,8 @@ MATCH void Party_MemberRemove(s32 character_id) {
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (u8)character_id) {
         slot++;
     }
-    Seam_ReturnIfOutOfBounds(slot, g_PartySize);
-    Seam_ReturnIfOutOfBounds(slot, PARTY_SLOT_COUNT);
+    ReturnIfOob(slot, g_PartySize);
+    ReturnIfOob(slot, PARTY_SLOT_COUNT);
     g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = GAME_NONE;
     for (slot = 0; slot < g_PartySize - 1; slot++) {
         if (g_SaveData.party.order[PARTY_ORDER_FIELD][slot] == GAME_NONE) {

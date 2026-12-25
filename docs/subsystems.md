@@ -74,6 +74,7 @@ SHISU overlays.
 | Player character |               251 |      0 |       0 |       0 |         1 |       0 |        0 |
 | Scenario         |              1277 |      0 |      17 |       3 |         1 |       0 |        0 |
 | Title            |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
+| Other            |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
 | Total            |             10128 |      0 |     131 |     209 |       191 |       0 |        0 |
 
 <!-- quality:end -->

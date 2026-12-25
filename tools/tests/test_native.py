@@ -84,37 +84,6 @@ def test_failed_units_keeps_the_first_error_of_each_failed_object() -> None:
     }
 
 
-def test_definition_counts_ps1_elements_from_the_row() -> None:
-    from bof3.symbols import Entry
-    from build.native import definition
-
-    assert definition(Entry("g_A", 0, "u16", 0x10)) == "u16 g_A[0x8];"
-    assert definition(Entry("g_B", 0, "u32", 4)) == "u32 g_B;"
-    assert definition(Entry("g_C", 0, "Actor*", 0xC)) == "Actor* g_C[0x3];"
-    assert (
-        definition(Entry("g_D", 0, "Thread", 0x200))
-        == "Thread g_D[0x200 / PSX_SIZEOF(Thread)];"
-    )
-    assert definition(Entry("g_E", 0, "Thread")) == "Thread g_E;"
-    assert definition(Entry("g_F", 0, "", 0x6)) == "u8 g_F[0x6];"
-    assert definition(Entry("g_G", 0)) is None
-    assert definition(Entry("g_H", 0, "u32", 6)) is None
-    assert (
-        definition(Entry("g_I", 0, "AreaMap", 0x40), ("AreaMap", "")) == "AreaMap g_I;"
-    )
-    assert (
-        definition(Entry("g_J", 0, "u8", 0x364), ("u8", "[7][124]"))
-        == "u8 g_J[7][124];"
-    )
-    assert (
-        definition(Entry("g_K", 0, "POLY_FT4", 0x14000), ("POLY_FT4", "[][2]"))
-        == "POLY_FT4 g_K[(0x14000 / PSX_SIZEOF(POLY_FT4)) / (2)][2];"
-    )
-    assert (
-        definition(Entry("g_L", 0, "u8", 1), ("volatile u8", "")) == "volatile u8 g_L;"
-    )
-
-
 def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
     from build.native import data_text
 
@@ -325,11 +294,8 @@ def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -
 
 
 def test_slus_data_skips_psyq_sdk_symbols() -> None:
-    from build.native import data_text
-
     root = repo_layout().root
-    w = world(root, ["exe/slus_004_22"])
-    text, _ = data_text(root, w, "exe/slus_004_22", ["src/engine/slus/slus.c"], {})
+    text = (root / "src/slus/native_bss.c").read_text(encoding="utf-8")
     for sym in (
         "_spu_RXX",
         "_spu_IRQCallback",

@@ -263,7 +263,7 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
     }
     actor_index = cell - 1;
     if (actor_index != 0xFF) {
-        Seam_ReturnIfOutOfBounds(actor_index, PARTY_ACTOR_COUNT);
+        ReturnIfOob(actor_index, PARTY_ACTOR_COUNT);
         slot   = (u8)(g_GameState - g_Game.members + 1);
         cursor = g_ScriptState->cursor;
         Area_SetActorMode(g_ScriptState, 7, actor_index, slot, 16);
@@ -279,7 +279,7 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
     Actor* state;
 
     state           = SELF(Actor);
-    g_ScriptVars[3] = 0x10 << Seam_SafeShiftCount(state->args[0]);
+    g_ScriptVars[3] = 0x10 << ShiftMask(state->args[0]);
 }
 
 /* func_801F3790 */

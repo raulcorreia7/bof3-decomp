@@ -18,7 +18,7 @@ MATCH void Camera_PanZoomStart(void) {
 
     Camera_PanAngleStart();
     work        = SELF(Actor);
-    work->vel.y = Seam_SafeDiv((work->vel.x - g_AreaCameraOffsetZ) << 0x10, work->timer);
+    work->vel.y = DivSafe((work->vel.x - g_AreaCameraOffsetZ) << 0x10, work->timer);
 }
 
 /* func_8019ACF4 */

@@ -6,7 +6,7 @@ static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
 /* func_8019FA28 */
 MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
-    Seam_ReturnIfOutOfBounds(area_id, AREA_COUNT);
+    ReturnIfOob(area_id, AREA_COUNT);
     HOOK_FUNC_VOID(HOOK_FUNC_GAME_REQUEST_AREA_CHANGE, area_id, entry_x, entry_y, entry_facing);
     if (HOOK_EVENT(HOOK_WARP_REQUEST, area_id, entry_x, entry_y, entry_facing)) {
         return;

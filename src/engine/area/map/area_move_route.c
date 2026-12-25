@@ -62,13 +62,13 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
 
     masked = route & BYTE_MASK;
     slot   = route & BYTE_MASK;
-    rate   = Seam_ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, sub->move_mode, 0);
+    rate   = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, sub->move_mode, 0);
     if ((masked == 2) || (masked == 6)) {
         SELF(Actor)->timer = 32;
     } else {
         SELF(Actor)->timer = 16;
     }
-    SELF(Actor)->timer = Seam_SafeDiv(SELF(Actor)->timer, rate & BYTE_MASK);
+    SELF(Actor)->timer = DivSafe(SELF(Actor)->timer, rate & BYTE_MASK);
     SELF(Actor)->vel.x = g_FacingOffsets[slot].x * rate;
     high               = g_FacingOffsets[slot].y * rate;
     SELF(Actor)->vel.y = high;
@@ -79,7 +79,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
         if (g_ScratchPad.cells.bytes[0] != 0) {
             result = Area_HeightSample(pos_x, pos_y);
         }
-        SELF(Actor)->vel.z = Seam_SafeDiv(result - COORD_INT(SELF(Actor)->pos.z), SELF(Actor)->timer);
+        SELF(Actor)->vel.z = DivSafe(result - COORD_INT(SELF(Actor)->pos.z), SELF(Actor)->timer);
     }
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
 }
@@ -246,7 +246,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
 
     work        = SELF(Actor);
     route_index = work->direction & 0x7;
-    Seam_ReturnValueIfOutOfBounds(g_CurrentActor->move_mode, ROUTE_SPEED_SCALE_COUNT, 0);
+    ReturnValueIfOob(g_CurrentActor->move_mode, ROUTE_SPEED_SCALE_COUNT, 0);
     step_x                        = g_FacingOffsets[route_index].x * g_RouteSpeedScale[g_CurrentActor->move_mode];
     step_y                        = g_FacingOffsets[route_index].y * g_RouteSpeedScale[g_CurrentActor->move_mode];
     reached_y                     = 0;
@@ -260,13 +260,13 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
             SELF(Actor)->pos.y.fixed +
             (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
-            SELF(Actor)->args[0] = step_x >> Seam_SafeShiftCount(distance & BYTE_MASK);
-            SELF(Actor)->args[1] = step_y >> Seam_SafeShiftCount(distance & BYTE_MASK);
+            SELF(Actor)->args[0] = step_x >> ShiftMask(distance & BYTE_MASK);
+            SELF(Actor)->args[1] = step_y >> ShiftMask(distance & BYTE_MASK);
             SELF(Actor)->vel.x   = 0;
             SELF(Actor)->vel.y   = 0;
         } else {
-            SELF(Actor)->args[0] = -(step_x >> Seam_SafeShiftCount(distance & BYTE_MASK));
-            SELF(Actor)->args[1] = -(step_y >> Seam_SafeShiftCount(distance & BYTE_MASK));
+            SELF(Actor)->args[0] = -(step_x >> ShiftMask(distance & BYTE_MASK));
+            SELF(Actor)->args[1] = -(step_y >> ShiftMask(distance & BYTE_MASK));
             SELF(Actor)->vel.x   = step_x;
             SELF(Actor)->vel.y   = step_y;
         }

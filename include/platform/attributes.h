@@ -59,4 +59,13 @@
 #define SEAM_HELPER
 #define MOD_HELPER
 
+/* Pure-ISO-C per-overlay translation-unit isolation: empty under MATCHING=1 so
+ * PS1 multi-TU overlays keep external linkage; static under !MATCHING so each
+ * overlay image compiles as one isolated TU exporting only its EmiModule. */
+#if MATCHING
+  #define OVERLAY_LOCAL
+#else
+  #define OVERLAY_LOCAL static
+#endif
+
 #endif

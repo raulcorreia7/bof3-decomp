@@ -81,7 +81,7 @@ MATCH void Party_BattlersBuild(u32 order) {
         SELF(Actor)->scale_flag = 0;
         SELF(Actor)->scale.x    = 65536;
         SELF(Actor)->scale.y    = 65536;
-        type = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, *((entry_table + ((order & BYTE_MASK) * 3)) + i), 0u);
+        type = ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, *((entry_table + ((order & BYTE_MASK) * 3)) + i), 0u);
         g_Game.members[i].character_index = type;
         record_base                       = g_SaveData.characters;
         g_BattlePartyBattlers[i].chr      = record_base[type];

@@ -815,8 +815,8 @@ MATCH void Game_GatherStepFollow(void) {
             if (index < g_Game.party_size) {
                 count = counter;
                 do {
-                    Seam_BreakIfOutOfBounds(index, PARTY_SLOT_COUNT);
-                    Seam_BreakIfOutOfBounds(*count, 16u);
+                    BreakIfOob(index, PARTY_SLOT_COUNT);
+                    BreakIfOob(*count, 16u);
                     if (((g_GameFlags >> *count) & 0x1) == 0) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode  = 2;
@@ -907,7 +907,7 @@ MATCH static s32 Game_GatherAdvanceMember(void) {
             } else {
                 result = 1;
             }
-            g_AreaWalkFlags &= ~(BIT(Seam_SafeShiftCount(g_PartyGatherMemberIndex)));
+            g_AreaWalkFlags &= ~(BIT(ShiftMask(g_PartyGatherMemberIndex)));
         }
     }
     if (result) {
@@ -937,9 +937,9 @@ MATCH static s32 Game_GatherSelectMember(u8 source_row) {
     s32 prev;
 
     if (g_Game.gather.member_index != 0) {
-        if (((g_Game.flags >> Seam_SafeShiftCount(g_Game.gather.member_index)) & 0x1) == 0) {
+        if (((g_Game.flags >> ShiftMask(g_Game.gather.member_index)) & 0x1) == 0) {
             prev = g_Game.gather.member_index - 1;
-            if (((g_Game.flags >> Seam_SafeShiftCount(prev)) & 0x1) != 0) {
+            if (((g_Game.flags >> ShiftMask(prev)) & 0x1) != 0) {
                 goto select_slot;
             }
             if (g_Game.members[prev].header.mode != 1) {
@@ -948,7 +948,7 @@ MATCH static s32 Game_GatherSelectMember(u8 source_row) {
         }
     }
 check_prev:
-    if (((g_Game.flags >> Seam_SafeShiftCount(g_Game.gather.member_index - 0x1)) & 1) == 0) {
+    if (((g_Game.flags >> ShiftMask(g_Game.gather.member_index - 0x1)) & 1) == 0) {
         goto reload_slot;
     }
 select_slot:
@@ -963,9 +963,9 @@ reload_slot:
     i = g_Game.gather.member_index;
 scan_slot:
     if (i != 0) {
-        if (((g_Game.flags >> Seam_SafeShiftCount(i)) & 0x1) == 0) {
+        if (((g_Game.flags >> ShiftMask(i)) & 0x1) == 0) {
             prev = i - 1;
-            if (((g_Game.flags >> Seam_SafeShiftCount(prev)) & 0x1) != 0) {
+            if (((g_Game.flags >> ShiftMask(prev)) & 0x1) != 0) {
                 goto clear_bit;
             }
             if (g_Game.members[prev].header.mode != 1) {
@@ -973,7 +973,7 @@ scan_slot:
             }
         }
     clear_bit:
-        g_AreaWalkFlags &= ~BIT(Seam_SafeShiftCount(g_Game.gather.member_index));
+        g_AreaWalkFlags &= ~BIT(ShiftMask(g_Game.gather.member_index));
     }
     {
         u8* cursor = &g_Game.gather.member_index;

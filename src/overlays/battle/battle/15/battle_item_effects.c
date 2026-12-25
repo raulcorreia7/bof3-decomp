@@ -1844,7 +1844,7 @@ MATCH void Battle_CastSacrifice(void) {
         /* FAKE: volatile-drop cell read keeps the decrement ahead of the pointer
          * load, as the shipped code orders them. */
         ((BattleTurn*)record)->hp_change =
-            SEAM_EXPR(base - 1, Seam_UnsignedToS16(Seam_SubSatU16(base == 0xFFFFu ? 0u : base, 1u)));
+            SEAM_EXPR(base - 1, Seam_UnsignedToS16(SubSatU16(base == 0xFFFFu ? 0u : base, 1u)));
     }
 }
 
@@ -1998,7 +1998,7 @@ MATCH void Battle_CastDisembowel(void) {
             value = ENEMY_COMBATANT(g_Battle.target).hp;
         }
         g_Battle.target_record->hp_change =
-            SEAM_EXPR(value - 1, Seam_UnsignedToS16(Seam_SubSatU16(value == 0xFFFFu ? 0u : value, 1u)));
+            SEAM_EXPR(value - 1, Seam_UnsignedToS16(SubSatU16(value == 0xFFFFu ? 0u : value, 1u)));
     }
 }
 
@@ -2497,7 +2497,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
         }
     }
 
-    return Seam_ClampS16(damage, -32767, 32767);
+    return ClampS16(damage, -32767, 32767);
 }
 
 /* func_800A2AE0 */
@@ -2666,7 +2666,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
 
     damage = (damage * g_BattleHealRates[resistance]) / 10000;
     damage = HOOK_VALUE(HOOK_HEAL_AMOUNT, damage, battler_index, g_Battle.action_id);
-    return Seam_ClampS16(-damage, -32767, 32767);
+    return ClampS16(-damage, -32767, 32767);
 }
 
 /* Applies the status bits named by status_mask to one battler (players below 3,
@@ -3068,7 +3068,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
     if ((type_mask & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) != 0u) {
         mod = Battle_SumElementDamage(g_Battle.target, element_mask);
     }
-    mod     = ((Seam_SafeDiv(base, divisor) * g_BattleDamageVariance[RANDOM_MASK(7)]) * mod) / 10000;
+    mod     = ((DivSafe(base, divisor) * g_BattleDamageVariance[RANDOM_MASK(7)]) * mod) / 10000;
     battler = g_Battle.target;
     base    = BATTLER_IS_PLAYER(battler);
     if (base) {
@@ -3080,7 +3080,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
             return 0;
         }
     }
-    return Seam_ClampS16(mod, 0, 32767);
+    return ClampS16(mod, 0, 32767);
 }
 
 /* resets the stats of the first three battlers from the template at 0x801EBEF0: hit points

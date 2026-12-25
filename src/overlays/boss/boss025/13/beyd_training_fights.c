@@ -523,8 +523,7 @@ MATCH static u8 Boss_RunZigDuelEvent(u32 mode) {
                 g_Battle.boss_flags |= 2;
             } else {
                 if (g_Battle.outcome.result == 0 && !(g_Battle.boss_flags & 8)) {
-                    battler =
-                        Seam_ReadU8(g_Battle.turn_order, BATTLE_TURN_SLOT_COUNT, g_Battle.turn_cursor - 1, GAME_NONE);
+                    battler = ReadU8(g_Battle.turn_order, BATTLE_TURN_SLOT_COUNT, g_Battle.turn_cursor - 1, GAME_NONE);
                     if (BATTLER_IS_PLAYER(battler)) {
                         damage_flags = g_Game.members[battler].u.turn.damage_flags.value;
                         if (!(damage_flags & BATTLER_DAMAGE_EXAMINING)) {

@@ -219,7 +219,7 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             g_ScratchPadVectors[2].vz = -(g_AreaDesertManmoRingHeights[8] << 5);
             RotTransPers(&g_ScratchPadVectors[2], (s32*)&g_ScratchPad.rim_screen.word, &p, &flag);
             size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
-            size = Seam_SafeDiv(size, g_AreaCameraOffsetZ + 0x1194) + (i << 3);
+            size = DivSafe(size, g_AreaCameraOffsetZ + 0x1194) + (i << 3);
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyFT4(((POLY_FT4*)quad));
             SetShadeTex(((POLY_FT4*)quad), 0);

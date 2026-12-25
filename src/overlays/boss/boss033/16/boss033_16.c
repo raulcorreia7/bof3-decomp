@@ -26,11 +26,11 @@ MATCH static void Boss_SpawnDiveEffect(void) {
     Battler* src;
 
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 6);
-    Seam_ReturnIfOutOfBounds(slot & BYTE_MASK, BATTLE_EFFECT_COUNT);
+    ReturnIfOob(slot & BYTE_MASK, BATTLE_EFFECT_COUNT);
     dest  = (Battler*)&g_BattleEffects[slot & BYTE_MASK];
     enemy = g_Battle.active_battler;
     enemy -= 3;
-    Seam_ReturnIfOutOfBounds(enemy, BATTLE_ENEMY_SLOT_COUNT);
+    ReturnIfOob(enemy, BATTLE_ENEMY_SLOT_COUNT);
     src                                            = (Battler*)&g_BattleEnemyBattlers[enemy];
     *dest                                          = *src;
     g_BattleEffects[slot & BYTE_MASK].slot_mode    = 3;

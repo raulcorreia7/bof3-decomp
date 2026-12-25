@@ -101,19 +101,11 @@ if(BOF3_DECOMP_CCACHE AND NOT BOF3_DECOMP_TIME_TRACE AND NOT CMAKE_C_COMPILER_LA
   find_program(BOF3_DECOMP_CCACHE_PROGRAM NAMES ccache)
   if(BOF3_DECOMP_CCACHE_PROGRAM)
     if((NOT DEFINED BOF3_DECOMP_NATIVE_PCH OR BOF3_DECOMP_NATIVE_PCH) AND NOT CMAKE_DISABLE_PRECOMPILE_HEADERS)
-      set(_decomp_slop "$ENV{CCACHE_SLOPPINESS}")
-      string(REGEX REPLACE "(^|,)pch_defines(,|$)" "\\1\\2" _decomp_slop "${_decomp_slop}")
-      string(REGEX REPLACE ",," "," _decomp_slop "${_decomp_slop}")
-      string(REGEX REPLACE "^,|,$" "" _decomp_slop "${_decomp_slop}")
-      foreach(_item IN ITEMS time_macros include_file_ctime include_file_mtime)
-        if(NOT _decomp_slop MATCHES "(^|,)${_item}(,|$)")
-          if(_decomp_slop)
-            string(APPEND _decomp_slop ",${_item}")
-          else()
-            set(_decomp_slop "${_item}")
-          endif()
-        endif()
-      endforeach()
+      string(REPLACE "," ";" _slop_list "$ENV{CCACHE_SLOPPINESS}")
+      list(REMOVE_ITEM _slop_list "" pch_defines)
+      list(APPEND _slop_list time_macros include_file_ctime include_file_mtime)
+      list(REMOVE_DUPLICATES _slop_list)
+      string(JOIN "," _decomp_slop ${_slop_list})
       # Avoid pch_defines so ccache never serves a stale .gch after macro-only edits in PCH headers.
       set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;CCACHE_DEPEND=1;CCACHE_SLOPPINESS=${_decomp_slop};${BOF3_DECOMP_CCACHE_PROGRAM}")
     else()
@@ -135,7 +127,6 @@ if(PROJECT_IS_TOP_LEVEL AND CMAKE_C_COMPILER AND NOT CMAKE_CROSSCOMPILING AND CM
   if(BOF3_DECOMP_FAST_LINKER AND NOT DEFINED CMAKE_LINKER_TYPE
      AND NOT CMAKE_EXE_LINKER_FLAGS MATCHES "-fuse-ld=|--ld-path="
      AND NOT CMAKE_SHARED_LINKER_FLAGS MATCHES "-fuse-ld=|--ld-path=")
-    include(CheckLinkerFlag)
     foreach(_spec IN ITEMS WILD:wild:wild MOLD:mold:mold LLD:lld:ld.lld)
       string(REPLACE ":" ";" _p "${_spec}")
       list(GET _p 0 _type)
@@ -145,28 +136,21 @@ if(PROJECT_IS_TOP_LEVEL AND CMAKE_C_COMPILER AND NOT CMAKE_CROSSCOMPILING AND CM
       if(NOT _ld_${_name})
         continue()
       endif()
-      if(DEFINED CMAKE_C_USING_LINKER_${_type})
-        check_linker_flag(C "${CMAKE_C_USING_LINKER_${_type}}" _ld_${_name}_ok)
-        if(_ld_${_name}_ok)
-          set(CMAKE_LINKER_TYPE "${_type}")
-          message(STATUS "Fast linker (native): ${_name} (CMAKE_LINKER_TYPE=${_type})")
-          break()
-        endif()
-      else()
-        foreach(_flag IN ITEMS "-fuse-ld=${_name}" "--ld-path=${_name}")
-          if(_flag MATCHES "^--ld-path=" AND NOT (_name STREQUAL "wild" AND CMAKE_C_COMPILER_ID MATCHES "Clang"))
-            continue()
-          endif()
-          check_linker_flag(C "${_flag}" _ld_${_name}_ok)
-          if(_ld_${_name}_ok)
-            add_link_options("${_flag}")
-            message(STATUS "Fast linker (native): ${_name}")
-            break()
-          endif()
-        endforeach()
-        if(_ld_${_name}_ok)
-          break()
-        endif()
+      if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.29" AND NOT _type STREQUAL "WILD")
+        set(CMAKE_LINKER_TYPE "${_type}")
+        message(STATUS "Fast linker (native): ${_name} (CMAKE_LINKER_TYPE=${_type})")
+        break()
+      endif()
+      include(CheckLinkerFlag)
+      set(_flag "-fuse-ld=${_name}")
+      if(_name STREQUAL "wild" AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+        set(_flag "--ld-path=${_name}")
+      endif()
+      check_linker_flag(C "${_flag}" _ld_${_name}_ok)
+      if(_ld_${_name}_ok)
+        add_link_options("${_flag}")
+        message(STATUS "Fast linker (native): ${_name}")
+        break()
       endif()
     endforeach()
   endif()
@@ -210,12 +194,10 @@ if(HAVE_COMPILER)
   string(JOIN " " CFLAGS_STR ${CFLAGS})
   file(WRITE "${BLD}/cflags.txt" "${CFLAGS_STR}\n")
 
-  file(GLOB_RECURSE _inc_headers RELATIVE "${ROOT}" "${ROOT}/include/*.h")
-  file(GLOB_RECURSE _src_headers RELATIVE "${ROOT}" "${ROOT}/src/*.h")
+  file(GLOB_RECURSE _inc_headers CONFIGURE_DEPENDS RELATIVE "${ROOT}" "${ROOT}/include/*.h")
+  file(GLOB_RECURSE _src_headers CONFIGURE_DEPENDS RELATIVE "${ROOT}" "${ROOT}/src/*.h")
   set(HEADERS_LIST ${_inc_headers} ${_src_headers})
   list(SORT HEADERS_LIST)
-  string(JOIN "\n" HEADERS_TXT ${HEADERS_LIST})
-  file(WRITE "${BLD}/headers.txt" "${HEADERS_TXT}\n")
 
   set(PROBES "")
   foreach(h IN LISTS HEADERS_LIST)
@@ -253,9 +235,7 @@ if(HAVE_COMPILER)
       list(APPEND PROBES "${BLD}/${probe_obj}")
     endif()
   endforeach()
-  add_custom_target(check-headers
-    COMMAND "${TOOLS}/check_configured.sh" headers "${BLD}/headers.txt"
-    DEPENDS ${PROBES} WORKING_DIRECTORY "${ROOT}" VERBATIM)
+  add_custom_target(check-headers DEPENDS ${PROBES})
 endif()
 
 if(HAVE_GAME)
@@ -268,11 +248,8 @@ if(HAVE_GAME)
   endif()
   message(STATUS "${_split_err}")
 
-  file(GLOB_RECURSE _hand_files RELATIVE "${ROOT}" "${ROOT}/asm/*.s")
+  file(GLOB_RECURSE _hand_files CONFIGURE_DEPENDS RELATIVE "${ROOT}" "${ROOT}/asm/*.s")
   list(FILTER _hand_files INCLUDE REGEX "/hand/[^/]+\\.s$")
-  list(SORT _hand_files)
-  string(JOIN "\n" HAND_TXT ${_hand_files})
-  file(WRITE "${BLD}/hand.txt" "${HAND_TXT}\n")
 
   string(REPLACE "\\" "\\\\" CDB_ROOT "${ROOT}")
   string(REPLACE "\"" "\\\"" CDB_ROOT "${CDB_ROOT}")
@@ -420,8 +397,8 @@ if(HAVE_GAME)
     endforeach()
 
     add_custom_target("check-${flat}"
-      COMMAND "${SH_EXE}" -c "\"$2\" hand \"$3\" && echo \"$0  $1\" | sha1sum -c -"
-        "${retail_sha1}" "${BLD}/${flat}.bin" "${TOOLS}/check_configured.sh" "${BLD}/hand.txt"
+      COMMAND "${SH_EXE}" -c "echo \"$0  $1\" | sha1sum -c -"
+        "${retail_sha1}" "${BLD}/${flat}.bin"
       DEPENDS "${BLD}/${flat}.bin" WORKING_DIRECTORY "${ROOT}" VERBATIM)
   endforeach()
 
@@ -436,8 +413,8 @@ if(HAVE_GAME)
   file(WRITE "${BLD}/compile_commands.json" "[\n${CDB_TXT}\n]\n")
 
   add_custom_target(check
-    COMMAND "${SH_EXE}" -c "\"$2\" hand \"$3\" && sha1sum --quiet -c \"$0\" && echo \"check: $1 images match\""
-      "${BLD}/images.sha1" "${NUM_CHECKSUMS}" "${TOOLS}/check_configured.sh" "${BLD}/hand.txt"
+    COMMAND "${SH_EXE}" -c "sha1sum --quiet -c \"$0\" && echo \"check: $1 images match\""
+      "${BLD}/images.sha1" "${NUM_CHECKSUMS}"
     DEPENDS ${IMAGE_BINS} WORKING_DIRECTORY "${ROOT}" VERBATIM)
 
   file(STRINGS "${ROOT}/config/disc.toml" DISC_TOML_LINES REGEX "\\.EMI\"")

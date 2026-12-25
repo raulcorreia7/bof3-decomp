@@ -189,7 +189,7 @@ MATCH void Menu_InoculationDoneMessage(void) {
     Menu_DrawCursorFrame(17U, (((s8)state[0] * 0x36) + 0x3E) & 0xFFFE, 128, 52, 0U, 6);
     if (Menu_InoculationDrawCursor(state + 5, 15) & BYTE_MASK) {
         g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].inoculations =
-            1 << Seam_SafeShiftCount((s8)g_MenuStateSlot7);
+            1 << ShiftMask((s8)g_MenuStateSlot7);
         Char_RebuildStats(&g_SaveData.characters[g_Game.members[(s8)state[0]].character_index]);
         g_MenuPhaseSubStep -= 4;
     }
