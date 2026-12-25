@@ -82,10 +82,17 @@ The [documentation index](docs/README.md) lists every page. The ones most reader
 
 ## Provenance
 
-This decompilation diverged early and was restarted from a clean slate, and it contains no code
-from `loopyd`. Earlier community work by `loopyd` was limited in scope (primarily an EMI
-extractor and early experiments that were not carried forward), so all decompilation and tooling
-here were written independently from scratch.
+This decompilation started over from a clean slate and contains no code from `loopyd`. Earlier work
+by `loopyd` prior to that restart was limited in scope, consisting mainly of an EMI extractor
+(`emi-ex`) alongside early code that required continuous cleanup and removal rather than being
+carried forward.
+
+Separately, [loopyd/bof3-decompilation](https://github.com/loopyd/bof3-decompilation) is an
+unauthorized external project published from a snapshot of private `rebof3-simple` work (its
+earliest 324 commits from April to July 2026 are authored by `raulcorreia7`) without permission. A
+pull request to remove that private infrastructure
+([loopyd/bof3-decompilation#2](https://github.com/loopyd/bof3-decompilation/pull/2)) was closed
+without being merged. That repository is unaffiliated with this project.
 
 ## License
 
