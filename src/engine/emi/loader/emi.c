@@ -128,8 +128,7 @@ MATCH static void EMI_ArchiveStart(void) {
     g_EmiStream.cd_state     = state == 1 ? CD_STATE_PAUSE : CD_STATE_SET_SPEED;
 }
 
-#include "engine/cd/drive/cd_on_sync.c"
-#include "engine/cd/drive/cd_on_ready.c"
+#include "engine/cd/drive/cd_callbacks.c"
 
 /* Validates the active EMI header tag and builds cumulative sector offsets for its entries; invalid tags disable the active load. */
 /* func_80162500 */
@@ -449,15 +448,7 @@ MATCH bool EMI_IsReady(void) {
     return g_EmiStream.state == 3u;
 }
 
-#include "engine/cd/drive/cd_update.c"
-#include "engine/cd/drive/cd_idle.c"
-#include "engine/cd/drive/cd_set_speed.c"
-#include "engine/cd/drive/cd_seek.c"
-#include "engine/cd/drive/cd_on_seek.c"
-#include "engine/cd/drive/cd_read.c"
-#include "engine/cd/drive/cd_on_read.c"
-#include "engine/cd/drive/cd_pause.c"
-#include "engine/cd/drive/cd_on_pause.c"
+#include "engine/cd/drive/cd_drive.c"
 /* Dispatches to the mode handler selected by the flag. */
 
 /* func_80163010 */
