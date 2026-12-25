@@ -35,7 +35,14 @@ fi
 base=$(git merge-base "$ref" HEAD 2>/dev/null) || base=$ref
 base_short=$(git rev-parse --short "$base" 2>/dev/null || printf '%s' "$base")
 
-jobs=${HEAVY_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
+host_cpus=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+if [ -n "${HEAVY_JOBS:-}" ]; then
+	jobs=$HEAVY_JOBS
+elif [ -n "${BOF3_MAX_JOBS:-}" ] && [ "$BOF3_MAX_JOBS" -lt "$host_cpus" ] 2>/dev/null; then
+	jobs=$BOF3_MAX_JOBS
+else
+	jobs=$host_cpus
+fi
 [ "$jobs" -ge 1 ] 2>/dev/null || jobs=1
 export HEAVY_JOBS="$jobs" ref base bld logs
 
@@ -47,6 +54,9 @@ if [ "$jobs" -ge 16 ]; then
 elif [ "$jobs" -ge 4 ]; then
 	par_jobs=$((jobs / 2))
 	inner_jobs=2
+fi
+if [ "$par_jobs" -gt 8 ]; then
+	par_jobs=8
 fi
 
 have_check=false
