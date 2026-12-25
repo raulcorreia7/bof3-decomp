@@ -37,7 +37,7 @@ MATCH void Actor_ResetMotion(void) {
 MATCH void Actor_TurnRampClear(s32 index) {
     s32 slot;
 
-    slot = (s32)SafeIndex((u32)(index & BYTE_MASK), ACTOR_TURN_RAMP_COUNT, ACTOR_TURN_RAMP_COUNT - 1u);
+    slot                             = SafeIndex(index & BYTE_MASK, ACTOR_TURN_RAMP_COUNT, ACTOR_TURN_RAMP_COUNT - 1u);
     g_ActorTurnRamps[slot].frames_xy = 0;
     g_ActorTurnRamps[slot].frames_z  = 0;
     g_ActorTurnRamps[slot].unk_03    = 0;

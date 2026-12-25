@@ -132,7 +132,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     SELF(Actor)->direction = script[0] & 0xF;
 
     Actor_ResetMotion();
-    Actor_TurnRampClear((s32)SafeIndex(script[0xB], PARTY_ACTOR_COUNT, 0u));
+    Actor_TurnRampClear(SafeIndex(script[0xB], PARTY_ACTOR_COUNT, 0u));
     SYS_InitScratchpad(src);
 
     x    = TO_COORD(script[2]);
