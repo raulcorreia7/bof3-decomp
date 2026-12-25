@@ -1,5 +1,6 @@
 #include "battle_03.h"
 #include "hooks/mods.h"
+#include "common/bounds.h"
 #include "platform/seams.h"
 
 /* The screen flash, the pose actor and the screen fade. */
@@ -1311,7 +1312,7 @@ MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg
 /* func_801EA254 */
 MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta,
                                  s16* steps, s8* direction) {
-    Seam_ReturnIfZeroDivisor(*max_value);
+    ReturnIfZero(*max_value);
     if (*last_max != *max_value) {
         if (*target >= *max_value) {
             *target = *max_value;

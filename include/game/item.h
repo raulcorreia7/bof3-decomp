@@ -303,7 +303,7 @@ ASSERT_SIZE(ManilloStock, MANILLO_STOCK_STRIDE);
 /* D_801E2F7C */
 extern ManilloTrade g_FishingTrades[MANILLO_TRADE_ROW_COUNT];
 /* The trade ids each pond offers, by g_GameEntryFacing, GAME_NONE after the last; area030/04 owns them. */
-extern ManilloStock g_FishingShopStock[MANILLO_SHOP_COUNT];
+extern u8           g_FishingShopStock[MANILLO_SHOP_COUNT][MANILLO_TRADE_COUNT];
 
 /* The item table ids (category ITEM_CATEGORY_ITEM). Names from the GAME.EMI record tables. */
 typedef enum ItemId {

@@ -1,5 +1,5 @@
 #include "area111_13.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 #define AREA111_SETUP_STREAM_BYTES 408
 #define AREA111_SCRIPT_COUNT       4
@@ -284,7 +284,7 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
 
 /* func_801F3790 */
 MATCH void Area_RelayPlatformWaitMemberBit(void) {
-    u32 slot = Seam_TurnRampSlotU32(((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3, PARTY_ACTOR_COUNT + 1);
+    u32 slot = SafeIndex(((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3, PARTY_ACTOR_COUNT + 1, PARTY_ACTOR_COUNT);
 
     if (g_ScriptVars[3] != (16 << slot)) {
         g_ScriptState->cursor -= 2;
@@ -330,8 +330,8 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
     u8  party;
     u16 cursor;
 
-    y = (COORD_INT(g_PartyActors[Seam_PartyActorSlot(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT)].pos.y) - 177) / 2;
-    x = (COORD_INT(g_PartyActors[Seam_PartyActorSlot(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT)].pos.x) - 11) / 2;
+    y      = (COORD_INT(g_PartyActors[SafeIndex(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT, 0u)].pos.y) - 177) / 2;
+    x      = (COORD_INT(g_PartyActors[SafeIndex(LOBU(SELF(Actor)->args[0]), PARTY_ACTOR_COUNT, 0u)].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
     x += g_FacingCellSteps[facing].x;
     y += g_FacingCellSteps[facing].y;
@@ -413,8 +413,8 @@ MATCH void Area_RelayPlatformSlideToTarget(void) {
     s32   frames;
     u8    facing;
 
-    target_x.fixed = g_PartyActors[Seam_PartyActorSlot(SELF(Actor)->args[0], PARTY_ACTOR_COUNT)].pos.x.fixed;
-    target_y.fixed = g_PartyActors[Seam_PartyActorSlot(SELF(Actor)->args[0], PARTY_ACTOR_COUNT)].pos.y.fixed;
+    target_x.fixed = g_PartyActors[SafeIndex(SELF(Actor)->args[0], PARTY_ACTOR_COUNT, 0u)].pos.x.fixed;
+    target_y.fixed = g_PartyActors[SafeIndex(SELF(Actor)->args[0], PARTY_ACTOR_COUNT, 0u)].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
     COORD_INT(target_x) += g_FacingCellSteps[facing].x << 1;
@@ -574,10 +574,10 @@ MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     }
 
     selection -= 1;
-    g_SaveData.scene_event.selection                                           = selection;
-    g_SaveData.scene_event.mode                                                = 0x11;
-    g_SaveData.scene_event.step                                                = direction;
-    g_PartyActors[Seam_PartyActorSlot(selection, PARTY_ACTOR_COUNT)].direction = direction;
+    g_SaveData.scene_event.selection                                     = selection;
+    g_SaveData.scene_event.mode                                          = 0x11;
+    g_SaveData.scene_event.step                                          = direction;
+    g_PartyActors[SafeIndex(selection, PARTY_ACTOR_COUNT, 0u)].direction = direction;
     Game_SetScriptActive();
 }
 

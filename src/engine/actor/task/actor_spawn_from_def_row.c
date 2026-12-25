@@ -90,7 +90,7 @@ MATCH void Actor_SpawnFromDefRow(u8* script) {
 }
 
 /* The party actor spawn from a definition row and the attached spawn with fixed flags. */
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 typedef struct SpawnScript {
     u8 dir_var;
@@ -126,13 +126,13 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
 
     script = record;
     off    = script[9] * sizeof(AreaDefRow);
-    SELF_SET(&g_PartyActors[Seam_PartyActorSlot(script[0xB], PARTY_ACTOR_COUNT)]);
-    g_CurrentActor         = &g_PartyActors[Seam_PartyActorSlot(script[0xB], PARTY_ACTOR_COUNT)];
+    SELF_SET(&g_PartyActors[SafeIndex(script[0xB], PARTY_ACTOR_COUNT, 0u)]);
+    g_CurrentActor         = &g_PartyActors[SafeIndex(script[0xB], PARTY_ACTOR_COUNT, 0u)];
     src                    = (u8*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->def_rows + off;
     SELF(Actor)->direction = script[0] & 0xF;
 
     Actor_ResetMotion();
-    Actor_TurnRampClear(Seam_PartyActorSlot(script[0xB], PARTY_ACTOR_COUNT));
+    Actor_TurnRampClear(SafeIndex(script[0xB], PARTY_ACTOR_COUNT, 0u));
     SYS_InitScratchpad(src);
 
     x    = TO_COORD(script[2]);
@@ -162,15 +162,15 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     tail->voice_flags.raw    = shared[2];
 
     index               = data->index;
-    entry               = &g_PartyActors[Seam_PartyActorSlot(index, PARTY_ACTOR_COUNT)];
+    entry               = &g_PartyActors[SafeIndex(index, PARTY_ACTOR_COUNT, 0u)];
     entry->best_dist_sq = 0;
     entry->walk_dest_y  = 0;
-    g_PartyActors[Seam_PartyActorSlot(index, PARTY_ACTOR_COUNT)].walk_dest_x        = 0;
-    g_PartyActors[Seam_PartyActorSlot(data->index, PARTY_ACTOR_COUNT)].script_index = data->script_index;
-    g_PartyActors[Seam_PartyActorSlot(data->index, PARTY_ACTOR_COUNT)].move_mode    = data->move_mode;
-    g_PartyActors[Seam_PartyActorSlot(data->index, PARTY_ACTOR_COUNT)].message_id =
+    g_PartyActors[SafeIndex(index, PARTY_ACTOR_COUNT, 0u)].walk_dest_x        = 0;
+    g_PartyActors[SafeIndex(data->index, PARTY_ACTOR_COUNT, 0u)].script_index = data->script_index;
+    g_PartyActors[SafeIndex(data->index, PARTY_ACTOR_COUNT, 0u)].move_mode    = data->move_mode;
+    g_PartyActors[SafeIndex(data->index, PARTY_ACTOR_COUNT, 0u)].message_id =
         (data->message_id_lo | (data->message_id_hi << 8));
-    g_PartyActors[Seam_PartyActorSlot(data->index, PARTY_ACTOR_COUNT)].action_index = 0x7F;
+    g_PartyActors[SafeIndex(data->index, PARTY_ACTOR_COUNT, 0u)].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)data + 8);
     SELF(Actor)->tint.delta.r   = -0x80;

@@ -1217,7 +1217,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     if (z == 0) {
         return;
     }
-    Seam_ReturnIfZeroDivisor(record[8]);
+    ReturnIfZero(record[8]);
     n = g_FrameCount % record[8];
     while (1) {
         if (n < record[0xA + i]) {

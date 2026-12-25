@@ -1,5 +1,6 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
+#include "common/bounds.h"
 #include "platform/seams.h"
 #include "common.h"
 
@@ -37,7 +38,7 @@ MATCH void Area_BlackShipBeamStart(void) {
     uptr   value;
 
     actor                    = SELF(Actor);
-    value                    = g_PartyActors[Seam_PartyActorSlot(actor->args[0], PARTY_ACTOR_COUNT)].range_54.raw;
+    value                    = g_PartyActors[SafeIndex(actor->args[0], PARTY_ACTOR_COUNT, 0u)].range_54.raw;
     actor->timer             = 0;
     actor->range_54.raw      = value;
     SELF(Actor)->header.mode = 1;
@@ -58,7 +59,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
     s16       shade;
 
     work    = SELF(Actor);
-    adopted = &g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)];
+    adopted = &g_PartyActors[SafeIndex(work->args[0], PARTY_ACTOR_COUNT, 0u)];
 
     COORD3_COPY(work->pos, adopted->pos);
     SELF_SET(adopted);

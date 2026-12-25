@@ -85,7 +85,7 @@ SEAM_HELPER static inline s32 Hook_ClampScaledStat(s32 scaled, s32 stat_limit) {
               u8           hook_char_id__ = g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot__];                 \
               PartyMember* hook_member__  = &g_Game.members[hook_slot__];                                           \
               if (hook_char_id__ != CHAR_ID_BLANK) {                                                                \
-                  u8 hook_roster_slot__          = Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, hook_char_id__, 0u); \
+                  u8 hook_roster_slot__          = ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, hook_char_id__, 0u);      \
                   hook_member__->header.flags    = PARTY_MEMBER_FLAG_OCCUPIED;                                      \
                   hook_member__->character_index = hook_roster_slot__;                                              \
                   hook_member__->chr             = g_SaveData.characters[hook_roster_slot__];                       \

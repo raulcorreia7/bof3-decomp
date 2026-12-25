@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 u32 D_80195E74 = 0;
 
@@ -33,7 +33,7 @@ MATCH s32 Script_OpsRunSpawn(ScriptState* state, ScriptStream table, s32 value) 
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_SPAWN_WAIT_ALIVE:
-            if (Seam_ActorSlotValid(SELF(Actor)->param.actor_slot, ACTOR_SLOT_COUNT) &&
+            if (InBounds(SELF(Actor)->param.actor_slot, ACTOR_SLOT_COUNT) &&
                 ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
                 state->cursor -= 1;
             }
