@@ -1247,7 +1247,7 @@ def data_text(
     structs: TypeInfo | dict[str, tuple[str, str]] | None = None,
     state_out: dict[str, int] | None = None,
 ) -> tuple[str, list[str]]:
-    """Return an image's generated trampoline/export unit (resident .bss lives in src/slus/native_bss.c)."""
+    """Return an image's generated trampoline/export unit (resident .bss lives in native/slus_bss.c)."""
     del w, spelled, routed_data, structs, state_out
     included_list = list(
         dict.fromkeys(h for s in sources for h in included_headers(root / s, root))
@@ -1265,7 +1265,11 @@ def data_text(
 
 
 SDK_UNIT_PREFIX = "src/engine/sdk/"
-NATIVE_BSS_UNIT = ("exe/slus_004_22", "src/slus/native_bss.c", "build/asm/exe/slus_004_22")
+NATIVE_BSS_UNIT = (
+    "exe/slus_004_22",
+    "native/slus_bss.c",
+    "build/asm/exe/slus_004_22",
+)
 
 
 def native_unit_rows(
@@ -1277,7 +1281,9 @@ def native_unit_rows(
     if not host_sdk:
         return [row for row in units if not row[1].startswith(SDK_UNIT_PREFIX)] + extra
     # The host provides key status. Only the PS1 implementation reads SPU registers.
-    return [row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"] + extra
+    return [
+        row for row in units if row[1] != SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"
+    ] + extra
 
 
 _EMIT_DIGEST_VERSION = "v5"

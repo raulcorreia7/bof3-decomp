@@ -246,7 +246,7 @@ def test_area_sources_use_composable_seams() -> None:
     area067 = (ROOT / "src/overlays/area/area067/14/area067_14.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ReadU8(g_AreaMaekyssGorgeType3MemberSpawns" in area067
+    assert "ReadU8(g_AreaMaekyssGorgeType3MemberSpawns" in area067
     assert (
         "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id)"
         in area067
@@ -273,7 +273,7 @@ def test_area_sources_use_composable_seams() -> None:
         in bundle
     )
     assert (
-        "Seam_GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
+        "GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
         in bundle
     )
 
@@ -298,18 +298,14 @@ def test_area_sources_use_composable_seams() -> None:
     battle_dmg = (
         ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_ClampS16(mod, 0, 32767)" in battle_dmg
+    assert "ClampS16(mod, 0, 32767)" in battle_dmg
 
     battle_ab = (
         ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
     ).read_text(encoding="utf-8")
+    assert "Seam_UnsignedToS16(SubSatU16(base == 0xFFFFu ? 0u : base, 1u))" in battle_ab
     assert (
-        "Seam_UnsignedToS16(Seam_SubSatU16(base == 0xFFFFu ? 0u : base, 1u))"
-        in battle_ab
-    )
-    assert (
-        "Seam_UnsignedToS16(Seam_SubSatU16(value == 0xFFFFu ? 0u : value, 1u))"
-        in battle_ab
+        "Seam_UnsignedToS16(SubSatU16(value == 0xFFFFu ? 0u : value, 1u))" in battle_ab
     )
 
     battle_re = (ROOT / "src/overlays/battle/battle/03/battle_round_end.c").read_text(
@@ -321,11 +317,11 @@ def test_area_sources_use_composable_seams() -> None:
         encoding="utf-8"
     )
     assert "Seam_PartySpriteSlot(index & BYTE_MASK, party_slot)" in sprites
-    assert "Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
+    assert "ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")
     assert "u32 entry_count" in area_h
-    assert "Seam_ReturnIfOutOfBounds(index, entry_count);" in area_h
+    assert "ReturnIfOob(index, entry_count);" in area_h
 
     menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
         encoding="utf-8"
@@ -335,49 +331,46 @@ def test_area_sources_use_composable_seams() -> None:
     menu_party = (ROOT / "src/overlays/menu/start/08/menu_start_party.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
+    assert "ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
 
     battle_party = (ROOT / "src/overlays/battle/battle/03/battle_party.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_SubSatU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
+    assert "SubSatU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
 
     battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_ClampS16(damage, -32767, 32767)" in battle_dmg_c
-    assert "Seam_ClampS16(-damage, -32767, 32767)" in battle_dmg
+    assert "ClampS16(damage, -32767, 32767)" in battle_dmg_c
+    assert "ClampS16(-damage, -32767, 32767)" in battle_dmg
 
     shop = (ROOT / "src/overlays/menu/shop/00/shop.c").read_text(encoding="utf-8")
-    assert (
-        "Seam_SubSatU32(*zenny, Seam_MulSatU32(g_ShopItemPrice, g_ShopItemCount))"
-        in shop
-    )
+    assert "SubSatU32(*zenny, MulSatU32(g_ShopItemPrice, g_ShopItemCount))" in shop
 
     exp_give = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_AddSatU32(" in exp_give
+    assert "AddSatU32(" in exp_give
 
     zenny_add = (ROOT / "src/engine/party/party/party_zenny.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_AddSatU32(" in zenny_add
+    assert "AddSatU32(" in zenny_add
 
     exp_line = (
         ROOT / "src/overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
     ).read_text(encoding="utf-8")
-    assert "Seam_LerpRatioU32(exp, first, second, 57)" in exp_line
+    assert "LerpRatioU32(exp, first, second, 57)" in exp_line
 
     exp_prog = (ROOT / "src/overlays/menu/shared/Char_GetExpProgress.inc.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_LerpRatioU32(exp, first, second, 0x18)" in exp_prog
+    assert "LerpRatioU32(exp, first, second, 0x18)" in exp_prog
 
     master_w = (ROOT / "src/overlays/menu/sisyou/00/master_windows.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
+    assert "LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
 
     levelup = (ROOT / "src/overlays/battle/batl_end/00/battle_levelup.c").read_text(
         encoding="utf-8"

@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "mod-hooks.md"
 HEADER = ROOT / "include" / "hooks" / "mods" / "ids.h"
 ABI_HEADER = ROOT / "include" / "hooks" / "bof3_hook_abi.h"
-ABI_DESCRIPTORS = ROOT / "src" / "platform" / "native" / "hook_descriptors.c"
+ABI_DESCRIPTORS = ROOT / "native" / "hook_descriptors.c"
 TABLE = ROOT / "config" / "hooks.toml"
 ENUMS = (
     ("HookId", ("value", "event"), "HOOK_"),

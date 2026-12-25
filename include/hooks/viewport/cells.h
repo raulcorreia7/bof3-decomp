@@ -36,7 +36,7 @@
 
   #define VIEWPORT_EXT_CELL_CAPACITY    4096
 
-/* Defined in src/platform/native/viewport_cells.c under !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN. */
+/* Defined in native/viewport_cells.c under !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN. */
 extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
 extern u16  g_AreaWsCellPacketCount;
 extern void Area_CellDrawExtendedRing(void);
@@ -47,14 +47,14 @@ extern void Area_DrawExtendedRecords(void);
   #define VIEWPORT_CELL_PACKET_CAPACITY VIEWPORT_CELL_CAPACITY
   #define VIEWPORT_PACKET_INDEX_TYPE    u16
   #define VIEWPORT_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
-  #define VIEWPORT_EMIT_CELL_PACKET(idx, value)              \
-      do {                                                   \
-          u16 ws_idx__ = g_AreaWsCellPacketCount;            \
-          (idx)        = ws_idx__;                           \
-          if (ws_idx__ < VIEWPORT_CELL_PACKET_CAPACITY) {    \
-              g_AreaWsCellPacketCount       = ws_idx__ + 1u; \
-              g_AreaWsCellPackets[ws_idx__] = (value);       \
-          }                                                  \
+  #define VIEWPORT_EMIT_CELL_PACKET(idx, value)                  \
+      do {                                                       \
+          u16 ws_index__ = g_AreaWsCellPacketCount;              \
+          (idx)          = ws_index__;                           \
+          if (ws_index__ < VIEWPORT_CELL_PACKET_CAPACITY) {      \
+              g_AreaWsCellPacketCount         = ws_index__ + 1u; \
+              g_AreaWsCellPackets[ws_index__] = (value);         \
+          }                                                      \
       } while (0)
   #define VIEWPORT_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
   #define VIEWPORT_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()

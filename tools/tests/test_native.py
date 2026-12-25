@@ -295,7 +295,7 @@ def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -
 
 def test_slus_data_skips_psyq_sdk_symbols() -> None:
     root = repo_layout().root
-    text = (root / "src/slus/native_bss.c").read_text(encoding="utf-8")
+    text = (root / "native/slus_bss.c").read_text(encoding="utf-8")
     for sym in (
         "_spu_RXX",
         "_spu_IRQCallback",

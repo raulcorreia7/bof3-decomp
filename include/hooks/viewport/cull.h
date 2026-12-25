@@ -91,13 +91,13 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
 
   #define VIEWPORT_DRAW_RECORD(data, x, y, index, offset)                                                      \
       do {                                                                                                     \
-          u8*              ws_data__ = (data);                                                                 \
-          CellDrawCallback ws_draw__ = g_AreaCellDrawHandlers[ws_data__[3]];                                   \
+          u8*              ws_cells__ = (data);                                                                \
+          CellDrawCallback ws_draw__  = g_AreaCellDrawHandlers[ws_cells__[3]];                                 \
           int              ws_margin__ =                                                                       \
               ws_draw__ == Area_DrawCellPlume &&                                                               \
               DecompWs_MarginRecord((index), (offset), g_AreaRingInset,                                        \
                                     g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP, AREA_CELL_GRID_COLS); \
-          ws_draw__(ws_margin__ ? NULL : ws_data__, (x), (y));                                                 \
+          ws_draw__(ws_margin__ ? NULL : ws_cells__, (x), (y));                                                \
       } while (0)
 
   #define VIEWPORT_PLUME_JITTER(data, x, y, layer)                                                              \

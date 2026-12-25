@@ -13,7 +13,7 @@
  * New code should include "common/safe_math.h" and "common/bounds.h" directly.
  * Under MATCHING=1 every seam expands to the exact retail expression or no-op
  * so GCC 2.7.2 emits byte-identical PS1 machine code. Under !MATCHING, heavy
- * domain runtime guards live in src/platform/native/bounds_runtime.c.
+ * domain runtime guards live in native/bounds_runtime.c.
  */
 #if MATCHING
 
@@ -331,7 +331,7 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
   #define Seam_WorldMapRegionIndex(idx, count)        SafeIndex((u32)(idx), (u32)(count), 0u)
   #define Seam_MapGridCell(grid, x, y, width, height) Seam_ReadMapGridCell((grid), (x), (y), (width), (height))
 
-/* Compiled in src/platform/native/bounds_runtime.c under !TARGET_PSX. */
+/* Compiled in native/bounds_runtime.c under !TARGET_PSX. */
 extern int Seam_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u32 fade_count, int matches_owner,
                                      void (*free_fade)(u8), u8* flags, u8 clear_mask, u8* mode, u8 saved_mode,
                                      u8* step_out, u8 reset_step);
@@ -499,12 +499,12 @@ SEAM_HELPER static inline int Seam_RunBattleEffectTarget(u8 type_index, u8 comba
       } while (0)
   #define Seam_BreakIfOutOfBounds(idx, limit) BreakIfOob((u32)(idx), (u32)(limit))
 
-  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)                   \
-      do {                                                                        \
-          u32 seam_idx__ = (u32)(idx);                                            \
-          if (!InBounds(seam_idx__, (u32)(limit)) || (scales)[seam_idx__] == 0) { \
-              on_invalid;                                                         \
-          }                                                                       \
+  #define Seam_OnZeroSpeedScale(scales, idx, limit, on_invalid)                       \
+      do {                                                                            \
+          u32 seam_index__ = (u32)(idx);                                              \
+          if (!InBounds(seam_index__, (u32)(limit)) || (scales)[seam_index__] == 0) { \
+              on_invalid;                                                             \
+          }                                                                           \
       } while (0)
 
   #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                                \
@@ -515,12 +515,12 @@ SEAM_HELPER static inline int Seam_RunBattleEffectTarget(u8 type_index, u8 comba
           }                                                                                       \
       } while (0)
 
-  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                      \
-      do {                                                                        \
-          u32 seam_idx__ = (u32)(index);                                          \
-          if (!InBounds(seam_idx__, (u32)(limit)) || (values)[seam_idx__] == 0) { \
-              on_invalid;                                                         \
-          }                                                                       \
+  #define Seam_OnZeroEntry(values, index, limit, on_invalid)                          \
+      do {                                                                            \
+          u32 seam_index__ = (u32)(index);                                            \
+          if (!InBounds(seam_index__, (u32)(limit)) || (values)[seam_index__] == 0) { \
+              on_invalid;                                                             \
+          }                                                                           \
       } while (0)
 
   #define Seam_ReturnIfZeroDivisor(divisor) ReturnIfZero(divisor)
@@ -589,20 +589,20 @@ SEAM_HELPER static inline int Seam_RunBattleEffectTarget(u8 type_index, u8 comba
           }                                                                             \
       } while (0)
 
-  #define SYS_DISPATCH_CHECKED(table, count, idx)                                  \
-      do {                                                                         \
-          u32 seam_idx__ = (u32)(idx);                                             \
-          if (InBounds(seam_idx__, (u32)(count)) && (table)[seam_idx__] != NULL) { \
-              (table)[seam_idx__]();                                               \
-          }                                                                        \
+  #define SYS_DISPATCH_CHECKED(table, count, idx)                                      \
+      do {                                                                             \
+          u32 seam_index__ = (u32)(idx);                                               \
+          if (InBounds(seam_index__, (u32)(count)) && (table)[seam_index__] != NULL) { \
+              (table)[seam_index__]();                                                 \
+          }                                                                            \
       } while (0)
 
-  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record)                        \
-      do {                                                                         \
-          u32 seam_idx__ = (u32)(idx);                                             \
-          if (InBounds(seam_idx__, (u32)(count)) && (table)[seam_idx__] != NULL) { \
-              (table)[seam_idx__]((record));                                       \
-          }                                                                        \
+  #define SYS_DISPATCH_CHECKED_1(table, count, idx, record)                            \
+      do {                                                                             \
+          u32 seam_index__ = (u32)(idx);                                               \
+          if (InBounds(seam_index__, (u32)(count)) && (table)[seam_index__] != NULL) { \
+              (table)[seam_index__]((record));                                         \
+          }                                                                            \
       } while (0)
 
   #define SEAM_DEFINE_CALLBACK_ACCESSOR(ret_type, name, args, target) \

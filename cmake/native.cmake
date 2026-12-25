@@ -368,10 +368,10 @@ function(_decomp_native_targets)
   endfunction()
 
   set(_platform_native_invariant
-    "${ROOT}/src/platform/native/bounds_runtime.c"
-    "${ROOT}/src/platform/native/hook_descriptors.c")
+    "${ROOT}/native/bounds_runtime.c"
+    "${ROOT}/native/hook_descriptors.c")
   set(_platform_native_ws
-    "${ROOT}/src/platform/native/viewport_cells.c")
+    "${ROOT}/native/viewport_cells.c")
 
   if(_use_ws_split)
     set(_invariant_sources ${_platform_native_invariant})

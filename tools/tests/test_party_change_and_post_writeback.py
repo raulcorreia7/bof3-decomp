@@ -231,6 +231,7 @@ def test_party_change_and_post_writeback(
         "-isystem",
         str(sdk),
         str(harness),
+        str(ROOT / "native" / "hook_descriptors.c"),
         "-o",
         str(binary),
     ]
