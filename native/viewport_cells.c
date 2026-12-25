@@ -19,6 +19,8 @@ SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt)
 SEAM_HELPER void Area_CellDrawExtendedRing(void) {
     s32            margin;
     int            rotated;
+    s32            active_inset;
+    s32            zoom_pad;
     s32            pad_c;
     s32            pad_r;
     s32            origin_x;
@@ -42,10 +44,21 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
         g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
         return;
     }
-    width     = bundle->width;
-    height    = bundle->height;
-    pad_c     = DecompWs_ExtPadCols(margin, rotated);
-    pad_r     = DecompWs_ExtPadRows(margin, rotated);
+    width        = bundle->width;
+    height       = bundle->height;
+    active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
+    if (active_inset < 0) {
+        active_inset = 0;
+    }
+    zoom_pad = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / 300) : 0;
+    pad_c    = DecompWs_ExtPadCols(margin, rotated) + zoom_pad;
+    if (pad_c > 28) {
+        pad_c = 28;
+    }
+    pad_r = DecompWs_ExtPadRows(margin, rotated) + zoom_pad * 2;
+    if (pad_r > 48) {
+        pad_r = 48;
+    }
     origin_x  = g_AreaMap.tile_origin_x;
     origin_y  = g_AreaMap.tile_origin_y;
     bank      = g_GfxBufferIndex;
@@ -53,7 +66,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
     ext_count = 0;
 
     for (px = -pad_r; px <= 55 + pad_r; px++) {
-        s32 clamped_row = (px < 0) ? 0 : ((px >= AREA_CELL_GRID_ROWS) ? (AREA_CELL_GRID_ROWS - 1) : px);
+        s32 clamped_row = (px < 0) ? 0 : ((px >= (AREA_CELL_GRID_ROWS - 1)) ? (AREA_CELL_GRID_ROWS - 2) : px);
         for (py = -pad_c; py < AREA_CELL_GRID_COLS + pad_c; py++) {
             s32       tile_x;
             s32       tile_y;
@@ -70,19 +83,24 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             s32       corner_x;
             s32       corner_y;
             s32       sz;
+            s32       sz1;
+            s32       sz2;
+            s32       sz3;
             POLY_FT4* top_prim;
             POLY_FT4* wall_prim;
 
-            if (px >= 0 && px < 0x37 && py >= 0 && py < AREA_CELL_GRID_COLS) {
+            if (px >= 0 && px < 0x37 && py >= active_inset && py < AREA_CELL_GRID_COLS - active_inset) {
                 continue;
             }
             tile_x = DecompWs_ExtTileX(origin_x, px, py);
             tile_y = DecompWs_ExtTileY(origin_y, px, py);
             if (tile_x <= 0 || tile_x >= width - 1 || tile_y <= 0 || tile_y >= height - 1) {
+                g_AreaBackdropFlags |= 1;
                 continue;
             }
             tile = AREA_MAP_GRID[tile_x + tile_y * width];
             if (tile == 0) {
+                g_AreaBackdropFlags |= 1;
                 continue;
             }
             if (ext_count + 3 > VIEWPORT_EXT_CELL_CAPACITY) {
@@ -134,8 +152,8 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             setVector(&g_ScratchPadVectors[3], corner_x + 0x80, corner_y + 0x80, -(heights[3] * 0x10));
             gte_ldv3c(&g_ScratchPadVectors[1]);
             gte_rtpt();
-            gte_stsz(&sz);
-            if (sz <= 16) {
+            gte_stsz3(&sz1, &sz2, &sz3);
+            if (sz1 <= 16 || sz2 <= 16 || sz3 <= 16) {
                 ext_count--;
                 continue;
             }
@@ -166,9 +184,14 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
                 g_ScratchPadVectors[0].vz = -(eh[0] * 0x10);
                 setVector(&g_ScratchPadVectors[1], east_x, wall_y + AREA_CELL_HALF, -(eh[2] * 0x10));
                 gte_ldv3c(&g_ScratchPadVectors[0]);
-                Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);
                 gte_rtpt();
-                gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);
+                gte_stsz3(&sz1, &sz2, &sz3);
+                if (sz1 > 16 && sz2 > 16) {
+                    Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);
+                    gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);
+                } else {
+                    ext_count--;
+                }
             }
 
             if (has_south) {
@@ -186,9 +209,14 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
                 g_ScratchPadVectors[0].vz = -(sh[0] * 0x10);
                 setVector(&g_ScratchPadVectors[1], wall_x + AREA_CELL_HALF, south_y, -(sh[1] * 0x10));
                 gte_ldv3c(&g_ScratchPadVectors[0]);
-                Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);
                 gte_rtpt();
-                gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);
+                gte_stsz3(&sz1, &sz2, &sz3);
+                if (sz1 > 16 && sz2 > 16) {
+                    Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);
+                    gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);
+                } else {
+                    ext_count--;
+                }
             }
         }
     }
@@ -197,6 +225,8 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
 SEAM_HELPER void Area_DrawExtendedRecords(void) {
     s32            margin;
     int            rotated;
+    s32            active_inset;
+    s32            zoom_pad;
     s32            pad_c;
     s32            pad_r;
     s32            origin_x;
@@ -214,8 +244,22 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
         g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
         return;
     }
-    pad_c    = DecompWs_ExtPadCols(margin, rotated);
-    pad_r    = DecompWs_ExtPadRows(margin, rotated);
+    active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
+        active_inset = active_inset < 2 ? 0 : active_inset - 2;
+    }
+    if (active_inset < 0) {
+        active_inset = 0;
+    }
+    zoom_pad = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / 300) : 0;
+    pad_c    = DecompWs_ExtPadCols(margin, rotated) + zoom_pad;
+    if (pad_c > 28) {
+        pad_c = 28;
+    }
+    pad_r = DecompWs_ExtPadRows(margin, rotated) + zoom_pad * 2;
+    if (pad_r > 48) {
+        pad_r = 48;
+    }
     origin_x = g_AreaMap.tile_origin_x;
     origin_y = g_AreaMap.tile_origin_y;
     record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
@@ -232,7 +276,7 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
         if (cell_words <= 0) {
             break;
         }
-        if (DecompWs_InExtBand(raw_row, col, pad_r, pad_c)) {
+        if (DecompWs_InExtBandInset(raw_row, col, pad_r, pad_c, active_inset)) {
             u8* cmd = record + 4;
             while (cmd < end) {
                 CellDrawCallback draw;

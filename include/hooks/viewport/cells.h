@@ -34,7 +34,7 @@
 
 #else /* native widescreen */
 
-  #define VIEWPORT_EXT_CELL_CAPACITY    4096
+  #define VIEWPORT_EXT_CELL_CAPACITY    16384
 
 /* Defined in native/viewport_cells.c under !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN. */
 extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
@@ -83,26 +83,33 @@ SEAM_HELPER static inline s32 DecompWs_ExtTileY(s32 origin_y, s32 px, s32 py) {
 }
 
 SEAM_HELPER static inline s32 DecompWs_ExtPadCols(s32 margin, int rotated) {
-    s32 pad = margin > 0 ? ((margin + 19) / 20) + 2 : 0;
-    if (rotated && pad < 14) {
-        pad = 14;
+    s32 pad = margin > 0 ? ((margin + 15) / 16) + 4 : 0;
+    if (rotated && pad < 16) {
+        pad = 16;
     }
-    return pad > 14 ? 14 : pad;
+    return pad > 28 ? 28 : pad;
 }
 
 SEAM_HELPER static inline s32 DecompWs_ExtPadRows(s32 margin, int rotated) {
-    s32 pad = margin > 0 ? ((margin + 15) / 16) + 2 : 0;
-    if (rotated && pad < 24) {
-        pad = 24;
+    s32 pad = margin > 0 ? ((margin + 11) / 12) + 6 : 0;
+    if (rotated && pad < 28) {
+        pad = 28;
     }
-    return pad > 24 ? 24 : pad;
+    return pad > 48 ? 48 : pad;
 }
 
-SEAM_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
-    if (raw_row >= 0 && raw_row <= 55 && col >= 0 && col <= 27) {
+SEAM_HELPER static inline int DecompWs_InExtBandInset(s32 raw_row, s32 col, s32 pad_r, s32 pad_c, s32 inset) {
+    if (inset < 0) {
+        inset = 0;
+    }
+    if (raw_row >= 0 && raw_row < 55 && col >= inset && col < 28 - inset) {
         return 0;
     }
     return raw_row >= -pad_r && raw_row <= 55 + pad_r && col >= -pad_c && col <= 27 + pad_c;
+}
+
+SEAM_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
+    return DecompWs_InExtBandInset(raw_row, col, pad_r, pad_c, 0);
 }
 
 #endif /* native widescreen */

@@ -29,7 +29,7 @@ HARNESS = r"""
 #define SCREEN_HEIGHT          240
 #define SCREEN_HALF_WIDTH      160
 #define SCREEN_HALF_HEIGHT     120
-#define AREA_CELL_GRID_ROWS    55
+#define AREA_CELL_GRID_ROWS    56
 #define ANGLE_45               512
 #define ACTOR_FLAG_OFFSCREEN   0x80
 #define MENU_PANEL_HIDDEN_X    (-150)
@@ -189,41 +189,49 @@ int main(void) {
             assert(s_tiles[1].semi == 0 && s_tiles[1].x0 == SCREEN_WIDTH && s_tiles[1].w == right - SCREEN_WIDTH);
         }
 
-        /* 6. Extended-ring cell rows clamp in widescreen or rotated camera. */
+        /* 6. Extended-ring cell rows clamp into [0..AREA_CELL_GRID_ROWS - 2] (0..54) in widescreen or rotated camera. */
         row = -5;
         if (margin == 0) {
             assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
             g_AreaCameraAngle.vz = ANGLE_45 + 64;
             assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == 0);
+            row = AREA_CELL_GRID_ROWS - 1;
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 2);
             g_AreaCameraAngle.vz = ANGLE_45;
         } else {
             assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == 0);
+            row = AREA_CELL_GRID_ROWS - 1;
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 2);
             row = 60;
-            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 1);
-            row = -25;
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 2);
+            row = -48;
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == 0);
+            row = -49;
             assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
-            row = AREA_CELL_GRID_ROWS + 24;
+            row = AREA_CELL_GRID_ROWS + 47;
+            assert(VIEWPORT_CELL_ROW_IN_RANGE(row) && row == AREA_CELL_GRID_ROWS - 2);
+            row = AREA_CELL_GRID_ROWS + 48;
             assert(!VIEWPORT_CELL_ROW_IN_RANGE(row));
         }
 
-        /* 7. Extended-ring actor sort row key clamps [-24..0x36+24] into [0..0x36]. */
-        actor.sort_key = -5;
+        /* 7. Extended-ring actor sort row key clamps [-48..0x36+48] into [0..0x36]. */
+        actor.sort_key = -48;
         assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, 0) == 0);
-        actor.sort_key = 60;
+        actor.sort_key = 0x36 + 48;
         assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, 0) == (0x36 << 8));
         actor.sort_key = 10;
         assert(VIEWPORT_ACTOR_SORT_ROW_KEY(&actor, -2) == (8 << 8));
 
         /* 8. Grid actor sort/cull keeps offscreen flag tied strictly to retail bounds. */
-        TestGridActorSort(-4, &sort, &flags, &kept);
+        TestGridActorSort(-48, &sort, &flags, &kept);
         assert(kept == 1 && (flags & ACTOR_FLAG_OFFSCREEN) != 0 && sort == 0);
-        TestGridActorSort(60, &sort, &flags, &kept);
+        TestGridActorSort(0x37 + 47, &sort, &flags, &kept);
         assert(kept == 1 && (flags & ACTOR_FLAG_OFFSCREEN) != 0 && sort == (0x36 << 8));
         TestGridActorSort(20, &sort, &flags, &kept);
         assert(kept == 1 && flags == 0 && sort == (20 << 8));
-        TestGridActorSort(-25, &sort, &flags, &kept);
+        TestGridActorSort(-49, &sort, &flags, &kept);
         assert(kept == 0);
-        TestGridActorSort(0x37 + 24, &sort, &flags, &kept);
+        TestGridActorSort(0x37 + 48, &sort, &flags, &kept);
         assert(kept == 0);
 
         /* 9. World-map cloud draw range expands monotonically. */
