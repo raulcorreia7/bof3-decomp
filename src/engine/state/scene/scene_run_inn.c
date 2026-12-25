@@ -109,3 +109,5 @@ MATCH void Scene_RunInn(void) {
             break;
     }
 }
+
+#include "shared/UI_MessageRunArea.inc.c"

@@ -73,7 +73,8 @@ extern u8                 g_ShisuSavedBaseRGB[PARTY_MEMBER_RGB_COUNT];
 extern MenuPortraitSprite g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_COUNT];
 /* D_801D9688 */
 extern u32                g_ShisuScales[SHISU_SCALE_COUNT];
-extern s32*               D_801F501C;
+/* D_801F501C */
+extern s32*               g_ShisuModels;
 
 extern const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 

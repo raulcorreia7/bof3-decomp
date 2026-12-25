@@ -121,6 +121,18 @@ def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> N
     assert lines[2].endswith('"emi/battle/battle/03")))(a0, a1, a2);')
 
 
+def test_data_macro_uses_explicit_addr_for_named_cross_slot_symbol() -> None:
+    from build.native import data_macro
+
+    expr = data_macro(
+        "g_ShisuModels", "emi/etc/shisu/00", "s32*", False, addr=0x801F501C
+    )
+    assert (
+        expr
+        == '(*(s32**)native_slot_data(0x801F501Cu, "g_ShisuModels", "emi/etc/shisu/00"))'
+    )
+
+
 def test_scene_table_stays_in_snapshots_and_preserves_the_shop_actor() -> None:
     from build.native import _scene_addresses, _scene_arity, parse_mutable_globals
 

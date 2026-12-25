@@ -206,4 +206,4 @@ g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, so
 g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.x." }
 g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.y." }
 g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.z." }
-D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }
+g_ShisuModels = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer to base and topping model sprite records read by Shisu_InitModels." }

@@ -2,6 +2,18 @@
 #include "hooks/mods.h"
 
 /* D_80195F90 */
+
+/* The actor movement update and its helpers. */
+
+/* func_801B0DFC */
+MATCH void Actor_MovementUpdate(void) {
+    Actor_Move();
+    if (g_Game.current->u.field.counter.unsigned_value >= 4U) {
+        Script_AnimStepLoop();
+    }
+}
+
+/* D_80195F90 */
 char g_UIListCountFormat[UI_LIST_COUNT_FORMAT_SIZE]            = "*%2d";
 /* The format that prints an ability row's cost. */
 /* D_80195F98 */

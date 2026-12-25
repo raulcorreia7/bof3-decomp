@@ -3124,9 +3124,17 @@ def _typed_lvalue(
     return f"(({ty}*){wrapped})"
 
 
-def data_macro(name: str, image: str, ty: str, is_array: str | bool) -> str:
+def data_macro(
+    name: str,
+    image: str,
+    ty: str,
+    is_array: str | bool,
+    *,
+    addr: int | None = None,
+) -> str:
     """Return the host expression for a by-address data access routed through ``native_slot_data``."""
-    call = f'native_slot_data(0x{name[2:]}u, "{name}", "{image}")'
+    addr_hex = f"{addr:08X}" if addr is not None else name[2:]
+    call = f'native_slot_data(0x{addr_hex}u, "{name}", "{image}")'
     if isinstance(is_array, bool):
         return f"(({ty}*){call})" if is_array else f"(*({ty}*){call})"
     return _typed_lvalue(ty, is_array, call)
@@ -3674,7 +3682,7 @@ def slot_data(
                 continue
 
             # 2. Cross-slot overlay data routing (skip own-range or static-init refs).
-            if name in static_refs or not DATA_REF.fullmatch(name):
+            if name in static_refs:
                 continue
             if image not in resident and lo <= addr < hi:
                 continue
@@ -3682,6 +3690,11 @@ def slot_data(
             if any(
                 o in static_set and obj.name == name and obj.source is not None
                 for o, obj in exact
+            ):
+                continue
+            if not DATA_REF.fullmatch(name) and (
+                any(obj.name == name for _, obj in exact)
+                or any(name in gs for o, gs in w.globals.items() if o != image)
             ):
                 continue
             hits = [(o, obj) for o, obj in exact]
@@ -3698,7 +3711,7 @@ def slot_data(
             if not hits:
                 continue
             slot_units.add(src)
-            unit_macros.append((name, data_macro(name, image, ty, dims)))
+            unit_macros.append((name, data_macro(name, image, ty, dims, addr=addr)))
             for o, obj in hits:
                 exports.append((o, obj.addr, obj.size, obj.name, obj.source))
 

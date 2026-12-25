@@ -108,7 +108,7 @@ MATCH void BMagic_PilferWait(void) {
 MATCH void BMagic_PilferReport(void) {
     u16 item;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         if (SELF(PartyMember)->timer == 56) {
             item = SELF(PartyMember)->script_section.value;
             BMagic_SetTextItemName(item & BYTE_MASK, item >> 8);
@@ -122,7 +122,7 @@ MATCH void BMagic_PilferReport(void) {
 MATCH void BMagic_PilferEndWhenIdle(void) {
     u16* battle_flags;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         battle_flags = &g_Battle.flags;
         *battle_flags |= 4;
         Effect_Reset();

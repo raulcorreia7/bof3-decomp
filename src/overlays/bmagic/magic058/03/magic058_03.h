@@ -10,7 +10,6 @@
 #define BMAGIC_SANCTUARY_EFFECT_COUNT   36
 #define BMAGIC_SANCTUARY_HIT_FLAG_COUNT 12
 
-extern u8 D_801EC2E4;
 /* The scratchpad base read as a halfword: the radius the range test uses. */
 
 typedef StepHandlers3 BMagicSanctuaryStepHandlers;

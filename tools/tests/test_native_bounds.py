@@ -268,7 +268,7 @@ def test_black_ship_marker_placed_before_draw(
             "src/overlays/area/area135/14/area135_14.c",
             "src/engine/area/map/area_party_update.c",
             "src/engine/actor/task/actor_project_for_draw.c",
-            "src/engine/actor/task/actor_spawn_party.c",
+            "src/engine/actor/task/actor_spawn_from_def_row.c",
             "src/engine/sys/boot/sys_scratchpad.c",
         ],
         host_psyq_headers,

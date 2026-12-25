@@ -231,7 +231,7 @@ MATCH void BMagic_ForetellShow(void) {
 MATCH void BMagic_ForetellEnd(void) {
     s8 val;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
         Effect_Reset();
         return;
