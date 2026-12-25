@@ -20,8 +20,7 @@ segments:
     align: 1
     subalign: 1
     subsegments:
-      - [0x1BD4, .data, overlay_data_1]
-      - [0x1BE8, .data, area_ryu_dream_tiles_handlers]
+      - [0x1BD4, .data, area_ryu_dream_tiles_handlers]
       - [0x21C4, .data, area_ryu_dream_shade_down_handlers]
   - name: tail
     type: code

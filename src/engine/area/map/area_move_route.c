@@ -284,7 +284,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
-        index = Seam_TurnRampSlot((s8)slot, ACTOR_TURN_RAMP_COUNT);
+        index = (s32)SafeIndex((u32)(s8)slot, ACTOR_TURN_RAMP_COUNT, ACTOR_TURN_RAMP_COUNT - 1u);
         old_a = g_ActorTurnRamps[index].frames_xy;
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;

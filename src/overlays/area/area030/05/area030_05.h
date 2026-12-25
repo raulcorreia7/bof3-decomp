@@ -50,7 +50,7 @@ ASSERT_SIZE(FishingShopOverlayHeader, 0xc);
 extern const FishingShopOverlayHeader g_FishingShopHeader;
 #if HOOK_TABLE_BASE_ENABLED
   #define FISHING_TRADES     HOOK_TABLE_PTR(ManilloTrade, fishing_trades, g_FishingTrades)
-  #define FISHING_SHOP_STOCK HOOK_TABLE_PTR(ManilloStock, fishing_shop_stock, g_FishingShopStock)
+  #define FISHING_SHOP_STOCK HOOK_TABLE_ROWS(u8, MANILLO_TRADE_COUNT, fishing_shop_stock, g_FishingShopStock)
 #else
   #define FISHING_TRADES     g_FishingTrades
   #define FISHING_SHOP_STOCK g_FishingShopStock

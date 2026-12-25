@@ -17,7 +17,6 @@ segments:
       - [0x34A4, c, wyndia_lower]
       - [0x374C, c, genmel]
       - [0x4668, c, scenario_triggers]
-      - [0x6324, .data, overlay_data_1]
-      - [0x63D4, .data, scene_frame_handlers]
+      - [0x6324, .data, scene_frame_handlers]
       - [0x6438, .data, scene_scenario3_test_cell_trigger_handlers]
   - [0x6448]

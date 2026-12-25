@@ -231,7 +231,6 @@ segments:
       - [0xF044, c, engine/area/map/area_skip_setup_if_chain]
       - [0xF114, c, engine/actor/task/actor_facing_script]
       - [0xF2A8, c, engine/actor/motion/actor_reset_motion]
-      - [0xF380, c, engine/actor/task/actor_turn_ramp_clear]
       - [0xF3C0, c, engine/area/map/area_run_setup_record]
       - [0xF554, c, engine/actor/task/actor_spawn_record]
       - [0x110C0, c, engine/actor/task/actor_spawn_from_def_row]

@@ -10,15 +10,7 @@ segments:
       - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area168_13]
       - [0x38, c, area168_13]
-  # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
-  - name: data
-    type: code
-    start: 0x1F2C
-    vram: 0x801F4B2C
-    align: 1
-    subalign: 1
-    subsegments:
-      - [0x1F2C, .data, overlay_data]
+      - [0x1F2C, .data, area168_13]
   - name: tail
     type: code
     start: 0x239C

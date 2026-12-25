@@ -598,6 +598,17 @@ MATCH static void Scene_RunShisuDock(void) {
 /* The 4-byte zero the retail row places after the jump tables. */
 const u8 D_801F6E18[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
 
+/* D_801FE3BC */
+u8 g_PartySlotSelection[SCENA06_PARTY_SLOT_SELECTION_COUNT] ALIGNED(4) = {0x1C, 0x1C, 0x30, 0x1C,
+                                                                          0x30, 0x28, 0x14, 0x00};
+/* D_801FE3C4 */
+ScenarioHandlers g_Scenario06Handlers ALIGNED(4)                       = {
+    Scene_RunFrame, Scene_DispatchActor, Scene_CheckRhapalaStep, Scene_CheckNever, Scene_CheckRhapalaCell,
+};
+/* D_801FE3D8 */
+Callback g_SceneRhapalaModes[SCENA06_RHAPALA_MODES_COUNT] ALIGNED(4) = {
+    (Callback)Scene_InitRhapalaChapter, (Callback)Scene_ModeEnterArea, (Callback)Scene_ModeRun};
+
 /* D_801FE3E4 */
 PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {

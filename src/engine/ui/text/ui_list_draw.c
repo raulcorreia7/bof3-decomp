@@ -1,4 +1,5 @@
 /* The list rows and the scrollbar. */
+#include "common/bounds.h"
 #include "engine/game/00/game_00.h"
 #include "hooks/text.h"
 
@@ -85,7 +86,7 @@ MATCH void UI_ListDrawScrollbar(u8* marks, u8 thumb_top, s16 x, s16 y, u8 thumb_
             i++;
         } while ((u16)i < total);
     }
-    Seam_ReturnIfZeroDivisor(total);
+    ReturnIfZero(total);
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     top      = (u8)((track_size * thumb_top * 2 + total) / (total * 2)) + 3;

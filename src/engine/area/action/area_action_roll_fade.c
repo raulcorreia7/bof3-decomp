@@ -1,3 +1,4 @@
+#include "common/bounds.h"
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
 
@@ -70,7 +71,7 @@ MATCH void AreaAction_ShowFind(void) {
     Actor* spad;
 
     spad = SELF(Actor);
-    if (!(Seam_ActorSlotValid(spad->param.actor_slot, ACTOR_SLOT_COUNT) &&
+    if (!(InBounds(spad->param.actor_slot, ACTOR_SLOT_COUNT) &&
           ACTOR_IN_USE(g_SpawnedActors[spad->param.actor_slot]))) {
         message_id = g_FindZenny[spad->vars[1]];
         if (message_id != 0) {

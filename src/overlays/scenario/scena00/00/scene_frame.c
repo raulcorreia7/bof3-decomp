@@ -1,7 +1,7 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
 #include "area/effects.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 static void Scene_TraceGreyLineDraw(void);
 #include "menu/save_data.h"
@@ -138,7 +138,7 @@ MATCH static void Scene_InitHoistCable(void) {
 
     work  = SELF(SceneEffect);
     index = work->channel_18;
-    value = g_PartyActors[Seam_PartyActorSlot(index, PARTY_ACTOR_COUNT)].range_54.table;
+    value = g_PartyActors[SafeIndex(index, PARTY_ACTOR_COUNT, 0u)].range_54.table;
 
     work->step           = 1;
     work->range_54.table = value;
@@ -162,7 +162,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     work      = SELF(u8);
     prim      = g_GfxPrimCursor;
     work_cell = (SceneEffect*)work;
-    adopted   = &g_PartyActors[Seam_PartyActorSlot(work_cell->channel_18, PARTY_ACTOR_COUNT)];
+    adopted   = &g_PartyActors[SafeIndex(work_cell->channel_18, PARTY_ACTOR_COUNT, 0u)];
 
     work_cell->pos.x       = adopted->pos.x.fixed;
     work_cell->pos.y       = adopted->pos.y.fixed;
@@ -985,7 +985,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     work      = SELF(u8);
     prim      = g_GfxPrimCursor;
     work_cell = (SceneEffect*)work;
-    first     = &g_PartyActors[Seam_PartyActorSlot(work_cell->counter_0C, PARTY_ACTOR_COUNT)];
+    first     = &g_PartyActors[SafeIndex(work_cell->counter_0C, PARTY_ACTOR_COUNT, 0u)];
 
     work_cell->pos.x       = first->pos.x.fixed;
     work_cell->pos.y       = first->pos.y.fixed;
@@ -1013,7 +1013,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     poly->x0 = poly->x0 - 8;
     poly->y1 = poly->y0;
 
-    second = &g_PartyActors[Seam_PartyActorSlot(work_cell->channel_18, PARTY_ACTOR_COUNT)];
+    second = &g_PartyActors[SafeIndex(work_cell->channel_18, PARTY_ACTOR_COUNT, 0u)];
     SELF_SET(second);
     Area_GetRoutePointOffset(origin, work[0x1C]);
 

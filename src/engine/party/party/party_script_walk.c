@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 /* The party move step and the script walk: align, read, move, message and fades. */
 
@@ -212,10 +212,10 @@ MATCH void Party_AttachRun(void) {
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;
         work = SELF(Actor);
-        COORD3_COPY(work->pos, g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].pos);
-        work->angle.x = g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.x;
-        work->angle.y = g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.y;
-        work->angle.z = g_PartyActors[Seam_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.z;
+        COORD3_COPY(work->pos, g_PartyActors[SafeIndex(work->args[0], PARTY_ACTOR_COUNT, 0u)].pos);
+        work->angle.x = g_PartyActors[SafeIndex(work->args[0], PARTY_ACTOR_COUNT, 0u)].angle.x;
+        work->angle.y = g_PartyActors[SafeIndex(work->args[0], PARTY_ACTOR_COUNT, 0u)].angle.y;
+        work->angle.z = g_PartyActors[SafeIndex(work->args[0], PARTY_ACTOR_COUNT, 0u)].angle.z;
         Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];
