@@ -784,3 +784,24 @@ u8 g_SceneCampIntroSpawns[SCENA13_CAMP_INTRO_SPAWNS_COUNT] = {
 u8 g_SceneCampNightSpawns[SCENA13_CAMP_NIGHT_SPAWNS_COUNT] = {
     0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x09, 0x01,
     0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};
+
+/* D_801FBFB8 */
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    (SceneActorCallback)(void (*)(void))Scene_AdvanceActor,
+    (SceneActorCallback)(void (*)(void))Scene_BeginColonyTalk,
+    (SceneActorCallback)(void (*)(void))Scene_BeginDragnierReunion,
+    (SceneActorCallback)(void (*)(void))Scene_BeginElderEvent,
+};
+
+/* D_801FBFC8 */
+PORT(const)
+Callback g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT] = {
+    Scene_JoinPartyRyuAdultPecoMomo,     Party_SwapToRyuReiNina,      Scene_LoadPartyRyuAdult, Party_RestoreSavedParty,
+    Scene_SetPartyRyuAdultMomoNinaAdult, Party_ReplaceWithRyuReiGarr, Scene_JoinRei,           Scene_JoinGarr,
+};
+
+/* D_801FBFE8 */
+PORT(const)
+Callback g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT] = {
+    Scene_DispatchIdle,
+};
