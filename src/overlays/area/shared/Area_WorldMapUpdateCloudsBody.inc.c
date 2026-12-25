@@ -59,7 +59,7 @@
     RotTransPers4(quad, q1, q2, q3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, \
                   &flag);                                                                                       \
     Area_ApplyTileToQuad(width | WORLD_CLOUD_DIM_PART_WORD, prim, 1);                                           \
-    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));                                                      \
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));                      \
     for (row = 0; row < (2 - width) * 4 + 1; row++) {                                                           \
         for (col = 0; col < (2 - width) * 4; col++) {                                                           \
             cell = Area_CellFindQuad(COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col,                         \

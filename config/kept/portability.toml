@@ -13,12 +13,6 @@ count = 1
 reason = "uninitialized COORD_FRAC(to_x/to_y) read-modify-write before high-half mask clears it; no standard-C form keeps the bytes"
 
 [[kept]]
-file = "src/engine/actor/script/actor_script.c"
-kind = "avoid-ub"
-count = 1
-reason = "Script_AnimStageStep dereferences first_work->script and range_54.table without a NULL check when run on g_Game.indicator"
-
-[[kept]]
 file = "src/engine/area/map/area_move_route.c"
 kind = "avoid-ub"
 count = 1
@@ -35,18 +29,6 @@ file = "src/engine/emi/loader/emi.c"
 kind = "avoid-ub"
 count = 1
 reason = "EMI_NextEntry reads the header entry count through a pointer retail has not set yet"
-
-[[kept]]
-file = "src/engine/state/battle/game_battle_start.c"
-kind = "avoid-ub"
-count = 2
-reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT; Game_GatherSelectMember shifts g_Game.flags by member_index - 1 when member_index == 0"
-
-[[kept]]
-file = "src/engine/ui/text/ui_list_draw.c"
-kind = "avoid-ub"
-count = 1
-reason = "UI_ListDrawScrollbar divides by total even when total == 0 because MIPS div does not trap on zero"
 
 [[kept]]
 file = "src/engine/ui/text/ui_text_draw.c"
@@ -71,12 +53,6 @@ file = "src/overlays/menu/shared/SAVE_DrawSlot.inc.c"
 kind = "avoid-ub"
 count = 1
 reason = "SAVE_DrawSlot reads slot->bytes.event_flag before the NULL test of slot"
-
-[[kept]]
-file = "src/engine/party/character/char_ability_get_cost.c"
-kind = "avoid-ub"
-count = 1
-reason = "Battle_StartAction passes enemy slot >= 3 to Char_AbilityGetCost(..., 1), reading past g_Game.members[3]"
 
 [[kept]]
 file = "src/overlays/scenario/scena00/00/scene_frame.c"

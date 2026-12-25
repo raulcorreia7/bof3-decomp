@@ -37,7 +37,7 @@ def test_parallel_ci_always_validates_docs_and_splits_jobs() -> None:
     doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     triggers = doc.get("on", doc.get(True))
     assert "paths-ignore" not in triggers["pull_request"]
-    assert triggers["pull_request"]["types"] == ["labeled"]
+    assert triggers["pull_request"]["types"] == ["labeled", "synchronize", "reopened"]
     assert "workflow_dispatch" in triggers and "workflow_call" in triggers
 
     changes_job = doc["jobs"]["changes"]

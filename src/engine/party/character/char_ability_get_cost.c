@@ -11,13 +11,9 @@ MATCH s32 Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode) {
     if (mode == 0) {
         record = &g_SaveData.characters[character_index];
     } else {
-#ifdef AVOID_UB
-        /* Battle_StartAction calls Char_AbilityGetCost(enemy.slot, action, 1) with slot >= 3;
-         * enemies have no Character/accessories and retail reads past g_Game.members[3]. */
-        if (character_index >= ARRAY_COUNT(g_Game.members)) {
-            return HOOK_VALUE(HOOK_AP_COST, ((Ability*)g_Abilities)[ability_type].cost, character_index, ability_type);
-        }
-#endif
+        Seam_OnOutOfBounds(
+            character_index, ARRAY_COUNT(g_Game.members),
+            return HOOK_VALUE(HOOK_AP_COST, ((Ability*)g_Abilities)[ability_type].cost, character_index, ability_type));
         record = &g_Game.members[character_index].chr;
     }
 

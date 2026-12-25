@@ -826,7 +826,7 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
             RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                           (s32*)&prim->x0, &depth, &flag);
             i    = 0;
-            skip = g_FrameCount % parts[n].pick.table;
+            skip = Seam_SafeModU32(g_FrameCount, parts[n].pick.table);
             run  = &parts[n];
         scan:
             if ((s32)skip >= *(i + run->pick.limit)) {
@@ -1217,6 +1217,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     if (z == 0) {
         return;
     }
+    Seam_ReturnIfZeroDivisor(record[8]);
     n = g_FrameCount % record[8];
     while (1) {
         if (n < record[0xA + i]) {
@@ -1369,7 +1370,7 @@ MATCH void Area_PaletteCycle(void) {
         /* FAKE: retail reloads the 0x80 tag each record. */
         FAKE_OPAQUE(tag);
         if (type == tag) {
-            select = (g_FrameCount % (header & BYTE_MASK)) + 1;
+            select = Seam_SafeModU32(g_FrameCount, header & BYTE_MASK) + 1;
             src    = record + 1;
             do {
                 entry = *src++;
@@ -1567,7 +1568,7 @@ MATCH void Area_AnimateClut(u8* palette_list) {
     AreaBundleRecordWord* ptr;
 
     ptr = (AreaBundleRecordWord*)palette_list;
-    id  = (g_FrameCount % ptr->u16_val) + 1;
+    id  = Seam_SafeModU32(g_FrameCount, ptr->u16_val) + 1;
     ptr += 1;
     if ((Area_TestCondition(ptr->s16_val) << 24) != 0) {
         base = AREA_PALETTE_WORK;

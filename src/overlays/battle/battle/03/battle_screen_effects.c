@@ -601,21 +601,16 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
 }
 
 static inline void Battle_RefreshFormPanel(void) {
+    Seam_ReturnIfOutOfBounds(SELF(PartyMember)->slot, BATTLE_PARTY_CHARACTERS_COUNT);
     Battle_RescaleStats(SELF(PartyMember)->slot);
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.hp =
         g_Game.members[SELF(PartyMember)->slot].chr.hp;
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.ap =
         g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar =
-        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp == 0 ? 0 :)
-            g_Game.members[SELF(PartyMember)->slot]
-                .chr.hp *
-        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar =
-        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap == 0 ? 0 :)
-            g_Game.members[SELF(PartyMember)->slot]
-                .chr.ap *
-        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar = Seam_SafeDiv(
+        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp);
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar = Seam_SafeDiv(
+        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap);
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);

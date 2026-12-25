@@ -66,7 +66,9 @@ MATCH void Actor_ScrollScriptStep(void) {
                 g_ScrollActor.script_state.flags &= 0xFB;
             } else {
                 range *= 2;
-                g_AreaCameraSpeed = (g_RouteSpeedScale[g_ScrollActor.script_state.move_mode] * 8);
+                g_AreaCameraSpeed =
+                    (Seam_ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_ScrollActor.script_state.move_mode, 0) *
+                     8);
                 step = Seam_SafeDiv(g_ScrollActor.base.pos.z.fixed -
                                         TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)),
                                     Seam_SafeDiv(0x80, g_AreaCameraSpeed) * (range >> 16));

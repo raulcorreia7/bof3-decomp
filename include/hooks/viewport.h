@@ -94,18 +94,19 @@
           }                                                 \
           (sort) = (u16)(task)->sort_key << 8;              \
       } while (0)
-  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) (range)
-  #define VIEWPORT_DISPATCH_UI_PANEL(fn)       (fn)()
-  #define VIEWPORT_PANEL_OFF_RIGHT()           (SCREEN_WIDTH)
-  #define VIEWPORT_PANEL_OFF_LEFT(x)           (x)
-  #define VIEWPORT_PANEL_STEP_X(step)          (step)
-  #define VIEWPORT_TEEPO_SHADE_START()         (0)
-  #define VIEWPORT_TEEPO_SHADE_STEP(step)      (step)
-  #define VIEWPORT_TEEPO_SHADE_END(end)        (end)
-  #define VIEWPORT_CORNER_LEFT_X(x)            (x)
-  #define VIEWPORT_CORNER_RIGHT_X(x)           (x)
-  #define VIEWPORT_PROPORTIONAL_X(x)           (x)
-  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)      ((u16)((sx) + 0x14) >= 0x169)
+  #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range)                     (range)
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) GFX_AddPrim((layer), (size))
+  #define VIEWPORT_DISPATCH_UI_PANEL(fn)                           (fn)()
+  #define VIEWPORT_PANEL_OFF_RIGHT()                               (SCREEN_WIDTH)
+  #define VIEWPORT_PANEL_OFF_LEFT(x)                               (x)
+  #define VIEWPORT_PANEL_STEP_X(step)                              (step)
+  #define VIEWPORT_TEEPO_SHADE_START()                             (0)
+  #define VIEWPORT_TEEPO_SHADE_STEP(step)                          (step)
+  #define VIEWPORT_TEEPO_SHADE_END(end)                            (end)
+  #define VIEWPORT_CORNER_LEFT_X(x)                                (x)
+  #define VIEWPORT_CORNER_RIGHT_X(x)                               (x)
+  #define VIEWPORT_PROPORTIONAL_X(x)                               (x)
+  #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)                          ((u16)((sx) + 0x14) >= 0x169)
   #define VIEWPORT_SE_TRANSITION_PAN(sx, pan)                 \
       do {                                                    \
           (pan) = ((sx) + SE_TRANSITION_X_MARGIN) / 4;        \
@@ -281,6 +282,7 @@ extern void Area_DrawExtendedRecords(void);
                   s32       has_south;                                                                         \
                   s32       corner_x;                                                                          \
                   s32       corner_y;                                                                          \
+                  s32       sz;                                                                                \
                   POLY_FT4* top_prim;                                                                          \
                   POLY_FT4* wall_prim;                                                                         \
                                                                                                                \
@@ -305,8 +307,9 @@ extern void Area_DrawExtendedRecords(void);
                   g_ScratchPadVectors[0].vz = -(heights[0] * 0x10);                                            \
                   gte_ldv0(&g_ScratchPadVectors[0]);                                                           \
                   gte_rtps();                                                                                  \
+                  gte_stsz(&sz);                                                                               \
                   gte_stsxy(screen_xy);                                                                        \
-                  if (VIEWPORT_CELL_CULL_X(screen_xy[0]) || VIEWPORT_CELL_CULL_Y(screen_xy[1])) {              \
+                  if (sz <= 16 || VIEWPORT_CELL_CULL_X(screen_xy[0]) || VIEWPORT_CELL_CULL_Y(screen_xy[1])) {  \
                       continue;                                                                                \
                   }                                                                                            \
                                                                                                                \
@@ -344,6 +347,11 @@ extern void Area_DrawExtendedRecords(void);
                   setVector(&g_ScratchPadVectors[3], corner_x + 0x80, corner_y + 0x80, -(heights[3] * 0x10));  \
                   gte_ldv3c(&g_ScratchPadVectors[1]);                                                          \
                   gte_rtpt();                                                                                  \
+                  gte_stsz(&sz);                                                                               \
+                  if (sz <= 16) {                                                                              \
+                      ext_count--;                                                                             \
+                      continue;                                                                                \
+                  }                                                                                            \
                   gte_stsxy3((s32*)&top_prim->x1, (s32*)&top_prim->x2, (s32*)&top_prim->x3);                   \
                                                                                                                \
                   if (flags & 0x8000) {                                                                        \
@@ -709,6 +717,12 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
       } while (0)
 
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size)                \
+      do {                                                                        \
+          if ((depth) > 0 && (((u32)(flag) & ((1u << 31) | (1u << 17))) == 0u)) { \
+              GFX_AddPrim((layer), (size));                                       \
+          }                                                                       \
+      } while (0)
 
   #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                           \
       do {                                                                                                         \

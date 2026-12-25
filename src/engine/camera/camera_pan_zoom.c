@@ -1,5 +1,6 @@
 /* The camera pan and zoom: run, start, step and end. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_8019AC34 */
 /* Runs the pan mode of the current type 0x31 actor, then asks for two camera refreshes. */
@@ -17,7 +18,7 @@ MATCH void Camera_PanZoomStart(void) {
 
     Camera_PanAngleStart();
     work        = SELF(Actor);
-    work->vel.y = ((work->vel.x - g_AreaCameraOffsetZ) << 0x10) / work->timer;
+    work->vel.y = Seam_SafeDiv((work->vel.x - g_AreaCameraOffsetZ) << 0x10, work->timer);
 }
 
 /* func_8019ACF4 */

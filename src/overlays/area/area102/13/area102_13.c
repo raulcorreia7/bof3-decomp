@@ -101,7 +101,7 @@ loop:
     RotTransPers(corners, (s32*)g_ScratchPad.screen, &p, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
-    shade    = ((shade - phase) << 17) / (8 - steps);
+    shade    = Seam_SafeDiv((shade - phase) << 17, 8 - steps);
     prim->x0 = prim->x2 = out[0] - spread;
     prim->x1 = prim->x3 = out[0] + spread;
     prim->y0 = prim->y1 = out[1] - spread;
@@ -280,7 +280,7 @@ loop:
     RotTransPers(corners, (s32*)g_ScratchPad.screen, &depth, &flag);
     spread   = step / 16 + 4 + ((i < 4) ? order / 2 : steps * 2);
     shade    = (7 - i) * 8 + 7;
-    shade    = ((shade - phase) << 17) / (8 - steps);
+    shade    = Seam_SafeDiv((shade - phase) << 17, 8 - steps);
     /* Not setXYWH: retail adds the radius to each corner and stores the far corners first. */
     prim->x0 = prim->x2 = out[0] - spread;
     prim->x1 = prim->x3 = out[0] + spread;

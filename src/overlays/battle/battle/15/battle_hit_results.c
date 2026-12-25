@@ -163,7 +163,7 @@ MATCH u8 Battle_PickRandomLivingSlot(void) {
         }
     }
 
-    PORT(if (count == 0u) { return GAME_NONE; })
+    Seam_OnZeroDivisor(count, return GAME_NONE);
     random_value = rand();
 
     return choices[random_value % count];
@@ -184,7 +184,7 @@ MATCH u8 Battle_PickRandomEnemySlot(void) {
         }
     }
 
-    PORT(if (count == 0u) { return GAME_NONE; })
+    Seam_OnZeroDivisor(count, return GAME_NONE);
     random_value = rand();
 
     return choices[random_value % count];

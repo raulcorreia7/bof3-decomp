@@ -111,7 +111,7 @@ MATCH void Battle_UpdateLevelUpPanelMode(void) {
         Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
 
     /* Native builds skip the reserved panel modes instead of calling through NULL. */
-    PORT(if (handlers[g_UIPanelCurrent->mode] == NULL) return;)
+    Seam_ReturnIfNull(handlers[g_UIPanelCurrent->mode]);
     handlers[g_UIPanelCurrent->mode]();
 }
 

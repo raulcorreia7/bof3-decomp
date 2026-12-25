@@ -309,7 +309,7 @@ MATCH static u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
         }
     }
 
-    PORT(if (count == 0u) { return excluded_slot; })
+    Seam_OnZeroDivisor(count, return excluded_slot);
     random_value = rand();
 
     return choices[random_value % count];

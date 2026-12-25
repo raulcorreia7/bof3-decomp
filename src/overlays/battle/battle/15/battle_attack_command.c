@@ -1602,7 +1602,9 @@ MATCH static void Battle_PreviewEquipment(void) {
 
     save_buffer = g_UIPanelTasks[17].flags;
     select_bit  = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][g_UIPanelTasks[18].v.selection.member]];
-    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >> select_bit) & 0x1) {
+    if (((Item_GetEquipability(g_UIPanelTasks[17].v.equip.category, save_buffer) & BYTE_MASK) >>
+         Seam_SafeShiftCount(select_bit)) &
+        0x1) {
         g_UIPanelTasks[18].flags = 0;
         bit_index                = select_bit & BYTE_MASK;
     } else {
@@ -1845,16 +1847,14 @@ MATCH static void Battle_TryEscape(void) {
             }
         }
         divisor = g_Battle.living_enemy_count;
-        PORT(if (divisor != 0))
-        enemy_sum /= divisor;
+        Seam_SafeDivAssign(enemy_sum, divisor);
 
         for (slot = 0; slot < g_Battle.party_count; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
                 player_sum += g_Game.members[slot].chr.stats.agility;
             }
         }
-        PORT(if (g_Battle.living_party_count != 0))
-        player_sum /= g_Battle.living_party_count;
+        Seam_SafeDivAssign(player_sum, g_Battle.living_party_count);
 
         roll = Battle_CalcEscapeChance(player_sum - enemy_sum) & BYTE_MASK;
         if (HOOK_VALUE(HOOK_ESCAPE_CHANCE, roll, g_Battle.outcome.attempts) >= RANDOM_MASK(0x3F)) {

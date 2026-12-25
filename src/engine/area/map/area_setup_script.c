@@ -34,7 +34,7 @@ MATCH void Area_RunSetupRecords(u8* script) {
     u16 op;
 
     /* Native builds skip the setup chains retail leaves NULL instead of reading address 0. */
-    PORT(if (script == NULL) return;)
+    Seam_ReturnIfNull(script);
     g_ScriptScenarioId = (s8)g_ScenarioState.scenario_id;
     op                 = *script;
     while ((u8)op != AREA_SETUP_CONTROL_STREAM_END) {

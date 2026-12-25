@@ -7,7 +7,7 @@
 /* func_801C1E3C */
 MATCH void Game_ScenarioDispatch(s32 handler_index) {
     /* Native builds skip scenario 0, whose dispatch table retail leaves NULL. */
-    PORT(if (g_ScenarioState.scenario_id == 0) return;)
+    Seam_ReturnIfZero(g_ScenarioState.scenario_id);
     g_ScenarioDispatchHandlers[g_ScenarioState.scenario_id][handler_index & BYTE_MASK]();
 }
 

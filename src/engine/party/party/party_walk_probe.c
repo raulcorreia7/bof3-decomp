@@ -1,5 +1,6 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 /* D_80195FBC */
 char g_GameRewardZennyFormat[GAME_REWARD_ZENNY_FORMAT_SIZE] = "%d";
@@ -19,7 +20,7 @@ MATCH s32 Party_CheckWalkStep(void) {
         SELF(Actor)->timer = 16;
     }
     rate               = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
-    SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
+    SELF(Actor)->timer = Seam_SafeDiv(SELF(Actor)->timer, rate & BYTE_MASK);
     if (SELF(Actor)->voice_flags.scene_flag == 0) {
         g_ScratchPad.cells.words[2] =
             SELF(Actor)->pos.x.fixed + g_FacingOffsets[SELF(Actor)->direction].x * rate * SELF(Actor)->timer;

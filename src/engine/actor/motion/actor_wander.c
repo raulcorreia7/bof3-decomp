@@ -298,7 +298,7 @@ MATCH void Actor_RunRoute(void* entity) {
             }
             if (rec->move_timer != 0) {
                 Actor* spad;
-                SELF(Actor)->counter = (0x10 / rate);
+                SELF(Actor)->counter = Seam_SafeDiv(0x10, rate);
                 rec->move_timer--;
                 if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
                     ((Actor_IsAheadOccupied(rec) << 0x18) != 0)) {
@@ -312,7 +312,7 @@ MATCH void Actor_RunRoute(void* entity) {
                     return;
                 }
             } else if ((SELF(Actor)->vars[3] == 0x0A) && ((LOW(rec->interaction_flags) & 0x88) == 8)) {
-                SELF(Actor)->counter = (0x10 / rate);
+                SELF(Actor)->counter = Seam_SafeDiv(0x10, rate);
                 SELF(s32)[3]         = 0;
                 SELF(s32)[4]         = 0;
                 SELF(s32)[5]         = 0;
@@ -336,7 +336,7 @@ MATCH void Actor_RunRoute(void* entity) {
             SELF(Actor)->timer = 0;
             return;
         }
-        SELF(Actor)->counter = (0x10 / rate);
+        SELF(Actor)->counter = Seam_SafeDiv(0x10, rate);
         rec->move_timer--;
         Area_MoveActorRoute((ScriptState*)&rec->interaction_flags, SELF(Actor)->direction & FACING_MASK);
         SELF(Actor)->direction |= 8;

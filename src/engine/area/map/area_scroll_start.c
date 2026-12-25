@@ -1,5 +1,6 @@
 /* The facing offset and the scroll start of a route. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801C5DFC */
 MATCH void Area_SetFacingOffsetX(u8 route_index) {
@@ -15,7 +16,7 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
     }
     /* The retail build reloads the step table at each use: a non-const view keeps the three reads separate. */
     step              = g_AreaCameraSpeed * ((u8*)g_RouteSpeedScale)[g_ScrollActor.script_state.move_mode];
-    scale             = 0x80 / step;
+    scale             = Seam_SafeDiv(0x80, step);
     g_AreaCameraSpeed = step;
     x = g_PartyX + g_FacingOffsets[route_index].x * ((u8*)g_RouteSpeedScale)[g_ScrollActor.script_state.move_mode] *
                        scale * g_ScrollActor.script_state.steps;
@@ -28,8 +29,8 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
     g_AreaScrollTargetX      = x;
     g_PartyY                 = y;
     g_AreaScrollTargetY      = y;
-    g_ScrollActor.base.vel.z = TO_COORD(Area_HeightSample(g_PartyX, g_PartyY) - g_ScrollHeight) /
-                               ((0x80 / g_AreaCameraSpeed) * g_ScrollActor.script_state.steps);
+    g_ScrollActor.base.vel.z = Seam_SafeDiv(TO_COORD(Area_HeightSample(g_PartyX, g_PartyY) - g_ScrollHeight),
+                                            Seam_SafeDiv(0x80, g_AreaCameraSpeed) * g_ScrollActor.script_state.steps);
     g_AreaCameraHeightDelta  = 0;
 }
 

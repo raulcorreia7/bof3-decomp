@@ -38,7 +38,7 @@ MATCH void Area_SetWalkVelocity(void) {
         step               = 0x10;
         SELF(Actor)->timer = step;
     }
-    SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
+    SELF(Actor)->timer = Seam_SafeDiv(SELF(Actor)->timer, rate & BYTE_MASK);
     if ((g_Game.flags & 0x1000) != 0) {
         SELF(Actor)->timer *= 2;
     }
@@ -51,7 +51,7 @@ MATCH void Area_SetWalkVelocity(void) {
     if (g_ScratchPad.cells.bytes[0] != 0) {
         result = Area_HeightRead(pos_x, pos_y);
     }
-    SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
+    SELF(Actor)->vel.z = Seam_SafeDiv(result - COORD_INT(SELF(Actor)->pos.z), SELF(Actor)->timer);
 }
 
 /* func_801C2710 */
