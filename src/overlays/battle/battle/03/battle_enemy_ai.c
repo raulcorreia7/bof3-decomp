@@ -358,7 +358,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                     total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation].weights[index];
                 }
             }
-            PORT(if (total == 0) { return GAME_NONE; })
+            Seam_OnZeroDivisor(total, return GAME_NONE);
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {
@@ -376,7 +376,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                     total += s_BattleFullPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
-            PORT(if (total == 0) { return GAME_NONE; })
+            Seam_OnZeroDivisor(total, return GAME_NONE);
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {

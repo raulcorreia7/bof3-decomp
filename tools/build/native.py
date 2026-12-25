@@ -2110,15 +2110,33 @@ def _build_archive_bundles(
                 parts.append(f"\n/* === image: {img} === */\n")
                 parts.append(f'#include "{pfx}"\n')
                 local_mc: set[str] = set()
-                r_dirs = set(str(r["unit_dirs"]).split(";"))
+                r_dirs_resolved = {
+                    _resolve_path(
+                        Path(d) if Path(d).is_absolute() else (root / d)
+                    ).as_posix()
+                    for d in str(r["unit_dirs"]).split(";")
+                    if d
+                }
                 for m in r["batch"]:
                     parts.append(f"\n/* --- {m['source']} --- */\n")
                     parts.append(str(m["body"]))
                     local_mc.update(m["macros"])
                     src_file = root / str(m["source"])
                     for hp in _unit_guarded_header_files(root, src_file):
-                        if hp.parent.as_posix() in r_dirs:
+                        if hp.parent.as_posix() in r_dirs_resolved:
                             local_mc.update(_header_local_macros(hp))
+                for part in r.get("extra_parts", ()):
+                    for inc_name in INCLUDE.findall(str(part)):
+                        p = Path(inc_name)
+                        if not p.is_absolute():
+                            p = _resolve_include(root, root, inc_name)
+                        if p is not None and p.is_file():
+                            rp = _resolve_path(p)
+                            if rp.parent.as_posix() in r_dirs_resolved:
+                                local_mc.update(_header_local_macros(rp))
+                            for hp in _unit_guarded_header_files(root, rp):
+                                if hp.parent.as_posix() in r_dirs_resolved:
+                                    local_mc.update(_header_local_macros(hp))
                 parts.extend(r.get("extra_parts", ()))
                 parts.append(f"/* --- undef epilogue: {img} --- */\n")
                 parts.append(_undef_epilogue(sorted(spelled[img].keys()), local_mc))

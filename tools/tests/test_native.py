@@ -1710,6 +1710,9 @@ def test_archive_bundle_undefs_image_local_header_macros(tmp_path) -> None:
             "unit_dirs": unit_dir.as_posix(),
             "member_rels": src.name,
             "skip_pch": False,
+            "extra_parts": [
+                f'#include "{(unit_dir / ("magic001_00.h" if img.endswith("001/00") else "magic002_00.h")).as_posix()}"\n'
+            ],
         }
 
     records = [

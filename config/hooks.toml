@@ -236,6 +236,7 @@ hook = [
   { name = "VIEWPORT_ACTOR_SORT_ROW_KEY", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "VIEWPORT_GRID_ACTOR_SORT_OR_CULL", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "VIEWPORT_WORLDMAP_CLOUD_RANGE", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
+  { name = "VIEWPORT_WORLDMAP_CLOUD_SUBMIT", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "VIEWPORT_DISPATCH_UI_PANEL", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "VIEWPORT_PANEL_OFF_RIGHT", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "VIEWPORT_PANEL_OFF_LEFT", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },

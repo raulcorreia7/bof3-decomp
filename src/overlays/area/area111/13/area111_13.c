@@ -263,7 +263,7 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
     }
     actor_index = cell - 1;
     if (actor_index != 0xFF) {
-        PORT(if (actor_index >= PARTY_ACTOR_COUNT) { return; })
+        Seam_ReturnIfOutOfBounds(actor_index, PARTY_ACTOR_COUNT);
         slot   = (u8)(g_GameState - g_Game.members + 1);
         cursor = g_ScriptState->cursor;
         Area_SetActorMode(g_ScriptState, 7, actor_index, slot, 16);

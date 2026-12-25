@@ -7,7 +7,7 @@
 MATCH void Party_UpdateFollower(void) {
     Party_RestoreFlashPalette();
     /* Native builds skip the reserved follower modes instead of calling through NULL. */
-    PORT(if (g_PartyFollowerModeHandlers[SELF(Actor)->header.mode] == NULL) return;)
+    Seam_ReturnIfNull(g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]);
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
 }
 

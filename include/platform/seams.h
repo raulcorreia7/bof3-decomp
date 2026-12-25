@@ -31,6 +31,7 @@
   #define Seam_EnemyBattlerIndex(slot, party_count)      (slot)
   #define Seam_SafeShopCountMax(zenny, price, stack_max) ((zenny) / (u32)(price))
   #define Seam_SafeDiv(num, den)                         ((num) / (den))
+  #define Seam_SafeDivAssign(lhs, den)                   ((lhs) /= (den))
   #define Seam_SafeMod(val, den)                         ((val) % (den))
   #define Seam_ShlI32(value, shift)                      ((value) << (shift))
   #define Seam_PackedS8(bytes, byte_index)               ((*(s32*)(bytes) << ((3 - (byte_index)) * 8)) >> 24)
@@ -120,6 +121,7 @@
   #define Seam_OnZeroScrollSpeed(entry, scales, limit, on_invalid)            ((void)0)
   #define Seam_OnZeroEntry(values, index, limit, on_invalid)                  ((void)0)
   #define Seam_ReturnIfZeroDivisor(divisor)                                   ((void)0)
+  #define Seam_ReturnIfZero(value)                                            ((void)0)
   #define Seam_OnZeroDivisor(divisor, on_zero)                                ((void)0)
   #define Seam_SafeShiftCount(shift)                                          (shift)
   #define Seam_ZeroInit(array)                                                ((void)0)
@@ -371,6 +373,12 @@ SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 g
   #define Seam_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
   #define Seam_SafeShopCountMax(zenny, price, stack_max) Seam_SafeShopCountMaxValue((zenny), (price), (stack_max))
   #define Seam_SafeDiv(num, den)                         Seam_SafeDivI32((s32)(num), (s32)(den))
+  #define Seam_SafeDivAssign(lhs, den) \
+      do {                             \
+          if ((den) != 0) {            \
+              (lhs) /= (den);          \
+          }                            \
+      } while (0)
   #define Seam_SafeMod(val, den)                         Seam_SafeModI32((s32)(val), (s32)(den))
   #define Seam_ShlI32(value, shift)                      Seam_ShlI32Value((s32)(value), (u32)(shift))
   #define Seam_PackedS8(bytes, byte_index)               ((s32)(s8)(bytes)[byte_index])
@@ -767,6 +775,13 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           if ((divisor) == 0) {             \
               return;                       \
           }                                 \
+      } while (0)
+
+  #define Seam_ReturnIfZero(value) \
+      do {                         \
+          if ((value) == 0) {      \
+              return;              \
+          }                        \
       } while (0)
 
   #define Seam_OnZeroDivisor(divisor, on_zero) \

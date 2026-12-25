@@ -820,7 +820,8 @@ MATCH void Game_GatherStepFollow(void) {
             if (index < g_Game.party_size) {
                 count = counter;
                 do {
-                    PORT(if (index >= PARTY_SLOT_COUNT || *count >= 16) { break; })
+                    Seam_OnOutOfBounds(index, PARTY_SLOT_COUNT, break);
+                    Seam_OnOutOfBounds(*count, 16u, break);
                     if (((g_GameFlags >> *count) & 0x1) == 0) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode  = 2;
