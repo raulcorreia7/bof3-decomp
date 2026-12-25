@@ -177,6 +177,7 @@ def test_debug_noclip_hook(tmp_path: Path, extra_flags: list[str]) -> None:
         "-isystem",
         str(sdk),
         str(harness),
+        str(ROOT / "native" / "hook_descriptors.c"),
         "-o",
         str(binary),
     ]
