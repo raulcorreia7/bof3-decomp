@@ -54,17 +54,7 @@ jobs:
   checks:
     needs: [changes]
     if: ${{ !cancelled() && needs.changes.result == 'success' }}
-    runs-on: >-
-      ${{
-        (github.event_name != 'pull_request_target'
-          && github.actor == github.repository_owner
-          && (github.event_name != 'pull_request'
-            || github.event.pull_request.head.repo.full_name == github.repository)
-          && vars.USE_GITHUB_HOSTED_RUNNERS != 'true'
-          && vars.SELF_HOSTED_LINUX_RUNNER != '')
-        && vars.SELF_HOSTED_LINUX_RUNNER
-        || 'ubuntu-24.04'
-      }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -190,8 +180,12 @@ jobs:
       - name: Configure cache directories
         run: |
           echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "CCACHE_SLOPPINESS=time_macros,include_file_mtime,include_file_ctime" >> "$GITHUB_ENV"
           if [ "${{ runner.environment }}" = "self-hosted" ] && [ -d /cache ]; then
             echo "UV_CACHE_DIR=/cache/uv" >> "$GITHUB_ENV"
+            if [ -d /cache/ccache ]; then
+              echo "CCACHE_DIR=/cache/ccache" >> "$GITHUB_ENV"
+            fi
           else
             echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> "$GITHUB_ENV"
           fi
@@ -220,24 +214,14 @@ jobs:
       - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Build check-headers and native-smoke (ARCHIVE)
         run: |
-          cmake --build build/cmake --target check-headers native-smoke -j "$(nproc)"
+          cmake --build build/cmake --target check-headers native-smoke -j "$(nproc)" -- -l "$(nproc)"
           python3 tools/checks/psx_plain.py build/cmake/plain-flags.txt
           python3 tools/checks/host_c32.py
 
   tests:
     needs: [changes]
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.docs_only != 'true' }}
-    runs-on: >-
-      ${{
-        (github.event_name != 'pull_request_target'
-          && github.actor == github.repository_owner
-          && (github.event_name != 'pull_request'
-            || github.event.pull_request.head.repo.full_name == github.repository)
-          && vars.USE_GITHUB_HOSTED_RUNNERS != 'true'
-          && vars.SELF_HOSTED_LINUX_RUNNER != '')
-        && vars.SELF_HOSTED_LINUX_RUNNER
-        || 'ubuntu-24.04'
-      }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
