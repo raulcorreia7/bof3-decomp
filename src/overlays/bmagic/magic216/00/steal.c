@@ -96,7 +96,7 @@ MATCH static void BMagic_StealRoll(void) {
 MATCH static void BMagic_StealEndWhenIdle(void) {
     u16* flags;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }

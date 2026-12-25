@@ -258,3 +258,22 @@ MATCH s32 Area_HeightReadStep(s32 x, s32 y, u8 mode) {
     g_AreaHeightOffsetEnabled = 0;
     return dist;
 }
+
+/* Records the ground height as the camera height and advances the vertical scroll accumulator by twice its change while the mode flag g_AreaMapBundle.scroll is clear. */
+/* func_80154FD8 */
+MATCH void Area_ScrollAdvance(s16 height) {
+    if (g_AreaMapBundle.scroll == 0) {
+        g_AreaTileRemainderY -= (height - g_AreaCamera.height) * 2;
+    }
+    g_AreaCamera.height      = height;
+    g_AreaCameraRefreshCount = 2;
+}
+
+/* Stores value in the height-byte table of the map bundle at the scaled (s16) index. */
+/* func_80155038 */
+MATCH void Area_HeightSet(s32 x, s32 y, u8 value) {
+    u8* base;
+
+    base                                                                                      = AREA_MAP_BYTES;
+    base[g_AreaMapBundle.height_offset * 4 + (s16)x + (s16)y * ((AreaMapBundle*)base)->width] = value;
+}

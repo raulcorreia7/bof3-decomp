@@ -33,5 +33,4 @@ segments:
       - [0x5780, c, scenario_triggers]
       - [0x69A8, .data, overlay_data_1]
       - [0x69DC, .data, contest_outer]
-      - [0x6A44, .data, overlay_data_2]
   - [0x6B04]

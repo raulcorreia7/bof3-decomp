@@ -25,7 +25,6 @@ segments:
     subsegments:
       - [0x2D1C, .data, overlay_data_1]
       - [0x35A0, .data, area088_13_handlers]
-      - [0x3658, .data, overlay_data_2]
   - name: tail
     type: code
     start: 0x3678

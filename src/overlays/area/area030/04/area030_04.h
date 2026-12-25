@@ -473,8 +473,10 @@ ASSERT_SIZE(FishingThreshold, 0x1a);
 extern u8 s_ShopMode;
 /* D_800F724D */
 extern u8 g_FishingShopStep;
-extern u8 D_800F724E;
-extern u8 D_800F724F;
+/* D_800F724E */
+extern u8 g_ShopExitSubStep;
+/* D_800F724F */
+extern u8 g_ShopExitFlags;
 /* D_80144216 */
 FAKE_ALIAS_DECL(u8 g_FishingReelCounter);
 /* D_801468A4 declared in sys/actor.h. */

@@ -3,6 +3,8 @@ Fishing_ShopUpdate = { addr = 0x800F500C, type = "func", source = "Runs the shop
 Fishing_ShopDrawItemIcon = { addr = 0x800F7094, type = "func", source = "Draws a trade item's icon." }
 s_ShopMode = { addr = 0x800F724C, type = "u8", size = 0x1, source = "Index of the shop state." }
 g_FishingShopStep = { addr = 0x800F724D, type = "u8", size = 0x1, source = "Sub-step index within the current fishing shop mode." }
+g_ShopExitSubStep = { addr = 0x800F724E, type = "u8", size = 0x1, alias = true, source = "Fishing shop sub-step byte cleared by Fishing_ExitToEntry (owned by area030/05)." }
+g_ShopExitFlags = { addr = 0x800F724F, type = "u8", size = 0x1, alias = true, source = "Fishing shop flags byte cleared by Fishing_ExitToEntry (owned by area030/05)." }
 g_FishingReelCounter = { addr = 0x80144216, type = "u8", size = 0x1, alias = true, field = "g_SpawnedActors[5].counter", source = "Reel pull counter on g_SpawnedActors[5].counter." }
 g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; its rows select the lure and rod table entries and Item_Count counts them." }
 g_FishingLureQty = { addr = 0x80145027, type = "FishingTarget*", size = 0x4, alias = true, source = "g_FishingEquipment.lure_count: the lures held." }

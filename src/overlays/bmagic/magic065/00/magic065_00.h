@@ -9,7 +9,6 @@
 
 #define BMAGIC_PILFER_ODDS_SCALE_COUNT 8
 
-extern u8                     D_801EC2E4;
 /* D_801EEC04 */
 extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 /* D_801EEC14 */

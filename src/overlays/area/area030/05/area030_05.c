@@ -65,8 +65,10 @@ static u8 s_ShopDeclined  ALIGNED(4)        = 0;
 u8 s_ShopMode             ALIGNED(4)        = 0;
 /* D_800F724D */
 u8                        g_FishingShopStep = 0;
-u8                        D_800F724E        = 0;
-u8                        D_800F724F        = 0;
+/* D_800F724E */
+u8                        g_ShopExitSubStep = 0;
+/* D_800F724F */
+u8                        g_ShopExitFlags   = 0;
 
 #define FISHING_SELECTED_TRADE g_FishingTrades[g_FishingShopStock[g_GameEntryFacing].trade_indexes[(s8)s_ListCursor]]
 

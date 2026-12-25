@@ -26,7 +26,5 @@ segments:
       - [0x3CB8, c, momo_tower]
       - [0x420C, c, wyndia_castle_basement]
       - [0x516C, c, scenario_triggers]
-      - [0x7784, .data, overlay_data_1]
-      - [0x77E0, .data, scene_frame]
-      - [0x77EC, .data, overlay_data_2]
+      - [0x7784, .data, scene_frame]
   - [0x7958]
