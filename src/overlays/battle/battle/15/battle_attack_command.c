@@ -1291,7 +1291,7 @@ MATCH void Battle_SelectEquipItem(void) {
     if (pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
         if (g_BattleTargetCursorCol != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            g_Game.members[g_BattleMessageSlot->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_UNK_14;
+            g_Game.members[g_BattleMessageSlot->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_EQUIP_ITEM_USE;
             g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id = g_BattleTargetCursorCol;
             /* g_BattleTargetCursorCol is this panel cell. */
             choice                                                      = g_UIPanelTasks[18].u.battle.cursor;

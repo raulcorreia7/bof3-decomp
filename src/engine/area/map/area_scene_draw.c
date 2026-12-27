@@ -108,33 +108,33 @@ MATCH void Area_DrawActors(void) {
 /* FAKE: retail reserves four stack words no local explains; the pad restores its 0x58 frame. */
 /* func_8014BC70 */
 MATCH void Area_DrawGridActors(void) {
-    s32                        layer;
-    u8                         scene;
-    u8                         actor;
-    VIEWPORT_PACKET_INDEX_TYPE packet_index;
-    s32                        scan;
-    s32                        count;
-    s32                        sum_a;
-    s32                        sum_b;
-    P_TAG*                     merged;
-    s32                        before;
-    s32                        limit;
-    s32                        panel;
-    s16                        key;
-    Actor*                     a2;
-    Actor*                     a3;
-    Actor*                     obj;
-    u32                        word;
-    s32                        first;
-    u32                        packet;
-    u32                        cell;
-    s8                         rows;
-    s8                         row;
-    s8                         other;
-    s32                        lowest;
-    s32                        tpage;
-    u32*                       packet_slot;
-    u32                        actor_key;
+    s32                          layer;
+    u8                           scene;
+    u8                           actor;
+    VIEWPORT_PACKET_INDEX_TYPE   packet_index;
+    s32                          scan;
+    s32                          count;
+    s32                          sum_a;
+    s32                          sum_b;
+    P_TAG*                       merged;
+    s32                          before;
+    s32                          limit;
+    s32                          panel;
+    s16                          key;
+    Actor*                       a2;
+    Actor*                       a3;
+    Actor*                       obj;
+    u32                          word;
+    s32                          first;
+    u32                          packet;
+    u32                          cell;
+    DECOMP_PANEL_SORT_INDEX_TYPE rows;
+    DECOMP_PANEL_SORT_INDEX_TYPE row;
+    DECOMP_PANEL_SORT_INDEX_TYPE other;
+    s32                          lowest;
+    s32                          tpage;
+    u32*                         packet_slot;
+    u32                          actor_key;
     FAKE_STACK_PADS(u8, 16);
 
     count = g_AreaGridActorCount;
@@ -254,10 +254,13 @@ MATCH void Area_DrawGridActors(void) {
                 }
                 SELF_SET(obj);
                 if (obj->active_flags & ACTOR_ACTIVE_READY) {
-                    HOOK_BEGIN_FIELD_MODEL(obj);
-                    rows += SYS_ProjectPanelQuads(&g_PanelSortItems[rows]);
-                    HOOK_END_FIELD_DRAW();
-                } else {
+                    if (InBounds(rows, PANEL_SORT_ITEM_CAPACITY)) {
+                        HOOK_BEGIN_FIELD_MODEL(obj);
+                        rows += SEAM_EXPR(SYS_ProjectPanelQuads(&g_PanelSortItems[rows]),
+                                          (s32)(u8)SYS_ProjectPanelQuads(&g_PanelSortItems[rows]));
+                        HOOK_END_FIELD_DRAW();
+                    }
+                } else if (InBounds(rows, PANEL_SORT_ITEM_CAPACITY)) {
                     panel = rows;
                     rows++;
                     g_PanelSortItems[panel].primitive = (u8*)obj;
@@ -291,8 +294,10 @@ MATCH void Area_DrawGridActors(void) {
                         }
                     } else if (g_AreaDrawFlags & AREA_DRAW_APPEND_ACTOR_PRIMITIVES) {
                         SELF_SET(g_PanelSortItems[row].work);
-                        CatPrim(g_GfxOTHeads[SELF(Actor)->draw_layer], g_PanelSortItems[row].primitive);
-                        g_GfxOTHeads[SELF(Actor)->draw_layer] = (OT_TYPE*)g_PanelSortItems[row].primitive;
+                        if (InBounds(SELF(Actor)->draw_layer, GFX_LAYER_COUNT)) {
+                            CatPrim(g_GfxOTHeads[SELF(Actor)->draw_layer], g_PanelSortItems[row].primitive);
+                            g_GfxOTHeads[SELF(Actor)->draw_layer] = (OT_TYPE*)g_PanelSortItems[row].primitive;
+                        }
                     }
                     row++;
                 } while (row < limit);

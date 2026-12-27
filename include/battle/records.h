@@ -405,7 +405,7 @@ typedef struct EnemyBattler {
         [ENEMY_STAT_MULTIPLIER_COUNT]; /* +0x108 the first four modify power, defense, agility and intelligence */
     u8 pad_110[ENEMY_BATTLER_PAD_110_BYTES];
     u8 berserk_counter;
-    u8 unk_113;
+    u8 status_counter;
     u8 focus_counter;
     u8 meditation_counter;
     u8 pad_116[ENEMY_BATTLER_PAD_116_BYTES];
@@ -480,16 +480,16 @@ typedef enum BattlerDamageFlags {
     BATTLER_DAMAGE_DEFENDING           = 1 << 1,
     BATTLER_DAMAGE_WILLPOWER_SURVIVED  = 1 << 2,
     BATTLER_DAMAGE_LEARNING            = 1 << 3, /* picked to learn the ability the active battler used */
-    BATTLER_DAMAGE_UNK_4               = 1 << 4,
-    BATTLER_DAMAGE_UNK_5               = 1 << 5,
+    BATTLER_DAMAGE_REACT_ANIM          = 1 << 4,
+    BATTLER_DAMAGE_REACT_BLOCKED       = 1 << 5,
     BATTLER_DAMAGE_TAKEN               = 1 << 6,
     BATTLER_DAMAGE_NUMBER              = 1 << 7,
     BATTLER_DAMAGE_HURT_REACTION       = 1 << 8,
     BATTLER_DAMAGE_ROW_PRESENT         = 1 << 9,
-    BATTLER_DAMAGE_UNK_11              = 1 << 11,
+    BATTLER_DAMAGE_CONFUSED_SWAY_DIR   = 1 << 11,
     BATTLER_DAMAGE_SKIP_ACTION_STEP    = 1 << 12,
     BATTLER_DAMAGE_FORM_EFFECT_PLAYING = 1 << 13,
-    BATTLER_DAMAGE_UNK_14              = 1 << 14,
+    BATTLER_DAMAGE_EQUIP_ITEM_USE      = 1 << 14,
     BATTLER_DAMAGE_REPRISAL            = 1 << 15,
     BATTLER_DAMAGE_IMMUNE              = 1 << 16,
 } BattlerDamageFlags;
@@ -507,7 +507,7 @@ typedef enum BattlerActionFlags {
     BATTLER_ACTION_ABILITY_ALT_POSE       = 1 << 2,
     BATTLER_ACTION_OWN_MODE               = 1 << 3,
     BATTLER_ACTION_SUPPRESSION_EXEMPT     = 1 << 4,
-    BATTLER_ACTION_UNK_5                  = 1 << 5,
+    BATTLER_ACTION_DRAGON_FORM_NEW        = 1 << 5,
     BATTLER_ACTION_POWER_BOOST            = 1 << 6,
     BATTLER_ACTION_MEDITATION             = 1 << 7,
     BATTLER_ACTION_ALWAYS_HITS            = 1 << 8,
@@ -729,7 +729,7 @@ typedef enum BattleEnemyMode {
     BATTLE_ENEMY_MODE_CAST         = 7,  /* Battle_EnemyUpdateCast */
     BATTLE_ENEMY_MODE_ACTION       = 8,  /* Battle_EnemyUpdateAction */
     BATTLE_ENEMY_MODE_ESCAPE       = 9,  /* Battle_EnemyRunEscapeStep */
-    BATTLE_ENEMY_MODE_UNK_10       = 10, /* Battle_EnemyDoNothing */
+    BATTLE_ENEMY_MODE_NOP          = 10, /* Battle_EnemyDoNothing */
     BATTLE_ENEMY_MODE_REACT = 11, /* damage/flinch reaction (Battle_EnemyReact; boss001 overrides with collapse) */
     BATTLE_ENEMY_MODE_COUNT = 12,
 } BattleEnemyMode;
@@ -784,7 +784,7 @@ typedef enum BattleStateFlags {
     BATTLE_STATE_WINDOW_BUSY      = 1 << 1,
     BATTLE_STATE_EFFECT_PLAYING   = 1 << 2,
     BATTLE_STATE_COMMAND_ARMED    = 1 << 4,
-    BATTLE_STATE_UNK_5            = 1 << 5,
+    BATTLE_STATE_LEARN_DONE       = 1 << 5,
     BATTLE_STATE_REPRISAL_PENDING = 1 << 6,
     BATTLE_STATE_CRITICAL         = 1 << 7,
     BATTLE_STATE_EFFECT_LOADING   = 1 << 10,
@@ -1013,6 +1013,19 @@ SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, Ba
          *(BattleActorSlot*)&(battle).active_battler  = *(BattleActorSlot*)&(battle).target_selector; \
          *(BattleActorSlot*)&(battle).target_selector = (saved))                                      \
     PORT(Battle_SwapActorSlotsHost(&(battle), &(saved)))
+
+#define BATTLE_TARGET_STAT_RECORD(target_index, stat_index)                                                     \
+    SEAM_EXPR(((s8*)g_Battle.target_record + (stat_index)),                                                     \
+              (((u32)(target_index) < (u32)BATTLE_PARTY_CHARACTERS_COUNT)                                       \
+                   ? ((s8*)g_Game.members[(u32)(target_index)].status.stat_multipliers +                        \
+                      SafeIndex((u32)(stat_index), 4u, 0u))                                                     \
+                   : (g_BattleEnemyBattlers[SafeIndex((u32)(target_index) - (u32)BATTLE_PARTY_CHARACTERS_COUNT, \
+                                                      (u32)BATTLE_ENEMY_SLOT_COUNT, 0u)]                        \
+                          .stat_multipliers +                                                                   \
+                      SafeIndex((u32)(stat_index), 4u, 0u))))
+#define BATTLE_STAT_MULTIPLIER_CELL(record) SEAM_EXPR((record)[0x14], (record)[0])
+#define BATTLE_TARGET_STAT_MULTIPLIER(target_index, stat_index)                              \
+    BATTLE_STAT_MULTIPLIER_CELL(BATTLE_TARGET_STAT_RECORD((target_index), (u8)(stat_index)))
 
 /* D_801462E0 */
 extern BattleState g_Battle;

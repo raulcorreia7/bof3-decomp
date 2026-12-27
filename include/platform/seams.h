@@ -12,10 +12,23 @@
  *
  * New code should include "common/safe_math.h" and "common/bounds.h" directly.
  * Under MATCHING=1 every seam expands to the exact retail expression or no-op
- * so GCC 2.7.2 emits byte-identical PS1 machine code. Under !MATCHING, heavy
- * domain runtime guards live in native/bounds_runtime.c.
+ * so GCC 2.7.2 emits byte-identical PS1 machine code.
  */
 #if MATCHING
+
+  #ifndef HOOK_PROTO
+    #define HOOK_PROTO(decl) ()
+  #endif
+  #ifndef HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
+    #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS , s32 stale_a2, s32 stale_a3
+  #endif
+  #ifndef HOOK_ROCK_CELL_BLOCKED_Y
+    #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3)                                              \
+        (((stale_a3) &= HALF_MASK), ((stale_a3) |= (u16)(y) << 16), ((stale_a3) & 0xFFFF0000))
+  #endif
+  #ifndef HOOK_ROCK_CELL_EMPTY
+    #define HOOK_ROCK_CELL_EMPTY(ix, iy) (AREA_MAP_GRID_ROW(iy)[ix] == 0)
+  #endif
 
   /* --------------------------------------------------------------------------
    * 1. Arithmetic & Packing
@@ -64,6 +77,7 @@
           } while ((i) >= 0);                                   \
       } while (0)
   #define Seam_ClampU8(value, max_value)                         ((void)0)
+  #define Seam_ClampPanelQuadCount(count, cursor, base, cap)     (count)
   #define Seam_InBounds(index, count)                            InBounds(index, count)
   #define Seam_IndexOrFallback(index, count, fallback)           SafeIndex(index, count, fallback)
   #define Seam_ReadU8(table, count, index, fallback)             ReadU8(table, count, index, fallback)
@@ -157,19 +171,15 @@ SEAM_HELPER static inline u32 Seam_SafeShopCountMaxValue(u32 zenny, s32 price, u
     return price <= 0 ? stack_max : zenny / (u32)price;
 }
 
-SEAM_HELPER static inline u32 Seam_SafeModU32Value(u32 val, u32 den) {
-    return den != 0u ? val % den : 0u;
-}
-
 SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
-    return GridInBounds(x, y, width, height) ? grid[y * width + x] : 0u;
+    return GridInBounds(x, y, width, height) ? grid[(size_t)y * (size_t)width + (size_t)x] : 0u;
 }
 
 SEAM_HELPER static inline s16 Seam_UnsignedToS16(u32 value) {
-    if (value == 0xFFFFu || value == 0u) {
+    if (value == U16_MAX || value == 0u) {
         return 0;
     }
-    return value > 32767u ? 32767 : (s16)value;
+    return (s16)MinU32(value, (u32)S16_MAX);
 }
 
 SEAM_HELPER static inline int Seam_BytesDiffer(const u8* left, const u8* right, u32 count) {
@@ -234,10 +244,24 @@ SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 g
               (lhs) = DivSafe((lhs), seam_den__); \
           }                                       \
       } while (0)
-  #define Seam_SafeDivU32(num, den)                  DivSafeU32((u32)(num), (u32)(den))
-  #define Seam_SafeMod(val, den)                     ModSafe((s32)(val), (s32)(den))
-  #define Seam_SafeRem(val, den)                     RemSafe((s32)(val), (s32)(den))
-  #define Seam_SafeModU32(val, den)                  Seam_SafeModU32Value((u32)(val), (u32)(den))
+  #define Seam_SafeDivU32(num, den) DivSafeU32((u32)(num), (u32)(den))
+  #define Seam_SafeMod(val, den)    ModSafe((s32)(val), (s32)(den))
+  #define Seam_SafeRem(val, den)    RemSafe((s32)(val), (s32)(den))
+  #ifndef HOOK_PROTO
+    #define HOOK_PROTO(decl) decl
+  #endif
+  #ifndef HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
+    #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
+  #endif
+  #ifndef HOOK_ROCK_CELL_BLOCKED_Y
+    #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
+  #endif
+  #ifndef HOOK_ROCK_CELL_EMPTY
+    #define HOOK_ROCK_CELL_EMPTY(ix, iy)                                                                    \
+        (Seam_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
+  #endif
+
+  #define Seam_SafeModU32(val, den)                  ModSafeU32((u32)(val), (u32)(den))
   #define Seam_ShlI32(value, shift)                  Shl32((s32)(value), (u32)(shift))
   #define Seam_PackedS8(bytes, byte_index)           ((s32)(s8)(bytes)[byte_index])
   #define Seam_CompareEquipByte(idx, gear, expected) Seam_CompareEquipByteValue((idx), (gear), (expected))
@@ -298,9 +322,7 @@ SEAM_HELPER static inline void Seam_ZeroBytesAndEnd(u8* bytes, u32 count, s8* en
 }
 
 SEAM_HELPER static inline void Seam_ClampU8Value(u8* value, u8 max_value) {
-    if (*value > max_value) {
-        *value = max_value;
-    }
+    *value = ClampU8((s32)*value, 0u, max_value);
 }
 
 SEAM_HELPER static inline s32 Seam_ClampPartyActorSlot(s32 slot, s32 count) {
@@ -668,14 +690,25 @@ SEAM_HELPER static inline void Seam_SyncByteIfValid(u8* dst, u8 value, u8 invali
     }
 }
 
+SEAM_HELPER static inline u16 Seam_ClampPanelQuadCountValue(u16 count, const void* cursor, const void* base,
+                                                            u32 elem_size, u32 cap) {
+    uptr current_addr = (uptr)cursor;
+    uptr base_addr    = (uptr)base;
+    uptr end_addr     = base_addr + (uptr)cap * (uptr)elem_size;
+
+    if (elem_size != 0u && current_addr >= base_addr && current_addr <= end_addr) {
+        u32 used   = (u32)((current_addr - base_addr) / (uptr)elem_size);
+        u32 remain = used < cap ? (cap - used) : 0u;
+        return (u16)MinU32((u32)count, MinU32(remain, 255u));
+    }
+    return (u16)MinU32((u32)count, 255u);
+}
+
+  #define Seam_ClampPanelQuadCount(count, cursor, base, cap)                                     \
+      Seam_ClampPanelQuadCountValue((count), (cursor), (base), (u32)sizeof(*(base)), (u32)(cap))
+
 SEAM_HELPER static inline s32 Seam_ClampS32(s32 value, s32 min_value, s32 max_value) {
-    if (value < min_value) {
-        return min_value;
-    }
-    if (value > max_value) {
-        return max_value;
-    }
-    return value;
+    return ClampS32(value, min_value, max_value);
 }
 
 SEAM_HELPER static inline u8 Seam_DecByteTimer(const u8* count) {

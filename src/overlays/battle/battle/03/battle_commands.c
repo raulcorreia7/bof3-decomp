@@ -106,10 +106,10 @@ MATCH void Battle_ReadCommandMenu(void) {
         member->u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
         if (g_BattleMessageSlot->u.turn.command.type == BATTLE_COMMAND_ITEM) {
             damage_flags = g_BattleMessageSlot->u.turn.damage_flags.value;
-            if (!(damage_flags & BATTLER_DAMAGE_UNK_14)) {
+            if (!(damage_flags & BATTLER_DAMAGE_EQUIP_ITEM_USE)) {
                 Battle_RestoreItem(g_BattleMessageSlot->u.turn.choice, g_BattleMessageSlot->u.turn.command.id);
             } else {
-                g_BattleMessageSlot->u.turn.damage_flags.value = damage_flags & ~BATTLER_DAMAGE_UNK_14;
+                g_BattleMessageSlot->u.turn.damage_flags.value = damage_flags & ~BATTLER_DAMAGE_EQUIP_ITEM_USE;
             }
         }
         g_BattleMessageSlot->u.turn.damage_flags.value = 0;
@@ -330,10 +330,10 @@ MATCH void Battle_TurnSetupBegin(void) {
             continue;
         }
         flags = g_Game.members[slot].u.turn.damage_flags.value;
-        if (!(flags & BATTLER_DAMAGE_UNK_14)) {
+        if (!(flags & BATTLER_DAMAGE_EQUIP_ITEM_USE)) {
             Battle_RestoreItem(g_Game.members[slot].u.turn.choice, rank);
         } else {
-            g_Game.members[slot].u.turn.damage_flags.value = flags & ~BATTLER_DAMAGE_UNK_14;
+            g_Game.members[slot].u.turn.damage_flags.value = flags & ~BATTLER_DAMAGE_EQUIP_ITEM_USE;
         }
     }
     half_flags = &g_Battle.flags;
@@ -651,7 +651,7 @@ MATCH void Battle_SelectAbility(void) {
     }
     g_Battle.selection = 0;
     if (!(Battle_PickLearner() & BYTE_MASK)) {
-        g_Battle.flags |= BATTLE_STATE_UNK_5;
+        g_Battle.flags |= BATTLE_STATE_LEARN_DONE;
     }
     g_Battle.ui_step += 1;
 }
@@ -676,11 +676,11 @@ MATCH void Battle_TurnAbilityLoad(void) {
     s32 type;
 
     setup_flags = &g_Battle.flags;
-    if ((*setup_flags & BATTLE_STATE_UNK_5) == 0) {
+    if ((*setup_flags & BATTLE_STATE_LEARN_DONE) == 0) {
         return;
     }
 
-    *setup_flags &= ~BATTLE_STATE_UNK_5;
+    *setup_flags &= ~BATTLE_STATE_LEARN_DONE;
     ReturnIfNull(g_BattleActiveActor);
     g_BattleActiveActor->header.mode = 7;
     g_BattleActiveActor->header.step = 0;

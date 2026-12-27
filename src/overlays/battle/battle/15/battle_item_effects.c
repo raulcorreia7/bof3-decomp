@@ -2689,9 +2689,9 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_POISONED;
     }
-    if ((status_mask & STATUS_UNK_0) && !(status & STATUS_UNK_0)) {
+    if ((status_mask & STATUS_REGEN_HALF) && !(status & STATUS_REGEN_HALF)) {
         acc = &g_Battle.pending_status;
-        *acc |= STATUS_UNK_0;
+        *acc |= STATUS_REGEN_HALF;
     }
     if ((status_mask & STATUS_UNK_1) && !(status & STATUS_UNK_1)) {
         acc = &g_Battle.pending_status;
@@ -2814,8 +2814,8 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     if (status_mask & STATUS_POISONED) {
         status &= ~STATUS_POISONED;
     }
-    if (status_mask & STATUS_UNK_0) {
-        status &= ~STATUS_UNK_0;
+    if (status_mask & STATUS_REGEN_HALF) {
+        status &= ~STATUS_REGEN_HALF;
     }
     if (status_mask & STATUS_UNK_1) {
         status &= ~STATUS_UNK_1;

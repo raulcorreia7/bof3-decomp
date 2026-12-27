@@ -3,7 +3,39 @@
 
 #include "platform/attributes.h"
 #include "platform/config.h"
+#include "platform/safe_math.h"
 #include "platform/types.h"
+
+#ifndef VIEWPORT_CAMERA_DEFAULT_PITCH
+  #define VIEWPORT_CAMERA_DEFAULT_PITCH (-682)
+#endif
+#ifndef VIEWPORT_EXT_ROT_MIN_COLS
+  #define VIEWPORT_EXT_ROT_MIN_COLS 16
+#endif
+#ifndef VIEWPORT_EXT_MAX_PAD_COLS
+  #define VIEWPORT_EXT_MAX_PAD_COLS 28
+#endif
+#ifndef VIEWPORT_EXT_ROT_MIN_ROWS
+  #define VIEWPORT_EXT_ROT_MIN_ROWS 28
+#endif
+#ifndef VIEWPORT_EXT_MAX_PAD_ROWS
+  #define VIEWPORT_EXT_MAX_PAD_ROWS 48
+#endif
+#ifndef VIEWPORT_CELL_LAST_SLICE
+  #define VIEWPORT_CELL_LAST_SLICE 55
+#endif
+#ifndef VIEWPORT_CELL_MAX_DRAW_ROW
+  #define VIEWPORT_CELL_MAX_DRAW_ROW 54
+#endif
+#ifndef VIEWPORT_CELL_MAX_COL
+  #define VIEWPORT_CELL_MAX_COL 27
+#endif
+#ifndef VIEWPORT_NEAR_PLANE_SZ
+  #define VIEWPORT_NEAR_PLANE_SZ 16
+#endif
+#ifndef VIEWPORT_ZOOM_PAD_DIV
+  #define VIEWPORT_ZOOM_PAD_DIV 300
+#endif
 
 #if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
 
@@ -41,14 +73,12 @@
       (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
   #define VIEWPORT_CELL_ROW_IN_RANGE(count)          ((u32)(count) < AREA_CELL_GRID_ROWS)
   #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset) (((actor)->sort_key + (offset)) << 8)
-  #define VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort)      \
-      do {                                                  \
-          if ((u16)(task)->sort_key >= 0x37) {              \
-              (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
-              return;                                       \
-          }                                                 \
-          (sort) = (u16)(task)->sort_key << 8;              \
-      } while (0)
+  #define VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort)  \
+      if ((u16)(task)->sort_key >= 0x37) {              \
+          (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
+          return;                                       \
+      }                                                 \
+      (sort) = (u16)(task)->sort_key << 8
 
 #else /* native widescreen */
 
@@ -61,7 +91,7 @@
   #define HOOK_VIEWPORT_WIDTH() ((s32)HOOK_VIEWPORT_RIGHT() - (s32)HOOK_VIEWPORT_LEFT())
 
 SEAM_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
-    return -left > right - width ? -left : right - width;
+    return MaxS32(-left, right - width);
 }
 
   #define VIEWPORT_MAX_MARGIN() DecompWs_MaxMargin(HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
@@ -82,7 +112,7 @@ SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
 SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
     s32 column = index + offset;
     if (world) {
-        retail = retail < 2 ? 0 : retail - 2;
+        retail = MaxS32(retail - 2, 0);
     }
     return column < retail || column >= columns - retail;
 }
@@ -191,12 +221,8 @@ SEAM_HELPER static inline int DecompWs_CullState(s32 x, s32 y, s32 pad_r, s32 pa
 
 SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wide_or_rot) {
     if (wide_or_rot) {
-        if (*row >= -48 && *row < limit + 48) {
-            if (*row < 0) {
-                *row = 0;
-            } else if (*row >= limit - 1) {
-                *row = limit - 2;
-            }
+        if (*row >= -VIEWPORT_EXT_MAX_PAD_ROWS && *row < limit + VIEWPORT_EXT_MAX_PAD_ROWS) {
+            *row = ClampS32(*row, 0, limit - 2);
             return 1;
         }
         return 0;
@@ -207,15 +233,12 @@ SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wid
   #define VIEWPORT_CELL_ROW_IN_RANGE(count)                                                      \
       DecompWs_ClampCellRow(&(count), AREA_CELL_GRID_ROWS,                                       \
                             (HOOK_VIEWPORT_LEFT() < 0 || HOOK_VIEWPORT_RIGHT() > SCREEN_WIDTH || \
-                             g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
+                             g_AreaCameraAngle.vz != ANGLE_45 ||                                 \
+                             g_AreaCameraAngle.vx != VIEWPORT_CAMERA_DEFAULT_PITCH))
 
 SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
-    if (row >= -48 && row <= 0x36 + 48) {
-        if (row < 0) {
-            row = 0;
-        } else if (row > 0x36) {
-            row = 0x36;
-        }
+    if (row >= -VIEWPORT_EXT_MAX_PAD_ROWS && row <= VIEWPORT_CELL_MAX_DRAW_ROW + VIEWPORT_EXT_MAX_PAD_ROWS) {
+        row = ClampS32(row, 0, VIEWPORT_CELL_MAX_DRAW_ROW);
     }
     return (u16)(row << 8);
 }
@@ -224,18 +247,13 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
       DecompWs_ActorSortRowKey((s32)(s16)(actor)->sort_key + (s32)(offset))
 
 SEAM_HELPER static inline int DecompWs_GridActorSortOrCull(s32 raw_row, u8* flags, u8 offscreen_flag, u16* sort_out) {
-    if ((u16)raw_row >= 0x37) {
+    if ((u16)raw_row >= (u16)VIEWPORT_CELL_LAST_SLICE) {
         *flags |= offscreen_flag;
     }
-    if (raw_row < -48 || raw_row >= 0x37 + 48) {
+    if (raw_row < -VIEWPORT_EXT_MAX_PAD_ROWS || raw_row >= VIEWPORT_CELL_LAST_SLICE + VIEWPORT_EXT_MAX_PAD_ROWS) {
         return 1;
     }
-    if (raw_row < 0) {
-        raw_row = 0;
-    } else if (raw_row >= 0x37) {
-        raw_row = 0x36;
-    }
-    *sort_out = (u16)raw_row << 8;
+    *sort_out = (u16)ClampS32(raw_row, 0, VIEWPORT_CELL_MAX_DRAW_ROW) << 8;
     return 0;
 }
 

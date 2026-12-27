@@ -11,12 +11,14 @@ MAKEFLAGS += --no-builtin-rules
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
 BLD ?= build/cmake
-JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+_HOST_CPUS := $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+JOBS ?= $(if $(BOF3_MAX_JOBS),$(shell [ "$(BOF3_MAX_JOBS)" -lt "$(_HOST_CPUS)" ] 2>/dev/null && echo "$(BOF3_MAX_JOBS)" || echo "$(_HOST_CPUS)"),$(_HOST_CPUS))
+LOAD_LIMIT ?= $(or $(BOF3_LOAD_LIMIT),$(JOBS))
 SETUP_ARGS ?= --dev
 FUNC ?=
 CMAKE := cmake
 CTEST := ctest
-COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
+COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS) -- -l $(LOAD_LIMIT)
 
 .PHONY: help setup sync doctor build check check-fast gate test format lint clean distclean \
   archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
@@ -81,7 +83,7 @@ native: need-cmake $(BLD)/build.ninja ## Build the optional native (host C) prog
 	$(COMPILE) --target native-report
 
 test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --dev).
-	$(CTEST) --test-dir $(BLD) --output-on-failure -j $(JOBS)
+	$(CTEST) --test-dir $(BLD) --output-on-failure -j $(JOBS) --test-load $(LOAD_LIMIT)
 
 format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 	tools/format.sh $(if $(filter 1,$(CHECK)),--check)

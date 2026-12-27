@@ -49,7 +49,7 @@ SEAM_HELPER static inline u8 Hook_EnemyCritBase(u32 event_flags, u32 crit_mask) 
   #define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
       do {                                                                                                      \
           s32 hook_slot__                             = (s32)(slot);                                            \
-          ENEMY_COMBATANT(hook_slot__).turn.hp_change = (ENEMY_COMBATANT(hook_slot__).status & STATUS_UNK_0)    \
+          ENEMY_COMBATANT(hook_slot__).turn.hp_change = (ENEMY_COMBATANT(hook_slot__).status & STATUS_REGEN_HALF) \
                                                             ? -(ENEMY_COMBATANT(hook_slot__).stats.max_hp >> 1) \
                                                             : 0;                                                \
           ENEMY_COMBATANT(hook_slot__).turn.ap_change = 0;                                                      \

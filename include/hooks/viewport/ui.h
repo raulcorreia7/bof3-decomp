@@ -206,13 +206,10 @@ SEAM_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32
     s32 min_x = left - margin;
     s32 max_x = right + margin;
     s32 span  = max_x - min_x;
-    if (screen_x < min_x) {
-        return 0;
+    if (span <= 0) {
+        return full / 2;
     }
-    if (screen_x > max_x) {
-        return full;
-    }
-    return span > 0 ? ((screen_x - min_x) * full) / span : (full / 2);
+    return ClampS32(((screen_x - min_x) * full) / span, 0, full);
 }
 
   #define VIEWPORT_SE_TRANSITION_PAN(sx, pan)                                                                    \
