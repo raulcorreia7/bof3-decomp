@@ -164,9 +164,9 @@ MATCH void Battle_TurnEnd(void) {
     s32             flags;
     s32             slot;
 
-    (void)HOOK_EVENT(HOOK_TURN_END, g_Battle.active_battler);
     battle_flags = &g_Battle.flags;
     if ((*battle_flags & 4) && g_BattlePendingSlotFlags == 0) {
+        (void)HOOK_EVENT(HOOK_TURN_END, g_Battle.active_battler);
         *battle_flags &= 0xD7FB;
         g_Battle.phase.step     = 0;
         g_Battle.phase.sub_step = 0;
@@ -801,6 +801,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
     u8  slot;
     s16 delta;
 
+    HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN();
     for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if (!(Battle_GetActionLock(slot) & BYTE_MASK)) {
             g_Game.members[slot].u.turn.hp_change = 0;
@@ -968,11 +969,11 @@ MATCH static u8 Battle_GetActionLock(u8 battler_index) {
 MATCH void Battle_WaitVoiceSlots(void) {
     u8 i;
 
-    for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; i++) {
+    HOOK_ROUND_END_WAIT_VOICES(for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; i++) {
         if (g_SndVoiceStatus[i] != 0) {
             return;
         }
-    }
+    });
     if (BATTLE_IS_SCRIPTED() && g_Battle.boss_event_hook(BOSS_EVENT_TURN_END) == BOSS_EVENT_PENDING) {
         return;
     }

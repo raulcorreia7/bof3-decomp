@@ -45,8 +45,7 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
         g_AreaEncounterPlacement.origin.x.fixed = g_AreaCamera.scroll_x.fixed & 0xFFFF8000;
         g_AreaEncounterPlacement.origin.y.fixed = g_AreaCamera.scroll_y.fixed & 0xFFFF8000;
     }
-    g_EncounterFormation        = PSX_PACK_ADDR(&ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]);
-    g_EncounterRolledEnemyCount = Area_EncounterRollEnemies(PSX_UNPACK_ADDR(EncounterFormation, g_EncounterFormation));
+    HOOK_ENCOUNTER_ROLL_FORMATION(g_EncounterFormation, g_EncounterRolledEnemyCount);
     if (!(g_EncounterRolledEnemyCount & BYTE_MASK)) {
         return 0;
     }

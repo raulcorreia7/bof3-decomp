@@ -1,4 +1,5 @@
 #include "magic151_03.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 typedef StepHandlers5 BMagicAccessionCastStepHandlers;
@@ -102,15 +103,16 @@ MATCH static void BMagic_AccessionCastWait(void) {
 /* Loads the character archive the active battler's facing selects from the dragon-form row once the sequence has marked the task ready (byte 0x0B is 1), then advances byte 0x03. */
 /* func_801EF070 */
 MATCH static void BMagic_AccessionSoloLoad(void) {
-    s32 archive_id;
-
     if (SELF(PartyMember)->param.timer == 1) {
         if (g_BattleEffectBattler->facing < 2) {
-            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index];
+            HOOK_EMI_LOAD_DRAGON_ARCHIVE(
+                g_Battle.dragon_form, 0, g_SaveData.emi_loaded_character_index,
+                g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index]);
         } else {
-            archive_id = g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index];
+            HOOK_EMI_LOAD_DRAGON_ARCHIVE(
+                g_Battle.dragon_form, 1, g_SaveData.emi_loaded_character_index,
+                g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index]);
         }
-        EMI_ArchiveLoad(archive_id);
         SELF(PartyMember)->sub.sub_step += 1;
     }
 }
@@ -245,7 +247,10 @@ MATCH static void BMagic_AccessionMerge(void) {
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
     Battle_SetSlotPending(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-    Party_MemberLoadSprite(g_PartyArchiveMembers[g_SaveData.emi_loaded_character_index][0], 0);
+    Party_MemberLoadSprite(
+        HOOK_PARTY_ARCHIVE_MEMBER_ID(g_SaveData.emi_loaded_character_index, 0,
+                                     g_PartyArchiveMembers[g_SaveData.emi_loaded_character_index][0]),
+        0);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.dragon_palette);
     Battle_StartStatusFade(g_Game.members[g_Battle.active_battler].chr.status);
     GFX_PaletteUploadRows();

@@ -152,7 +152,7 @@ MATCH static void Battle_ScaleEnemyStat(EnemyBattler* battler, s32 rate_type, s3
         case 6:
             value = HOOK_SELECT(enemy->level * percent * (scale = percent * 100) / 1000,
                                 HOOK_FIX(HOOK_FIX_SCALE_ENEMY_LEVEL)
-                                    ? (enemy->level * percent) / 100
+                                    ? (enemy->level * (percent * 100)) / 1000
                                     : enemy->level * percent * (scale = percent * 100) / 1000);
             if (value < HOOK_CAP(enemy_level, 0x3E7U) + 1) {
                 enemy->level = value;

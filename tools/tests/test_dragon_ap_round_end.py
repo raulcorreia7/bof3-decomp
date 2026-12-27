@@ -27,6 +27,7 @@ SaveData g_SaveData;
 BattleState g_Battle;
 EnemyBattler g_BattleEnemyBattlers[8];
 u8 g_BattleMessageActive;
+s32 g_SndVoiceStatus[SND_VOICE_COUNT];
 u8 g_BattleTurnOrder[16];
 u8 g_BattleEnemyCount;
 u8 g_BattlePlayerCount;

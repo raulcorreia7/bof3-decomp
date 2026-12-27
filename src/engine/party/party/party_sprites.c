@@ -1,5 +1,6 @@
 /* The member sprite load, the battlers build and the palette load. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* func_801C1254 */
 /* Loads the party member's field sprite into the work record. */
@@ -23,7 +24,7 @@ MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     key   = character_id & BYTE_MASK;
     hint  = g_EmiLoadedCharacterIndex;
     base  = g_PartyArchiveMembers[0];
-    entry = base + (hint & 0x7F) * 3;
+    entry = HOOK_PARTY_ARCHIVE_MEMBER_PTR(hint & HOOK_EMI_HINT_MASK, base + (hint & 0x7F) * 3);
     do {
         if (entry[index & BYTE_MASK] == key) {
             /* The mode table hit leaves the loop with index at the match. */

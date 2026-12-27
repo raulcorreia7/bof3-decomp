@@ -11,7 +11,13 @@
   #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS            , s32 stale_a2, s32 stale_a3
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3)                                              \
       (((stale_a3) &= HALF_MASK), ((stale_a3) |= (u16)(y) << 16), ((stale_a3) & 0xFFFF0000))
-  #define HOOK_ROCK_CELL_EMPTY(ix, iy) (AREA_MAP_GRID_ROW(iy)[ix] == 0)
+  #define HOOK_ROCK_CELL_EMPTY(ix, iy)                       (AREA_MAP_GRID_ROW(iy)[ix] == 0)
+  #define HOOK_WALK_SPEED_INDEX(raw_speed, actor, free_flag) (raw_speed)
+  #define HOOK_ENCOUNTER_ROLL_FORMATION(packed_out, count_out)                                    \
+      (packed_out) = PSX_PACK_ADDR(&ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]);      \
+      (count_out)  = Area_EncounterRollEnemies(PSX_UNPACK_ADDR(EncounterFormation, (packed_out)))
+  #define HOOK_BGM_START_RESOLVE(bgm_id, body)      body
+  #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt) ((void)0)
 
 #else
 
@@ -54,6 +60,48 @@ SEAM_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
   #define HOOK_ROCK_CELL_EMPTY(ix, iy)                                                                    \
       (Seam_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
+  #define HOOK_WALK_SPEED_INDEX(raw_speed, actor, free_flag)                                         \
+      ((u8)ClampS32((s32)HOOK_VALUE(HOOK_WALK_SPEED, (raw_speed), (actor), (free_flag) != 0), 1, 5))
+  #define HOOK_ENCOUNTER_ROLL_FORMATION(packed_out, count_out)                                       \
+      do {                                                                                           \
+          EncounterFormation* hook_form__ = &ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]; \
+          (packed_out)                    = PSX_PACK_ADDR(hook_form__);                              \
+          (count_out)                     = Area_EncounterRollEnemies(hook_form__);                  \
+      } while (0)
+
+  #if PSX_ABI
+    #define HOOK_BGM_START_RESOLVE(bgm_id, body)      body
+    #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt) ((void)0)
+  #else
+SEAM_HELPER static inline u8* Hook_BGMStartResolvedFlag(void) {
+    static u8 s_bgm_resolved = 0u;
+    return &s_bgm_resolved;
+}
+
+    #define HOOK_BGM_START_RESOLVE(bgm_id, body)                        \
+        do {                                                            \
+            s32 hook_bgm__ = (s32)HOOK_VALUE(HOOK_BGM_TRACK, (bgm_id)); \
+            if (hook_bgm__ < 0 || hook_bgm__ >= BGM_TRACK_COUNT) {      \
+                return;                                                 \
+            }                                                           \
+            (bgm_id)                     = (u8)hook_bgm__;              \
+            *Hook_BGMStartResolvedFlag() = 1u;                          \
+            body;                                                       \
+            *Hook_BGMStartResolvedFlag() = 0u;                          \
+        } while (0)
+
+    #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt)                     \
+        do {                                                              \
+            s32 hook_bgm__ = (s32)(id);                                   \
+            if (*Hook_BGMStartResolvedFlag() == 0u) {                     \
+                hook_bgm__ = (s32)HOOK_VALUE(HOOK_BGM_TRACK, hook_bgm__); \
+            }                                                             \
+            if (hook_bgm__ < 0 || hook_bgm__ >= BGM_TRACK_COUNT) {        \
+                ret_stmt;                                                 \
+            }                                                             \
+            (id) = hook_bgm__;                                            \
+        } while (0)
+  #endif
 
 #endif
 

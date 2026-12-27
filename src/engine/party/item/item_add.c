@@ -21,7 +21,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     if (count == 0) {
         return false;
     }
-    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX));
+    limit                       = HOOK_LIMIT_ITEM_CLAMPED();
     g_ScratchPad.cells.bytes[0] = 0;
     keys                        = g_ItemCategoryIds[category & BYTE_MASK];
     vals                        = g_ItemCategoryCounts[category & BYTE_MASK];
@@ -49,7 +49,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     do {
         if ((*keys == 0) || (*vals == 0)) {
             *keys                       = item_id;
-            *vals                       = count;
+            *vals                       = SEAM_EXPR(count, MinU32(count, limit));
             g_ScratchPad.cells.bytes[0] = 1;
             (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, count);
             return true;

@@ -1913,10 +1913,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
         damage = 0;
     }
     damage = HOOK_VALUE(HOOK_DAMAGE, damage, attacker_slot, target_slot, element_id);
-    if (damage >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
-        damage = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
-    CLAMP_MIN(damage, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
+    HOOK_CLAMP_DAMAGE_RANGE(damage, if (damage >= 10000) { damage = 9999; } CLAMP_MIN(damage, -9999););
     return ClampS16(damage, -32767, 32767);
 }
 
@@ -2292,12 +2289,7 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
     if (g_Battle.party_count != 0u) {
         do {
             index = i & BYTE_MASK;
-            if (HOOK_VALUE(HOOK_EXP_RECIPIENT, (bool)Battle_IsExpRecipient(index), index)) {
-                u32 limit = HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U));
-                u8  slot  = Battle_GetCharacterSlot(g_Game.members[index].chr.character_id);
-
-                g_SaveData.characters[slot].exp = AddSatU32(g_SaveData.characters[slot].exp, exp_gain, limit);
-            }
+            HOOK_GIVE_PARTY_EXP_SLOT(index, exp_gain);
             i += 1u;
         } while ((i & BYTE_MASK) < g_Battle.party_count);
     }
@@ -2669,8 +2661,8 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
 
     scaled = (stat * percent) / PERCENT_FULL;
     HOOK_SCALE_STAT_CLAMP(scaled);
-    if (scaled >= HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)) + 1) {
-        scaled = HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999));
+    if (scaled >= 1000) {
+        scaled = 999;
     }
     CLAMP_MIN(scaled, 0);
     return scaled;
@@ -2681,10 +2673,7 @@ MATCH s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     s32 scaled;
 
     scaled = (base * percent) / PERCENT_FULL;
-    if (scaled >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
-        scaled = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
-    CLAMP_MIN(scaled, 0);
+    HOOK_CLAMP_DAMAGE_NONNEG(scaled, if (scaled >= 10000) { scaled = 9999; } CLAMP_MIN(scaled, 0););
     return scaled;
 }
 

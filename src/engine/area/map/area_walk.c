@@ -29,8 +29,8 @@ MATCH void Area_SetWalkVelocity(void) {
     s32 pos_y;
     s16 result;
 
-    rate = g_RouteSpeedScale[HOOK_VALUE(HOOK_WALK_SPEED, g_Game.current->u.field.counter.unsigned_value,
-                                        AREA_WALK_ACTOR, (AREA_WALK_FREE) != 0)];
+    rate = g_RouteSpeedScale[HOOK_WALK_SPEED_INDEX(g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR,
+                                                   (AREA_WALK_FREE) != 0)];
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         step               = 0x20;
         SELF(Actor)->timer = step;
@@ -67,11 +67,11 @@ MATCH void Area_ScrollUpdateWalk(void) {
     } else {
         g_AreaCameraSpeed = 8;
     }
-    index             = HOOK_VALUE(HOOK_WALK_SPEED, g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR,
-                                   (AREA_WALK_FREE) != 0);
-    product           = g_AreaCameraSpeed * g_RouteSpeedScale[index];
-    state             = SELF(Actor);
-    g_AreaCameraSpeed = product;
+    index =
+        HOOK_WALK_SPEED_INDEX(g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR, (AREA_WALK_FREE) != 0);
+    product                     = g_AreaCameraSpeed * g_RouteSpeedScale[index];
+    state                       = SELF(Actor);
+    g_AreaCameraSpeed           = product;
     g_AreaCamera.scroll_x.fixed = state->pos.x.fixed + state->vel.x * state->timer;
     g_AreaCamera.scroll_y.fixed = state->pos.y.fixed + state->vel.y * state->timer;
     g_AreaCameraHeightDelta     = state->vel.z;

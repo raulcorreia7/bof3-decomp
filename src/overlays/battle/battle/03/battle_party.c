@@ -577,7 +577,7 @@ MATCH void Battle_PartyDamageStart(void) {
 
 /* func_801E019C */
 MATCH void Battle_PartyWaitHitAnim(void) {
-    if (Script_AnimStepOnce() != 0u) {
+    if (HOOK_ROUND_END_FAST_HP_WAIT(SELF(PartyMember), Script_AnimStepOnce()) != 0u) {
         SELF(PartyMember)->sub.sub_step += 1u;
         if (!HAS_STATUS(*g_Game.current, STATUS_PARALYZED)) {
             Battle_PartyPickAnimScript();
@@ -1062,13 +1062,8 @@ FIX_HELPER static inline void Battle_PartyApplyAPChange(PartyMember* work) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = work->chr.ap - work->u.turn.ap_change;
-    if (next < 0) {
-        next = 0;
-    } else if (next > work->chr.stats.max_ap) {
-        next = work->chr.stats.max_ap;
-    }
-    work->chr.ap = next;
+    next         = work->chr.ap - work->u.turn.ap_change;
+    work->chr.ap = ClampU16(next, 0u, work->chr.stats.max_ap);
 }
 
 /* func_801E1494 */
@@ -1087,9 +1082,9 @@ MATCH void Battle_PartyApplyHPChange(void) {
         Battle_PlayEffectSE(1);
     } else {
         if (value >= 0 PORT(&&(value != 0 || work->u.turn.ap_change >= 0))) {
-            Battle_PlayEffectSE(0);
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, Battle_PlayEffectSE(0));
         } else {
-            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6)));
         }
         entry         = g_Game.current;
         amount        = entry->chr.hp - entry->u.turn.hp_change;

@@ -1,5 +1,6 @@
 #include "battle_03.h"
 #include "hooks/mods.h"
+#include "hooks/mods.h"
 #include "common/bounds.h"
 #include "platform/seams.h"
 
@@ -579,9 +580,11 @@ MATCH void Battle_StartCharacterLoad(void) {
             EMI_ArchiveLoad(g_SaveData.emi_loaded_character_index + EMI_SLOT_BPLU);
         }
     } else if (g_BattleEffectBattler->facing < 2) {
-        EMI_ArchiveLoad(g_BattleDragonArchives[25][0][g_SaveData.emi_loaded_character_index]);
+        HOOK_EMI_LOAD_DRAGON_ARCHIVE(25, 0, g_SaveData.emi_loaded_character_index,
+                                     g_BattleDragonArchives[25][0][g_SaveData.emi_loaded_character_index]);
     } else {
-        EMI_ArchiveLoad(g_BattleDragonArchives[25][1][g_SaveData.emi_loaded_character_index]);
+        HOOK_EMI_LOAD_DRAGON_ARCHIVE(25, 1, g_SaveData.emi_loaded_character_index,
+                                     g_BattleDragonArchives[25][1][g_SaveData.emi_loaded_character_index]);
     }
     SELF(PartyMember)->header.mode++;
 }

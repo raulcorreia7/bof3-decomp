@@ -5,14 +5,7 @@
 MATCH void Scene_RunAngelTower(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-#if !defined(MATCHING)
-            g_ScriptVars[0] = 0x20;
-            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 0x25);
-#else
-            Scene_SetupParty(2);
-            g_ScriptVars[0] = 0x20;
-#endif
-            g_ScenarioState.sub_step = 1;
+            HOOK_SCENE_ANGEL_TOWER_SETUP(g_ScenarioState.sub_step = 1);
             break;
         case 1:
             if (g_ScriptVars[0] != 0x25) {

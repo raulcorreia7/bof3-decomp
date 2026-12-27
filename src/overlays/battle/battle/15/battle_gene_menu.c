@@ -1025,6 +1025,7 @@ MATCH void Battle_EnterDragonForm(void) {
     g_BattleSelectedDragonPalette                            = 0;
     g_Game.members[index].u.turn.action_flags.volatile_value = flags | BATTLER_ACTION_DRAGON_FORM;
     slot = HOOK_VALUE(HOOK_DRAGON_FORM, Battle_PickGeneFormRow(), *battler);
+    HOOK_VALIDATE_DRAGON_FORM_SLOT(slot);
     if (slot != GAME_NONE) {
         Battle_ApplyFormStats(slot);
         g_BattleDragonId = slot + 4;

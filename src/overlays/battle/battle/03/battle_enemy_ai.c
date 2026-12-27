@@ -795,7 +795,7 @@ MATCH void Battle_EnemyDamageStart(void) {
 
 /* func_801E4104 */
 MATCH void Battle_EnemyNextSubStepAfterAnim(void) {
-    if ((Battle_IsEnemyBlockedOnce() & BYTE_MASK) != 0u) {
+    if ((HOOK_ROUND_END_FAST_HP_WAIT(SELF(PartyMember), Battle_IsEnemyBlockedOnce()) & BYTE_MASK) != 0u) {
         SELF(PartyMember)->sub.sub_step += 1u;
     }
 }
@@ -1020,13 +1020,8 @@ FIX_HELPER static inline void Battle_EnemyApplyAPChange(EnemyBattler* enemy) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = enemy->ap - enemy->turn.ap_change;
-    if (next < 0) {
-        next = 0;
-    } else if (next > enemy->stats.max_ap) {
-        next = enemy->stats.max_ap;
-    }
-    enemy->ap = next;
+    next      = enemy->ap - enemy->turn.ap_change;
+    enemy->ap = ClampU16(next, 0u, enemy->stats.max_ap);
     Battle_QueueActionEffect(enemy->turn.ap_change, SELF(PartyMember)->slot);
 }
 
@@ -1041,7 +1036,7 @@ MATCH void Battle_EnemyApplyHPChange(void) {
         g_BattleCurrentEnemy->status = STATUS_KO;
     } else {
         if (g_BattleCurrentEnemy->turn.hp_change < 0 PORT(|| Battle_EnemyTurnRegenHeals())) {
-            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6)));
         }
         remainder                = g_BattleCurrentEnemy->hp - g_BattleCurrentEnemy->turn.hp_change;
         cap                      = g_BattleCurrentEnemy->stats.max_hp;

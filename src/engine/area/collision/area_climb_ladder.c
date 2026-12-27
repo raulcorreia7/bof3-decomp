@@ -132,7 +132,7 @@ MATCH void Area_PersonalActionUpdate(void) {
     u8 hint;
 
     hint = g_SaveData.emi_loaded_character_index;
-    g_PersonalActions[hint & 0x7F]();
+    HOOK_PERSONAL_ACTION_CALL(g_PersonalActions, hint & 0x7F);
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);
         Party_BattlersClearState(CHAR_INDEX_RYU);

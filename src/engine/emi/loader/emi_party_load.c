@@ -77,7 +77,8 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
             member = *party;
             if (member != GAME_NONE) {
                 current = &g_SaveData.emi_loaded_character_index;
-                archive = g_PartyArchiveMembers[*current & EMI_LOADED_INDEX_MASK];
+                archive = HOOK_PARTY_ARCHIVE_MEMBER_PTR(*current & EMI_LOADED_INDEX_MASK,
+                                                        g_PartyArchiveMembers[*current & EMI_LOADED_INDEX_MASK]);
                 for (j = 0; j < 3; j++, archive++) {
                     if (member == *archive) {
                         break;
