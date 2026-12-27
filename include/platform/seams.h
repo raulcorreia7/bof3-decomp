@@ -123,6 +123,12 @@
   #define Seam_OnZeroDivisor(divisor, on_zero)                                ((void)0)
   #define Seam_SafeShiftCount(shift)                                          (shift)
   #define Seam_ZeroInit(array)                                                ((void)0)
+  #define Seam_ZeroBytes(dst, bytes)                                          ((void)0)
+  #define Seam_SetDefaultU16(dst, value)                                      ((void)0)
+  #define Seam_ClearMaskIf(flags, mask, cond)                                 ((void)0)
+  #define Seam_SyncByteIfValid(dst, value, invalid, limit)                    ((void)0)
+  #define Seam_ClampS32(value, min_value, max_value)                          (value)
+  #define Seam_DecByteTimer(count)                                            (*(count) - 1)
   #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank)  SsSepClose(g_SelectionEffectVoices[(retail_bank)])
   #define Seam_ReturnOverflowSlotIfOutOfBounds(index, limit, type) ((void)0)
   #define Seam_ReclaimBattleEffectSlot(effects, count, skip_mode, mode, effect_type)  ((void)0)
@@ -785,6 +791,53 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
               ((u8*)(array))[zero_index] = 0u;                                   \
           }                                                                      \
       } while (0)
+
+SEAM_HELPER static inline void Seam_ZeroBytes(void* dst, uptr bytes) {
+    uptr i;
+    u8*  cursor = (u8*)dst;
+
+    if (cursor == NULL) {
+        return;
+    }
+    for (i = 0u; i < bytes; i++) {
+        cursor[i] = 0u;
+    }
+}
+
+SEAM_HELPER static inline void Seam_SetDefaultU16(u16* dst, u16 value) {
+    if (dst != NULL) {
+        *dst = value;
+    }
+}
+
+SEAM_HELPER static inline void Seam_ClearMaskIf(u8* flags, u8 mask, int cond) {
+    if (flags != NULL && cond) {
+        *flags &= (u8)~mask;
+    }
+}
+
+SEAM_HELPER static inline void Seam_SyncByteIfValid(u8* dst, u8 value, u8 invalid, u8 limit) {
+    if (dst != NULL && value != invalid && value < limit) {
+        *dst = value;
+    }
+}
+
+SEAM_HELPER static inline s32 Seam_ClampS32(s32 value, s32 min_value, s32 max_value) {
+    if (value < min_value) {
+        return min_value;
+    }
+    if (value > max_value) {
+        return max_value;
+    }
+    return value;
+}
+
+SEAM_HELPER static inline u8 Seam_DecByteTimer(const u8* count) {
+    if (count == NULL || *count == 0u) {
+        return 0u;
+    }
+    return (u8)(*count - 1u);
+}
 
   #define Seam_CloseSelectionEffectVoice(entry_bank, retail_bank) SsSepClose(g_SelectionEffectVoices[(entry_bank)])
 

@@ -171,7 +171,7 @@ enum {
     EMI_AUDIO_LINK_PAD_BYTES       = 4,
     SND_SE_BANK_RECORD_COUNT       = 31,
     SND_SE_BANK_BYTES              = SND_SE_BANK_RECORD_COUNT * EMI_SE_RECORD_SIZE,
-    PANEL_SORT_ITEM_CAPACITY       = 100,
+    PANEL_SORT_ITEM_CAPACITY       = DECOMP_PANEL_SORT_ITEM_CAPACITY,
     UI_MESSAGE_ALIAS_BYTES         = 1,
     SLUS_BUILD_STAMP_BYTES         = 36,
     EXCEPTION_NAME_COUNT           = 37,
@@ -449,8 +449,8 @@ extern s32 g_CameraAngleStepFrames;
 FAKE_ALIAS_DECL(s32 g_CameraAngleStepDelta);
 
 enum {
-    AREA_DRAW_ACTOR_CAPACITY = 30,
-    AREA_GRID_ACTOR_CAPACITY = 40
+    AREA_DRAW_ACTOR_CAPACITY = DECOMP_AREA_DRAW_ACTOR_CAPACITY,
+    AREA_GRID_ACTOR_CAPACITY = DECOMP_AREA_GRID_ACTOR_CAPACITY
 };
 
 /* Area_AddActor appends g_Self. Area_DrawActors sorts the queue by depth. */

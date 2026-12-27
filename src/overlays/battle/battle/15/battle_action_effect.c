@@ -818,7 +818,7 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
         stride = size & BYTE_MASK;
         cursor = g_GfxPrimCursor;
         buffer = g_GfxBufferIndex;
-        limit  = MEM_PTR(u8, buffer * 0x9000 + PRIM_ARENA_BASE);
+        limit  = GFX_PRIM_BUFFER_LIMIT(buffer);
         next   = cursor + stride;
         if (next < limit) {
             for (claim = 0; claim < (count & BYTE_MASK); claim++) {
