@@ -12,6 +12,8 @@
   #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call) missing_call
   #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                              ((void)0)
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)       Scene_SetupParty((scene_id))
+  #define HOOK_SCENE_WYNDIA_CASTLE_ENTRY(area_id, x, y, facing) Game_RequestAreaChange((area_id), (x), (y), (facing))
+  #define HOOK_SCENE_WYNDIA_CASE22_RECOVER()                    ((void)0)
 
 #else
 
@@ -92,9 +94,33 @@ SEAM_HELPER static inline void Hook_PartyClearTrailingFields(u8* flags, u8* mode
     *char_id    = blank_id;
 }
 
+/* Scene_SetupParty returns 0 on success and 1 on party mismatch failure. */
 SEAM_HELPER static inline void Hook_ApplySceneSetupRecovery(s32 setup_result, u8* script_state_out, u8 target_step) {
-    if (setup_result == 0) {
+    if (setup_result != 0) {
         *script_state_out = target_step;
+    }
+}
+
+/* Recover Wyndia Castle case 22 when the 0->15 cutscene handshake cannot start:
+ * - flag 0x30 already set (re-entry before flag 0x22): scroll route 2 and King actor are skipped.
+ * - leader_mode != 2 while script_var0 == 0: Scene_SetupParty(8) failed on a non-standard party. */
+SEAM_HELPER static inline int Hook_ShouldRecoverWyndiaCase22(int flag30_set, u8 scroll_mode, u8 script_var0,
+                                                             u8 leader_mode) {
+    if (script_var0 != 0u) {
+        return 0;
+    }
+    if (flag30_set != 0 && scroll_mode == 0u) {
+        return 1;
+    }
+    if (leader_mode != 2u) {
+        return 1;
+    }
+    return 0;
+}
+
+SEAM_HELPER static inline void Hook_ReleaseScriptedPartyMember(u8* header_mode) {
+    if (*header_mode == 2u) {
+        *header_mode = 1u;
     }
 }
 
@@ -139,6 +165,31 @@ SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_
 
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)                                    \
       Hook_ApplySceneSetupRecovery(Scene_SetupParty((scene_id)), &g_ScriptVars[0], (u8)(target_step))
+
+  #define HOOK_SCENE_WYNDIA_CASTLE_ENTRY(area_id, x, y, facing)            \
+      do {                                                                 \
+          if (SYS_TestFlag(g_SceneFlags, 0x30) != 0) {                     \
+              Game_ClearScriptActive();                                    \
+              SCENARIO_RETURN_TO_START();                                  \
+              Game_RequestAreaChange((area_id), (x), (y), FACING_UP_LEFT); \
+          } else {                                                         \
+              Game_RequestAreaChange((area_id), (x), (y), (facing));       \
+          }                                                                \
+      } while (0)
+
+  #define HOOK_SCENE_WYNDIA_CASE22_RECOVER()                                                                           \
+      do {                                                                                                             \
+          if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE && g_GameRequest == GAME_REQUEST_IDLE &&                           \
+              Hook_ShouldRecoverWyndiaCase22(SYS_TestFlag(g_SceneFlags, 0x30) != 0, g_AreaScrollMode, g_ScriptVars[0], \
+                                             g_Game.members[0].header.mode)) {                                         \
+              s32 hook_slot__;                                                                                         \
+              for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                                   \
+                  Hook_ReleaseScriptedPartyMember(&g_Game.members[hook_slot__].header.mode);                           \
+              }                                                                                                        \
+              g_AreaScrollMode = 0u;                                                                                   \
+              g_ScriptVars[0]  = 0xFu;                                                                                 \
+          }                                                                                                            \
+      } while (0)
 
 #endif
 
