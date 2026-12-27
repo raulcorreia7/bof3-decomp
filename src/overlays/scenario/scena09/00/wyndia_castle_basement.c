@@ -13,7 +13,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 5);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -58,7 +58,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             SYS_ClearFlag(g_Scenario2Flags + 0x20, 0x3E);
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 4);
             g_ScenarioState.sub_step = 21;
             break;
         case 21:
@@ -67,9 +67,10 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             g_ScriptVars[0]          = 0;
             g_ScenarioState.sub_step = 22;
-            Game_RequestAreaChange(AREA_ID_WYNDIA_CASTLE, TO_COORD(21), TO_COORD(40), 0x88);
+            HOOK_SCENE_WYNDIA_CASTLE_ENTRY(AREA_ID_WYNDIA_CASTLE, TO_COORD(21), TO_COORD(40), 0x88);
             break;
         case 22:
+            HOOK_SCENE_WYNDIA_CASE22_RECOVER();
             if (g_ScriptVars[0] != 0xF) {
                 break;
             }
