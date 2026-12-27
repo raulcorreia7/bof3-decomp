@@ -345,7 +345,15 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             g_ScriptVars[2]          = 0;
             g_ScenarioState.sub_step = 121;
+#if !defined(MATCHING)
+            if (Scene_SetupParty(2) != 0) {
+                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
+                g_ScriptVars[0]          = 0xF;
+                g_ScenarioState.sub_step = 122;
+            }
+#else
             Scene_SetupParty(2);
+#endif
             break;
         case 121:
             g_ScriptVars[0]          = 1;
@@ -500,7 +508,7 @@ MATCH void Scene_RunRhapalaGate(void) {
 
     switch (*step) {
         case 0:
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 3);
             *step = 1;
             break;
         case 1:
@@ -520,7 +528,13 @@ MATCH void Scene_RunCastleTalk(void) {
 
     timer = &g_ScenarioState.sub_step;
     if (*timer == 0 && g_GameRequest != GAME_REQUEST_MESSAGE) {
+#if !defined(MATCHING)
+        if (Scene_SetupParty(1) != 0) {
+            Game_ClearScriptActive();
+        }
+#else
         Scene_SetupParty(1);
+#endif
         g_ScenarioState.step = 0;
         *timer               = 0;
     }

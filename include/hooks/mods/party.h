@@ -118,6 +118,20 @@ SEAM_HELPER static inline int Hook_ShouldRecoverWyndiaCase22(int flag30_set, u8 
     return 0;
 }
 
+SEAM_HELPER static inline int Hook_IsSoloLeaderArea(u8 request_flags, u16 area_id, int flag_119_set,
+                                                    u16 desert_area_id, u16 adult_camp_area_id) {
+    if ((request_flags & 0x9u) != 0u) {
+        return 1;
+    }
+    if (area_id == desert_area_id || area_id == adult_camp_area_id) {
+        return 1;
+    }
+    if ((request_flags & 0x40u) != 0u && !flag_119_set) {
+        return 1;
+    }
+    return 0;
+}
+
 SEAM_HELPER static inline void Hook_ReleaseScriptedPartyMember(u8* header_mode) {
     if (*header_mode == 2u) {
         *header_mode = 1u;
@@ -132,35 +146,50 @@ SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_
     *field_flags &= 0xFEu;
 }
 
-  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                                                                   \
-      do {                                                                                                    \
-          void* hook_saved_self__ = SELF(void);                                                               \
-          s32   hook_slot__;                                                                                  \
-          g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);                                                  \
-          for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                              \
-              PartyMember* hook_member__  = &g_Game.members[hook_slot__];                                     \
-              u8           hook_char_id__ = (hook_slot__ < g_Game.party_size)                                 \
-                                                ? g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot__]      \
-                                                : CHAR_ID_BLANK;                                              \
-              if (hook_char_id__ != CHAR_ID_BLANK) {                                                          \
-                  u8 hook_roster_slot__ = ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, hook_char_id__, 0u);         \
-                  hook_member__->chr    = g_SaveData.characters[hook_roster_slot__];                          \
-                  Hook_PartyInitFieldHeader(&hook_member__->header.flags, PARTY_MEMBER_FLAG_OCCUPIED,         \
-                                            &hook_member__->character_index, hook_roster_slot__,              \
-                                            &hook_member__->chr.character_id, hook_char_id__,                 \
-                                            &hook_member__->status.field.flags.unsigned_value);               \
-                  SELF_SET(hook_member__);                                                                    \
-                  ((Actor*)hook_member__)->vars[2] = hook_slot__;                                             \
-                  Party_MemberLoadSprite(hook_char_id__, (u8)hook_slot__);                                    \
-                  Party_SetFieldFlagsByStatus();                                                              \
-                  Script_Select(((Actor*)hook_member__)->direction);                                          \
-              } else {                                                                                        \
-                  Hook_PartyClearTrailingFields(&hook_member__->header.flags, &hook_member__->header.mode,    \
-                                                &hook_member__->header.step, &hook_member__->character_index, \
-                                                &hook_member__->chr.character_id, CHAR_ID_BLANK);             \
-              }                                                                                               \
-          }                                                                                                   \
-          SELF_SET(hook_saved_self__);                                                                        \
+  #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                                                                       \
+      do {                                                                                                        \
+          if (!Hook_IsSoloLeaderArea(LOBU(g_GameRequestFlags), LOHU(g_GameAreaId),                                \
+                                     SYS_TestFlag(g_SaveData.scene_event_flags, 119u) != 0,                       \
+                                     AREA_ID_DESERT_OF_DEATH_MAP, AREA_ID_ADULT_CAMP)) {                          \
+              void* hook_saved_self__ = SELF(void);                                                               \
+              s32   hook_slot__;                                                                                  \
+              g_PartySize = Party_CountOrder(PARTY_ORDER_FIELD);                                                  \
+              for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                              \
+                  PartyMember* hook_member__  = &g_Game.members[hook_slot__];                                     \
+                  u8           hook_char_id__ = (hook_slot__ < g_Game.party_size)                                 \
+                                                    ? g_SaveData.party.order[PARTY_ORDER_FIELD][hook_slot__]      \
+                                                    : CHAR_ID_BLANK;                                              \
+                  if (hook_char_id__ != CHAR_ID_BLANK) {                                                          \
+                      int hook_was_empty__    = (hook_member__->header.flags & PARTY_MEMBER_FLAG_OCCUPIED) == 0u; \
+                      u8  hook_roster_slot__  = ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, hook_char_id__, 0u);       \
+                      hook_member__->chr      = g_SaveData.characters[hook_roster_slot__];                        \
+                      Hook_PartyInitFieldHeader(&hook_member__->header.flags, PARTY_MEMBER_FLAG_OCCUPIED,         \
+                                                &hook_member__->character_index, hook_roster_slot__,              \
+                                                &hook_member__->chr.character_id, hook_char_id__,                 \
+                                                &hook_member__->status.field.flags.unsigned_value);               \
+                      if (hook_was_empty__ && hook_slot__ > 0) {                                                  \
+                          hook_member__->pos         = g_Game.members[0].pos;                                     \
+                          hook_member__->facing      = g_Game.members[0].facing;                                  \
+                          hook_member__->draw_layer  = g_Game.members[0].draw_layer;                              \
+                          hook_member__->scale_flag  = 0u;                                                        \
+                          hook_member__->scale.x     = COORD_ONE;                                                 \
+                          hook_member__->scale.y     = COORD_ONE;                                                 \
+                          hook_member__->header.mode = 0u;                                                        \
+                          hook_member__->header.step = 0u;                                                        \
+                      }                                                                                           \
+                      SELF_SET(hook_member__);                                                                    \
+                      ((Actor*)hook_member__)->vars[2] = hook_slot__;                                             \
+                      Party_MemberLoadSprite(hook_char_id__, (u8)hook_slot__);                                    \
+                      Party_SetFieldFlagsByStatus();                                                              \
+                      Script_Select(((Actor*)hook_member__)->direction);                                          \
+                  } else {                                                                                        \
+                      Hook_PartyClearTrailingFields(&hook_member__->header.flags, &hook_member__->header.mode,    \
+                                                    &hook_member__->header.step, &hook_member__->character_index, \
+                                                    &hook_member__->chr.character_id, CHAR_ID_BLANK);             \
+                  }                                                                                               \
+              }                                                                                                   \
+              SELF_SET(hook_saved_self__);                                                                        \
+          }                                                                                                       \
       } while (0)
 
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)                                    \
@@ -182,10 +211,23 @@ SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_
           if (g_GameAreaId == AREA_ID_WYNDIA_CASTLE && g_GameRequest == GAME_REQUEST_IDLE &&                           \
               Hook_ShouldRecoverWyndiaCase22(SYS_TestFlag(g_SceneFlags, 0x30) != 0, g_AreaScrollMode, g_ScriptVars[0], \
                                              g_Game.members[0].header.mode)) {                                         \
-              s32 hook_slot__;                                                                                         \
+              void* hook_saved_self__ = SELF(void);                                                                    \
+              s32   hook_slot__;                                                                                       \
               for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                                   \
-                  Hook_ReleaseScriptedPartyMember(&g_Game.members[hook_slot__].header.mode);                           \
+                  PartyMember* hook_member__ = &g_Game.members[hook_slot__];                                           \
+                  if (hook_member__->header.mode == 2u) {                                                              \
+                      Hook_ReleaseScriptedPartyMember(&hook_member__->header.mode);                                    \
+                      hook_member__->header.step = 0u;                                                                 \
+                      ((Actor*)hook_member__)->vars[0] = 0;                                                            \
+                      ((Actor*)hook_member__)->vars[1] = 0;                                                            \
+                      ((Actor*)hook_member__)->vars[3] = 0;                                                            \
+                      ((Actor*)hook_member__)->option_flags = 0;                                                       \
+                      hook_member__->status.field.flags.unsigned_value &= (u8)~0x04u;                                  \
+                      SELF_SET(hook_member__);                                                                         \
+                      Script_Request(((Actor*)hook_member__)->direction);                                              \
+                  }                                                                                                    \
               }                                                                                                        \
+              SELF_SET(hook_saved_self__);                                                                             \
               g_AreaScrollMode = 0u;                                                                                   \
               g_ScriptVars[0]  = 0xFu;                                                                                 \
           }                                                                                                            \

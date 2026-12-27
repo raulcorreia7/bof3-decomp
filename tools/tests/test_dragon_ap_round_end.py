@@ -178,6 +178,15 @@ int main(void) {
     assert(g_Game.members[0].header.mode == 6);
     assert(g_Game.members[0].header.step == 4);
 
+    /* 7b. ap=40000, cost=35000: drains cleanly and clamps ap_change to s16 max (no negative wrap). */
+    ResetDragon(40000, 35000, 0);
+    assert(Battle_StepBattlers() == 1);
+    assert(s_dragon_cost_calls == 1);
+    assert(g_Game.members[0].chr.ap == 5000);
+    assert(g_Game.members[0].u.turn.ap_change == 32767);
+    assert(g_Game.members[0].header.mode == 6);
+    assert(g_Game.members[0].header.step == 5);
+
     /* 8. Battle_RoundEndStatuses runs Dragon AP upkeep (step 9) BEFORE turn AP regen (step 11). */
     ResetDragon(5, 10, -10);
     g_Battle.phase.sub_step = BATTLE_ROUND_END_REGEN;
