@@ -212,7 +212,7 @@ MATCH s8 Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 
     s32 abs_y;
     u8  span;
 
-    Seam_ReturnValueIfOutOfBounds(entry->vars[1], ROUTE_SPEED_SCALE_COUNT, 0);
+    ReturnValueIfOob(entry->vars[1], ROUTE_SPEED_SCALE_COUNT, 0);
     size = g_RouteSpeedScale[entry->vars[1]];
     if (size == 0) {
         return 0;

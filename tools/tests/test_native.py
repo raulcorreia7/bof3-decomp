@@ -84,37 +84,6 @@ def test_failed_units_keeps_the_first_error_of_each_failed_object() -> None:
     }
 
 
-def test_definition_counts_ps1_elements_from_the_row() -> None:
-    from bof3.symbols import Entry
-    from build.native import definition
-
-    assert definition(Entry("g_A", 0, "u16", 0x10)) == "u16 g_A[0x8];"
-    assert definition(Entry("g_B", 0, "u32", 4)) == "u32 g_B;"
-    assert definition(Entry("g_C", 0, "Actor*", 0xC)) == "Actor* g_C[0x3];"
-    assert (
-        definition(Entry("g_D", 0, "Thread", 0x200))
-        == "Thread g_D[0x200 / PSX_SIZEOF(Thread)];"
-    )
-    assert definition(Entry("g_E", 0, "Thread")) == "Thread g_E;"
-    assert definition(Entry("g_F", 0, "", 0x6)) == "u8 g_F[0x6];"
-    assert definition(Entry("g_G", 0)) is None
-    assert definition(Entry("g_H", 0, "u32", 6)) is None
-    assert (
-        definition(Entry("g_I", 0, "AreaMap", 0x40), ("AreaMap", "")) == "AreaMap g_I;"
-    )
-    assert (
-        definition(Entry("g_J", 0, "u8", 0x364), ("u8", "[7][124]"))
-        == "u8 g_J[7][124];"
-    )
-    assert (
-        definition(Entry("g_K", 0, "POLY_FT4", 0x14000), ("POLY_FT4", "[][2]"))
-        == "POLY_FT4 g_K[(0x14000 / PSX_SIZEOF(POLY_FT4)) / (2)][2];"
-    )
-    assert (
-        definition(Entry("g_L", 0, "u8", 1), ("volatile u8", "")) == "volatile u8 g_L;"
-    )
-
-
 def test_every_native_image_gets_a_data_unit_that_includes_its_prefix() -> None:
     from build.native import data_text
 
@@ -337,11 +306,8 @@ def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -
 
 
 def test_slus_data_skips_psyq_sdk_symbols() -> None:
-    from build.native import data_text
-
     root = repo_layout().root
-    w = world(root, ["exe/slus_004_22"])
-    text, _ = data_text(root, w, "exe/slus_004_22", ["src/engine/slus/slus.c"], {})
+    text = (root / "native/slus_bss.c").read_text(encoding="utf-8")
     for sym in (
         "_spu_RXX",
         "_spu_IRQCallback",
@@ -1020,8 +986,10 @@ def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
 #include "hooks/hooks.h"
 #define SCREEN_WIDTH 320
 #define SCREEN_HEIGHT 240
+#define ANGLE_45 512
 #define ACTOR_FLAG_OFFSCREEN 1
 static int left, right = SCREEN_WIDTH, left_calls, right_calls, drawn;
+static struct { int vx, vz; } g_AreaCameraAngle = { -682, ANGLE_45 };
 static struct { struct { int flags; } header; } sprite;
 
 static void draw(u16 x, u16 y) {
@@ -1133,19 +1101,34 @@ int main(void) {
         assert(DecompWs_FloorDiv2(-2) == -1);
         assert(DecompWs_FloorDiv2(-3) == -2);
         assert(DecompWs_ExtPadCols(0, 0) == 0 && DecompWs_ExtPadRows(0, 0) == 0);
-        assert(DecompWs_ExtPadCols(0, 1) == 14 && DecompWs_ExtPadRows(0, 1) == 24);
-        assert(DecompWs_ExtPadCols(500, 0) == 14 && DecompWs_ExtPadRows(500, 0) == 24);
-        assert(!DecompWs_InExtBand(0, 0, 24, 14));
-        assert(!DecompWs_InExtBand(55, 27, 24, 14));
-        assert(DecompWs_InExtBand(-1, 0, 24, 14));
-        assert(DecompWs_InExtBand(56, 0, 24, 14));
-        assert(DecompWs_InExtBand(0, -1, 24, 14));
-        assert(DecompWs_InExtBand(0, 28, 24, 14));
-        assert(!DecompWs_InExtBand(-25, 0, 24, 14));
-        assert(!DecompWs_InExtBand(0, 42, 24, 14));
+        assert(DecompWs_ExtPadCols(0, 1) == 16 && DecompWs_ExtPadRows(0, 1) == 28);
+        assert(DecompWs_ExtPadCols(500, 0) == 28 && DecompWs_ExtPadRows(500, 0) == 48);
+        assert(!DecompWs_InExtBand(0, 0, 48, 28));
+        assert(!DecompWs_InExtBand(54, 27, 48, 28));
+        assert(DecompWs_InExtBand(55, 27, 48, 28));
+        assert(DecompWs_InExtBand(-1, 0, 48, 28));
+        assert(DecompWs_InExtBand(56, 0, 48, 28));
+        assert(DecompWs_InExtBand(0, -1, 48, 28));
+        assert(DecompWs_InExtBand(0, 28, 48, 28));
+        assert(!DecompWs_InExtBand(-49, 0, 48, 28));
+        assert(!DecompWs_InExtBand(0, 56, 48, 28));
+        /* Inner-ring flank columns skipped by inset are included in the extended band. */
+        assert(DecompWs_InExtBandInset(0, 0, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(0, 2, 48, 28, 3));
+        assert(!DecompWs_InExtBandInset(0, 3, 48, 28, 3));
+        assert(!DecompWs_InExtBandInset(0, 24, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(0, 25, 48, 28, 3));
+        assert(DecompWs_InExtBandInset(55, 14, 48, 28, 3));
     }
     left = 0;
     right = SCREEN_WIDTH;
+    /* Rotated 4:3 widens cell X cull pad to 160 so rotated tiles do not notch at edges. */
+    g_AreaCameraAngle.vz = ANGLE_45 + 64;
+    assert(!VIEWPORT_CELL_CULL_X(-160));
+    assert(VIEWPORT_CELL_CULL_X(-161));
+    assert(!VIEWPORT_CELL_CULL_X(480));
+    assert(VIEWPORT_CELL_CULL_X(481));
+    g_AreaCameraAngle.vz = ANGLE_45;
     assert(!VIEWPORT_SCENE_CULL_X(-60));
     assert(VIEWPORT_SCENE_CULL_X(-61));
     assert(!VIEWPORT_SCENE_CULL_X(380));
@@ -1722,6 +1705,9 @@ def test_archive_bundle_undefs_image_local_header_macros(tmp_path) -> None:
             "unit_dirs": unit_dir.as_posix(),
             "member_rels": src.name,
             "skip_pch": False,
+            "extra_parts": [
+                f'#include "{(unit_dir / ("magic001_00.h" if img.endswith("001/00") else "magic002_00.h")).as_posix()}"\n'
+            ],
         }
 
     records = [

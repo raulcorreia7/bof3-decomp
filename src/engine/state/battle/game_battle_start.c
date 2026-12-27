@@ -169,12 +169,7 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                         break;
                     }
                 }
-#ifdef AVOID_UB
-                /* Retail assumes the character id is present in g_PartyBattleOrder; clamp the fallback index. */
-                if (order >= PARTY_SLOT_COUNT) {
-                    order = 0;
-                }
-#endif
+                Seam_OnOutOfBounds(order, PARTY_SLOT_COUNT, order = 0);
                 g_Game.current->status.field.flags.unsigned_value &= 0xFE;
                 SELF(Actor)->draw_layer       = g_AreaDrawMode;
                 SELF(Actor)->pos.x            = g_AreaEncounterPlacement.party[order].x;
@@ -818,7 +813,8 @@ MATCH void Game_GatherStepFollow(void) {
             if (index < g_Game.party_size) {
                 count = counter;
                 do {
-                    PORT(if (index >= PARTY_SLOT_COUNT || *count >= 16) { break; })
+                    BreakIfOob(index, PARTY_SLOT_COUNT);
+                    BreakIfOob(*count, 16u);
                     if (((g_GameFlags >> *count) & 0x1) == 0) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode  = 2;
@@ -909,7 +905,7 @@ MATCH static s32 Game_GatherAdvanceMember(void) {
             } else {
                 result = 1;
             }
-            g_AreaWalkFlags &= ~(BIT(g_PartyGatherMemberIndex));
+            g_AreaWalkFlags &= ~(BIT(ShiftMask(g_PartyGatherMemberIndex)));
         }
     }
     if (result) {
@@ -939,9 +935,9 @@ MATCH static s32 Game_GatherSelectMember(u8 source_row) {
     s32 prev;
 
     if (g_Game.gather.member_index != 0) {
-        if (((g_Game.flags >> g_Game.gather.member_index) & 0x1) == 0) {
+        if (((g_Game.flags >> ShiftMask(g_Game.gather.member_index)) & 0x1) == 0) {
             prev = g_Game.gather.member_index - 1;
-            if (((g_Game.flags >> prev) & 0x1) != 0) {
+            if (((g_Game.flags >> ShiftMask(prev)) & 0x1) != 0) {
                 goto select_slot;
             }
             if (g_Game.members[prev].header.mode != 1) {
@@ -950,12 +946,7 @@ MATCH static s32 Game_GatherSelectMember(u8 source_row) {
         }
     }
 check_prev:
-#ifdef AVOID_UB
-    /* Retail evaluates with member_index == 0; MIPS srav masks the shift count to 5 bits (-1 & 31 == 31). */
-    if ((((u32)g_Game.flags >> ((u32)(g_Game.gather.member_index - 0x1) & 0x1Fu)) & 1) == 0) {
-#else
-    if (((g_Game.flags >> (g_Game.gather.member_index - 0x1)) & 1) == 0) {
-#endif
+    if (((g_Game.flags >> ShiftMask(g_Game.gather.member_index - 0x1)) & 1) == 0) {
         goto reload_slot;
     }
 select_slot:
@@ -970,9 +961,9 @@ reload_slot:
     i = g_Game.gather.member_index;
 scan_slot:
     if (i != 0) {
-        if (((g_Game.flags >> i) & 0x1) == 0) {
+        if (((g_Game.flags >> ShiftMask(i)) & 0x1) == 0) {
             prev = i - 1;
-            if (((g_Game.flags >> prev) & 0x1) != 0) {
+            if (((g_Game.flags >> ShiftMask(prev)) & 0x1) != 0) {
                 goto clear_bit;
             }
             if (g_Game.members[prev].header.mode != 1) {
@@ -980,7 +971,7 @@ scan_slot:
             }
         }
     clear_bit:
-        g_AreaWalkFlags &= ~BIT(g_Game.gather.member_index);
+        g_AreaWalkFlags &= ~BIT(ShiftMask(g_Game.gather.member_index));
     }
     {
         u8* cursor = &g_Game.gather.member_index;

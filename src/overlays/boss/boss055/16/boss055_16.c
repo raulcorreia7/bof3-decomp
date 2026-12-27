@@ -303,7 +303,7 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
     Battler* src;
 
     effect_slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_BOSS, 5);
-    Seam_ReturnIfOutOfBounds(effect_slot & BYTE_MASK, BATTLE_EFFECT_COUNT);
+    ReturnIfOob(effect_slot & BYTE_MASK, BATTLE_EFFECT_COUNT);
     dest                                                  = (Battler*)&g_BattleEffects[effect_slot & BYTE_MASK];
     src                                                   = (Battler*)g_BattleEnemyBattlers;
     *dest                                                 = *src;

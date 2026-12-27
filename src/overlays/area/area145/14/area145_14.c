@@ -1,6 +1,6 @@
 #include "area145_14.h"
 #include "hooks/viewport.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 #define AREA145_COLONY_SETUP_STREAM_BYTES         560
 #define AREA145_COLONY_SCRIPTS_COUNT              7
@@ -312,8 +312,8 @@ MATCH void Area_MirrorStartTurn(void) {
     s32          delta;
     ScriptState* state;
 
-    index                              = &g_ScratchPad.cells.bytes[1];
-    *index                             = Seam_TurnRampSlot(g_CurrentActor - g_PartyActors, ACTOR_TURN_RAMP_COUNT);
+    index  = &g_ScratchPad.cells.bytes[1];
+    *index = SafeIndex(g_CurrentActor - g_PartyActors, ACTOR_TURN_RAMP_COUNT, ACTOR_TURN_RAMP_COUNT - 1u);
     g_ActorTurnRamps[*index].frames_z  = 16;
     g_ActorTurnRamps[*index].frames_xy = 0;
     offset                             = *index;
@@ -714,31 +714,31 @@ MATCH static u8 Area_LaserTraceMirror1(s32 t, u32 stage) {
     s32          x;
     s32          y;
 
-    direction = (g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].angle.z >> 9) & 3;
+    direction = (g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].angle.z >> 9) & 3;
     if ((u8)stage != 1) {
         step = &g_AreaColonyMirror1OtherSteps[direction];
     } else {
         step = &g_AreaColonyMirror1Stage1Steps[direction];
     }
     t -= 5;
-    moved_x  = t;
-    actor    = &g_PartyActors[Seam_PartyActorSlot((u8)stage,
-                                                  PARTY_ACTOR_COUNT)]; /* Unused: retail forms the actor index here. */
+    moved_x = t;
+    actor =
+        &g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
     dx       = g_FacingCellSteps[step->heading].x << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
-    x       = g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.x.fixed + dx * (u16)moved_x;
+    x       = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed + dx * (u16)moved_x;
     dy      = g_FacingCellSteps[step->heading].y << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;
     }
-    y = g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.y.fixed + dy * (u16)moved_y;
-    Area_ColonySpawnTrail(g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.x.fixed,
-                          g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.y.fixed, x, y);
+    y = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.y.fixed + dy * (u16)moved_y;
+    Area_ColonySpawnTrail(g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed,
+                          g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.y.fixed, x, y);
     if (elapsed < step->duration) {
         return 1;
     }
@@ -767,31 +767,31 @@ MATCH static u8 Area_LaserTraceMirror2(s32 t, u32 stage) {
     s32          x;
     s32          y;
 
-    direction = (g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].angle.z >> 9) & 3;
+    direction = (g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].angle.z >> 9) & 3;
     if ((u8)stage != 1) {
         step = &g_AreaColonyMirror2OtherSteps[direction];
     } else {
         step = &g_AreaColonyMirror2Stage1Steps[direction];
     }
     t -= 10;
-    moved_x  = t;
-    actor    = &g_PartyActors[Seam_PartyActorSlot((u8)stage,
-                                                  PARTY_ACTOR_COUNT)]; /* Unused: retail forms the actor index here. */
+    moved_x = t;
+    actor =
+        &g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
     dx       = g_FacingCellSteps[step->heading].x << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
-    x       = g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.x.fixed + dx * (u16)moved_x;
+    x       = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed + dx * (u16)moved_x;
     dy      = g_FacingCellSteps[step->heading].y << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;
     }
-    y = g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.y.fixed + dy * (u16)moved_y;
-    Area_ColonySpawnTrail(g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.x.fixed,
-                          g_PartyActors[Seam_PartyActorSlot((u8)stage, PARTY_ACTOR_COUNT)].pos.y.fixed, x, y);
+    y = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.y.fixed + dy * (u16)moved_y;
+    Area_ColonySpawnTrail(g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed,
+                          g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.y.fixed, x, y);
     if (elapsed < step->duration) {
         return 1;
     }

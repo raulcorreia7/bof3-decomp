@@ -9,7 +9,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
     Char_ClearBattleAbilityCursors();
     id = char_id & BYTE_MASK;
     /* FAKE: retail reads g_CharSlot as u8[]. */
-    g_SaveData.characters[((u8*)g_CharSlot)[id]].party_flags |= PARTY_FLAG_JOINED;
+    g_SaveData.characters[ReadU8((u8*)g_CharSlot, CHAR_ID_SLOT_COUNT, id, 0u)].party_flags |= PARTY_FLAG_JOINED;
     if (g_PartySize < PARTY_SLOT_COUNT) {
         g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartySize]  = char_id;
         g_SaveData.party.order[PARTY_ORDER_BATTLE][g_PartySize] = char_id;
@@ -19,11 +19,13 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
         SELF(Actor)->active_flags = 1;
         Party_MemberLoadSprite(id, g_Game.party_size);
         /* FAKE: retail reads g_CharSlot as u8[]. */
-        g_Game.members[g_Game.party_size].chr             = g_SaveData.characters[((u8*)g_CharSlot)[id]];
-        SELF(Actor)->vars[2]                              = g_PartySize;
-        SELF(Actor)->script_record                        = GAME_NONE;
+        g_Game.members[g_Game.party_size].chr =
+            g_SaveData.characters[ReadU8((u8*)g_CharSlot, CHAR_ID_SLOT_COUNT, id, 0u)];
+        SELF(Actor)->vars[2]       = g_PartySize;
+        SELF(Actor)->script_record = GAME_NONE;
         /* FAKE: retail reads g_CharSlot as u8[]. */
-        g_Game.members[g_Game.party_size].character_index = ((u8*)g_CharSlot)[char_id & BYTE_MASK];
+        g_Game.members[g_Game.party_size].character_index =
+            ReadU8((u8*)g_CharSlot, CHAR_ID_SLOT_COUNT, char_id & BYTE_MASK, 0u);
         /* FAKE: retail keeps the incremented party count in v0. */
         do {
             g_PartySize += 1;
@@ -71,7 +73,8 @@ MATCH void Party_MemberRemove(s32 character_id) {
             SELF(Actor)->sheet_row                              = slot * 0x50;
             SELF(Actor)->clut_select                            = slot + 0x78;
             SELF(Actor)->script_record                          = GAME_NONE;
-            g_Game.members[slot].character_index                = g_CharSlot[g_Game.members[slot].chr.character_id];
+            g_Game.members[slot].character_index =
+                ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_Game.members[slot].chr.character_id, 0u);
         }
     }
     g_Game.members[g_PartySize - 1].header.flags = 0;

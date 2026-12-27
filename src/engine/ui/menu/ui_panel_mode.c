@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "hooks/viewport.h"
 
 /* The panel modes: run, idle, menu slide and cursor. */
 
@@ -30,7 +31,7 @@ MATCH void UI_PanelUpdateMenu(void) {
 /* Moves the menu panel left by 32 pixels to x -170, then returns it to state 0. */
 /* func_801995F8 */
 MATCH void UI_PanelSlideOutMenu(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
+    MENU_RETREAT_PANEL(pos.vx, VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X), VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* func_80199638 */
@@ -60,7 +61,7 @@ MATCH void UI_PanelUpdateOption(void) {
 /* Moves the option panel right by 32 pixels to the screen width, then returns it to state 0. */
 /* func_801996FC */
 MATCH void UI_PanelSlideOutOption(void) {
-    MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
+    MENU_ADVANCE_PANEL(pos.vx, VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X), VIEWPORT_PANEL_OFF_RIGHT());
 }
 
 /* Shared code, placed here for link order. */
@@ -86,7 +87,7 @@ MATCH void UI_PanelUpdateAction(void) {
 /* Moves the action panel left by 32 pixels to x -170, then returns it to state 0. */
 /* func_801997EC */
 MATCH void UI_PanelSlideOutAction(void) {
-    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X);
+    MENU_RETREAT_PANEL(pos.vx, VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X), VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_FLOOR_X));
 }
 
 /* Menu step that sets the cursor x position. */

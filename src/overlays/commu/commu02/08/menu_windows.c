@@ -478,8 +478,8 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
 MATCH void Fairy_ApplyMemberName(void) {
     s32 i;
 
-    Seam_ReturnIfOutOfBounds(Party_FindJoinedCharacter(g_Commu02Selection),
-                             sizeof(g_SaveData.characters) / sizeof(g_SaveData.characters[0]));
+    ReturnIfOob(Party_FindJoinedCharacter(g_Commu02Selection),
+                sizeof(g_SaveData.characters) / sizeof(g_SaveData.characters[0]));
     for (i = 0; i < 5; i++) {
         g_TextVariables[0][i] = g_SaveData.characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i];
     }
@@ -504,8 +504,7 @@ MATCH void Fairy_ApplyFairyName(void) {
     u8(*jobs)[5];
 
     started = 0;
-    Seam_ReturnIfOutOfBounds(Fairy_FindActiveJob(g_Commu02Selection),
-                             sizeof(g_FairySavedNames) / sizeof(g_FairySavedNames[0]));
+    ReturnIfOob(Fairy_FindActiveJob(g_Commu02Selection), sizeof(g_FairySavedNames) / sizeof(g_FairySavedNames[0]));
     for (i = 4; i >= 0; i--) {
         if (g_FairySavedNames[Fairy_FindActiveJob(g_Commu02Selection)][i] == 0xFF && started == 0) {
             g_TextVariables[0][i] = 0;

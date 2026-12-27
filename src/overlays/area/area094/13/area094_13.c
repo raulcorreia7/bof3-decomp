@@ -98,26 +98,26 @@ state_store:
 /* Area_ClaimPartySlot0Type2 */
 /* func_801F2ED0 */
 MATCH void Area_ClaimPartySlot0Type2(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaDockActorSelections, 2);
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockActorSelections, 8U, 2);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F2F50 */
 MATCH void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections, 3);
+    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections, 8U, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F2FD0 */
 MATCH void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections, 3);
+    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections, 8U, 3);
 }
 
 /* func_801F3050 */
 MATCH void Area_DockSpawnLeaderEffect(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaDockActorSelections + 8, 4);
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockActorSelections + 8, 8U, 4);
 }
 
 /* func_801F30D0 */
@@ -127,12 +127,12 @@ MATCH void Area_RhapalaClearCells(void) {
 
 /* func_801F3118 */
 MATCH void Area_ClaimSlotType1AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections + 16, 1);
+    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections + 16, 8U, 1);
 }
 
 /* func_801F3198 */
 MATCH void Area_ClaimSlotType1AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections + 16, 1);
+    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections + 16, 8U, 1);
 }
 
 /* func_801F3218 */
@@ -143,17 +143,17 @@ MATCH void Area_ClaimSlotType1AtMember2(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F3230 */
 MATCH void Area_ClaimPartySlot0Type3(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaDockSlot0Type3Selections, 3);
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockSlot0Type3Selections, 8U, 3);
 }
 
 /* func_801F32B0 */
 MATCH void Area_ClaimSlotType4AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections + 8, 4);
+    Area_ClaimPartyActor(1, g_AreaRhapalaDockActorSelections + 8, 8U, 4);
 }
 
 /* func_801F3330 */
 MATCH void Area_ClaimSlotType4AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections + 8, 4);
+    Area_ClaimPartyActor(2, g_AreaRhapalaDockActorSelections + 8, 8U, 4);
 }
 
 /* func_801F33B0 */
@@ -166,7 +166,7 @@ MATCH void Area_RhapalaGiveGuildBadge(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F33E0 */
 MATCH void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaDockSlot0Type4Selections, 4);
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockSlot0Type4Selections, 9U, 4);
 }
 
 /* func_801F3460 */

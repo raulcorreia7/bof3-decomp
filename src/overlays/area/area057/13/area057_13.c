@@ -11,14 +11,14 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(57);
 /* Area_ClaimPartySlot0Type2 */
 /* func_801F2C30 */
 MATCH void Area_ClaimPartySlot0Type2(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaEntranceActorSlot0Selections, 2);
+    Area_ClaimPartyActor(0, g_AreaRhapalaEntranceActorSlot0Selections, 8U, 2);
 }
 
 /* Area_ClaimPartySlot0Type4 */
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F2CB0 */
 MATCH void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaRhapalaEntranceActorSlot0AltSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaRhapalaEntranceActorSlot0AltSelections, 7U, 4);
 }
 
 /* func_801F2D30 */

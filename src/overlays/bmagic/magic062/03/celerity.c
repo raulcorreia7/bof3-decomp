@@ -113,13 +113,13 @@ MATCH static void BMagic_CelerityAddStat(s32 stat) {
     g_Battle.target_record->ap_change    = 0;
     g_Battle.target_record->target_flags = 0;
     change                               = (s8)g_Abilities[g_Battle.action_id].power;
-    delta                                = ((s8*)g_Battle.target_record + (u8)stat)[0x14] + change;
+    delta                                = BATTLE_TARGET_STAT_MULTIPLIER(g_Battle.target_selector, stat) + change;
     if (delta > 100) {
-        ((s8*)g_Battle.target_record + (u8)stat)[0x14] = 100;
+        BATTLE_TARGET_STAT_MULTIPLIER(g_Battle.target_selector, stat) = 100;
     } else if (delta < -100) {
-        ((s8*)g_Battle.target_record + (u8)stat)[0x14] = -100;
+        BATTLE_TARGET_STAT_MULTIPLIER(g_Battle.target_selector, stat) = -100;
     } else {
-        ((s8*)g_Battle.target_record + (u8)stat)[0x14] += change;
+        BATTLE_TARGET_STAT_MULTIPLIER(g_Battle.target_selector, stat) += change;
         Battle_RescaleStats(g_Battle.target_selector);
     }
 }

@@ -356,3 +356,5 @@ MATCH static void SND_FadeCDVolume(s32 level) {
 /* func_80164020 */
 MATCH void SND_XAStreamNoop(s32 stream_id, s32 mode) {
 }
+
+SEAM_DEFINE_CALLBACK_ACCESSOR(void, XaSyncCallback, (u8, u8*), SND_XASetSyncResult)

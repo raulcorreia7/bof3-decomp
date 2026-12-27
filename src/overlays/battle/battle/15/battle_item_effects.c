@@ -2599,9 +2599,9 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_POISONED;
     }
-    if ((status_mask & STATUS_UNK_0) && !(status & STATUS_UNK_0)) {
+    if ((status_mask & STATUS_REGEN_HALF) && !(status & STATUS_REGEN_HALF)) {
         acc = &g_Battle.pending_status;
-        *acc |= STATUS_UNK_0;
+        *acc |= STATUS_REGEN_HALF;
     }
     if ((status_mask & STATUS_UNK_1) && !(status & STATUS_UNK_1)) {
         acc = &g_Battle.pending_status;
@@ -2724,8 +2724,8 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     if (status_mask & STATUS_POISONED) {
         status &= ~STATUS_POISONED;
     }
-    if (status_mask & STATUS_UNK_0) {
-        status &= ~STATUS_UNK_0;
+    if (status_mask & STATUS_REGEN_HALF) {
+        status &= ~STATUS_REGEN_HALF;
     }
     if (status_mask & STATUS_UNK_1) {
         status &= ~STATUS_UNK_1;
@@ -2791,8 +2791,8 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     s8  clamped;
 
     /* FAKE: volatile-drop cell read. */
-    record = (s8*)g_Battle.target_record + stat_index;
-    stat   = record[0x14];
+    record = BATTLE_TARGET_STAT_RECORD(g_Battle.target, stat_index);
+    stat   = BATTLE_STAT_MULTIPLIER_CELL(record);
     total  = stat + delta;
     if (total >= 51) {
         clamped = 0x32;
@@ -2803,7 +2803,7 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     }
     /* FAKE: statement boundary keeps the retail register order and schedule. */
     do {
-        record[0x14] = clamped;
+        BATTLE_STAT_MULTIPLIER_CELL(record) = clamped;
     } while (0);
 }
 

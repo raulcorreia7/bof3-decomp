@@ -431,6 +431,7 @@ MATCH void Area_CellSortPackets(void) {
     s32 j;
     u32 current;
 
+    VIEWPORT_SORT_CELL_PACKETS();
     for (i = 0; i < VIEWPORT_CELL_PACKET_COUNT; i++) {
         for (j = i + 1; j < VIEWPORT_CELL_PACKET_COUNT; j++) {
             current = VIEWPORT_CELL_PACKETS[i];
@@ -453,6 +454,7 @@ MATCH void Area_InitMapRenderer(void) {
     s32       target_y;
 
     HOOK_FIELD_CAMERA_RESET();
+    VIEWPORT_INVALIDATE_CELL_CACHE();
     SetGeomScreen(1000);
     SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);

@@ -600,3 +600,6 @@ const char g_ExceptionStrings[EXCEPTION_STRINGS_SIZE] =
 
 /* D_80149990 */
 const char g_ExceptionHexFormat[EXCEPTION_HEX_FORMAT_BYTES] = "%08X\0\0\0";
+
+SEAM_DEFINE_CALLBACK_ACCESSOR(void, BootDrawSyncCallback, (void), SYS_CaptureDrawTime)
+SEAM_DEFINE_CALLBACK_ACCESSOR(s32, BootExceptionHandler, (void), SYS_ShowException)

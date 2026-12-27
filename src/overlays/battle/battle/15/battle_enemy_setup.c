@@ -276,7 +276,7 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     g_BattleEnemyBattlers[slot].turn.counter            = 0;
     g_BattleEnemyBattlers[slot].turn.damage_flags.value = g_BattleEnemyBattlers[slot].turn.action_flags.value = 0;
     g_BattleEnemyBattlers[slot].berserk_counter                                                               = 0;
-    g_BattleEnemyBattlers[slot].unk_113                                                                       = 0;
+    g_BattleEnemyBattlers[slot].status_counter                                                                = 0;
     g_BattleEnemyBattlers[slot].focus_counter                                                                 = 0;
     g_BattleEnemyBattlers[slot].meditation_counter                                                            = 0;
     for (i = 0; i < ENEMY_STAT_MULTIPLIER_COUNT; i++) {
