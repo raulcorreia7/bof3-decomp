@@ -1,6 +1,8 @@
 /* The rectangle clear and the primitive add. */
 #include "engine/slus/slus.h"
 
+GFX_DEFINE_NATIVE_PRIM_ARENA();
+
 /* Clears one rectangular display region. */
 /* func_8014E564 */
 MATCH void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height) {
@@ -18,7 +20,7 @@ MATCH void GFX_AddPrim(u32 ot_index, u32 prim_size) {
 
     prim = g_GfxPrimCursor;
     size = prim_size;
-    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
+    if (GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex) > (prim + size)) {
         ot_index &= BYTE_MASK;
         CatPrim(g_GfxOTHeads[ot_index], prim);
         g_GfxOTHeads[ot_index] = GFX_CURSOR(OT_TYPE);

@@ -16,7 +16,7 @@ MATCH u8 WorldMap_FindRegion(void) {
     current = g_GameArea.area_id;
     offset  = 0;
 loop:
-    if (current != g_WorldMapRegionAreaIds[offset]) {
+    if (current != SEAM_EXPR(g_WorldMapRegionAreaIds[offset], g_WorldMapRegions[count].area_id)) {
         count += 1;
         offset += sizeof(WorldMapRegion);
         if (count < WORLD_MAP_REGION_COUNT) {

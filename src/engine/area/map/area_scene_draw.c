@@ -169,9 +169,13 @@ MATCH void Area_DrawGridActors(void) {
     scene        = 0;
     actor        = 0;
     packet_index = 0;
+    if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
+        VIEWPORT_PREPARE_EXTENDED_RECORDS();
+    }
     do {
         if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
             Area_CellDrawLayer(scene);
+            VIEWPORT_DRAW_EXTENDED_RECORDS_SLICE(scene);
         }
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
             merged = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
@@ -299,7 +303,4 @@ MATCH void Area_DrawGridActors(void) {
         }
         scene += 1;
     } while (scene < 0x37U);
-    if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
-        VIEWPORT_DRAW_EXTENDED_RECORDS();
-    }
 }

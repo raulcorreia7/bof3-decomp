@@ -40,9 +40,11 @@
       (idx) = g_AreaCellPacketCount;            \
       g_AreaCellPacketCount += 1;               \
       g_AreaCellPackets[idx] = (value)
-  #define VIEWPORT_DRAW_EXTENDED_CELLS()   ((void)0)
-  #define VIEWPORT_DRAW_EXTENDED_RECORDS() ((void)0)
-  #define VIEWPORT_CELL_STORAGE_DEFINE()   typedef int DecompWs_CellStorageGuard_t
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()          ((void)0)
+  #define VIEWPORT_PREPARE_EXTENDED_RECORDS()     ((void)0)
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS_SLICE(s) ((void)0)
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS()        ((void)0)
+  #define VIEWPORT_CELL_STORAGE_DEFINE()          typedef int DecompWs_CellStorageGuard_t
   #define VIEWPORT_CELL_UPLOAD(cell, prim, value)                                                     \
       (cell)->prim_slot |= Area_CellUpload((cell)->tile_x, (cell)->tile_y, (prim), g_GfxBufferIndex); \
       (value) = 1;                                                                                    \
@@ -129,10 +131,13 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
       ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
   #define VIEWPORT_EXT_CELL_CAPACITY    4096
+  #define VIEWPORT_EXT_SLICE_CAPACITY   128
 
 extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
 extern u16  g_AreaWsCellPacketCount;
 extern void Area_CellDrawExtendedRing(void);
+extern void Area_PrepareExtendedRecords(void);
+extern void Area_DrawExtendedRecordsSlice(s32 scene);
 extern void Area_DrawExtendedRecords(void);
 
   #define VIEWPORT_CELL_PACKETS         g_AreaWsCellPackets
@@ -148,8 +153,10 @@ extern void Area_DrawExtendedRecords(void);
               g_AreaWsCellPackets[idx] = (value);      \
           }                                            \
       } while (0)
-  #define VIEWPORT_DRAW_EXTENDED_CELLS()   Area_CellDrawExtendedRing()
-  #define VIEWPORT_DRAW_EXTENDED_RECORDS() Area_DrawExtendedRecords()
+  #define VIEWPORT_DRAW_EXTENDED_CELLS()          Area_CellDrawExtendedRing()
+  #define VIEWPORT_PREPARE_EXTENDED_RECORDS()     Area_PrepareExtendedRecords()
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS_SLICE(s) Area_DrawExtendedRecordsSlice((s))
+  #define VIEWPORT_DRAW_EXTENDED_RECORDS()        Area_DrawExtendedRecords()
 
   #define VIEWPORT_LINK_PACKET_(row, list, pkt)                                                                    \
       (setaddr(g_AreaCellPacketLists[row][list].tail, pkt), g_AreaCellPacketLists[row][list].tail = (P_TAG*)(pkt))
@@ -179,6 +186,95 @@ extern void Area_DrawExtendedRecords(void);
       u32             g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];                                             \
       u16             g_AreaWsCellPacketCount;                                                                 \
       static POLY_FT4 s_AreaWsExtPrims[VIEWPORT_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];                          \
+      static u8*      s_AreaWsExtRecords[AREA_CELL_GRID_ROWS][VIEWPORT_EXT_SLICE_CAPACITY];                    \
+      static u16      s_AreaWsExtRecordCounts[AREA_CELL_GRID_ROWS];                                            \
+                                                                                                               \
+      SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {                                        \
+          s32 cell_words = ((AreaMapCellHeader*)record)->words_02;                                             \
+          s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;                                                 \
+          s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;                                                 \
+          u8* end        = record + cell_words * 4;                                                            \
+          u8* cmd        = record + 4;                                                                         \
+          while (cmd < end) {                                                                                  \
+              CellDrawCallback draw;                                                                           \
+              if (cmd[2] == 0) {                                                                               \
+                  break;                                                                                       \
+              }                                                                                                \
+              if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {                                                     \
+                  draw = g_AreaCellDrawHandlers[cmd[3]];                                                       \
+                  HOOK_BEGIN_FIELD_MODEL(cmd);                                                                 \
+                  draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);                             \
+                  HOOK_END_FIELD_DRAW();                                                                       \
+              }                                                                                                \
+              cmd += cmd[2] * 4;                                                                               \
+          }                                                                                                    \
+      }                                                                                                        \
+                                                                                                               \
+      SEAM_HELPER void Area_PrepareExtendedRecords(void) {                                                     \
+          s32            margin;                                                                               \
+          int            rotated;                                                                              \
+          s32            pad_c;                                                                                \
+          s32            pad_r;                                                                                \
+          s32            origin_x;                                                                             \
+          s32            origin_y;                                                                             \
+          s32            i;                                                                                    \
+          AreaMapBundle* bundle;                                                                               \
+          u8*            record;                                                                               \
+                                                                                                               \
+          for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {                                                          \
+              s_AreaWsExtRecordCounts[i] = 0;                                                                  \
+          }                                                                                                    \
+          margin  = VIEWPORT_MAX_MARGIN();                                                                     \
+          rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
+          if (margin <= 0 && !rotated) {                                                                       \
+              return;                                                                                          \
+          }                                                                                                    \
+          bundle = AREA_MAP_BUNDLE;                                                                            \
+          if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||                                   \
+              g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {                                             \
+              return;                                                                                          \
+          }                                                                                                    \
+          pad_c    = DecompWs_ExtPadCols(margin, rotated);                                                     \
+          pad_r    = DecompWs_ExtPadRows(margin, rotated);                                                     \
+          origin_x = g_AreaMap.tile_origin_x;                                                                  \
+          origin_y = g_AreaMap.tile_origin_y;                                                                  \
+          record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;                                  \
+          while (*(u32*)record != 0) {                                                                         \
+              s32 cell_words = ((AreaMapCellHeader*)record)->words_02;                                         \
+              s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;                                             \
+              s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;                                             \
+              s32 dx         = cell_x - origin_x;                                                              \
+              s32 dy         = cell_y - origin_y;                                                              \
+              s32 raw_row    = dx + dy;                                                                        \
+              s32 col        = DecompWs_FloorDiv2(dx - dy);                                                    \
+              u8* end        = record + cell_words * 4;                                                        \
+                                                                                                               \
+              if (cell_words <= 0) {                                                                           \
+                  break;                                                                                       \
+              }                                                                                                \
+              if (DecompWs_InExtBand(raw_row, col, pad_r, pad_c)) {                                            \
+                  s32 slice = (raw_row < 0) ? 0 : ((raw_row >= 0x37) ? 0x36 : raw_row);                        \
+                  u16 n     = s_AreaWsExtRecordCounts[slice];                                                  \
+                  if (n < VIEWPORT_EXT_SLICE_CAPACITY) {                                                       \
+                      s_AreaWsExtRecords[slice][n]   = record;                                                 \
+                      s_AreaWsExtRecordCounts[slice] = (u16)(n + 1u);                                          \
+                  }                                                                                            \
+              }                                                                                                \
+              record = end;                                                                                    \
+          }                                                                                                    \
+      }                                                                                                        \
+                                                                                                               \
+      SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {                                              \
+          u16 i;                                                                                               \
+          u16 count;                                                                                           \
+          if (scene < 0 || scene >= AREA_CELL_GRID_ROWS) {                                                     \
+              return;                                                                                          \
+          }                                                                                                    \
+          count = s_AreaWsExtRecordCounts[scene];                                                              \
+          for (i = 0; i < count; i++) {                                                                        \
+              Area_DrawCellRecordCommands(s_AreaWsExtRecords[scene][i]);                                       \
+          }                                                                                                    \
+      }                                                                                                        \
                                                                                                                \
       SEAM_HELPER void Area_CellDrawExtendedRing(void) {                                                       \
           s32            margin;                                                                               \
@@ -352,61 +448,10 @@ extern void Area_DrawExtendedRecords(void);
       }                                                                                                        \
                                                                                                                \
       SEAM_HELPER void Area_DrawExtendedRecords(void) {                                                        \
-          s32            margin;                                                                               \
-          int            rotated;                                                                              \
-          s32            pad_c;                                                                                \
-          s32            pad_r;                                                                                \
-          s32            origin_x;                                                                             \
-          s32            origin_y;                                                                             \
-          AreaMapBundle* bundle;                                                                               \
-          u8*            record;                                                                               \
-                                                                                                               \
-          margin  = VIEWPORT_MAX_MARGIN();                                                                     \
-          rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);                      \
-          if (margin <= 0 && !rotated) {                                                                       \
-              return;                                                                                          \
-          }                                                                                                    \
-          bundle = AREA_MAP_BUNDLE;                                                                            \
-          if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||                                   \
-              g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {                                             \
-              return;                                                                                          \
-          }                                                                                                    \
-          pad_c    = DecompWs_ExtPadCols(margin, rotated);                                                     \
-          pad_r    = DecompWs_ExtPadRows(margin, rotated);                                                     \
-          origin_x = g_AreaMap.tile_origin_x;                                                                  \
-          origin_y = g_AreaMap.tile_origin_y;                                                                  \
-          record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;                                  \
-          while (*(u32*)record != 0) {                                                                         \
-              s32 cell_words = ((AreaMapCellHeader*)record)->words_02;                                         \
-              s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;                                             \
-              s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;                                             \
-              s32 dx         = cell_x - origin_x;                                                              \
-              s32 dy         = cell_y - origin_y;                                                              \
-              s32 raw_row    = dx + dy;                                                                        \
-              s32 col        = DecompWs_FloorDiv2(dx - dy);                                                    \
-              u8* end        = record + cell_words * 4;                                                        \
-                                                                                                               \
-              if (cell_words <= 0) {                                                                           \
-                  break;                                                                                       \
-              }                                                                                                \
-              if (DecompWs_InExtBand(raw_row, col, pad_r, pad_c)) {                                            \
-                  u8* cmd = record + 4;                                                                        \
-                  while (cmd < end) {                                                                          \
-                      CellDrawCallback draw;                                                                   \
-                                                                                                               \
-                      if (cmd[2] == 0) {                                                                       \
-                          break;                                                                               \
-                      }                                                                                        \
-                      if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {                                             \
-                          draw = g_AreaCellDrawHandlers[cmd[3]];                                               \
-                          HOOK_BEGIN_FIELD_MODEL(cmd);                                                         \
-                          draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);                     \
-                          HOOK_END_FIELD_DRAW();                                                               \
-                      }                                                                                        \
-                      cmd += cmd[2] * 4;                                                                       \
-                  }                                                                                            \
-              }                                                                                                \
-              record = end;                                                                                    \
+          s32 slice;                                                                                           \
+          Area_PrepareExtendedRecords();                                                                       \
+          for (slice = 0; slice < 0x37; slice++) {                                                             \
+              Area_DrawExtendedRecordsSlice(slice);                                                            \
           }                                                                                                    \
       }                                                                                                        \
       typedef int DecompWs_CellStorageGuard_t
