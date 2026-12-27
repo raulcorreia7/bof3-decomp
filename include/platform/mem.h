@@ -37,6 +37,24 @@
   #include "platform/native/mem.h"
 #endif
 
+#if PSX_ABI
+  #define GFX_PRIM_PAGE_BYTES            0x9000u
+  #define GFX_PRIM_BUFFER_START(buf)     (MEM_PTR(u8, PSX_ARENA_GFX_PRIM) + (((buf) * 9) << 12))
+  #define GFX_PRIM_BUFFER_LIMIT(buf)     MEM_PTR(u8, (buf) * 0x9000 + PRIM_ARENA_BASE)
+  #define GFX_DEFINE_NATIVE_PRIM_ARENA() typedef int GfxNativePrimArenaGuard_t
+#else
+  /* 64-bit native GPU packets are 20-100% larger than PS1 (POLY_FT4 48 vs 40, DR_MODE 24 vs 12)
+   * and widescreen submits extra geometry. Back the ring with 256 KiB per buffer (512 KiB total)
+   * while keeping a 52-byte safety tail matching retail 0x9000 - 0x8FCC. */
+  #define GFX_PRIM_BUFFER_COUNT          2u
+  #define GFX_PRIM_PAGE_BYTES            0x40000u
+  #define GFX_PRIM_GUARD_BYTES           0x34u
+extern u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES];
+  #define GFX_PRIM_BUFFER_START(buf)     (&g_GfxNativePrimArena[(buf) & 1u][0])
+  #define GFX_PRIM_BUFFER_LIMIT(buf)     (&g_GfxNativePrimArena[(buf) & 1u][GFX_PRIM_PAGE_BYTES - GFX_PRIM_GUARD_BYTES])
+  #define GFX_DEFINE_NATIVE_PRIM_ARENA() u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES]
+#endif
+
 /* Records whose only addresses are PsxAddress cells keep their PS1 layout
  * in the port. Standalone native builds store pointers in those cells. */
 #ifdef BOF3_PORT

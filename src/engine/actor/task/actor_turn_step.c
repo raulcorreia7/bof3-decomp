@@ -83,6 +83,8 @@ MATCH void Actor_LeaderExamineStart(void) {
                 UI_MessageStartArea(value & 0xFFF);
                 break;
             case 2:
+                Seam_ZeroBytes(&rec, sizeof(rec));
+                Seam_SetDefaultU16(&rec.message_id, 0xFFFFu);
                 rec.callback_index = GAME_NONE;
                 base               = g_AreaLoads[LOHU(g_GameArea.area_id)];
                 list               = base->setup_lists;

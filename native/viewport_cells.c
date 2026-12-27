@@ -10,6 +10,8 @@
 u32             g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
 u16             g_AreaWsCellPacketCount;
 static POLY_FT4 s_AreaWsExtPrims[VIEWPORT_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];
+static u8*      s_AreaWsExtRecords[AREA_CELL_GRID_ROWS][VIEWPORT_EXT_SLICE_CAPACITY];
+static u16      s_AreaWsExtRecordCounts[AREA_CELL_GRID_ROWS];
 
 SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
     setaddr(g_AreaCellPacketLists[row][list].tail, pkt);
@@ -222,7 +224,30 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
     }
 }
 
-SEAM_HELPER void Area_DrawExtendedRecords(void) {
+SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
+    s32 cell_words = ((AreaMapCellHeader*)record)->words_02;
+    s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;
+    s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;
+    u8* end        = record + cell_words * 4;
+    u8* cmd        = record + 4;
+
+    while (cmd < end) {
+        CellDrawCallback draw;
+
+        if (cmd[2] == 0) {
+            break;
+        }
+        if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {
+            draw = g_AreaCellDrawHandlers[cmd[3]];
+            HOOK_BEGIN_FIELD_MODEL(cmd);
+            draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);
+            HOOK_END_FIELD_DRAW();
+        }
+        cmd += cmd[2] * 4;
+    }
+}
+
+SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     s32            margin;
     int            rotated;
     s32            active_inset;
@@ -231,9 +256,13 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
     s32            pad_r;
     s32            origin_x;
     s32            origin_y;
+    s32            i;
     AreaMapBundle* bundle;
     u8*            record;
 
+    for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
+        s_AreaWsExtRecordCounts[i] = 0;
+    }
     margin  = VIEWPORT_MAX_MARGIN();
     rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);
     if (margin <= 0 && !rotated) {
@@ -276,24 +305,38 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
         if (cell_words <= 0) {
             break;
         }
-        if (DecompWs_InExtBandInset(raw_row, col, pad_r, pad_c, active_inset)) {
-            u8* cmd = record + 4;
-            while (cmd < end) {
-                CellDrawCallback draw;
-
-                if (cmd[2] == 0) {
-                    break;
-                }
-                if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {
-                    draw = g_AreaCellDrawHandlers[cmd[3]];
-                    HOOK_BEGIN_FIELD_MODEL(cmd);
-                    draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);
-                    HOOK_END_FIELD_DRAW();
-                }
-                cmd += cmd[2] * 4;
+        if (raw_row >= -pad_r && raw_row <= 55 + pad_r && col >= -pad_c && col <= 27 + pad_c &&
+            !DecompWs_InMainRingCell(raw_row, col, g_AreaMap.grid_row, active_inset)) {
+            s32 slice = (raw_row < 0) ? 0 : ((raw_row >= 0x37) ? 0x36 : raw_row);
+            u16 n     = s_AreaWsExtRecordCounts[slice];
+            if (n < VIEWPORT_EXT_SLICE_CAPACITY) {
+                s_AreaWsExtRecords[slice][n]   = record;
+                s_AreaWsExtRecordCounts[slice] = (u16)(n + 1u);
             }
         }
         record = end;
+    }
+}
+
+SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
+    u16 i;
+    u16 count;
+
+    if (scene < 0 || scene >= AREA_CELL_GRID_ROWS) {
+        return;
+    }
+    count = s_AreaWsExtRecordCounts[scene];
+    for (i = 0; i < count; i++) {
+        Area_DrawCellRecordCommands(s_AreaWsExtRecords[scene][i]);
+    }
+}
+
+SEAM_HELPER void Area_DrawExtendedRecords(void) {
+    s32 slice;
+
+    Area_PrepareExtendedRecords();
+    for (slice = 0; slice < 0x37; slice++) {
+        Area_DrawExtendedRecordsSlice(slice);
     }
 }
 

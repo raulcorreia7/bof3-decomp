@@ -241,7 +241,7 @@ MATCH static void SYS_PrepareFrame(void) {
     ordering        = g_GfxOTHeads;
     buffer_index    = g_GfxBufferIndex;
     packet          = (u8*)g_GfxLayerLinks;
-    g_GfxPrimCursor = MEM_PTR(u8, PSX_ARENA_GFX_PRIM) + ((buffer_index * 9) << 12);
+    g_GfxPrimCursor = GFX_PRIM_BUFFER_START(buffer_index);
     /* The paired no-op increments keep the counter live across the store; a plain while strength-reduces to a countdown and loses the retail shape. */
     while (index < 8) {
         FAKE(index++; index--);

@@ -4,7 +4,7 @@ MATCH static void Area_ReservePrimBytes(u8 size) {
     u8* prim;
 
     prim = g_GfxPrimCursor;
-    if (MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE) > (prim + size)) {
+    if (GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex) > (prim + size)) {
         g_GfxPrimCursor = prim + size;
         setaddr(g_AreaCellPacketLists[AREA_RESERVE_PACKET_ROW][g_GfxBufferIndex + 4].tail, prim);
         g_AreaCellPacketLists[AREA_RESERVE_PACKET_ROW][g_GfxBufferIndex + 4].tail = (P_TAG*)prim;

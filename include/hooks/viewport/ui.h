@@ -56,15 +56,15 @@
 
 #else /* native widescreen */
 
-  #define VIEWPORT_EXPAND_TILE(tile)                                                           \
-      do {                                                                                     \
-          TILE* ws_tile__ = (tile);                                                            \
-          if (ws_tile__->x0 == 0 && ws_tile__->w >= SCREEN_WIDTH) {                            \
-              s32 ws_left__ = HOOK_VIEWPORT_LEFT();                                            \
-              ws_tile__->x0 = ws_left__;                                                       \
-              ws_tile__->w  = ws_tile__->w + HOOK_VIEWPORT_RIGHT() - ws_left__ - SCREEN_WIDTH; \
-          }                                                                                    \
-      } while (0)
+SEAM_HELPER static inline void DecompWs_ExpandTile(s16* x0, s16* w, s32 left, s32 right, s32 screen_w) {
+    if (*x0 == 0 && *w >= screen_w) {
+        *x0 = (s16)left;
+        *w  = (s16)(*w + right - left - screen_w);
+    }
+}
+
+  #define VIEWPORT_EXPAND_TILE(tile)                                                                          \
+      DecompWs_ExpandTile(&(tile)->x0, &(tile)->w, HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
   #define VIEWPORT_CLOUD_START()                (HOOK_VIEWPORT_LEFT() < -256 ? -2 : (HOOK_VIEWPORT_LEFT() < 0 ? -1 : 0))
   #define VIEWPORT_CLOUD_END(end)               (HOOK_VIEWPORT_RIGHT() > 512 ? ((end) + 1) : (end))
   #define VIEWPORT_SCROLLED_PAST(retail, right) ((retail) && (right) <= HOOK_VIEWPORT_LEFT())
@@ -139,29 +139,53 @@ SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 wid
           }                                                                   \
       } while (0)
 
+SEAM_HELPER static inline int DecompWs_ShouldSubmitCloud(s32 depth, u32 flag) {
+    return depth > 0 && ((flag & ((1u << 31) | (1u << 17))) == 0u);
+}
+
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size)                \
-      do {                                                                        \
-          if ((depth) > 0 && (((u32)(flag) & ((1u << 31) | (1u << 17))) == 0u)) { \
-              GFX_AddPrim((layer), (size));                                       \
-          }                                                                       \
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) \
+      do {                                                         \
+          if (DecompWs_ShouldSubmitCloud((depth), (u32)(flag))) {  \
+              GFX_AddPrim((layer), (size));                        \
+          }                                                        \
       } while (0)
 
-  #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                               \
-      do {                                                                                                             \
-          s32 ws_left__  = HOOK_VIEWPORT_LEFT();                                                                       \
-          s32 ws_right__ = HOOK_VIEWPORT_RIGHT();                                                                      \
-          s16 ws_saved__ = g_UIPanelCurrent->pos.vx;                                                                   \
-          int ws_shift__ = (ws_left__ < 0 || ws_right__ > SCREEN_WIDTH) && g_UIPanelCurrent->state == 0 &&             \
-                           (ws_saved__ >= SCREEN_WIDTH || ws_saved__ <= MENU_PANEL_HIDDEN_X);                          \
-          if (ws_shift__) {                                                                                            \
-              g_UIPanelCurrent->pos.vx =                                                                               \
-                  (s16)(ws_saved__ + ((ws_saved__ >= SCREEN_WIDTH) ? (ws_right__ - SCREEN_WIDTH) : (ws_left__ - 64))); \
-          }                                                                                                            \
-          (fn)();                                                                                                      \
-          if (ws_shift__) {                                                                                            \
-              g_UIPanelCurrent->pos.vx = ws_saved__;                                                                   \
-          }                                                                                                            \
+SEAM_HELPER static inline int DecompWs_UiPanelDispatchBegin(s16* pos_vx, int is_message_box, s32 panel_state, s32 left,
+                                                            s32 right, s32 screen_width, s32 hidden_x, s16* saved_vx,
+                                                            s16* shifted_vx) {
+    s16 saved = *pos_vx;
+
+    *saved_vx   = saved;
+    *shifted_vx = saved;
+    if (is_message_box || panel_state != 0 || !(left < 0 || right > screen_width)) {
+        return 0;
+    }
+    if (saved >= screen_width || saved <= hidden_x) {
+        s16 shifted = (s16)(saved + ((saved >= screen_width) ? (right - screen_width) : (left - 64)));
+        *pos_vx     = shifted;
+        *shifted_vx = shifted;
+        return 1;
+    }
+    return 0;
+}
+
+SEAM_HELPER static inline void DecompWs_UiPanelDispatchEnd(s16* pos_vx, int shifted, s16 saved_vx, s16 shifted_vx) {
+    if (shifted && *pos_vx == shifted_vx) {
+        *pos_vx = saved_vx;
+    }
+}
+
+  #define VIEWPORT_DISPATCH_UI_PANEL(fn)                                                                          \
+      do {                                                                                                        \
+          s16 ws_saved__;                                                                                         \
+          s16 ws_shifted__;                                                                                       \
+          int ws_did_shift__ =                                                                                    \
+              DecompWs_UiPanelDispatchBegin(&g_UIPanelCurrent->pos.vx, g_UIPanelCurrent == &g_UIPanelTasks[0],    \
+                                            g_UIPanelCurrent->state, HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), \
+                                            SCREEN_WIDTH, MENU_PANEL_HIDDEN_X, &ws_saved__, &ws_shifted__);       \
+          (fn)();                                                                                                 \
+          DecompWs_UiPanelDispatchEnd(&g_UIPanelCurrent->pos.vx, ws_did_shift__, ws_saved__, ws_shifted__);       \
       } while (0)
 
   #define VIEWPORT_PANEL_OFF_RIGHT()    (HOOK_VIEWPORT_RIGHT())

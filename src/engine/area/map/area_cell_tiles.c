@@ -323,7 +323,7 @@ MATCH void Area_CellAddPrim(s32 x, s32 y, s32 depth, s32 size) {
     }
     if (VIEWPORT_CELL_ROW_IN_RANGE(count)) {
         cursor = g_GfxPrimCursor;
-        limit  = MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE);
+        limit  = GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex);
         next   = cursor + (size & BYTE_MASK);
         if (next < limit) {
             packet = (u8*)g_AreaCellPacketLists[count][g_GfxBufferIndex + 4].tail;

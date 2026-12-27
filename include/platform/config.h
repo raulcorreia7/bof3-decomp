@@ -33,10 +33,22 @@
 /* Host GPU links use offsets into the resident data table. Keep that layout
  * identical in both builds so a link following these arrays has one address. */
 #if PSX_ABI
-  #define DECOMP_CELL_STORAGE 0x400
+  #define DECOMP_CELL_STORAGE             0x400
+  #define DECOMP_PANEL_SORT_ITEM_CAPACITY 100
+  #define DECOMP_AREA_DRAW_ACTOR_CAPACITY 30
+  #define DECOMP_AREA_GRID_ACTOR_CAPACITY 40
 #else
   #ifndef DECOMP_CELL_STORAGE
     #define DECOMP_CELL_STORAGE 0x1000
+  #endif
+  #ifndef DECOMP_PANEL_SORT_ITEM_CAPACITY
+    #define DECOMP_PANEL_SORT_ITEM_CAPACITY 256
+  #endif
+  #ifndef DECOMP_AREA_DRAW_ACTOR_CAPACITY
+    #define DECOMP_AREA_DRAW_ACTOR_CAPACITY 64
+  #endif
+  #ifndef DECOMP_AREA_GRID_ACTOR_CAPACITY
+    #define DECOMP_AREA_GRID_ACTOR_CAPACITY 128
   #endif
 #endif
 

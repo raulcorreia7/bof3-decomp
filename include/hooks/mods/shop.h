@@ -54,12 +54,15 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
       Hook_ShopClampBuyCount((held), (s32)HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX)), &(count_out), \
                              &(max_out))
 
-  #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue)                        \
-      do {                                                                  \
-          s32 hook_added__ = (add_call);                                    \
-          if (hook_added__ || !HOOK_FIX(HOOK_FIX_SKILL_INK_KEEP_ON_FULL)) { \
-              (slot_lvalue) = 0;                                            \
-          }                                                                 \
+SEAM_HELPER static inline int Hook_ShouldClearSkillInk(s32 added, int keep_on_full) {
+    return added != 0 || !keep_on_full;
+}
+
+  #define HOOK_SKILL_INK_MOVE(add_call, slot_lvalue)                                             \
+      do {                                                                                       \
+          if (Hook_ShouldClearSkillInk((add_call), HOOK_FIX(HOOK_FIX_SKILL_INK_KEEP_ON_FULL))) { \
+              (slot_lvalue) = 0;                                                                 \
+          }                                                                                      \
       } while (0)
 
 #endif

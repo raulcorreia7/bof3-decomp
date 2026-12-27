@@ -459,6 +459,9 @@ MATCH void SAVE_RunLoadRestore(void) {
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1);
         }
+        Seam_ClearMaskIf(&g_ScenarioState.flags_01, SCENARIO_STATE_SCRIPT_ACTIVE,
+                         g_ScenarioState.step == 0 && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0u);
+        Seam_ZeroBytes(&g_UIMessageState, sizeof(g_UIMessageState));
         g_GameEntrySubstate = 4;
         g_MenuCampStep      = 0;
         HOOK_EVENT(HOOK_GAME_LOADED);
