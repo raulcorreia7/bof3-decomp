@@ -27,6 +27,7 @@ MATCH void Actor_Clear(void) {
 MATCH void Actor_Free(u8 record_index) {
     ReturnIfOob(record_index, ACTOR_SLOT_COUNT);
     (void)HOOK_EVENT(HOOK_ACTOR_DESPAWN, record_index, g_SpawnedActors[record_index].area_slot);
+    Seam_ZeroBytes(&g_SpawnedActors[record_index], sizeof(g_SpawnedActors[record_index]));
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;
     g_SpawnedActors[record_index].header.step  = 0;

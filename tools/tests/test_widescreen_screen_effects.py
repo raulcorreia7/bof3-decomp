@@ -76,7 +76,7 @@ static TILE      s_tiles[8];
 static int       s_tile_count;
 static int       s_tile_layers[8];
 static TestAngle g_AreaCameraAngle;
-static TestPanel s_panel;
+static TestPanel g_UIPanelTasks[2];
 static TestPanel* g_UIPanelCurrent;
 static int16_t   s_seen_panel_x;
 int              s_ws_left;
@@ -87,6 +87,11 @@ int              s_ws_right;
 
 static void RecordPanelX(void) {
     s_seen_panel_x = g_UIPanelCurrent->pos.vx;
+}
+
+static void MovePanelX(void) {
+    s_seen_panel_x            = g_UIPanelCurrent->pos.vx;
+    g_UIPanelCurrent->pos.vx  = 120;
 }
 
 #include "hooks/viewport.h"
@@ -237,18 +242,26 @@ int main(void) {
         /* 9. World-map cloud draw range expands monotonically. */
         assert(VIEWPORT_WORLDMAP_CLOUD_RANGE(26) == 26 + (margin + 15) / 16);
 
-        /* 10. Parked UI panel dispatch shifts margins and restores logical pos.vx. */
-        g_UIPanelCurrent = &s_panel;
-        s_panel.state    = 0;
-        s_panel.pos.vx   = SCREEN_WIDTH;
+        /* 10. Parked UI panel dispatch shifts margins, skips message box panel 0, and preserves callback writes. */
+        g_UIPanelCurrent          = &g_UIPanelTasks[1];
+        g_UIPanelTasks[1].state   = 0;
+        g_UIPanelTasks[1].pos.vx  = SCREEN_WIDTH;
         VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
-        assert(s_seen_panel_x == right && s_panel.pos.vx == SCREEN_WIDTH);
-        s_panel.pos.vx = -170;
+        assert(s_seen_panel_x == right && g_UIPanelTasks[1].pos.vx == SCREEN_WIDTH);
+        g_UIPanelTasks[1].pos.vx = -170;
         VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
-        assert(s_seen_panel_x == (margin == 0 ? -170 : -170 + left - 64) && s_panel.pos.vx == -170);
-        s_panel.pos.vx = 80;
+        assert(s_seen_panel_x == (margin == 0 ? -170 : -170 + left - 64) && g_UIPanelTasks[1].pos.vx == -170);
+        g_UIPanelTasks[1].pos.vx = 80;
         VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
-        assert(s_seen_panel_x == 80 && s_panel.pos.vx == 80);
+        assert(s_seen_panel_x == 80 && g_UIPanelTasks[1].pos.vx == 80);
+        g_UIPanelTasks[1].pos.vx = SCREEN_WIDTH;
+        VIEWPORT_DISPATCH_UI_PANEL(MovePanelX);
+        assert(s_seen_panel_x == right && g_UIPanelTasks[1].pos.vx == 120);
+        g_UIPanelCurrent          = &g_UIPanelTasks[0];
+        g_UIPanelTasks[0].state   = 0;
+        g_UIPanelTasks[0].pos.vx  = SCREEN_WIDTH;
+        VIEWPORT_DISPATCH_UI_PANEL(RecordPanelX);
+        assert(s_seen_panel_x == SCREEN_WIDTH && g_UIPanelTasks[0].pos.vx == SCREEN_WIDTH);
 
         /* 11. Panel offscreen anchors & step. */
         assert(VIEWPORT_PANEL_OFF_RIGHT() == right);

@@ -29,16 +29,18 @@ SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 ma
       (HOOK_VALUE(HOOK_NO_CLIP, 0) != 0 && g_Self == (void*)g_Game.members &&                                      \
        Hook_NoClipInBounds((s32)(step_x), (s32)(step_y), (s32)g_AreaMapBundle.width, (s32)g_AreaMapBundle.height))
 
-  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                  \
-      do {                                                                \
-          s32 hook_sx__  = (s32)(step_x);                                 \
-          s32 hook_sy__  = (s32)(step_y);                                 \
-          u8  hook_res__ = (u8)((result) & BYTE_MASK);                    \
-          if (hook_res__ != 2u && hook_res__ != 4u && hook_res__ != 5u && \
-              HOOK_NOCLIP_ALLOW_STEP(hook_sx__, hook_sy__)) {             \
-              Area_HeightRead(hook_sx__, hook_sy__);                      \
-              return 0;                                                   \
-          }                                                               \
+SEAM_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
+    return result != 2u && result != 4u && result != 5u;
+}
+
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                                                             \
+      do {                                                                                                           \
+          s32 hook_sx__ = (s32)(step_x);                                                                             \
+          s32 hook_sy__ = (s32)(step_y);                                                                             \
+          if (Hook_NoClipAllowsResult((u8)((result) & BYTE_MASK)) && HOOK_NOCLIP_ALLOW_STEP(hook_sx__, hook_sy__)) { \
+              Area_HeightRead(hook_sx__, hook_sy__);                                                                 \
+              return 0;                                                                                              \
+          }                                                                                                          \
       } while (0)
 
   #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)            \

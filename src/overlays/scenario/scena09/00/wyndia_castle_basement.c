@@ -1,5 +1,6 @@
 /* scena09: wyndia castle basement. */
 #include "scena09_00.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 /* func_801FAE0C */
@@ -84,7 +85,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(9);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(9, 7);
             g_ScenarioState.sub_step = 41;
             break;
         case 41:
@@ -96,7 +97,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 50:
-            Scene_SetupParty(10);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(10, 5);
             g_ScenarioState.sub_step = 51;
             break;
         case 51:
@@ -132,7 +133,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             SCENARIO_MESSAGE_WAIT(0x87, 71);
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x45);
-            SYS_SetFlag(g_SaveData.scene_event_flags - 0x70, 0x3E);
+            SYS_SetFlag(SEAM_EXPR(g_SaveData.scene_event_flags - 0x70, g_SaveData.scene_flag_rows[6]), 0x3E);
             break;
         case 71:
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {

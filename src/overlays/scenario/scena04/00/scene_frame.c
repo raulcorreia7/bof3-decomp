@@ -523,7 +523,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
     }
     if ((u32)count < 56) {
         cursor = g_GfxPrimCursor;
-        limit  = MEM_PTR(u8, g_GfxBufferIndex * 0x9000 + PRIM_ARENA_BASE);
+        limit  = GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex);
         next   = cursor + size;
         if (next < limit) {
             offset = (g_GfxBufferIndex + 4) * sizeof(AreaCellPacketList) + count * sizeof(g_AreaCellPacketLists[0]);

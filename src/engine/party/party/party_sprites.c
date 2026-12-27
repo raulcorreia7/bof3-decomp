@@ -85,6 +85,8 @@ MATCH void Party_BattlersBuild(u32 order) {
         g_Game.members[i].character_index = type;
         record_base                       = g_SaveData.characters;
         g_BattlePartyBattlers[i].chr      = record_base[type];
+        Seam_SyncByteIfValid(&g_BattlePartyBattlers[i].chr.character_id,
+                             *((entry_table + ((order & BYTE_MASK) * 3)) + i), CHAR_ID_BLANK, CHAR_ID_SLOT_COUNT);
         g_BattlePartyBattlers[i].status.field.flags.unsigned_value &= 0xFE;
         if ((order & BYTE_MASK) != 0) {
             if ((g_Characters[g_Game.members[i].character_index].status & STATUS_POISONED) != 0) {
