@@ -66,6 +66,9 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
     bank      = g_GfxBufferIndex;
     screen_xy = g_ScratchPad.screen;
     ext_count = 0;
+    {
+        const s32 cull_left  = HOOK_VIEWPORT_LEFT();
+        const s32 cull_right = HOOK_VIEWPORT_RIGHT();
 
     for (px = -pad_r; px <= 55 + pad_r; px++) {
         s32 clamped_row = (px < 0) ? 0 : ((px >= (AREA_CELL_GRID_ROWS - 1)) ? (AREA_CELL_GRID_ROWS - 2) : px);
@@ -116,7 +119,8 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             gte_rtps();
             gte_stsz(&sz);
             gte_stsxy(screen_xy);
-            if (sz <= 16 || VIEWPORT_CELL_CULL_X(screen_xy[0]) || VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
+            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, rotated) ||
+                VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
                 continue;
             }
 
@@ -222,6 +226,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             }
         }
     }
+    }
 }
 
 SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
@@ -248,6 +253,18 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
 }
 
 SEAM_HELPER void Area_PrepareExtendedRecords(void) {
+    static AreaMapBundle* s_cached_bundle     = NULL;
+    static u32            s_cached_offset     = 0;
+    static s32            s_cached_origin_x   = 0;
+    static s32            s_cached_origin_y   = 0;
+    static s32            s_cached_grid_row   = 0;
+    static s32            s_cached_inset      = 0;
+    static s32            s_cached_pad_r      = 0;
+    static s32            s_cached_pad_c      = 0;
+    static s32            s_cached_margin     = 0;
+    static int            s_cached_rotated    = 0;
+    static u16            s_cached_area_id    = 0;
+    static int            s_cache_valid       = 0;
     s32            margin;
     int            rotated;
     s32            active_inset;
@@ -260,17 +277,26 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     AreaMapBundle* bundle;
     u8*            record;
 
-    for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
-        s_AreaWsExtRecordCounts[i] = 0;
-    }
     margin  = VIEWPORT_MAX_MARGIN();
     rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);
     if (margin <= 0 && !rotated) {
+        if (s_cache_valid) {
+            for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
+                s_AreaWsExtRecordCounts[i] = 0;
+            }
+            s_cache_valid = 0;
+        }
         return;
     }
     bundle = AREA_MAP_BUNDLE;
     if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||
         g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
+        if (s_cache_valid) {
+            for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
+                s_AreaWsExtRecordCounts[i] = 0;
+            }
+            s_cache_valid = 0;
+        }
         return;
     }
     active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
@@ -291,6 +317,27 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     }
     origin_x = g_AreaMap.tile_origin_x;
     origin_y = g_AreaMap.tile_origin_y;
+    if (s_cache_valid && s_cached_bundle == bundle && s_cached_offset == g_AreaMapBundle.cell_record_offset &&
+        s_cached_origin_x == origin_x && s_cached_origin_y == origin_y && s_cached_grid_row == g_AreaMap.grid_row &&
+        s_cached_inset == active_inset && s_cached_pad_r == pad_r && s_cached_pad_c == pad_c &&
+        s_cached_margin == margin && s_cached_rotated == rotated && s_cached_area_id == g_GameArea.area_id) {
+        return;
+    }
+    for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
+        s_AreaWsExtRecordCounts[i] = 0;
+    }
+    s_cached_bundle   = bundle;
+    s_cached_offset   = g_AreaMapBundle.cell_record_offset;
+    s_cached_origin_x = origin_x;
+    s_cached_origin_y = origin_y;
+    s_cached_grid_row = g_AreaMap.grid_row;
+    s_cached_inset    = active_inset;
+    s_cached_pad_r    = pad_r;
+    s_cached_pad_c    = pad_c;
+    s_cached_margin   = margin;
+    s_cached_rotated  = rotated;
+    s_cached_area_id  = g_GameArea.area_id;
+    s_cache_valid     = 1;
     record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
     while (*(u32*)record != 0) {
         s32 cell_words = ((AreaMapCellHeader*)record)->words_02;

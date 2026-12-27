@@ -28,6 +28,7 @@ PROBE = r"""
 #include "overlays/battle/battle/03/battle_03.h"
 
 GameState g_Game;
+GameAreaState g_GameArea;
 SaveData g_SaveData;
 BattleState g_Battle;
 const u8 g_CharSlot[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11};
@@ -82,6 +83,7 @@ int Probe_HookEvent(int id, ...) {
 }
 
 void SYS_ShowFileNotFound(void) { s_missing_calls++; }
+s32 SYS_TestFlag(void* bits, s32 bit_index) { (void)bits; (void)bit_index; return 0; }
 void EMI_ArchiveLoad(u32 id) { (void)id; s_archive_loads++; }
 s32 EMI_IsReady(void) { return 1; }
 void SYS_ThreadWait(u16 countdown) { (void)countdown; }

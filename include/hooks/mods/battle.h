@@ -90,8 +90,8 @@ SEAM_HELPER static inline int Hook_StepDragonAP(s32 countdown, s32 ap_cost, u8* 
         return 1;
     }
     *hp_change = 0;
-    *ap_change = (s16)ap_cost;
-    *ap        = (u16)(*ap - (u16)ap_cost);
+    *ap_change = (ap_cost > 32767) ? 32767 : (s16)ap_cost;
+    *ap        = (ap_cost <= 65535 && *ap > (u16)ap_cost) ? (u16)(*ap - (u16)ap_cost) : 0u;
     if (ap_cost != 0) {
         *step         = 5;
         *mode         = 6;
