@@ -74,7 +74,7 @@ Keep a `U` suffix on `#define` constants compared against unsigned retail operan
   `<Role>Callback`), never `u32` address blobs. Use plain brace rows (macros only for designer-authored
   item/enemy/character records or error-prone bit packing).
 - **`static const` scalar caveat:** GCC 2.7.2 `-O2 -G0` keeps `static` functions, initialized
-  `static` `.data`/`.rodata` tables, and `static` `.bss` in place without changing bytes—**except** a
+  `static` `.data`/`.rodata` tables, and `static` `.bss` in place without changing bytes, **except** a
   `static const` scalar read by code, which GCC folds into an immediate, dropping retail's symbol
   load. Keep such scalars as non-`static` `const`.
 

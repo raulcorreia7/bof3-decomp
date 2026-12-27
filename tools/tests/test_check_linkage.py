@@ -49,6 +49,18 @@ def test_a_prototype_without_a_body_is_a_hit_unless_the_name_is_an_address() -> 
     assert hits({"src/a.h": "void Name(void);\n"}, rows={"emi/x": {"Name"}}) == {}
 
 
+def test_a_seam_helper_defined_in_a_hook_macro_satisfies_its_prototype() -> None:
+    files = {
+        "include/hooks/v.h": (
+            "extern void Helper(void);\n"
+            "#define DEFINE_HELPERS() \\\n"
+            "    SEAM_HELPER void Helper(void) { \\\n"
+            "    }\n"
+        ),
+    }
+    assert hits(files) == {}
+
+
 def test_a_call_with_no_visible_prototype_is_a_hit() -> None:
     files = {
         "src/a.c": "void f(void) {\n}\n",

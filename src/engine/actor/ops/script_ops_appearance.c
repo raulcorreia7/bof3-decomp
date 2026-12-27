@@ -1,6 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-#define PACK24(c, o) (Seam_ShlI32((s32)(s8)(c)[o], 0x10) | ((c)[(o) + 1] << 8))
+#define PACK24(c, o) (Shl32((s32)(s8)(c)[o], 0x10) | ((c)[(o) + 1] << 8))
 
 /* Halfword view of ScriptState's flags and wait_timer pair (retail loads them with lhu). */
 typedef union ScriptStateHead {

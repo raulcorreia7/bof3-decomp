@@ -350,6 +350,7 @@ const WindowTextRow g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT] = {
 };
 
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
+#undef g_AreaLoads
 /* D_8017F974 */
 AreaLoad* const g_AreaLoads[AREA_COUNT] ALIGNED(4) = {
     HOOK_AREA_LOAD_REF(0, D_801F3FF8),   HOOK_AREA_LOAD_REF(1, D_801F41D0),   HOOK_AREA_LOAD_REF(2, D_801F3A84),
@@ -2391,6 +2392,7 @@ static const u8 s_AreaMusicChoice12[AREA_MUSIC_LIST_LONG_BYTES]  = {0x64, 0x08, 
 static const u8 s_AreaMusicChoice13[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0x00, 0x00};
 static const u8 s_AreaMusicChoice14[AREA_MUSIC_LIST_SHORT_BYTES] = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
 
+#undef g_AreaMusicChoices
 /* D_80181E40 */
 const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT] = {
     {s_AreaMusicChoice0,  1},
@@ -2643,7 +2645,7 @@ ActorMovementCallback const g_ActorMovementHandlers[ACTOR_MOVEMENT_HANDLER_COUNT
 /* func_8015C264 */
 MATCH s32 Actor_DispatchMovement(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script,
                                  u8 landing_flags) {
-    Seam_ReturnValueIfOutOfBounds(SELF(Actor)->vars[1], ACTOR_MOVEMENT_HANDLER_COUNT, 0);
+    ReturnValueIfOob(SELF(Actor)->vars[1], ACTOR_MOVEMENT_HANDLER_COUNT, 0);
     return ((ActorMovementCallback*)(void*)&g_ActorMovementHandlers)[SELF(Actor)->vars[1]](
         entry, dir_x, dir_y, vz_start, vz_delta, landing_script, landing_flags);
 }

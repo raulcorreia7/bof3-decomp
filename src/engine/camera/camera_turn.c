@@ -108,8 +108,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
 
     scale     = 4;
     remaining = &g_CameraAngleStepFrames;
-    Seam_ReturnValueIfOutOfBounds(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT,
-                                  g_CameraAngleStepFrames != 0);
+    ReturnValueIfOob(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT, g_CameraAngleStepFrames != 0);
     speed = g_RouteSpeedScale[g_ScrollActor.script_state.move_mode];
     if (*remaining == 0) {
         if (speed != 0) {

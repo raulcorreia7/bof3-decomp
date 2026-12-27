@@ -258,7 +258,7 @@ MATCH static void BMagic_AccessionMerge(void) {
 MATCH void BMagic_AccessionEnd(void) {
     if (SELF(PartyMember)->param.timer == 2) {
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;
-        g_Game.members[g_Battle.active_battler].u.turn.action_flags.value |= BATTLER_ACTION_UNK_5;
+        g_Game.members[g_Battle.active_battler].u.turn.action_flags.value |= BATTLER_ACTION_DRAGON_FORM_NEW;
         g_Game.members[g_Battle.active_battler].u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
         Effect_Reset();
     }

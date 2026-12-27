@@ -315,6 +315,12 @@ def analyze(
         if path.startswith("include/hooks/")
         for m in MACRO_SEAM_DEF.findall(text)
     }
+    native_dir = repo_layout().root / "native"
+    if native_dir.is_dir():
+        for native_file in native_dir.glob("*.c"):
+            macro_seam_defs.update(
+                MACRO_SEAM_DEF.findall(native_file.read_text(encoding="utf-8"))
+            )
     found: dict[str, list[str]] = {rule: [] for rule in RULES}
     where = lambda d: f"{d.file}:{d.line}"  # noqa: E731
     info = {}

@@ -46,9 +46,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     Area_MoveActorRoute(state, value);
                     work        = SELF(Actor);
                     den         = work->timer * state->steps;
-                    work->vel.z = ((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) -
-                                   (s16)COORD_INT(work->pos.z)) /
-                                  den;
+                    work->vel.z = DivSafe((s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4)) -
+                                              (s16)COORD_INT(work->pos.z),
+                                          den);
                     state->flags |= GAME_CURSOR_FLAG_MOVING;
                 } else {
                     s16* counter;
@@ -58,8 +58,8 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     *counter           = COORD_INT(SELF(Actor)->pos.z);
                     g_ScratchEntryWord = (s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
                     Area_SetFacingOffsetX(value);
-                    step                     = (0x80 / g_AreaCameraSpeed) * g_ScrollActor.script_state.steps;
-                    g_ScrollActor.base.vel.z = ((g_ScratchPad.cells.halves[1] - *counter) << 16) / step;
+                    step                     = DivSafe(0x80, g_AreaCameraSpeed) * g_ScrollActor.script_state.steps;
+                    g_ScrollActor.base.vel.z = DivSafe((g_ScratchPad.cells.halves[1] - *counter) << 16, step);
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }

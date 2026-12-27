@@ -757,6 +757,12 @@ _VP_SUFFIX = r"""static int draw(int kind,int x,int y){
 int main(void){
  int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:4096;
+ left=-120;
+ assert(!VIEWPORT_SCROLLED_PAST(0,-120));
+ assert(VIEWPORT_SCROLLED_PAST(1,-64)==!DECOMP_FEATURE_WIDESCREEN);
+ assert(VIEWPORT_SCROLLED_PAST(1,-120));
+ left=0;
+ assert(VIEWPORT_SCROLLED_PAST(1,-64));
  assert(VIEWPORT_CELL_CAPACITY==(DECOMP_FEATURE_WIDESCREEN?capacity:1024));
  assert(sizeof(g_AreaCellPrims)/sizeof(g_AreaCellPrims[0])==capacity);
  assert(sizeof(g_AreaCellPrimFreeSlots)/sizeof(g_AreaCellPrimFreeSlots[0])==capacity);
@@ -1017,3 +1023,127 @@ def test_no_fixed_horizontal_draw_culls() -> None:
     assert not found, "fixed horizontal screen bounds bypass VIEWPORT_*:\n" + "\n".join(
         found
     )
+
+
+_BATTLE_STAT_MULT_HARNESS = """\
+#include <assert.h>
+#include <stddef.h>
+#include <string.h>
+#include "battle/records.h"
+
+GameState g_Game;
+BattleState g_Battle;
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+
+int main(void) {
+    s8* p;
+    memset(&g_Game, 0, sizeof(g_Game));
+    memset(&g_Battle, 0, sizeof(g_Battle));
+    memset(g_BattleEnemyBattlers, 0, sizeof(g_BattleEnemyBattlers));
+
+    p = &BATTLE_TARGET_STAT_MULTIPLIER(0, 2);
+    assert(p == (s8*)&g_Game.members[0].status.stat_multipliers[2]);
+    *p = 3;
+    assert(g_Game.members[0].status.stat_multipliers[2] == 3);
+
+    p = &BATTLE_TARGET_STAT_MULTIPLIER(3, 1);
+    assert(p == &g_BattleEnemyBattlers[0].stat_multipliers[1]);
+    *p = -2;
+    assert(g_BattleEnemyBattlers[0].stat_multipliers[1] == -2);
+
+    p = &BATTLE_TARGET_STAT_MULTIPLIER(10, 3);
+    assert(p == &g_BattleEnemyBattlers[7].stat_multipliers[3]);
+
+    /* OOB target (>= BATTLE_TURN_SLOT_COUNT) and OOB stat index clamp safely without UB. */
+    p = &BATTLE_TARGET_STAT_MULTIPLIER(11, 9);
+    assert(p == &g_BattleEnemyBattlers[0].stat_multipliers[0]);
+    p = &BATTLE_TARGET_STAT_MULTIPLIER(1, 9);
+    assert(p == (s8*)&g_Game.members[1].status.stat_multipliers[0]);
+    return 0;
+}
+"""
+
+
+_SCENE_SETUP_PARTY_HARNESS = """\
+#include <assert.h>
+#include <stddef.h>
+#include "engine/game/00/game_00.h"
+
+static ScratchPad scratch;
+static u8 palette_stage[0x200];
+uptr TestAddress(unsigned long address) {
+    if (address == SCRATCH_PAD) {
+        return (uptr)&scratch;
+    }
+    return (uptr)palette_stage;
+}
+
+static AreaLoad test_area;
+GameState g_Game;
+GameAreaState g_GameArea;
+SaveData g_SaveData;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+Actor* g_CurrentActor;
+#undef g_AreaLoads
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {&test_area};
+
+u32 Script_Request(u8 index) { (void)index; return 0u; }
+void Party_MemberSwap(u32 a, u32 b, u32 skip) { (void)a; (void)b; (void)skip; }
+void Area_ScrollStartRoute(u8 route) { (void)route; }
+void Party_BattlersClearState(s32 idx) { (void)idx; }
+void GFX_PaletteLoad(u8* dest, s32 mode) { (void)dest; (void)mode; }
+
+int main(void) {
+    u8 script_def[3] = { 0x82, 10, 11 };
+    u8 strict_def[8] = { 0x03, 1, 2, 3, 10, 11, 12, 0 };
+    u8* scripts_table[2];
+    uptr actor_indices[16];
+    int k;
+    for (k = 0; k < 16; k++) {
+        actor_indices[k] = 0u;
+    }
+    scripts_table[0] = strict_def;
+    scripts_table[1] = script_def;
+    test_area.scripts_14 = scripts_table;
+    test_area.actor_indices = actor_indices;
+
+    g_GameArea.area_id = 0;
+    g_Game.members[0].chr.character_id = 1;
+    g_Game.members[1].chr.character_id = 2;
+    g_Game.members[2].chr.character_id = 3;
+    g_Game.party_size = 3;
+
+    /* type == 0x80 with g_PartySize (3) > count (2) must clamp to count and not OOB read past script_def[3]. */
+    assert(Scene_SetupParty(1) == 0);
+    /* Normal type == 0 with mismatched size returns 1 cleanly. */
+    g_Game.party_size = 2;
+    assert(Scene_SetupParty(0) == 1);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires host gcc")
+def test_battle_stat_mult_ptr_and_scene_setup_party_bounds(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    asan = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+    res1 = _build_and_run_bounds(
+        tmp_path,
+        "battle_stat_mult_ptr",
+        _BATTLE_STAT_MULT_HARNESS,
+        [],
+        host_psyq_headers,
+        extra_flags=asan,
+    )
+    assert res1.returncode == 0, res1.stderr
+
+    res2 = _build_and_run_bounds(
+        tmp_path,
+        "scene_setup_party_bounds",
+        _SCENE_SETUP_PARTY_HARNESS,
+        ["src/engine/state/scene/scene_setup_party.c"],
+        host_psyq_headers,
+        extra_flags=asan,
+    )
+    assert res2.returncode == 0, res2.stderr

@@ -333,22 +333,22 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
 
 /* func_801F3D70 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType3, 3);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType3, 12U, 3);
 }
 
 /* func_801F3DF0 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 4);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 12U, 4);
 }
 
 /* func_801F3E70 */
 MATCH static void Area_ClaimPartySlot2Type5(void) {
-    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 5);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 12U, 5);
 }
 
 /* func_801F3EF0 */
 MATCH static void Area_ClaimPartySlot2Type2(void) {
-    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType2, 2);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType2, 12U, 2);
 }
 
 /* func_801F3F70 */

@@ -543,7 +543,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
         spread   = step / 16 + 4 + ((i < 4) ? i * steps / 2 : steps * 2);
         band     = ((7 - i) * 8 + (7 - phase)) << 17;
         shade    = 8 - steps;
-        shade    = band / shade;
+        shade    = DivSafe(band, shade);
         prim->x0 = prim->x2 = (u16)g_ScratchPad.screen[0] - spread;
         prim->x1 = prim->x3 = (u16)g_ScratchPad.screen[0] + spread;
         prim->y0 = prim->y1 = (u16)g_ScratchPad.screen[1] - spread;
@@ -559,7 +559,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F4138 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 1);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 12U, 1);
 }
 
 /* Shared code, placed here for link order. */
@@ -573,42 +573,42 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F4224 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 12U, 4);
 }
 
 /* Area_ClaimSlot0Alt */
 /* Area_ClaimSlot0Alt */
 /* func_801F42A4 */
 MATCH static void Area_ClaimSlot0Alt(void) {
-    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections + 12, 1);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections + 12, 12U, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, g_AreaHugeSlugPartyActorSelections + 12, 1);
+    Area_ClaimPartyActor(1, g_AreaHugeSlugPartyActorSelections + 12, 12U, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 1);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 12U, 1);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4424 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 3);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 12U, 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F44A4 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections, 4);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections, 12U, 4);
 }
 
 /* func_801F4524 */

@@ -438,7 +438,7 @@ MATCH static void BMagic_TornadoMeanZ(void) {
             }
         }
     }
-    COORD_INT(SELF(PartyMember)->pos.z) = Seam_SafeDiv(sum, count);
+    COORD_INT(SELF(PartyMember)->pos.z) = DivSafe(sum, count);
 }
 
 /* D_801F065C */

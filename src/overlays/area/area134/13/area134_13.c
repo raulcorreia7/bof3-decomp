@@ -948,7 +948,7 @@ MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
 
 /* func_801F5114 */
 MATCH void Area_SpawnType4AtLeader(void) {
-    Area_ClaimPartyActor(0, g_AreaBlackShipAmmoniteLeaderSelections, 4);
+    Area_ClaimPartyActor(0, g_AreaBlackShipAmmoniteLeaderSelections, 12U, 4);
 }
 
 /* func_801F5194 */
@@ -968,7 +968,7 @@ MATCH void Area_SubCameraOffsetX2(void) {
 
 /* func_801F5200 */
 MATCH void Area_SpawnType1AtLeader(void) {
-    Area_ClaimPartyActor(0, g_AreaBlackShipAmmoniteActorSelections, 1);
+    Area_ClaimPartyActor(0, g_AreaBlackShipAmmoniteActorSelections, 12U, 1);
 }
 
 /* func_801F5280 */
@@ -991,12 +991,12 @@ MATCH void Area_SubCameraOffsetY8(void) {
 
 /* func_801F52D0 */
 MATCH void Area_SpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaBlackShipAmmoniteActorSelections, 3);
+    Area_ClaimPartyActor(1, g_AreaBlackShipAmmoniteActorSelections, 12U, 3);
 }
 
 /* func_801F5350 */
 MATCH void Area_SpawnType3AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaBlackShipAmmoniteActorSelections, 3);
+    Area_ClaimPartyActor(2, g_AreaBlackShipAmmoniteActorSelections, 12U, 3);
 }
 
 /* Shared code, placed here for link order. */
@@ -1036,12 +1036,12 @@ static inline void Area_SpawnActorAtFocus(void) {
 
 /* func_801F53EC */
 MATCH void Area_SpawnType1AtMember1(void) {
-    Area_ClaimPartyActor(1, g_AreaBlackShipAmmoniteActorSelections, 1);
+    Area_ClaimPartyActor(1, g_AreaBlackShipAmmoniteActorSelections, 12U, 1);
 }
 
 /* func_801F546C */
 MATCH void Area_SpawnType1AtMember2(void) {
-    Area_ClaimPartyActor(2, g_AreaBlackShipAmmoniteActorSelections, 1);
+    Area_ClaimPartyActor(2, g_AreaBlackShipAmmoniteActorSelections, 12U, 1);
 }
 
 /* func_801F54EC */

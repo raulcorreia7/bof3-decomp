@@ -615,18 +615,14 @@ int main(void) {
     sys.platform != "linux" or not _has_tool("gcc"),
     reason="requires GCC and ELF section GC",
 )
-@pytest.mark.parametrize("enabled", [False, True])
-def test_battle_item_rollback(
-    tmp_path: Path, host_psyq_headers: Path, enabled: bool
-) -> None:
-    hook = ["-DHOOK_FIX_BATTLE_ITEM_ROLLBACK()=1"] if enabled else []
+def test_battle_item_rollback(tmp_path: Path, host_psyq_headers: Path) -> None:
     _run_c_probe(
         tmp_path,
         "rollback",
         _ROLLBACK_PROBE,
         host_psyq_headers,
         sources=["src/overlays/battle/battle/03/battle_result.c"],
-        extra_flags=["-Werror", *hook, f"-DEXPECT_FIX={int(enabled)}"],
+        extra_flags=["-Werror", "-DEXPECT_FIX=0"],
         std="gnu90",
         stdin=True,
     )

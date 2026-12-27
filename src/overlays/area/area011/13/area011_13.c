@@ -46,7 +46,7 @@ MATCH static void Area_StepCameraDistance(void) {
 
 /* func_801F2C44 */
 MATCH static void Area_SpawnEmotionIcon(void) {
-    Area_ClaimPartyActorForOrder(0, 2, g_AreaEmotionHeights, 1);
+    Area_ClaimPartyActorForOrder(0, 2, g_AreaEmotionHeights, 8U, 1);
 }
 
 /* func_801F2CC4 */

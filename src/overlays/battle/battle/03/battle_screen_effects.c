@@ -219,7 +219,7 @@ MATCH void Battle_ScreenFlashWaitAnim(void) {
 MATCH void Battle_ScreenFlashCountdown(void) {
     Script_AnimStepOnce();
     if (--SELF(PartyMember)->arg.count == 0) {
-        g_Battle.flags |= BATTLE_STATE_UNK_5;
+        g_Battle.flags |= BATTLE_STATE_LEARN_DONE;
         Effect_Reset();
     }
 }

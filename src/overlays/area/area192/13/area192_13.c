@@ -217,7 +217,7 @@ MATCH static void Area_DesertCampHealAndSyncParty(void) {
         do {
             /* Destination offset-first addition keeps retail's addu operand order. */
             *(Character*)(dest_off + (uptr)dest_base) =
-                src_base[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][count]]];
+                src_base[ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD][count], 0u)];
             dest_off += sizeof(PartyMember);
             count += 1;
         } while (count < g_PartySize);

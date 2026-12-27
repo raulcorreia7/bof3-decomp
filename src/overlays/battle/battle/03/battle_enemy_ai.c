@@ -586,13 +586,13 @@ MATCH void Battle_EnemyUpdateIdle(void) {
 
     g_BattleEnemyMode3StepHandlers[SELF(PartyMember)->header.step]();
     if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
-        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
+        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_CONFUSED_SWAY_DIR) {
             if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
             }
         } else {
             if (--g_BattleEffects[SELF(PartyMember)->slot].arg.sway < -11) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
             }
         }
         work = SELF(PartyMember);
@@ -832,7 +832,8 @@ MATCH void Battle_EnemyDamageEnd(void) {
         }
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
         enemy = g_BattleCurrentEnemy;
-        flags = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        flags = enemy->turn.damage_flags.value &
+                ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
         enemy->turn.damage_flags.value = flags & ~BATTLER_DAMAGE_ROW_PRESENT;
         SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
@@ -1247,9 +1248,9 @@ MATCH void Battle_EnemyReact(void) {
 
     Battle_RequestEnemyScript(4);
     enemy = g_BattleCurrentEnemy;
-    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_4) != 0u) {
+    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_REACT_ANIM) != 0u) {
         Battle_IsEnemyBlocked();
-    } else if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_5) != 0u) {
+    } else if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_REACT_BLOCKED) != 0u) {
         Battle_IsEnemyBlockedOnce();
     }
 }

@@ -68,27 +68,27 @@ SEAM_HELPER static inline s32 Seam_TryVitalItemCount(int is_vital, const u8* qty
 
   #define Seam_GuardVitalItemAdd(is_vital, vals, key, scratch_flag, vital_has, vital_add)                \
       do {                                                                                               \
-          s32 vital_result =                                                                             \
+          s32 seam_vital_res__ =                                                                         \
               Seam_TryVitalItemAdd((is_vital), (vals), (key), (scratch_flag), (vital_has), (vital_add)); \
-          if (vital_result >= 0) {                                                                       \
-              return vital_result != 0;                                                                  \
+          if (seam_vital_res__ >= 0) {                                                                   \
+              return seam_vital_res__ != 0;                                                              \
           }                                                                                              \
       } while (0)
 
-  #define Seam_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                           \
-      do {                                                                                           \
-          s32 vital_result = Seam_TryVitalItemRemove((is_vital), (qtys), (item_id), (vital_remove)); \
-          if (vital_result >= 0) {                                                                   \
-              return (u8)vital_result;                                                               \
-          }                                                                                          \
+  #define Seam_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                               \
+      do {                                                                                               \
+          s32 seam_vital_res__ = Seam_TryVitalItemRemove((is_vital), (qtys), (item_id), (vital_remove)); \
+          if (seam_vital_res__ >= 0) {                                                                   \
+              return (u8)seam_vital_res__;                                                               \
+          }                                                                                              \
       } while (0)
 
-  #define Seam_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                           \
-      do {                                                                                       \
-          s32 vital_result = Seam_TryVitalItemCount((is_vital), (qtys), (item_id), (vital_has)); \
-          if (vital_result >= 0) {                                                               \
-              return vital_result;                                                               \
-          }                                                                                      \
+  #define Seam_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                               \
+      do {                                                                                           \
+          s32 seam_vital_res__ = Seam_TryVitalItemCount((is_vital), (qtys), (item_id), (vital_has)); \
+          if (seam_vital_res__ >= 0) {                                                               \
+              return seam_vital_res__;                                                               \
+          }                                                                                          \
       } while (0)
 
 #endif

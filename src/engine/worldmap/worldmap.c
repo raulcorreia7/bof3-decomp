@@ -1,6 +1,6 @@
 /* The world map region lookup and steps, the clouds and the map actors. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "common/bounds.h"
 
 /* returns the index of the handler row of g_GameAreaId, or WORLD_MAP_REGION_COUNT when no row matches. */
 /* func_8019A194 */
@@ -28,28 +28,27 @@ loop:
 
 /* func_8019A1D4 */
 MATCH WorldMapPoint* WorldMap_GetPoints(void) {
-    return g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT)]
-        .map_points;
+    return g_WorldMapRegions[SafeIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT, 0u)].map_points;
 }
 
 /* func_8019A210 */
 MATCH void WorldMap_StepWalk(void) {
-    g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT)].walk();
+    g_WorldMapRegions[SafeIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT, 0u)].walk();
 }
 
 /* func_8019A258 */
 MATCH void WorldMap_StepEntry(void) {
-    g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT)].entry();
+    g_WorldMapRegions[SafeIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT, 0u)].entry();
 }
 
 /* func_8019A2A0 */
 MATCH void WorldMap_StepFlock(void) {
-    g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT)].flock();
+    g_WorldMapRegions[SafeIndex(WorldMap_FindRegion(), WORLD_MAP_REGION_COUNT, 0u)].flock();
 }
 
 /* func_8019A2E8 */
 MATCH void WorldMap_StepScript(void) {
-    g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT)].script();
+    g_WorldMapRegions[SafeIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT, 0u)].script();
 }
 
 /* func_8019A330 */
@@ -59,5 +58,5 @@ MATCH void WorldMap_DispatchTidalCaves(void) {
 
 /* func_8019A370 */
 MATCH void WorldMap_DrawClouds(void) {
-    g_WorldMapRegions[Seam_WorldMapRegionIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT)].clouds();
+    g_WorldMapRegions[SafeIndex(WorldMap_FindRegion() & BYTE_MASK, WORLD_MAP_REGION_COUNT, 0u)].clouds();
 }

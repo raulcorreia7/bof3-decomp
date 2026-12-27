@@ -381,7 +381,7 @@ MATCH void Area_GaistPulseWaitBattle(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
 
-PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
+SEAM_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
     return Seam_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
 }
 
