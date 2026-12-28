@@ -91,7 +91,7 @@ format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 lint: ## Verify formatting, include layers, seam hygiene, and branch hygiene.
 	tools/format.sh --check
 	python3 tools/checks/include_layers.py
-	python3 tools/checks/port_seams.py
+	python3 tools/checks/port_guards.py
 	python3 tools/checks/branch_hygiene.py
 
 check-fast: need-cmake $(BLD)/build.ninja ## Run fast disc-free checks (lint, pytest, native-smoke).

@@ -374,7 +374,7 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     u8  new_scroll;
     u8  old;
 
-    g_ShopHeaderMessageId = *(s16*)&g_Abilities[g_SaveData.ability_stock[g_ShopSkillListCursor]].description;
+    g_ShopHeaderMessageId = LOH(g_Abilities[g_SaveData.ability_stock[g_ShopSkillListCursor]].description);
     g_UICursorPanelActive = 1;
     g_UICursorPanelX      = g_MenuListPanelX + 7;
     cursor_y              = ((g_ShopSkillListCursor - g_ShopSkillListFirst) * 0xD) + 0x1A;

@@ -72,7 +72,7 @@ static s32       s_cell_code;
 #define AREA_MAP_GRID_ROW(y) (&s_grid[(y) * 4])
 #define SELF(t)          (&s_rock)
 
-static inline u16 Seam_MapGridCell(const u16* grid, s32 x, s32 y, s32 w, s32 h) {
+static inline u16 Port_MapGridCell(const u16* grid, s32 x, s32 y, s32 w, s32 h) {
     if (x < 0 || y < 0 || x >= w || y >= h) {
         return 0;
     }
@@ -90,7 +90,7 @@ static s32 Area_CellGetCode(s32 x, s32 y) {
     return s_cell_code;
 }
 
-#include "platform/seams.h"
+#include "platform/port.h"
 
 static s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     s16   x = (s16)raw_x;
@@ -133,7 +133,7 @@ int main(void) {
     assert(s_last_hx == (2 << 16));
     assert(s_last_hy == (3 << 16));
 
-    /* 2. Out-of-bounds cells are safely blocked via Seam_MapGridCell. */
+    /* 2. Out-of-bounds cells are safely blocked via Port_MapGridCell. */
     assert(Actor_RockIsCellBlocked(-1, 3) == 1);
     assert(Actor_RockIsCellBlocked(4, 3) == 1);
     assert(Actor_RockIsCellBlocked(2, -1) == 1);
@@ -142,10 +142,10 @@ int main(void) {
     /* 3. Live field leader wins over stale party.order[FIELD][0]. */
     g_SaveData.party.order[PARTY_ORDER_FIELD][0] = 0;
     g_Game.members[0].chr.character_id           = CHAR_ID_PECO;
-    assert(SEAM_EXPR(*g_SaveData.party.order[PARTY_ORDER_FIELD], g_Game.members[0].chr.character_id) == CHAR_ID_PECO);
+    assert(PORT_EXPR(*g_SaveData.party.order[PARTY_ORDER_FIELD], g_Game.members[0].chr.character_id) == CHAR_ID_PECO);
 
     g_Game.members[0].chr.character_id = CHAR_ID_REI;
-    assert(SEAM_EXPR(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id) == CHAR_ID_REI);
+    assert(PORT_EXPR(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id) == CHAR_ID_REI);
 
     return 0;
 }
@@ -160,7 +160,7 @@ def test_rock_and_shrine_matching_identity() -> None:
 #define HOOK_ROCK_CELL_DEF 1
 #include "platform/config.h"
 #include "match/match.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 s32 Actor_RockIsCellBlocked HOOK_PROTO((s32 raw_x, s32 raw_y));
 void UI_WindowDrawPanelBox HOOK_PROTO((s16 x, s16 y, u8 w, u8 h));
 s32 def(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
@@ -193,7 +193,7 @@ s32 def(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     assert "void UI_WindowDrawPanelBox ();" in tail
     assert "s32 def(s32 raw_x, s32 raw_y , s32 stale_a2, s32 stale_a3)" in tail
     assert "grid[(raw_y)][raw_x] == 0" in tail
-    assert "Seam_MapGridCell" not in tail
+    assert "Port_MapGridCell" not in tail
 
 
 @pytest.mark.skipif(

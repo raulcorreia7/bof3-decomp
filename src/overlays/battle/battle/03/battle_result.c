@@ -896,7 +896,7 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
 #define BATTLE_SET_WINDOW_COLOR(packet, row)                                                            \
     setRGB0(packet, PSX_COLOR_R(*FAKE_VOLATILE_PTR(u16, BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3, \
             PSX_COLOR_G(BATTLE_WINDOW_COLORS[(row) * 16]) << 3,                                         \
-            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3)
+            PSX_COLOR_B(Port_ReadLE16(BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3)
 
 /* Indexing the two-dimensional table changes the first register save at +0x04 from s1 to s2. */
 #define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)&g_BattleFrameBevels + (offset)))
@@ -2598,7 +2598,7 @@ MATCH u8 Battle_PlayVoiceLine(u16 entry_id, u32 table_index) {
         goto no_match;
     }
     id = entry_id & BYTE_MASK;
-    while ((*entry != 0xFFFFFFFFu) && (*(u16*)((u8*)entry + 2) != id)) {
+    while ((*entry != 0xFFFFFFFFu) && (Port_ReadLE16((u8*)entry + 2) != id)) {
         entry += 1;
     }
     if (*entry != 0xFFFFFFFFu) {

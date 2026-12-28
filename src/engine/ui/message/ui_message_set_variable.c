@@ -7,7 +7,7 @@
 MATCH void UI_MessageSetVariable(u8 slot, u8 length, const u8* text) {
     u8 i;
 
-    Seam_ReturnIfOutOfBounds(slot, TEXT_VARIABLE_SLOTS);
+    Port_ReturnIfOutOfBounds(slot, TEXT_VARIABLE_SLOTS);
     if (length >= TEXT_VARIABLE_LENGTH) {
         length = TEXT_VARIABLE_MAX_LENGTH;
     }

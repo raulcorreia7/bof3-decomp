@@ -1,3 +1,4 @@
+#include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
 /* Shared body for world map cloud layer drift and cell-overlay draw. */
@@ -8,7 +9,8 @@
     SVECTOR*  q1;                                                                                               \
     SVECTOR*  q2;                                                                                               \
     SVECTOR*  q3;                                                                                               \
-    s32       depth;                                                                                            \
+    s32       depth_cue;                                                                                        \
+    s32       otz;                                                                                              \
     s32       flag;                                                                                             \
     s32       width;                                                                                            \
     s32       size;                                                                                             \
@@ -24,7 +26,7 @@
         return;                                                                                                 \
     }                                                                                                           \
     width = SELF(Actor)->param.cloud_layer - 2;                                                                 \
-    SELF(Actor)->pos.y.fixed += 0x800 + (width << 10);                                                          \
+    SELF(Actor)->pos.y.fixed += WORLD_CLOUD_DRIFT(width);                                                       \
     if (g_AreaMapBundle.height + 8 < COORD_INT(SELF(Actor)->pos.y)) {                                           \
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                     \
     }                                                                                                           \
@@ -34,6 +36,7 @@
             VIEWPORT_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                         \
         return;                                                                                                 \
     }                                                                                                           \
+    HOOK_BEGIN_FIELD_MODEL(SELF(Actor));                                                                        \
     prim = (POLY_FT4*)g_GfxPrimCursor;                                                                          \
     SetPolyFT4(prim);                                                                                           \
     SetShadeTex(prim, 0);                                                                                       \
@@ -56,10 +59,14 @@
     q2->vy   = y_high + size;                                                                                   \
     q3->vx   = x_high + size;                                                                                   \
     q3->vy   = y_high + size;                                                                                   \
-    RotTransPers4(quad, q1, q2, q3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, \
-                  &flag);                                                                                       \
+                                                                                                                \
+    /* The return value is SZ3 / 4. The fog factor can be zero for visible clouds. */                           \
+    otz = RotTransPers4(quad, q1, q2, q3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,   \
+                        &depth_cue, &flag);                                                                     \
+    (void)otz;                                                                                                  \
     Area_ApplyTileToQuad(width | WORLD_CLOUD_DIM_PART_WORD, prim, 1);                                           \
-    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));                      \
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(otz, depth_cue, flag, GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));             \
+    HOOK_END_FIELD_DRAW();                                                                                      \
     for (row = 0; row < (2 - width) * 4 + 1; row++) {                                                           \
         for (col = 0; col < (2 - width) * 4; col++) {                                                           \
             cell = Area_CellFindQuad(COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col,                         \
@@ -90,7 +97,10 @@
                    cloud_steps[width] + (cloud_u[width] + cloud_steps[width] * col),                            \
                    cloud_steps[width] + (u8)(cloud_v[width] + row * cloud_steps[width] -                        \
                                              cloud_steps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));   \
-            Area_CellAddPrim((COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col) << 16,                         \
-                             (COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row) << 16, 1, sizeof(POLY_FT4));   \
+            HOOK_BEGIN_FIELD_DECAL(cell, cloud_steps[width] * COORD_FRAC(SELF(Actor)->pos.y),                   \
+                                   cloud_steps[width] * WORLD_CLOUD_DRIFT(width));                              \
+            Area_CellAddPrim(TO_COORD(COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col),                       \
+                             TO_COORD(COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row), 1, sizeof(POLY_FT4)); \
+            HOOK_END_FIELD_DRAW();                                                                              \
         }                                                                                                       \
     }

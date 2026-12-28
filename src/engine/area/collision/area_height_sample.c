@@ -55,7 +55,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
         corners = cell[0];
         return (s16)(((s8)AREA_CELL_CORNER(corners, 1) + lift + (s8)AREA_CELL_CORNER(corners, 2) + lift) * 16);
     }
-    Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, g_AreaMapBundle.height);
+    Port_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, g_AreaMapBundle.height);
     stride        = width * 4;
     cell_below    = (u32*)((u8*)cell + stride);
     heights_below = heights + width;
@@ -161,7 +161,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
         corners                     = cell[0];
         return (s16)(((s8)AREA_CELL_CORNER(corners, 1) + lift + (s8)AREA_CELL_CORNER(corners, 2) + lift) * 16);
     }
-    Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, g_AreaMapBundle.height, g_ScratchPad.cells.bytes);
+    Port_GuardHeightGetEdge(x, y, whole_x, whole_y, width, g_AreaMapBundle.height, g_ScratchPad.cells.bytes);
     stride        = width * 4;
     cell_below    = (u32*)((u8*)cell + stride);
     heights_below = heights + width;
@@ -196,7 +196,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     corner[3] = fourth = AREA_CELL_CORNER(*cell_below, 1) + *heights_below * g_AreaHeightOffsetEnabled;
     if ((first == second) & (first == third) & (first == fourth)) {
         g_ScratchPad.cells.bytes[0] = 0;
-        return (s16)(first << 5);
+        return (s16)Port_ShlI32(first, 5);
     }
     g_ScratchPad.cells.bytes[0] = 1;
     /* FAKE: plain C differs by three rows; weight the mode test to keep the direction in its retail register. */

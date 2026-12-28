@@ -80,12 +80,12 @@ MATCH static void Area_TideDrawQuads(s32 phase) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         prim->tpage  = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
         prim->clut   = getClut(96, 483);
-        corner[0].vx = corner[2].vx = x = (phase * 4 + ((g_Area105CellRows[i].x - 0x80) << 7)) - 0x40;
+        corner[0].vx = corner[2].vx = x = (phase * 4 + Port_ShlI32(g_Area105CellRows[i].x - 0x80, 7)) - 0x40;
         corner[1].vx                    = corner[3].vx =
-            (phase * 4 + ((g_Area105CellRows[i].x + g_Area105CellRows[i].w - 0x81) << 7)) + 0x40;
-        corner[0].vy = corner[1].vy = y = (phase * 4 + ((g_Area105CellRows[i].y - 0x80) << 7)) - 0x40;
+            (phase * 4 + Port_ShlI32(g_Area105CellRows[i].x + g_Area105CellRows[i].w - 0x81, 7)) + 0x40;
+        corner[0].vy = corner[1].vy = y = (phase * 4 + Port_ShlI32(g_Area105CellRows[i].y - 0x80, 7)) - 0x40;
         corner[2].vy                    = corner[3].vy =
-            (phase * 4 + ((g_Area105CellRows[i].y + g_Area105CellRows[i].h - 0x81) << 7)) + 0x40;
+            (phase * 4 + Port_ShlI32(g_Area105CellRows[i].y + g_Area105CellRows[i].h - 0x81, 7)) + 0x40;
         corner[0].vz = corner[1].vz = corner[2].vz = corner[3].vz = phase * 6 - 0x380;
         if (i == 2) {
             corner[0].vx = x + (phase << 3);

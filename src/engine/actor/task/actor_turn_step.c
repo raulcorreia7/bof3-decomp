@@ -1,7 +1,7 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
 #include "shared/etc.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define GAME_SELECTION_PAD_SIZE 4
 
@@ -70,7 +70,7 @@ MATCH void Actor_LeaderExamineStart(void) {
         work = SELF(Actor);
         Script_Request(((work->direction >> 1) + 0x10));
     }
-    Seam_GuardNullExamineAction(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
+    Port_GuardNullExamineAction(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
                                 -1, UI_MessageRequest);
     value = sel->key.signed_raw;
     if (((value & 0x8000) != 0) && ((type = sel->key.chest.item_type) != GAME_NONE)) {
@@ -82,8 +82,8 @@ MATCH void Actor_LeaderExamineStart(void) {
                 UI_MessageStartArea(value & 0xFFF);
                 break;
             case 2:
-                Seam_ZeroBytes(&rec, sizeof(rec));
-                Seam_SetDefaultU16(&rec.message_id, 0xFFFFu);
+                Port_ZeroBytes(&rec, sizeof(rec));
+                Port_SetDefaultU16(&rec.message_id, 0xFFFFu);
                 rec.callback_index = GAME_NONE;
                 base               = g_AreaLoads[LOHU(g_GameArea.area_id)];
                 list               = base->setup_lists;
@@ -118,7 +118,7 @@ MATCH void Actor_LeaderExamineChest(void) {
 
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         sel = Actor_FindExamineRecord();
-        Seam_GuardNullExamineAction(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
+        Port_GuardNullExamineAction(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
                                     UI_MessageRequest);
         marks    = (u8*)&g_ChestFlags;
         marked   = SYS_TestFlag(marks, sel->key.chest.memory);

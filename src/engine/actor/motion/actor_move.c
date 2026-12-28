@@ -1,6 +1,6 @@
 /* The actor velocity clear and move. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #include "shared/Actor_ClearVelocity.inc.c"
 

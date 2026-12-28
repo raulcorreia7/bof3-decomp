@@ -816,7 +816,7 @@ MATCH void Actor_ProjectileFly(void) {
     work->counter -= 1;
     work->pos.y.fixed += work->vel.y;
     if (SELF(Actor)->counter == 0 ||
-        Seam_MapGridCell(AREA_MAP_GRID, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y),
+        Port_MapGridCell(AREA_MAP_GRID, COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y),
                          AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0) {
         code = 0x4E;
         goto report;
@@ -1869,7 +1869,7 @@ MATCH void Actor_FacingCheckMove(void) {
     work = SELF(Actor);
     work->pos.x.fixed += work->vel.x;
     work->pos.y.fixed += work->vel.y;
-    if (Seam_MapGridCell(AREA_MAP_GRID, COORD_INT(work->pos.x), COORD_INT(work->pos.y), AREA_MAP_BUNDLE->width,
+    if (Port_MapGridCell(AREA_MAP_GRID, COORD_INT(work->pos.x), COORD_INT(work->pos.y), AREA_MAP_BUNDLE->width,
                          AREA_MAP_BUNDLE->height) != 0) {
         if (Actor_FacingCheckHit()) {
             Actor_CopyLeaderSprite();

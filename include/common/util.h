@@ -1,6 +1,7 @@
 #ifndef COMMON_UTIL_H
 #define COMMON_UTIL_H
 
+#include "platform/safe_math.h"
 #include "types.h"
 
 /* ABS comes from PsyQ <abs.h>. Not abs(): ABS(a - b) recomputes the difference on the
@@ -31,7 +32,7 @@
 #define ARRAY_COUNT(a)           (sizeof(a) / sizeof((a)[0]))
 
 /* Bits and arithmetic. BIT is a signed int like the open-coded `1 << n`. */
-#define BIT(n)                   (1 << (n))
+#define BIT(n)                   Shl32(1, n)
 #define MIN(a, b)                (((a) < (b)) ? (a) : (b))
 #define MAX(a, b)                (((a) > (b)) ? (a) : (b))
 

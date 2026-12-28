@@ -331,26 +331,26 @@ MATCH static void Area_FactoryDrawGate(s32 sample_height) {
     SetShadeTex(prim, 0);
     if (SELF(Actor)->direction != 0) {
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
-            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) - ((u16)SELF(Actor)->screen_y - 0x40);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7) - ((u16)SELF(Actor)->screen_y - 0x40);
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - ((u16)SELF(Actor)->screen_y + 0x40);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) - ((u16)SELF(Actor)->screen_y + 0x40);
     } else {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy =
-            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F, 7) + ((u16)SELF(Actor)->screen_y + 0x40);
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy =
-            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) + (s16)(SELF(Actor)->screen_y - 0x40);
     }
     if (sample_height != 0) {
-        x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
-        y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+        x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+        y                         = Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
         g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140;
         g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
-        x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
-        y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+        x1                        = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+        y1                        = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140;
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
     } else {
@@ -527,15 +527,15 @@ MATCH static void Area_FactoryDrawWall(s32 tile, s32 height) {
 
     vectors       = g_ScratchPadVectors;
     vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx =
-        ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
-    vectors[0].vy = vectors[2].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + height - 8;
-    vectors[1].vy = vectors[3].vy = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) - height + 8;
-    x                             = (vectors[0].vx + 0x4000) << 9;
-    y                             = (vectors[0].vy + 0x4000) << 9;
+        Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + 0x40;
+    vectors[0].vy = vectors[2].vy = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) + height - 8;
+    vectors[1].vy = vectors[3].vy = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) - height + 8;
+    x                             = Port_ShlI32(vectors[0].vx + 0x4000, 9);
+    y                             = Port_ShlI32(vectors[0].vy + 0x4000, 9);
     vectors[0].vz                 = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - height + 8;
     vectors[2].vz                 = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) + height;
-    x1                            = (vectors[1].vx + 0x4000) << 9;
-    y1                            = (vectors[1].vy + 0x4000) << 9;
+    x1                            = Port_ShlI32(vectors[1].vx + 0x4000, 9);
+    y1                            = Port_ShlI32(vectors[1].vy + 0x4000, 9);
     vectors[1].vz                 = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) - height + 8;
     vectors[3].vz                 = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) + height;
     prim                          = GFX_CURSOR(POLY_FT4);
@@ -564,16 +564,18 @@ MATCH static void Area_FactoryDrawWallLine(void) {
     prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    shade    = (g_FrameCount & 1) << 7;
-    prim->b0 = shade;
-    prim->g0 = shade;
-    prim->r0 = shade;
-    g_ScratchPadVectors[0].vz =
-        -Area_HeightSample((g_ScratchPadVectors[0].vx + 0x4000) << 9, (g_ScratchPadVectors[0].vy + 0x4000) << 9) / 2 -
-        COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
-    g_ScratchPadVectors[1].vz =
-        -Area_HeightSample((g_ScratchPadVectors[1].vx + 0x4000) << 9, (g_ScratchPadVectors[1].vy + 0x4000) << 9) / 2 -
-        COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
+    shade                     = (g_FrameCount & 1) << 7;
+    prim->b0                  = shade;
+    prim->g0                  = shade;
+    prim->r0                  = shade;
+    g_ScratchPadVectors[0].vz = -Area_HeightSample(Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9),
+                                                   Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9)) /
+                                    2 -
+                                COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
+    g_ScratchPadVectors[1].vz = -Area_HeightSample(Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9),
+                                                   Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9)) /
+                                    2 -
+                                COORD_INT(SELF(Actor)->pos.z) - 60 + (g_FrameCount % 48) * 2;
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
                   (s32*)&prim->x1, (s32*)g_ScratchPad.screen, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));

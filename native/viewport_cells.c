@@ -23,15 +23,15 @@ typedef struct ViewportRingExtents {
     s32            pad_r;
 } ViewportRingExtents;
 
-SEAM_HELPER void Viewport_InvalidateCellCache(void) {
+PORT_HELPER void Viewport_InvalidateCellCache(void) {
     s_AreaWsCacheGen++;
 }
 
-SEAM_HELPER POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT] {
+PORT_HELPER POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT] {
     return s_AreaWsExtPrims;
 }
 
-SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
+PORT_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     s32 zoom_pad;
 
     out->margin  = VIEWPORT_MAX_MARGIN();
@@ -55,12 +55,12 @@ SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     return 1;
 }
 
-SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
+PORT_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
     setaddr(g_AreaCellPacketLists[row][list].tail, pkt);
     g_AreaCellPacketLists[row][list].tail = (P_TAG*)pkt;
 }
 
-SEAM_HELPER void Area_CellDrawExtendedRing(void) {
+PORT_HELPER void Area_CellDrawExtendedRing(void) {
     ViewportRingExtents ext;
     s32                 origin_x;
     s32                 origin_y;
@@ -245,7 +245,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
     }
 }
 
-SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
+PORT_HELPER static void Area_DrawCellRecordCommands(u8* record) {
     s32 cell_words = ((AreaMapCellHeader*)record)->words_02;
     s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;
     s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;
@@ -273,7 +273,7 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
     }
 }
 
-SEAM_HELPER void Area_PrepareExtendedRecords(void) {
+PORT_HELPER void Area_PrepareExtendedRecords(void) {
     static AreaMapBundle* s_cached_bundle     = NULL;
     static u32            s_cached_offset     = 0;
     static s32            s_cached_origin_x   = 0;
@@ -355,7 +355,7 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     }
 }
 
-SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
+PORT_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
     u16 i;
     u16 count;
 
@@ -368,7 +368,7 @@ SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
     }
 }
 
-SEAM_HELPER void Area_DrawExtendedRecords(void) {
+PORT_HELPER void Area_DrawExtendedRecords(void) {
     s32 slice;
 
     Area_PrepareExtendedRecords();

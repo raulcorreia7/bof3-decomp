@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* Sums the heights of the live candidate cells and the queued entries, then centres and installs the battle camera matrix. */
 /* func_801C7244 */

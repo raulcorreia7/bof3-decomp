@@ -90,14 +90,14 @@
   #endif
   #define HOOK_VIEWPORT_WIDTH() ((s32)HOOK_VIEWPORT_RIGHT() - (s32)HOOK_VIEWPORT_LEFT())
 
-SEAM_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
+PORT_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
     return MaxS32(-left, right - width);
 }
 
   #define VIEWPORT_MAX_MARGIN() DecompWs_MaxMargin(HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
 
   #ifndef VIEWPORT_RING_INSET
-SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
+PORT_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     s32 cells;
     if (margin <= 0) {
         return inset;
@@ -109,7 +109,7 @@ SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     #define VIEWPORT_RING_INSET(inset) DecompWs_RingInset((inset), VIEWPORT_MAX_MARGIN())
   #endif
 
-SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
+PORT_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
     s32 column = index + offset;
     if (world) {
         retail = MaxS32(retail - 2, 0);
@@ -133,20 +133,20 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
   #define VIEWPORT_PLUME_JITTER(data, x, y, layer)                                                              \
       ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
-SEAM_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
+PORT_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
     return x < left - pad_l || x > right + pad_r;
 }
 
-SEAM_HELPER static inline int DecompWs_OutsideCellEx(s32 x, s32 left, s32 right, s32 width, int rotated) {
+PORT_HELPER static inline int DecompWs_OutsideCellEx(s32 x, s32 left, s32 right, s32 width, int rotated) {
     s32 pad = (left < 0 || right > width || rotated) ? (160 + DecompWs_MaxMargin(left, right, width) / 4) : 50;
     return DecompWs_OutsideX(x, pad, pad, left, right);
 }
 
-SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
+PORT_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
     return DecompWs_OutsideCellEx(x, left, right, width, 0);
 }
 
-SEAM_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
+PORT_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
     return y < -320 || y > height + 240;
 }
 
@@ -155,7 +155,7 @@ SEAM_HELPER static inline int DecompWs_OutsideCellY(s32 y, s32 height) {
                              (g_AreaCameraAngle.vz != ANGLE_45 || g_AreaCameraAngle.vx != -682))
   #define VIEWPORT_CELL_CULL_Y(sy) DecompWs_OutsideCellY((s16)(sy), SCREEN_HEIGHT)
 
-SEAM_HELPER static inline int DecompWs_PartVisibleX(s32 x, s32 pad, s32 left, s32 right, s32 width) {
+PORT_HELPER static inline int DecompWs_PartVisibleX(s32 x, s32 pad, s32 left, s32 right, s32 width) {
     s32 pad_eff;
     if (left < 0 || right > width) {
         s32 base = pad > 0xA0 ? pad : 0xA0;
@@ -166,7 +166,7 @@ SEAM_HELPER static inline int DecompWs_PartVisibleX(s32 x, s32 pad, s32 left, s3
     return !DecompWs_OutsideX(x, pad_eff, pad_eff, left, right);
 }
 
-SEAM_HELPER static inline int DecompWs_PartVisibleY(s32 y, s32 height) {
+PORT_HELPER static inline int DecompWs_PartVisibleY(s32 y, s32 height) {
     return y >= -256 && y <= height + 200;
 }
 
@@ -175,12 +175,12 @@ SEAM_HELPER static inline int DecompWs_PartVisibleY(s32 y, s32 height) {
   #define VIEWPORT_PART_VISIBLE_Y(sy, pad_t, limit)    DecompWs_PartVisibleY((s16)(sy), SCREEN_HEIGHT)
   #define VIEWPORT_SPRITE_PAIR_VISIBLE_Y(y_bot, y_top) (((s16)(y_bot) >= -256) && ((s16)(y_top) <= SCREEN_HEIGHT + 200))
 
-SEAM_HELPER static inline int DecompWs_OutsideScene(s32 x, s32 left, s32 right, s32 width) {
+PORT_HELPER static inline int DecompWs_OutsideScene(s32 x, s32 left, s32 right, s32 width) {
     s32 pad = (left < 0 || right > width) ? (0xA0 + DecompWs_MaxMargin(left, right, width) / 4) : 0x3C;
     return DecompWs_OutsideX(x, pad, pad, left, right);
 }
 
-SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
+PORT_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
     return y < -256 || y > height + 200;
 }
 
@@ -188,7 +188,7 @@ SEAM_HELPER static inline int DecompWs_OutsideSceneY(s32 y, s32 height) {
       DecompWs_OutsideScene((s16)(sx), HOOK_VIEWPORT_LEFT(), HOOK_VIEWPORT_RIGHT(), SCREEN_WIDTH)
   #define VIEWPORT_SCENE_CULL_Y(sy) DecompWs_OutsideSceneY((s16)(sy), SCREEN_HEIGHT)
 
-SEAM_HELPER static inline int DecompWs_CullState(s32 x, s32 y, s32 pad_r, s32 pad_l, s32 pad_b, s32 pad_t, s32 left,
+PORT_HELPER static inline int DecompWs_CullState(s32 x, s32 y, s32 pad_r, s32 pad_l, s32 pad_b, s32 pad_t, s32 left,
                                                  s32 right, s32 screen_w, s32 screen_h) {
     s32 margin = DecompWs_MaxMargin(left, right, screen_w);
     int wide   = (left < 0 || right > screen_w);
@@ -219,7 +219,7 @@ SEAM_HELPER static inline int DecompWs_CullState(s32 x, s32 y, s32 pad_r, s32 pa
   #define VIEWPORT_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)    \
       VIEWPORT_CULL(actor, SELF(Actor), x, sy, pad_r, pad_l, pad_b, pad_t)
 
-SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wide_or_rot) {
+PORT_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wide_or_rot) {
     if (wide_or_rot) {
         if (*row >= -VIEWPORT_EXT_MAX_PAD_ROWS && *row < limit + VIEWPORT_EXT_MAX_PAD_ROWS) {
             *row = ClampS32(*row, 0, limit - 2);
@@ -236,7 +236,7 @@ SEAM_HELPER static inline int DecompWs_ClampCellRow(s32* row, s32 limit, int wid
                              g_AreaCameraAngle.vz != ANGLE_45 ||                                 \
                              g_AreaCameraAngle.vx != VIEWPORT_CAMERA_DEFAULT_PITCH))
 
-SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
+PORT_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
     if (row >= -VIEWPORT_EXT_MAX_PAD_ROWS && row <= VIEWPORT_CELL_MAX_DRAW_ROW + VIEWPORT_EXT_MAX_PAD_ROWS) {
         row = ClampS32(row, 0, VIEWPORT_CELL_MAX_DRAW_ROW);
     }
@@ -246,7 +246,7 @@ SEAM_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
   #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset)                        \
       DecompWs_ActorSortRowKey((s32)(s16)(actor)->sort_key + (s32)(offset))
 
-SEAM_HELPER static inline int DecompWs_GridActorSortOrCull(s32 raw_row, u8* flags, u8 offscreen_flag, u16* sort_out) {
+PORT_HELPER static inline int DecompWs_GridActorSortOrCull(s32 raw_row, u8* flags, u8 offscreen_flag, u16* sort_out) {
     if ((u16)raw_row >= (u16)VIEWPORT_CELL_LAST_SLICE) {
         *flags |= offscreen_flag;
     }

@@ -54,8 +54,8 @@ Key notes before reading or editing:
 - [include/platform/types.h](include/platform/types.h): fixed-width primitive types selected per target.
 - [include/platform/mem.h](include/platform/mem.h): memory address mapping (`PSX_ADDR`) and scratchpad task cell seam.
 - [include/platform/sdk.h](include/platform/sdk.h): selects `platform/psx/sdk.h` or native replacement via `PLATFORM_SDK_HEADER`.
-- [include/platform/attributes.h](include/platform/attributes.h): alignment, aliasing, and `PORT_HELPER`/`FIX_HELPER`/`SEAM_HELPER`/`MOD_HELPER` qualifiers.
-- [include/platform/seams.h](include/platform/seams.h): `MATCHING=1` no-op vs `!MATCHING` inline safety helpers for retail defects.
+- [include/platform/attributes.h](include/platform/attributes.h): alignment, aliasing, and `PORT_HELPER`/`FIX_HELPER`/`PORT_HELPER`/`MOD_HELPER` qualifiers.
+- [include/platform/port.h](include/platform/port.h): `MATCHING=1` no-op vs `!MATCHING` inline safety helpers for retail defects.
 - [include/hooks/hooks.h](include/hooks/hooks.h): umbrella header including gameplay, runtime, overlay, and viewport hooks.
 - [include/hooks/gameplay.h](include/hooks/gameplay.h): optional host gameplay fix seams (for example `HOOK_FIX_BATTLE_ITEM_ROLLBACK`).
 - [include/hooks/overlay.h](include/hooks/overlay.h): overlay loading, archive, and address resolution hooks.

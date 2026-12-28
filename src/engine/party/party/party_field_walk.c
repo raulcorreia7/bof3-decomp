@@ -54,7 +54,7 @@ MATCH void Party_FloorDamageStart(void) {
     SELF(Actor)->direction = saved ^ 0x4;
     mode                   = Party_GetWalkType();
     if (mode == 1 || mode == 3) {
-        if ((Area_GetActorFacingStepX() << 24) != 0) {
+        if ((Port_ShlI32(Area_GetActorFacingStepX(), 24)) != 0) {
             SELF(Actor)->timer = 0;
             Actor_ClearVelocity();
         } else {
@@ -119,7 +119,7 @@ MATCH s32 Party_GetWalkType(void) {
     return result & BYTE_MASK;
 }
 
-#define STEP_TILE_X(n) ((((s16)COORD_INT(SELF(Actor)->pos.x) + (n)) << 0x10) >> 1)
+#define STEP_TILE_X(n) (Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.x) + (n), 0x10) >> 1)
 #define PAD_FLAG       g_ScratchPad.cells.bytes[0]
 #define PAD_A          g_ScratchPad.cells.bytes[8]
 #define PAD_B          g_ScratchPad.cells.bytes[9]
@@ -189,14 +189,15 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                         }
                     }
                     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                        height = Area_HeightReadStep(STEP_TILE_X(x), y << 0x10, FACING_RIGHT);
+                        height = Area_HeightReadStep(STEP_TILE_X(x), Port_ShlI32(y, 0x10), FACING_RIGHT);
                         if (PAD_FLAG != 0 && height >= 0x41) {
                             Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                             return 1;
                         }
                         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                            height = Area_HeightReadStep(
-                                x << 0x10, (((s16)COORD_INT(SELF(Actor)->pos.y) + y) << 0x10) >> 1, FACING_UP);
+                            height = Area_HeightReadStep(Port_ShlI32(x, 0x10),
+                                                         Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.y) + y, 0x10) >> 1,
+                                                         FACING_UP);
                             if (PAD_FLAG != 0 && height >= 0x41) {
                                 Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                                 return 1;
@@ -292,8 +293,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
         if ((PAD_A & AREA_CELL_TYPE_MASK) == AREA_CELL_EXIT) {
             return Party_MapSpecialCellAction(8) & BYTE_MASK;
         }
-        height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10,
-                                     FACING_UP);
+        height = Area_HeightReadStep(Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.x) * 2 + 1, 0x10) >> 1,
+                                     Port_ShlI32(y_arg, 0x10), FACING_UP);
         if (PAD_FLAG != 0 && height >= 0x41) {
             WDIR = 7;
             return 1;
@@ -334,7 +335,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     if ((PAD_A & AREA_CELL_TYPE_MASK) == AREA_CELL_EXIT) {
         return Party_MapSpecialCellAction(8) & BYTE_MASK;
     }
-    height = Area_HeightReadStep(x << 0x10, ((((s16)COORD_INT(SELF(Actor)->pos.y) * 2) + 1) << 0x10) >> 1, FACING_UP);
+    height = Area_HeightReadStep(Port_ShlI32(x, 0x10),
+                                 Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.y) * 2 + 1, 0x10) >> 1, FACING_UP);
     if (PAD_FLAG != 0 && height >= 0x41) {
         WDIR = 1;
         return 1;
@@ -1028,7 +1030,7 @@ MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 
     step_height = Area_HeightReadStep(x, y, SELF(Actor)->direction);
-    if (g_ScratchPad.cells.bytes[0] != 0 && (step_height << 0x10) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && Port_ShlI32(step_height, 0x10) > 0x400000) {
         return 1;
     }
     return 0;

@@ -390,13 +390,13 @@ MATCH static void Area_HeightSampleForward(void) {
     SELF(Actor)->args[0] = SELF(Actor)->pos.x.fixed + (g_FacingStepOffsets[SELF(Actor)->direction].x * 5);
     y                    = SELF(Actor)->pos.y.fixed + (g_FacingStepY[SELF(Actor)->direction * 2] * 5);
     SELF(Actor)->args[1] = y;
-    SELF(Actor)->gravity = Area_HeightSample(SELF(Actor)->args[0], y) << 0x10;
+    SELF(Actor)->gravity = Port_ShlI32(Area_HeightSample(SELF(Actor)->args[0], y), 0x10);
 }
 
 /* func_801F45C8 */
 MATCH static void Area_LiftBeamSetVelocity(void) {
-    SELF(Actor)->vel.x = g_FacingOffsets[SELF(Actor)->direction].x << 1;
-    SELF(Actor)->vel.y = g_FacingOffsets[SELF(Actor)->direction].y << 1;
+    SELF(Actor)->vel.x = Port_ShlI32(g_FacingOffsets[SELF(Actor)->direction].x, 1);
+    SELF(Actor)->vel.y = Port_ShlI32(g_FacingOffsets[SELF(Actor)->direction].y, 1);
 }
 
 /* func_801F4614 */

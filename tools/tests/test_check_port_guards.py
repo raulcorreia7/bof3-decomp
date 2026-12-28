@@ -1,6 +1,6 @@
-"""Unit tests for tools/checks/port_seams.py."""
+"""Unit tests for tools/checks/port_guards.py."""
 
-from checks.port_seams import check_text
+from checks.port_guards import check_text
 
 
 def test_accepts_clean_single_statement_port_and_initializers() -> None:
@@ -10,7 +10,7 @@ MATCH void f(void) {
     PORT(if (x == 0) return;)
     PORT(if (divisor != 0))
     val /= divisor;
-    Seam_GuardEmiLoadSE(dest, &step, &left, ring, CdGetSector);
+    Port_GuardEmiLoadSE(dest, &step, &left, ring, CdGetSector);
 }
 """
     assert check_text("src/engine/emi/loader/emi.c", src) == []
@@ -38,7 +38,7 @@ MATCH void f(void) {
 
 def test_exempts_platform_seam_headers_from_macro_check() -> None:
     src = "#define SeamMacro() PORT(if (1) { a(); b(); })\n"
-    assert check_text("include/platform/seams.h", src) == []
+    assert check_text("include/platform/port.h", src) == []
 
 
 def test_requires_provenance_tag_in_platform_and_hooks_headers() -> None:
@@ -53,7 +53,7 @@ static inline int UntaggedHelper(int x) {
 }
 #endif
 """
-    hits = check_text("include/platform/seams.h", bad)
+    hits = check_text("include/platform/port.h", bad)
     assert len(hits) == 1
     assert "UntaggedHelper" in hits[0]
 
@@ -111,5 +111,5 @@ static inline PORT_HELPER void LateTag(void) {
 MATCH PORT_HELPER void BothTags(void) {
 }
 """
-    hits = check_text("include/platform/seams.h", bad)
+    hits = check_text("include/platform/port.h", bad)
     assert len(hits) == 2

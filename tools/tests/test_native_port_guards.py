@@ -172,6 +172,15 @@ int main(void) {
     assert(g_Battle.outcome.drops.items[15] == 201 && g_Battle.outcome.drops.item_counts[15] == 1);
     assert(enemy.drops[0].item == 0 && enemy.drops[1].item == 0);
 
+    SeedDrops(0);
+    enemy.drops[0].item = 203;
+    enemy.drops[0].rate = 0xFF;
+    enemy.drops[1].item = 0;
+    s_rng_calls = 0;
+    Battle_RollEnemyDrops();
+    assert(s_rng_calls == 1);
+    assert(g_Battle.outcome.drop_count == 1 && g_Battle.outcome.drops.items[0] == 203);
+
     SeedDrops(16);
     g_Battle.outcome.drop_count = 16;
     enemy.drops[0].item = 202;
@@ -1266,6 +1275,64 @@ def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -
         "gcc", "c11", code, extra=["-Werror=shift-overflow=2"], tmp_path=tmp_path
     )
     assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
+def test_le_seams_handle_unaligned_and_bounds(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    source = """\
+#include <assert.h>
+#include "common/util.h"
+#include "platform/port.h"
+
+int main(void) {
+    u8 raw[16];
+    u8 table[16];
+    u8* p;
+    s32 min_s32;
+    u32 shift;
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        raw[i] = 0;
+        table[i] = 0;
+    }
+    p = raw + 1;
+    Port_WriteLE16(p, 0xFEDC);
+    assert(raw[1] == 0xDC && raw[2] == 0xFE);
+    assert(Port_ReadLE16(p) == 0xFEDC);
+    assert(Port_ReadS16(p) == (s16)0xFEDC);
+    Port_WriteLE32(p + 2, -0x1234567);
+    assert(Port_ReadLE32(p + 2) == (u32)-0x1234567);
+    assert(Port_ReadS32(p + 2) == -0x1234567);
+
+    Port_WriteLE16(table + 8, 0xBEEF);
+    assert(Port_ReadIndexedU16(table, 3u, 2u, 4u) == 0xBEEF);
+    assert(Port_ReadIndexedU16(table, 3u, 3u, 4u) == 0u);
+    assert(Port_ReadIndexedU16(NULL, 3u, 0u, 4u) == 0u);
+
+    assert(ReadU8(table + 8, 2u, 0u, 0xAAu) == 0xEFu);
+    assert(ReadU8(table + 8, 2u, 2u, 0xAAu) == 0xAAu);
+    assert(ReadU8(NULL, 2u, 0u, 0x55u) == 0x55u);
+
+    min_s32 = (s32)0x80000000u;
+    shift = 31u;
+    assert(BIT(shift) == min_s32);
+    shift = 35u;
+    assert(BIT(shift) == 8);
+    assert(Port_ShlI32(-5, 3u) == -40);
+    assert(Port_ShlI32(-1, 31u) == min_s32);
+    return 0;
+}
+"""
+    _run_c_probe(
+        tmp_path,
+        "le-seams-bounds",
+        source,
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=undefined"],
+    )
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")

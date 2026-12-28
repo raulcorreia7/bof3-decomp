@@ -1,5 +1,5 @@
 #include "battle_15.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The attack command: choosing the attack, its target and its confirmation. */
 
@@ -1836,7 +1836,7 @@ MATCH static void Battle_TryEscape(void) {
         for (slot = 3; slot < COMBATANT_COUNT; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
                 enemy_sum +=
-                    g_BattleEnemyBattlers[Seam_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
+                    g_BattleEnemyBattlers[Port_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
             }
         }
         divisor = g_Battle.living_enemy_count;

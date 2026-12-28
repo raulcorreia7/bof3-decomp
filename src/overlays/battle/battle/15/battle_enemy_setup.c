@@ -1,5 +1,5 @@
 #include "battle_15.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The enemy setup of a battle: the scripted encounter and the enemy init. */
 
@@ -331,7 +331,7 @@ MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
 /* func_800AC844 */
 MATCH void Battle_ShowActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
-    Seam_ReturnIfNull(entry);
+    Port_ReturnIfNull(entry);
     *entry &= ~ACTOR_FLAG_HIDDEN;
 }
 
@@ -340,7 +340,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
     PartyMember* dest;
 
     dest = (PartyMember*)Battle_FindActorEntry(entry_id & BYTE_MASK);
-    Seam_ReturnIfNull(dest);
+    Port_ReturnIfNull(dest);
     switch (mode & BYTE_MASK) {
         case 0:
             dest->script_record = source_record->script_record;
@@ -359,7 +359,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
 /* func_800AC934 */
 MATCH void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
-    Seam_ReturnIfNull(entry);
+    Port_ReturnIfNull(entry);
     entry[0] = 0;
     entry[1] = 0;
     entry[2] = 0;
@@ -539,7 +539,7 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
     byte_offset = bit_index >> 5;
     byte_offset <<= 2;
     bit_mask = 1U << (bit_index & 0x1F);
-    flags    = *(u32*)(((u8*)g_EncounteredEnemies + byte_offset));
+    flags    = Port_ReadLE32(((u8*)g_EncounteredEnemies + byte_offset));
     return (flags & bit_mask) != 0;
 }
 

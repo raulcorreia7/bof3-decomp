@@ -67,7 +67,7 @@ _ENHANCED_ALLOWED_PREFIXES = (
     "tools/checks/branch_hygiene.py",
     "tools/checks/mod_hooks.py",
     "tools/checks/names.py",
-    "tools/checks/port_seams.py",
+    "tools/checks/port_guards.py",
     "tools/bof3/status/claims.py",
     "tools/harness/mod_hooks_prelude.h",
     "tools/tests/",

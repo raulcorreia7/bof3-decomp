@@ -180,14 +180,14 @@ MATCH static void Area_TidalCavesInnerDrawWaterQuads(s32 depth, s32 height) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
-            g_ScratchPadVectors[j].vx = x_base + (g_AreaTidalCavesInnerWaterCorners[i][j][0] << 7);
-            g_ScratchPadVectors[j].vy = y_base + (g_AreaTidalCavesInnerWaterCorners[i][j][1] << 7);
+            g_ScratchPadVectors[j].vx = x_base + Port_ShlI32(g_AreaTidalCavesInnerWaterCorners[i][j][0], 7);
+            g_ScratchPadVectors[j].vy = y_base + Port_ShlI32(g_AreaTidalCavesInnerWaterCorners[i][j][1], 7);
             g_ScratchPadVectors[j].vz = z_base - g_AreaTidalCavesInnerWaterCorners[i][j][2] * depth;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
                       &flag);
-        Area_ApplyTileToQuad((height << 16) | AREA106_QUAD_PART_WORD, prim, 1);
+        Area_ApplyTileToQuad(Port_ShlI32(height, 16) | AREA106_QUAD_PART_WORD, prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
 }

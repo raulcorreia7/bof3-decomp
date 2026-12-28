@@ -7,7 +7,7 @@
 #include "overlays/area/worlds/world03.h"
 #include "scenario/effect.h"
 #include "platform/platform.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define AREA135_DECIMAL_FORMAT_BYTES                   8
 #define AREA135_BLACK_SHIP_BEAM_MODE_HANDLERS_COUNT    2

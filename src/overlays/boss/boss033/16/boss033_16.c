@@ -94,7 +94,7 @@ MATCH static void Boss_EndFleeAnim(void) {
 
     Script_AnimStepOnce();
     index = (u8)Battle_FindActorByEntry(0);
-    Seam_OnOutOfBounds(index, ACTOR_COUNT + PARTY_ACTOR_COUNT, {
+    Port_OnOutOfBounds(index, ACTOR_COUNT + PARTY_ACTOR_COUNT, {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         g_Battle.outcome.result |= BATTLE_RESULT_VICTORY;
         g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;

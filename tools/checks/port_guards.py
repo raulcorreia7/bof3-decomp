@@ -9,10 +9,9 @@ Checks:
 2. Require every non-retail function definition (in include/platform/,
    include/hooks/, or under a !MATCHING / !TARGET_PSX / !PSX_ABI /
    HOOK_PROVIDER_ENABLED branch) to carry an explicit provenance qualifier
-   at the start of its signature: PORT_HELPER, FIX_HELPER, SEAM_HELPER, or
-   MOD_HELPER.
+   at the start of its signature: PORT_HELPER, FIX_HELPER, or MOD_HELPER.
 
-Usage: python3 tools/checks/port_seams.py
+Usage: python3 tools/checks/port_guards.py
 """
 
 from __future__ import annotations
@@ -30,11 +29,11 @@ from harness.cparse import mask
 
 SCAN_DIRS = ("include", "src")
 SUFFIXES = (".c", ".h")
-SEAM_MACRO_EXEMPT_PREFIXES = ("include/platform/", "include/match/", "include/hooks/")
+PORT_MACRO_EXEMPT_PREFIXES = ("include/platform/", "include/match/", "include/hooks/")
 NON_RETAIL_HEADER_PREFIXES = ("include/platform/", "include/hooks/")
 TAG_SCAN_EXEMPT_PREFIXES = ("include/match/", "include/platform/psx/")
-NON_RETAIL_TAGS = ("PORT_HELPER", "FIX_HELPER", "SEAM_HELPER", "MOD_HELPER")
-SEAM_MACRO_RE = re.compile(r"\b(PORT|FIX|HOOK_FIX_DO)\s*\(")
+NON_RETAIL_TAGS = ("PORT_HELPER", "FIX_HELPER", "MOD_HELPER")
+PORT_MACRO_RE = re.compile(r"\b(PORT|FIX|HOOK_FIX_DO)\s*\(")
 
 _TOKEN_RE = re.compile(
     r"""
@@ -64,7 +63,7 @@ _POS_RETAIL_COND_RE = re.compile(
 def _extract_calls(masked: str) -> list[tuple[int, str, str]]:
     """Return (1-based line, macro_name, inner_body) for each seam macro call."""
     calls: list[tuple[int, str, str]] = []
-    for match in SEAM_MACRO_RE.finditer(masked):
+    for match in PORT_MACRO_RE.finditer(masked):
         macro = match.group(1)
         pos = match.end()
         depth = 1
@@ -267,7 +266,7 @@ def check_text(rel_path: str, text: str) -> list[str]:
     """Return all seam hygiene violations for one file."""
     violations: list[str] = []
     if rel_path.endswith((".c", ".h")) and not rel_path.startswith(
-        SEAM_MACRO_EXEMPT_PREFIXES
+        PORT_MACRO_EXEMPT_PREFIXES
     ):
         masked = mask(text)
         for line, macro, body in _extract_calls(masked):
@@ -275,7 +274,7 @@ def check_text(rel_path: str, text: str) -> list[str]:
                 snippet = " ".join(body.split())[:80]
                 violations.append(
                     f"{rel_path}:{line}: inline multi-statement/braced {macro}({snippet}...) — "
-                    "extract into a named SEAM_HELPER/FIX_HELPER helper or include/platform/ seam macro"
+                    "extract into a named PORT_HELPER/FIX_HELPER helper or include/platform/ seam macro"
                 )
     violations.extend(_check_non_retail_tags(rel_path, text))
     return violations
@@ -301,9 +300,9 @@ def main() -> int:
     for item in violations:
         print(item)
     if violations:
-        print(f"port-seams: {len(violations)} seam hygiene violation(s) found")
+        print(f"port-guards: {len(violations)} seam hygiene violation(s) found")
         return 1
-    print("port-seams: 0 seam hygiene violations")
+    print("port-guards: 0 seam hygiene violations")
     return 0
 
 

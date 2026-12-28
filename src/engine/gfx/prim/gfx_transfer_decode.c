@@ -21,7 +21,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
             rect.y = table2[index];
             record = PSX_UNPACK_ADDR(u16, g_GfxTransferSources[index]);
             setWH(&rect, *record++, *record++);
-            type = *(s32*)record;
+            type = Port_ReadS32(record);
             if (type == 1) {
                 GFX_ExpandRGB555((u32*)(record + 2), rect);
             } else if (type == 2) {

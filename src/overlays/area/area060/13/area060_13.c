@@ -30,7 +30,7 @@ MATCH void Area_BridgeBackdropStart(void) {
 /* Column `col` of the map bundle's per-cell shade words; index it by a row's first cell. */
 #define CELL_COLUMN(col)       ((u32*)(AREA_MAP_BUNDLE + 1) + (col))
 /* One cell's shade word: `high` in its two upper bytes and `low` in its two lower ones. */
-#define CELL_SHADES(high, low) (((high) << 24) | ((high) << 16) | ((low) << 8) | (low))
+#define CELL_SHADES(high, low) (Port_ShlI32((high), 24) | Port_ShlI32((high), 16) | Port_ShlI32((low), 8) | (low))
 
 /* The map reveal: the scrolling backdrop, the shade band and the cell rows around the target. */
 /* func_801F2C90 */

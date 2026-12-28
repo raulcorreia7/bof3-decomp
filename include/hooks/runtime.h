@@ -3,9 +3,10 @@
 
 #include "platform/config.h"
 
-#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||             \
-                 defined(HOOK_ROUTE_WAIT) || defined(HOOK_FIELD_CAMERA) || defined(HOOK_FIELD_CAMERA_RESET) ||        \
-                 defined(HOOK_BEGIN_FIELD_SPRITE) || defined(HOOK_BEGIN_FIELD_MODEL) || defined(HOOK_END_FIELD_DRAW))
+#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(HOOK_FRAME_BOUNDARY) || defined(HOOK_LOGO_MOVIE) ||      \
+                 defined(HOOK_ROUTE_WAIT) || defined(HOOK_FIELD_CAMERA) || defined(HOOK_FIELD_CAMERA_RESET) || \
+                 defined(HOOK_BEGIN_FIELD_SPRITE) || defined(HOOK_BEGIN_FIELD_MODEL) ||                        \
+                 defined(HOOK_BEGIN_FIELD_DECAL) || defined(HOOK_END_FIELD_DRAW))
   #error "Host runtime hooks are invalid in a matching build"
 #endif
 
@@ -42,6 +43,10 @@
 #endif
 #ifndef HOOK_BEGIN_FIELD_MODEL
   #define HOOK_BEGIN_FIELD_MODEL(owner) ((void)0)
+#endif
+/* The decal copies a terrain quad. Its V scroll and per-update drift are in 16.16 texels. */
+#ifndef HOOK_BEGIN_FIELD_DECAL
+  #define HOOK_BEGIN_FIELD_DECAL(quad, scroll, drift) ((void)0)
 #endif
 #ifndef HOOK_END_FIELD_DRAW
   #define HOOK_END_FIELD_DRAW() ((void)0)

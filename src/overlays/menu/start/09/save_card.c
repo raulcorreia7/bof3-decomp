@@ -1,7 +1,7 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
 #include "platform/card.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 static void SAVE_PollCard(void);
 static void SAVE_PollSoftwareEvents(void);
@@ -228,12 +228,12 @@ MATCH static void Menu_SaveRetryClearCard(void) {
 MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
     s32 result;
 
-    if (_card_clear(Seam_S32Lvalue(g_SaveCardPort) << 4) != 0) {
+    if (_card_clear(Port_S32Lvalue(g_SaveCardPort) << 4) != 0) {
         result = Menu_SaveWaitSoftwareEvent();
     } else {
         result = CARD_EVENT_ERROR;
     }
-    Seam_S32Lvalue(g_SaveCardStatus) = result;
+    Port_S32Lvalue(g_SaveCardStatus) = result;
 }
 
 /* Formats the save-module name for the selected card port. */
@@ -266,7 +266,7 @@ MATCH void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_
     for (i = 0; i < SAVE_RESERVE_SIZE; i++) {
         g_SaveHeader.reserve[i] = 0;
     }
-    Seam_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
+    Port_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
     g_SaveHeader.clut = asset_save_icons[0].clut.data.save_clut;
     switch (type & BYTE_MASK) {
         case 17:
@@ -426,7 +426,7 @@ MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 *
     if (firstfile(pattern, &dir) == &dir) {
         do {
             if (TEXT_CompareN(prefix, s_CardNames.wildcard, 1) == 0 || TEXT_CompareN(dir.name, prefix, length) == 0) {
-                Seam_GuardDirCopyAndNext(g_SaveCardDirectory[i].name, dir.name, i, ARRAY_COUNT(g_SaveCardDirectory),
+                Port_GuardDirCopyAndNext(g_SaveCardDirectory[i].name, dir.name, i, ARRAY_COUNT(g_SaveCardDirectory),
                                          sizeof(g_SaveCardDirectory[0].name), g_SaveCardDirectory[i].size, dir.size);
             }
         } while (nextfile(&dir) == &dir);
