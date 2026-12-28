@@ -22,6 +22,7 @@ MATCH void GFX_AddPrim(u32 ot_index, u32 prim_size) {
     size = prim_size;
     if (GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex) > (prim + size)) {
         ot_index &= BYTE_MASK;
+        Seam_ReturnIfOutOfBounds(ot_index, 8U);
         CatPrim(g_GfxOTHeads[ot_index], prim);
         g_GfxOTHeads[ot_index] = GFX_CURSOR(OT_TYPE);
         g_GfxPrimCursor += size;

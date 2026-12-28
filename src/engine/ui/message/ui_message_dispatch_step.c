@@ -5,6 +5,7 @@
 MATCH void UI_MessageDispatchStep(void) {
     StepHandlers16 table;
 
+    Seam_ReturnIfOutOfBounds(g_UIMessageWindow.step_id - 0x80, 16U);
     table = g_UIMessageStepHandlers;
     table.steps[g_UIMessageWindow.step_id - 0x80]();
 }

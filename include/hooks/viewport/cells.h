@@ -58,8 +58,8 @@ SEAM_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 c
 
 #else /* native widescreen */
 
-  #define VIEWPORT_EXT_CELL_CAPACITY    16384
-  #define VIEWPORT_EXT_SLICE_CAPACITY   128
+  #define VIEWPORT_EXT_CELL_CAPACITY  16384
+  #define VIEWPORT_EXT_SLICE_CAPACITY 128
 
 /* Defined in native/viewport_cells.c under !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN. */
 extern u32  g_AreaWsCellPackets[VIEWPORT_CELL_CAPACITY];
@@ -69,6 +69,9 @@ extern void Area_PrepareExtendedRecords(void);
 extern void Area_DrawExtendedRecordsSlice(s32 scene);
 extern void Area_DrawExtendedRecords(void);
 extern void Viewport_InvalidateCellCache(void);
+  #if defined(GFX_BUFFER_COUNT)
+extern POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT];
+  #endif
 
   #define VIEWPORT_CELL_PACKETS         g_AreaWsCellPackets
   #define VIEWPORT_CELL_PACKET_COUNT    g_AreaWsCellPacketCount
