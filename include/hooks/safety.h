@@ -229,7 +229,7 @@ SEAM_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u3
       do {                                                                                                        \
           u32 seam_area__ = (u32)(area_id);                                                                       \
           u32 seam_step__ = (u32)(step_id);                                                                       \
-          if (InBounds(seam_area__, (u32)(area_count))) {                                                         \
+          if (InBounds(seam_area__, (u32)(area_count)) && InBounds(seam_step__, 0x80u)) {                         \
               AreaLoad* seam_load__ = (AreaLoad*)(loads)[seam_area__];                                            \
               if (seam_load__ != NULL && seam_load__->steps != NULL && seam_load__->steps[seam_step__] != NULL) { \
                   seam_load__->steps[seam_step__]();                                                              \
@@ -412,13 +412,14 @@ SEAM_HELPER static inline u16 Safety_SatAddU16(u16 base, s32 delta) {
           }                                                                      \
       } while (0)
 
-  #define SAFETY_RETURN_IF_DISPATCH_ROW_NULL(table, row, row_count, col)                \
-      do {                                                                              \
-          u32 seam_row__ = (u32)(row);                                                  \
-          if (!InBounds(seam_row__, (u32)(row_count)) || (table)[seam_row__] == NULL || \
-              (table)[seam_row__][(u32)(col)] == NULL) {                                \
-              return;                                                                   \
-          }                                                                             \
+  #define SAFETY_RETURN_IF_DISPATCH_ROW_NULL(table, row, row_count, col)                  \
+      do {                                                                                \
+          u32 seam_row__ = (u32)(row);                                                    \
+          u32 seam_col__ = (u32)(col);                                                    \
+          if (!InBounds(seam_row__, (u32)(row_count)) || !InBounds(seam_col__, 0x100u) || \
+              (table)[seam_row__] == NULL || (table)[seam_row__][seam_col__] == NULL) {   \
+              return;                                                                     \
+          }                                                                               \
       } while (0)
 
   #define SAFETY_RETURN_IF_SCENE_ACTOR_INVALID(table, count, record)                        \

@@ -79,7 +79,11 @@ SEAM_HELPER static inline u8 Hook_EnemyCritBase(u32 event_flags, u32 crit_mask) 
 #endif
 
 /* Whether skill notes cost no Skill Ink: the ink check, its removal and the menu dimming all read this. */
-#define SKILL_INK_FREE() HOOK_VALUE(HOOK_SKILL_INK_FREE, Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN))
+#if MATCHING
+  #define SKILL_INK_FREE() Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN)
+#else
+  #define SKILL_INK_FREE() HOOK_VALUE(HOOK_SKILL_INK_FREE, Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN))
+#endif
 
 /* Custom script bytecode opcode dispatch: nonzero handles the opcode and skips the retail switch. */
 #ifndef HOOK_SCRIPT_OPCODE

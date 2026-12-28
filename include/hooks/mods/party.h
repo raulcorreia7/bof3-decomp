@@ -154,13 +154,14 @@ SEAM_HELPER static inline int Hook_ShouldRecoverWyndiaCase22(int flag30_set, u8 
 }
 
 /* On first-time Wyndia Castle case 22 (flag 0x30 clear), restart the cutscene
- * instead of skipping if Scene_SetupParty(8) failed or scroll route 2 stopped. */
+ * ONLY when neither the scripted leader nor camera scroll is running (both idle).
+ * Never re-trigger scroll route 2 while leader_mode == 2u (Nina kneeling / talking). */
 SEAM_HELPER static inline int Hook_ShouldRestartWyndiaCase22Scene(int flag30_set, u8 scroll_mode, u8 script_var0,
                                                                   u8 leader_mode) {
     if (flag30_set != 0 || script_var0 != 0u) {
         return 0;
     }
-    return leader_mode != 2u || scroll_mode == 0u;
+    return leader_mode != 2u && scroll_mode == 0u;
 }
 
 SEAM_HELPER static inline int Hook_IsSoloLeaderArea(u8 request_flags, u16 area_id, int flag_119_set, u16 desert_area_id,
