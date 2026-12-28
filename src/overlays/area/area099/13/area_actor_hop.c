@@ -1,7 +1,7 @@
 /* area099: a second object, set off by its own .rodata. */
 #define FAKE_DECL_SELF_VOLATILE
 #include "area099_13.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_801F2E9C */
 MATCH void Area_HopStart(void) {

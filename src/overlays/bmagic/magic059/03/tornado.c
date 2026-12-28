@@ -94,8 +94,8 @@ MATCH static void BMagic_TornadoStart(void) {
     /* The Coord reads keep the y load behind the x store. */
     SELF(PartyMember)->vars[3]     = g_AreaScrollTargetCoordX.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->vars[4]     = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
-    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + Seam_ShlI32(rsin(0), 6);
-    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + Seam_ShlI32(rcos(0), 6);
+    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + Port_ShlI32(rsin(0), 6);
+    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + Port_ShlI32(rcos(0), 6);
     BMagic_TornadoMeanZ();
     SND_SEQueueSelection(0x100);
     SELF(PartyMember)->arg.vars = g_BMagicTornadoFacingPhases[SELF(PartyMember)->facing];
@@ -114,8 +114,8 @@ MATCH static void BMagic_TornadoOrbitWait(void) {
     angle                          = work->arg.count + 1;
     work->arg.count                = angle;
     *cell                          = angle << 4;
-    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + Seam_ShlI32(rsin((s16)(angle << 4)), 6);
-    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + Seam_ShlI32(rcos(*cell), 6);
+    SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[3] + Port_ShlI32(rsin((s16)(angle << 4)), 6);
+    SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[4] + Port_ShlI32(rcos(*cell), 6);
     if (SELF(PartyMember)->param.timer == 0) {
         Battle_MarkDamaged(g_Battle.target_selector);
         g_Battle.flags |= BATTLE_STATE_EFFECT_PLAYING;

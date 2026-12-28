@@ -293,7 +293,7 @@ MATCH static void Area_MyriaSpawnDebrisActor(void) {
         SELF(Actor)->vel.y            = 0;
         SELF(Actor)->vel.x            = 0;
         SELF(Actor)->timer            = 16;
-        COORD_INT(SELF(Actor)->pos.z) = Seam_ShlI32(RANDOM_MOD(30) - 6, 5);
+        COORD_INT(SELF(Actor)->pos.z) = Port_ShlI32(RANDOM_MOD(30) - 6, 5);
         SELF(Actor)->rotation         = 1;
         do {
             x = RANDOM_MOD(14) + 0x10;

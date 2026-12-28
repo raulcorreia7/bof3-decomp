@@ -380,8 +380,8 @@ MATCH void BMagic_TemptationActorEnd(void) {
     Script_AnimStepLoop();
     SELF(PartyMember)->scale.x += 0x800;
     SELF(PartyMember)->scale.y += 0x800;
-    SELF(PartyMember)->pos.x.fixed += Seam_ShlI32(rsin(SELF(PartyMember)->vars[2]), 2);
-    SELF(PartyMember)->pos.y.fixed += Seam_ShlI32(rcos(SELF(PartyMember)->vars[2]), 2);
+    SELF(PartyMember)->pos.x.fixed += Port_ShlI32(rsin(SELF(PartyMember)->vars[2]), 2);
+    SELF(PartyMember)->pos.y.fixed += Port_ShlI32(rcos(SELF(PartyMember)->vars[2]), 2);
     if (--SELF(PartyMember)->arg.count == 0) {
         g_BattleEffectBattler->param.timer--;
         Actor_Clear();

@@ -49,14 +49,12 @@
 
 /*
  * Non-retail function provenance qualifiers (zero-cost markers mirroring MATCH):
- *   SEAM_HELPER: canonical qualifier for portability/safety/presentation seam helpers.
- *   PORT_HELPER: 64-bit/host portability helper (retained for compatibility).
+ *   PORT_HELPER: canonical qualifier for portability, safety, and host adapter helpers.
  *   FIX_HELPER:  non-retail bugfix helper active only when !MATCHING.
  *   MOD_HELPER:  modding/hook ABI helper (not retail code).
  */
 #define PORT_HELPER
 #define FIX_HELPER
-#define SEAM_HELPER
 #define MOD_HELPER
 
 /* Pure-ISO-C per-overlay translation-unit isolation: empty under MATCHING=1 so

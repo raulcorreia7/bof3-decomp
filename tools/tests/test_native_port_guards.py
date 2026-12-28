@@ -1282,7 +1282,7 @@ def test_le_seams_handle_unaligned_and_bounds(tmp_path: Path, host_psyq_headers:
     source = """\
 #include <assert.h>
 #include "common/util.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 int main(void) {
     u8 raw[16];
@@ -1297,18 +1297,18 @@ int main(void) {
         table[i] = 0;
     }
     p = raw + 1;
-    Seam_WriteLE16(p, 0xFEDC);
+    Port_WriteLE16(p, 0xFEDC);
     assert(raw[1] == 0xDC && raw[2] == 0xFE);
-    assert(Seam_ReadLE16(p) == 0xFEDC);
-    assert(Seam_ReadS16(p) == (s16)0xFEDC);
-    Seam_WriteLE32(p + 2, -0x1234567);
-    assert(Seam_ReadLE32(p + 2) == (u32)-0x1234567);
-    assert(Seam_ReadS32(p + 2) == -0x1234567);
+    assert(Port_ReadLE16(p) == 0xFEDC);
+    assert(Port_ReadS16(p) == (s16)0xFEDC);
+    Port_WriteLE32(p + 2, -0x1234567);
+    assert(Port_ReadLE32(p + 2) == (u32)-0x1234567);
+    assert(Port_ReadS32(p + 2) == -0x1234567);
 
-    Seam_WriteLE16(table + 8, 0xBEEF);
-    assert(Seam_ReadIndexedU16(table, 3u, 2u, 4u) == 0xBEEF);
-    assert(Seam_ReadIndexedU16(table, 3u, 3u, 4u) == 0u);
-    assert(Seam_ReadIndexedU16(NULL, 3u, 0u, 4u) == 0u);
+    Port_WriteLE16(table + 8, 0xBEEF);
+    assert(Port_ReadIndexedU16(table, 3u, 2u, 4u) == 0xBEEF);
+    assert(Port_ReadIndexedU16(table, 3u, 3u, 4u) == 0u);
+    assert(Port_ReadIndexedU16(NULL, 3u, 0u, 4u) == 0u);
 
     assert(ReadU8(table + 8, 2u, 0u, 0xAAu) == 0xEFu);
     assert(ReadU8(table + 8, 2u, 2u, 0xAAu) == 0xAAu);
@@ -1319,8 +1319,8 @@ int main(void) {
     assert(BIT(shift) == min_s32);
     shift = 35u;
     assert(BIT(shift) == 8);
-    assert(Seam_ShlI32(-5, 3u) == -40);
-    assert(Seam_ShlI32(-1, 31u) == min_s32);
+    assert(Port_ShlI32(-5, 3u) == -40);
+    assert(Port_ShlI32(-1, 31u) == min_s32);
     return 0;
 }
 """

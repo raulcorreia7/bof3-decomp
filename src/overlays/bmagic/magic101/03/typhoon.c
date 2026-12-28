@@ -175,7 +175,7 @@ MATCH static void BMagic_TyphoonSpiralGrow(void) {
     u8           timer;
 
     SELF(PartyMember)->param.timer += 8;
-    wave                     = (Seam_ShlI32(rsin((g_FrameCount & 0x1F) << 7), 5) >> 12) + 384;
+    wave                     = (Port_ShlI32(rsin((g_FrameCount & 0x1F) << 7), 5) >> 12) + 384;
     effect                   = SELF(PartyMember);
     COORD_INT(effect->pos.z) = (u16)COORD_INT(g_BattleEffectBattler->pos.z) + wave;
     timer                    = effect->timer + 2;
@@ -194,7 +194,7 @@ MATCH static void BMagic_TyphoonSpiralHold(void) {
     u8           ticks_remaining;
 
     SELF(PartyMember)->param.timer += 8;
-    wave                     = (Seam_ShlI32(rsin((g_FrameCount & 0x1F) << 7), 5) >> 12) + 384;
+    wave                     = (Port_ShlI32(rsin((g_FrameCount & 0x1F) << 7), 5) >> 12) + 384;
     effect                   = SELF(PartyMember);
     COORD_INT(effect->pos.z) = (u16)COORD_INT(g_BattleEffectBattler->pos.z) + wave;
     ticks_remaining          = effect->arg.count - 1;

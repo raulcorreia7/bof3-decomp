@@ -1,7 +1,7 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
 #include "common/bounds.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 #include "common.h"
 
 #define AREA135_ORIGIN_COUNT 3
@@ -351,7 +351,7 @@ MATCH static void Area_BlackShipPanelMessage(void) {
     message = (u8*)&g_UIMessageState.request;
     /* FAKE: opaque base keeps one register for the state bytes across the layout call. */
     FAKE_OPAQUE(message);
-    if (Seam_ReadLE16(message) != MESSAGE_NONE) {
+    if (Port_ReadLE16(message) != MESSAGE_NONE) {
         UI_MessageUpdateLayout();
         if (message[-8] == 2) {
             message[-8] = 7;
@@ -780,7 +780,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
     FAKE_ORDER_FENCE();
     SELF(Actor)->direction = FACING_DOWN;
     delta                  = SELF(Actor)->pos.y.fixed + y_offset;
-    g_ScriptState->steps   = ((s32)(Seam_ShlI32(count, 17) - delta) >> 0xF);
+    g_ScriptState->steps   = ((s32)(Port_ShlI32(count, 17) - delta) >> 0xF);
     if ((s8)g_ScriptState->steps < 0) {
         magnitude            = (u8)g_ScriptState->steps;
         g_ScriptState->steps = -magnitude;
@@ -1180,7 +1180,7 @@ MATCH static s32 Area_BlackShipSetVerticalSpeed(s16 height) {
     SELF(Actor)->timer = ABS(step) * 0x10;
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.x = 0;
-    Seam_ReturnIfZeroMoveTimer(SELF(Actor)->timer, &SELF(Actor)->vel.z);
+    Port_ReturnIfZeroMoveTimer(SELF(Actor)->timer, &SELF(Actor)->vel.z);
     SELF(Actor)->vel.z = dy / SELF(Actor)->timer;
     return SELF(Actor)->vel.z;
 }
@@ -1229,10 +1229,10 @@ MATCH static void Area_BlackShipBlockCells(void) {
     do {
         cell = (s16)(i + row);
         Area_HeightSet((s16)column, cell, 0x10);
-        SELF(Actor)->gravity |= Seam_ShlI32((u8)Area_CellGetCode((s16)column, cell), i * 8);
+        SELF(Actor)->gravity |= Port_ShlI32((u8)Area_CellGetCode((s16)column, cell), i * 8);
         Area_CellSetCode((s16)column, (s16)row + i, 0x11);
         Area_HeightSet((s16)((s16)column + 1), cell, 0x10);
-        SELF(Actor)->gravity |= Seam_ShlI32((u8)Area_CellGetCode((s16)((s16)column + 1), cell), (i + 2) * 8);
+        SELF(Actor)->gravity |= Port_ShlI32((u8)Area_CellGetCode((s16)((s16)column + 1), cell), (i + 2) * 8);
         Area_CellSetCode((s16)column + 1, (s16)row + i, 0x11);
         i++;
     } while (i < 2);

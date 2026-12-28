@@ -2,7 +2,7 @@
 #include "common/bounds.h"
 #include "common/safe_math.h"
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 #include "sys/exe.h"
 
 static void Scene_PlacePartyMembers(s32 count, u8* ids);
@@ -79,7 +79,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
         if (g_PartySize < (u32)count)
             return 1;
     }
-    Scene_PlacePartyMembers(SEAM_EXPR(g_PartySize, (s32)MinU32(g_PartySize, (u32)count)), ids);
+    Scene_PlacePartyMembers(PORT_EXPR(g_PartySize, (s32)MinU32(g_PartySize, (u32)count)), ids);
     ids += count;
     command &= 0x30;
     if (command & 0x20)

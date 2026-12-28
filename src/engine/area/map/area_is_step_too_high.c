@@ -9,9 +9,9 @@ MATCH s32 Area_IsStepTooHigh(s16 from_x0, s16 from_x1, s16 from_y0, s16 from_y1,
     s32 step_height;
 
     (void)work;
-    step_height = Area_HeightReadStep(Seam_ShlI32(from_x0 + from_x1, 16) >> 1, Seam_ShlI32(from_y0 + from_y1, 16) >> 1,
+    step_height = Area_HeightReadStep(Port_ShlI32(from_x0 + from_x1, 16) >> 1, Port_ShlI32(from_y0 + from_y1, 16) >> 1,
                                       probe_mode);
-    if (g_ScratchPad.cells.bytes[0] != 0 && Seam_ShlI32(step_height, 16) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && Port_ShlI32(step_height, 16) > 0x400000) {
         return 1;
     }
     return 0;

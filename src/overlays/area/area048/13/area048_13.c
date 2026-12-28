@@ -38,7 +38,7 @@ MATCH void Area_BeamBarrierOneBeam(void) {
     SELF(Actor)->args[0] = 0x6B8000;
     SELF(Actor)->args[1] = 0x118000;
     SELF(Actor)->vel.y   = 1146880;
-    beam_z               = Seam_ShlI32(Area_HeightSample(SELF(Actor)->vel.x, 0x118000), 0x10) + 0x01000000;
+    beam_z               = Port_ShlI32(Area_HeightSample(SELF(Actor)->vel.x, 0x118000), 0x10) + 0x01000000;
     SELF(Actor)->gravity = beam_z;
     SELF(Actor)->vel.z   = beam_z;
     Area_BeamBarrierDrawBeam(&SELF(Actor)->vel.x, &SELF(Actor)->args[0], SELF(Actor));
@@ -366,11 +366,11 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     s32      sway;
     s32      i;
 
-    g_ScratchPadVectors[0].vx = Seam_ShlI32(g_AreaMomoTowerLightGlowCellsX[mode] - 0x80, 7);
-    g_ScratchPadVectors[0].vy = Seam_ShlI32(g_AreaMomoTowerLightGlowCellsY[mode] - 0x80, 7);
-    g_ScratchPadVectors[0].vz = -Seam_ShlI32(g_AreaMomoTowerLightGlowHeights[mode], 3);
-    cell_x                    = Seam_ShlI32(g_AreaMomoTowerLightGlowCellsX[mode], 16);
-    cell_y                    = Seam_ShlI32(g_AreaMomoTowerLightGlowCellsY[mode], 16);
+    g_ScratchPadVectors[0].vx = Port_ShlI32(g_AreaMomoTowerLightGlowCellsX[mode] - 0x80, 7);
+    g_ScratchPadVectors[0].vy = Port_ShlI32(g_AreaMomoTowerLightGlowCellsY[mode] - 0x80, 7);
+    g_ScratchPadVectors[0].vz = -Port_ShlI32(g_AreaMomoTowerLightGlowHeights[mode], 3);
+    cell_x                    = Port_ShlI32(g_AreaMomoTowerLightGlowCellsX[mode], 16);
+    cell_y                    = Port_ShlI32(g_AreaMomoTowerLightGlowCellsY[mode], 16);
     depth                     = RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &p, &flag);
     if (VIEWPORT_SCENE_CULL_X((u16)g_ScratchPad.screen[0])) {
         return;

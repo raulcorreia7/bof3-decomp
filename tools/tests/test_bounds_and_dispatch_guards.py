@@ -35,7 +35,7 @@ static s32 s_ws_right = 320;
 #define HOOK_VIEWPORT_LEFT()  (s_ws_left)
 #define HOOK_VIEWPORT_RIGHT() (s_ws_right)
 
-#include "platform/seams.h"
+#include "platform/port.h"
 #include "hooks/viewport.h"
 
 static s32 s_calls;
@@ -51,42 +51,42 @@ int main(void) {
     /* Grid bounds and u8 read/write checks. */
     u8 codes[4 * 3];
     memset(codes, 0x11, sizeof(codes));
-    assert(Seam_GridInBounds(0, 0, 4, 3) == 1);
-    assert(Seam_GridInBounds(3, 2, 4, 3) == 1);
-    assert(Seam_GridInBounds(-1, 0, 4, 3) == 0);
-    assert(Seam_GridInBounds(0, -1, 4, 3) == 0);
-    assert(Seam_GridInBounds(4, 0, 4, 3) == 0);
-    assert(Seam_GridInBounds(0, 3, 4, 3) == 0);
-    assert(Seam_GridInBounds(0, 0, 0, 3) == 0);
-    assert(Seam_GridReadU8(NULL, 0, 0, 4, 3) == 0);
-    assert(Seam_GridReadU8(codes, -1, 0, 4, 3) == 0);
-    assert(Seam_GridReadU8(codes, 4, 0, 4, 3) == 0);
-    assert(Seam_GridReadU8(codes, 0, 3, 4, 3) == 0);
-    Seam_GridWriteU8(NULL, 0, 0, 4, 3, 0x22);
-    Seam_GridWriteU8(codes, -1, 0, 4, 3, 0x22);
-    Seam_GridWriteU8(codes, 4, 2, 4, 3, 0x22);
-    Seam_GridWriteU8(codes, 2, 3, 4, 3, 0x22);
-    Seam_GridWriteU8(codes, 2, 1, 4, 3, 0x5A);
-    assert(Seam_GridReadU8(codes, 2, 1, 4, 3) == 0x5A);
-    assert(Seam_GridReadU8(codes, 0, 0, 4, 3) == 0x11);
+    assert(Port_GridInBounds(0, 0, 4, 3) == 1);
+    assert(Port_GridInBounds(3, 2, 4, 3) == 1);
+    assert(Port_GridInBounds(-1, 0, 4, 3) == 0);
+    assert(Port_GridInBounds(0, -1, 4, 3) == 0);
+    assert(Port_GridInBounds(4, 0, 4, 3) == 0);
+    assert(Port_GridInBounds(0, 3, 4, 3) == 0);
+    assert(Port_GridInBounds(0, 0, 0, 3) == 0);
+    assert(Port_GridReadU8(NULL, 0, 0, 4, 3) == 0);
+    assert(Port_GridReadU8(codes, -1, 0, 4, 3) == 0);
+    assert(Port_GridReadU8(codes, 4, 0, 4, 3) == 0);
+    assert(Port_GridReadU8(codes, 0, 3, 4, 3) == 0);
+    Port_GridWriteU8(NULL, 0, 0, 4, 3, 0x22);
+    Port_GridWriteU8(codes, -1, 0, 4, 3, 0x22);
+    Port_GridWriteU8(codes, 4, 2, 4, 3, 0x22);
+    Port_GridWriteU8(codes, 2, 3, 4, 3, 0x22);
+    Port_GridWriteU8(codes, 2, 1, 4, 3, 0x5A);
+    assert(Port_GridReadU8(codes, 2, 1, 4, 3) == 0x5A);
+    assert(Port_GridReadU8(codes, 0, 0, 4, 3) == 0x11);
 
     /* Generic bounds and u8 table read checks. */
     const u8 char_slots[CHAR_ID_SLOT_COUNT] = {0, 1, 2, 3, 4, 5, 6, 0, 1, 0, 7, 0};
-    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 5, 0u) == 5);
-    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 12, 0u) == 0);
-    assert(Seam_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 0xFF, 0u) == 0);
-    assert(Seam_ReadU8(NULL, CHAR_ID_SLOT_COUNT, 1, 0u) == 0);
+    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 5, 0u) == 5);
+    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 12, 0u) == 0);
+    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 0xFF, 0u) == 0);
+    assert(Port_ReadU8(NULL, CHAR_ID_SLOT_COUNT, 1, 0u) == 0);
 
     const u8 actor_sel[8] = {32, 32, 50, 30, 31, 33, 34, 35};
-    assert(Seam_InBounds(0, 8) == 1);
-    assert(Seam_InBounds(7, 8) == 1);
-    assert(Seam_InBounds(8, 8) == 0);
-    assert(Seam_InBounds(0xFF, 8) == 0);
-    assert(Seam_ActorSlotValid(7, 8) == 1);
-    assert(Seam_ActorSlotValid(8, 8) == 0);
-    assert(Seam_ReadU8(actor_sel, 8, 2, 0u) == 50);
-    assert(Seam_ReadU8(actor_sel, 8, 8, 9u) == 9);
-    assert(Seam_ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
+    assert(Port_InBounds(0, 8) == 1);
+    assert(Port_InBounds(7, 8) == 1);
+    assert(Port_InBounds(8, 8) == 0);
+    assert(Port_InBounds(0xFF, 8) == 0);
+    assert(Port_ActorSlotValid(7, 8) == 1);
+    assert(Port_ActorSlotValid(8, 8) == 0);
+    assert(Port_ReadU8(actor_sel, 8, 2, 0u) == 50);
+    assert(Port_ReadU8(actor_sel, 8, 8, 9u) == 9);
+    assert(Port_ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
 
     /* Checked indirect dispatch tables. */
     const VoidFn vtable[4] = {handler_zero, NULL, handler_zero, NULL};
@@ -115,88 +115,88 @@ int main(void) {
     assert((s_ws_right - VIEWPORT_PROPORTIONAL_X(0x100)) == 86);
 
     /* Generic s16 clamping and unsigned-to-s16 sentinel conversion. */
-    assert(Seam_UnsignedToS16(0) == 0);
-    assert(Seam_UnsignedToS16(0xFFFFu) == 0);
-    assert(Seam_UnsignedToS16(40000u) == 32767);
-    assert(Seam_UnsignedToS16(18000u) == 18000);
-    assert(Seam_UnsignedToS16(0x80000000u) == 32767);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(0u, 1u)) == 0);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(1u, 1u)) == 0);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(0xFFFFu == 0xFFFFu ? 0u : 0xFFFFu, 1u)) == 0);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(40000u, 1u)) == 32767);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(32768u, 1u)) == 32767);
-    assert(Seam_UnsignedToS16(Seam_SubSatU16(18001u, 1u)) == 18000);
-    assert(Seam_ClampS16(-5, 0, 32767) == 0);
-    assert(Seam_ClampS16(0, 0, 32767) == 0);
-    assert(Seam_ClampS16(50000, 0, 32767) == 32767);
-    assert(Seam_ClampS16(1234, 0, 32767) == 1234);
+    assert(Port_UnsignedToS16(0) == 0);
+    assert(Port_UnsignedToS16(0xFFFFu) == 0);
+    assert(Port_UnsignedToS16(40000u) == 32767);
+    assert(Port_UnsignedToS16(18000u) == 18000);
+    assert(Port_UnsignedToS16(0x80000000u) == 32767);
+    assert(Port_UnsignedToS16(Port_SubSatU16(0u, 1u)) == 0);
+    assert(Port_UnsignedToS16(Port_SubSatU16(1u, 1u)) == 0);
+    assert(Port_UnsignedToS16(Port_SubSatU16(0xFFFFu == 0xFFFFu ? 0u : 0xFFFFu, 1u)) == 0);
+    assert(Port_UnsignedToS16(Port_SubSatU16(40000u, 1u)) == 32767);
+    assert(Port_UnsignedToS16(Port_SubSatU16(32768u, 1u)) == 32767);
+    assert(Port_UnsignedToS16(Port_SubSatU16(18001u, 1u)) == 18000);
+    assert(Port_ClampS16(-5, 0, 32767) == 0);
+    assert(Port_ClampS16(0, 0, 32767) == 0);
+    assert(Port_ClampS16(50000, 0, 32767) == 32767);
+    assert(Port_ClampS16(1234, 0, 32767) == 1234);
 
     /* Generic index fallback, sprite slot facade, and delegated wrappers. */
-    assert(Seam_PartySpriteSlot(0, 2) == 0);
-    assert(Seam_PartySpriteSlot(2, 0) == 2);
-    assert(Seam_PartySpriteSlot(3, 1) == 1);
-    assert(Seam_PartySpriteSlot(3, 9) == 0);
-    assert(Seam_PartySpriteSlot(-1, 2) == 2);
-    assert(Seam_WorldMapRegionIndex(2, 4) == 2u);
-    assert(Seam_WorldMapRegionIndex(9, 4) == 0u);
-    assert(Seam_PartyActorSlot(2, 3) == 2);
-    assert(Seam_PartyActorSlot(-1, 3) == 0);
-    assert(Seam_TurnRampSlot(2, 4) == 2);
-    assert(Seam_TurnRampSlot(9, 4) == 3);
-    assert(Seam_TurnRampSlotU32(9u, 4u) == 3u);
+    assert(Port_PartySpriteSlot(0, 2) == 0);
+    assert(Port_PartySpriteSlot(2, 0) == 2);
+    assert(Port_PartySpriteSlot(3, 1) == 1);
+    assert(Port_PartySpriteSlot(3, 9) == 0);
+    assert(Port_PartySpriteSlot(-1, 2) == 2);
+    assert(Port_WorldMapRegionIndex(2, 4) == 2u);
+    assert(Port_WorldMapRegionIndex(9, 4) == 0u);
+    assert(Port_PartyActorSlot(2, 3) == 2);
+    assert(Port_PartyActorSlot(-1, 3) == 0);
+    assert(Port_TurnRampSlot(2, 4) == 2);
+    assert(Port_TurnRampSlot(9, 4) == 3);
+    assert(Port_TurnRampSlotU32(9u, 4u) == 3u);
 
     /* Deferred drain and order-changed facades. */
-    assert(Seam_DeferDrainApply() == 1);
+    assert(Port_DeferDrainApply() == 1);
     {
         u8 prev[3] = {0, 1, 2};
         u8 same[3] = {0, 1, 2};
         u8 swapped[3] = {1, 0, 2};
-        assert(Seam_BytesDiffer(NULL, swapped, 3) == 0);
-        assert(Seam_BytesDiffer(prev, NULL, 3) == 0);
-        assert(Seam_BytesDiffer(prev, same, 3) == 0);
-        assert(Seam_BytesDiffer(prev, swapped, 3) == 1);
-        assert(Seam_OrderChanged(0, prev, swapped, 3) == 0);
-        assert(Seam_OrderChanged(1, prev, same, 3) == 0);
-        assert(Seam_OrderChanged(1, prev, swapped, 3) == 1);
+        assert(Port_BytesDiffer(NULL, swapped, 3) == 0);
+        assert(Port_BytesDiffer(prev, NULL, 3) == 0);
+        assert(Port_BytesDiffer(prev, same, 3) == 0);
+        assert(Port_BytesDiffer(prev, swapped, 3) == 1);
+        assert(Port_OrderChanged(0, prev, swapped, 3) == 0);
+        assert(Port_OrderChanged(1, prev, same, 3) == 0);
+        assert(Port_OrderChanged(1, prev, swapped, 3) == 1);
     }
 
     /* Saturating arithmetic and ratio scaling primitives. */
-    assert(Seam_SubSatU16(10, 4) == 6);
-    assert(Seam_SubSatU16(4, 10) == 0);
-    assert(Seam_SubSatU16(0, 1) == 0);
+    assert(Port_SubSatU16(10, 4) == 6);
+    assert(Port_SubSatU16(4, 10) == 0);
+    assert(Port_SubSatU16(0, 1) == 0);
 
-    assert(Seam_SubSatU32(1000u, 250u) == 750u);
-    assert(Seam_SubSatU32(250u, 1000u) == 0u);
-    assert(Seam_MulSatU32(250u, 3u) == 750u);
-    assert(Seam_MulSatU32(0x10000000u, 32u) == 0xFFFFFFFFu);
-    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(250u, 3u)) == 250u);
-    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(500u, 3u)) == 0u);
-    assert(Seam_SubSatU32(1000u, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
-    assert(Seam_SubSatU32(0xFFFFFFFFu, Seam_MulSatU32(0x10000000u, 32u)) == 0u);
+    assert(Port_SubSatU32(1000u, 250u) == 750u);
+    assert(Port_SubSatU32(250u, 1000u) == 0u);
+    assert(Port_MulSatU32(250u, 3u) == 750u);
+    assert(Port_MulSatU32(0x10000000u, 32u) == 0xFFFFFFFFu);
+    assert(Port_SubSatU32(1000u, Port_MulSatU32(250u, 3u)) == 250u);
+    assert(Port_SubSatU32(1000u, Port_MulSatU32(500u, 3u)) == 0u);
+    assert(Port_SubSatU32(1000u, Port_MulSatU32(0x10000000u, 32u)) == 0u);
+    assert(Port_SubSatU32(0xFFFFFFFFu, Port_MulSatU32(0x10000000u, 32u)) == 0u);
 
-    assert(Seam_NegUnsignedToS16(0) == 0);
-    assert(Seam_NegUnsignedToS16(0xFFFFu) == 0);
-    assert(Seam_NegUnsignedToS16(40000u) == -32767);
-    assert(Seam_NegUnsignedToS16(1200u) == -1200);
+    assert(Port_NegUnsignedToS16(0) == 0);
+    assert(Port_NegUnsignedToS16(0xFFFFu) == 0);
+    assert(Port_NegUnsignedToS16(40000u) == -32767);
+    assert(Port_NegUnsignedToS16(1200u) == -1200);
 
-    assert(Seam_LoopInBounds(0, 98, 99) == 1);
-    assert(Seam_LoopInBounds(98, 255, 99) == 1);
-    assert(Seam_LoopInBounds(99, 255, 99) == 0);
+    assert(Port_LoopInBounds(0, 98, 99) == 1);
+    assert(Port_LoopInBounds(98, 255, 99) == 1);
+    assert(Port_LoopInBounds(99, 255, 99) == 0);
 
-    assert(Seam_ClampS16(40000, -32767, 32767) == 32767);
-    assert(Seam_ClampS16(-40000, -32767, 32767) == -32767);
-    assert(Seam_ClampS16(-123, -32767, 32767) == -123);
+    assert(Port_ClampS16(40000, -32767, 32767) == 32767);
+    assert(Port_ClampS16(-40000, -32767, 32767) == -32767);
+    assert(Port_ClampS16(-123, -32767, 32767) == -123);
 
-    assert(Seam_AddSatU32(100u, 50, 999u) == 150u);
-    assert(Seam_AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
-    assert(Seam_AddSatU32(100u, -200, 999u) == 0u);
-    assert(Seam_AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
+    assert(Port_AddSatU32(100u, 50, 999u) == 150u);
+    assert(Port_AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
+    assert(Port_AddSatU32(100u, -200, 999u) == 0u);
+    assert(Port_AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
 
-    assert(Seam_LerpRatioU32(50u, 100u, 200u, 57u) == 0u);
-    assert(Seam_LerpRatioU32(250u, 100u, 200u, 57u) == 57u);
-    assert(Seam_LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
-    assert(Seam_LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
-    assert(Seam_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
+    assert(Port_LerpRatioU32(50u, 100u, 200u, 57u) == 0u);
+    assert(Port_LerpRatioU32(250u, 100u, 200u, 57u) == 57u);
+    assert(Port_LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
+    assert(Port_LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
+    assert(Port_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
 
     /* Shared safe_math primitives and panel quad clamping. */
     assert(MinS32(-5, 10) == -5);
@@ -216,10 +216,10 @@ int main(void) {
 
     {
         u32 panel_items[256];
-        assert(Seam_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);
-        assert(Seam_ClampPanelQuadCount(20u, &panel_items[127], panel_items, 256u) == 20u);
-        assert(Seam_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
-        assert(Seam_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
+        assert(Port_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);
+        assert(Port_ClampPanelQuadCount(20u, &panel_items[127], panel_items, 256u) == 20u);
+        assert(Port_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
+        assert(Port_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
     }
     return 0;
 }
@@ -278,7 +278,7 @@ def test_area_sources_use_composable_seams() -> None:
     sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
         encoding="utf-8"
     )
-    assert "Seam_PartySpriteSlot(index & BYTE_MASK, party_slot)" in sprites
+    assert "Port_PartySpriteSlot(index & BYTE_MASK, party_slot)" in sprites
     assert "ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in sprites
 
     area_h = (ROOT / "src/overlays/area/area.h").read_text(encoding="utf-8")

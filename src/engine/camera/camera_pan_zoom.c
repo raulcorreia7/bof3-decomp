@@ -1,6 +1,6 @@
 /* The camera pan and zoom: run, start, step and end. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_8019AC34 */
 /* Runs the pan mode of the current type 0x31 actor, then asks for two camera refreshes. */

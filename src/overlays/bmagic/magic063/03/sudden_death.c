@@ -272,8 +272,8 @@ MATCH void BMagic_SuddenDeathOrbitUpdate(void) {
 
 /* func_801EFE04 */
 MATCH static void BMagic_SuddenDeathOrbitStart(void) {
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Seam_ShlI32(rsin(0), 5);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Seam_ShlI32(rcos(0), 5);
+    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Port_ShlI32(rsin(0), 5);
+    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Port_ShlI32(rcos(0), 5);
     g_BMagicOrbit->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     g_BMagicOrbit->timer_05    = RANDOM_MASK(7) + 5;
     g_BMagicOrbit->timer_06    = RANDOM_MASK(7) + 5;
@@ -289,8 +289,8 @@ MATCH static void BMagic_SuddenDeathOrbitStart(void) {
 /* func_801EFF18 */
 MATCH static void BMagic_SuddenDeathOrbitBrighten(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Seam_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Seam_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Port_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Port_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
     g_BMagicOrbit->fade_level += 2;
     g_BMagicOrbit->wedge_phase++;
     if (g_BMagicOrbit->fade_level == 0x10) {
@@ -301,8 +301,8 @@ MATCH static void BMagic_SuddenDeathOrbitBrighten(void) {
 /* func_801EFFE8 */
 MATCH static void BMagic_SuddenDeathOrbitCircle(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Seam_ShlI32(rsin(g_BMagicOrbit->angle), 5);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Seam_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Port_ShlI32(rsin(g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Port_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
     g_BMagicOrbit->wedge_phase++;
     if (--g_BMagicOrbit->step.delay == 0) {
         if (g_BattleEffectBattler->header.step == 3) {
@@ -323,8 +323,8 @@ MATCH static void BMagic_SuddenDeathOrbitSpin(void) {
         g_BMagicOrbit->wedge_phase += 1;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     }
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Seam_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Seam_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Port_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Port_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
     if (--g_BMagicOrbit->step.delay == 0) {
         g_BMagicOrbit->header.step++;
     }
@@ -339,8 +339,8 @@ MATCH static void BMagic_SuddenDeathOrbitFade(void) {
         g_BMagicOrbit->wedge_phase += 1;
         g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     }
-    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Seam_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
-    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Seam_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + Port_ShlI32(rsin((s16)g_BMagicOrbit->angle), 5);
+    g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + Port_ShlI32(rcos((s16)g_BMagicOrbit->angle), 5);
     if (--g_BMagicOrbit->fade_level == 0) {
         g_BattleEffectBattler->param.timer--;
         BMagic_SuddenDeathOrbitClear();

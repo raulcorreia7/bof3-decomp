@@ -256,7 +256,7 @@ MATCH void Area_DrawGridActors(void) {
                 if (obj->active_flags & ACTOR_ACTIVE_READY) {
                     if (InBounds(rows, PANEL_SORT_ITEM_CAPACITY)) {
                         HOOK_BEGIN_FIELD_MODEL(obj);
-                        rows += SEAM_EXPR(SYS_ProjectPanelQuads(&g_PanelSortItems[rows]),
+                        rows += PORT_EXPR(SYS_ProjectPanelQuads(&g_PanelSortItems[rows]),
                                           (s32)(u8)SYS_ProjectPanelQuads(&g_PanelSortItems[rows]));
                         HOOK_END_FIELD_DRAW();
                     }

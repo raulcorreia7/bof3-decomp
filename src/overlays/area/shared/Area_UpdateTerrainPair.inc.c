@@ -18,10 +18,10 @@
     s32       edge_y;                                                                                              \
     if (SELF(Actor)->direction != 0) {                                                                             \
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy =                        \
-            g_ScratchPadVectors[3].vy = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;           \
+            g_ScratchPadVectors[3].vy = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;           \
     } else {                                                                                                       \
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx =                        \
-            g_ScratchPadVectors[3].vx = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;           \
+            g_ScratchPadVectors[3].vx = Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;           \
     }                                                                                                              \
     init_z_stmt;                                                                                                   \
     scale = (scale_src);                                                                                           \
@@ -37,33 +37,33 @@
             product                   = SELF(Actor)->screen_y * bias;                                              \
             offset                    = product + 0x40;                                                            \
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =                                                \
-                Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x, 7) - offset;                               \
+                Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x, 7) - offset;                               \
             bias                      = scale[i];                                                                  \
             product                   = SELF(Actor)->screen_y * bias;                                              \
             offset                    = product - 0x40;                                                            \
             g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =                                                \
-                Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x, 7) - offset;                               \
+                Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + edge_x, 7) - offset;                               \
         } else {                                                                                                   \
             edge_y  = i + 0x7F;                                                                                    \
             bias    = scale[i];                                                                                    \
             product = SELF(Actor)->screen_y * bias;                                                                \
             offset  = product + 0x40;                                                                              \
-            corner  = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - edge_y, 7);                                  \
+            corner  = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - edge_y, 7);                                  \
             corner += offset;                                                                                      \
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = corner;                                        \
             bias                                                  = scale[i];                                      \
             product                                               = SELF(Actor)->screen_y * bias;                  \
             offset                                                = product - 0x40;                                \
-            corner = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - edge_y, 7);                                   \
+            corner = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - edge_y, 7);                                   \
             corner += offset;                                                                                      \
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = corner;                                        \
         }                                                                                                          \
-        x                         = Seam_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);                            \
-        y                         = Seam_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);                            \
+        x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);                            \
+        y                         = Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);                            \
         g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;     \
         g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);             \
-        x1                        = Seam_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);                            \
-        y1                        = Seam_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);                            \
+        x1                        = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);                            \
+        y1                        = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);                            \
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;   \
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);           \
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],                   \

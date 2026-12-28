@@ -1,5 +1,5 @@
 #include "battle_03.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 
@@ -19,17 +19,17 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          i;
     u8          j;
 
-    Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+    Port_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
     for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
         }
-        if (SEAM_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
+        if (PORT_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
                       ReadU8(chances.chance, BATTLE_DROP_RATE_COUNT, g_BattleCurrentEnemy->drops[i].rate, 0)) <
             RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
-        Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+        Port_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
         for (j = 0; j < g_Battle.outcome.drop_count; j++) {
             if (g_Battle.outcome.drops.items[j] == g_BattleCurrentEnemy->drops[i].item) {
                 g_Battle.outcome.drops.item_counts[j]++;
@@ -160,7 +160,7 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
             return index;
         }
     }
-    Seam_ReclaimBattleEffectSlot(g_BattleEffects, BATTLE_EFFECT_COUNT, BATTLE_EFFECT_MODE_BATTLER, mode, effect_type);
+    Port_ReclaimBattleEffectSlot(g_BattleEffects, BATTLE_EFFECT_COUNT, BATTLE_EFFECT_MODE_BATTLER, mode, effect_type);
     return 0xFFu;
 }
 

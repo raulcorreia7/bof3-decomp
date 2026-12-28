@@ -1,5 +1,5 @@
 #include "magic060_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 #include "hooks/viewport.h"
 
 #define BMAGIC_IDENTIFY_DIM_STEP_COUNT    4
@@ -107,7 +107,7 @@ MATCH static void BMagic_IdentifyRoll(void) {
     s32 threshold;
     u8  identified;
 
-    Seam_GuardIdentifyTarget(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
+    Port_GuardIdentifyTarget(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
                              &SELF(PartyMember)->pick.vars);
 
     value     = g_Game.members[g_Battle.active_battler].chr.level - ENEMY_COMBATANT(g_Battle.target_selector).level;

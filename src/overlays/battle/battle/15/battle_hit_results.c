@@ -1,6 +1,6 @@
 #include "battle_15.h"
 #include "shared/Effect_ShakeScreen.inc.c"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The result of a hit: the screen shake, the death touch, the damage flags and the damaged mark. */
 
@@ -627,7 +627,7 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     } else {
         slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->ability_id].type >> 4];
     }
-    return (SEAM_EXPR(RANDOM_MOD(slot), Seam_SafeMod(rand(), slot)) & BYTE_MASK) == 0;
+    return (PORT_EXPR(RANDOM_MOD(slot), Port_SafeMod(rand(), slot)) & BYTE_MASK) == 0;
 }
 
 /* For an ability that cannot be learned: the slot must be free, examining the

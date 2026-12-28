@@ -49,7 +49,7 @@ MATCH s8 SYS_ProjectPanelQuads(PanelSortItem* sort_list) {
     vec = g_SysZeroVector;
     PushMatrix();
     count =
-        Seam_ClampPanelQuadCount(SELF(Actor)->range_54.table[0], sort_list, g_PanelSortItems, PANEL_SORT_ITEM_CAPACITY);
+        Port_ClampPanelQuadCount(SELF(Actor)->range_54.table[0], sort_list, g_PanelSortItems, PANEL_SORT_ITEM_CAPACITY);
     Actor_BuildTransformMatrix(&m);
     SetRotMatrix(&m);
     SetTransMatrix(&m);

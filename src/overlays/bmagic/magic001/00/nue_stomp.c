@@ -412,8 +412,8 @@ MATCH static void BMagic_NueStompJumpChildReturn(void) {
     u8  value2;
     u8  value3;
 
-    SELF(PartyMember)->pos.x.fixed += Seam_ShlI32(rsin(SELF(PartyMember)->vars[0]), 0xD) >> 0xC;
-    SELF(PartyMember)->pos.y.fixed += Seam_ShlI32(rcos(SELF(PartyMember)->vars[0]), 0xD) >> 0xC;
+    SELF(PartyMember)->pos.x.fixed += Port_ShlI32(rsin(SELF(PartyMember)->vars[0]), 0xD) >> 0xC;
+    SELF(PartyMember)->pos.y.fixed += Port_ShlI32(rcos(SELF(PartyMember)->vars[0]), 0xD) >> 0xC;
     value                               = SELF(PartyMember)->vars[2] + SELF(PartyMember)->vars[5];
     SELF(PartyMember)->vars[2]          = value;
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + value;

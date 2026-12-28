@@ -1,7 +1,7 @@
 /* magic137: one source file; the bytes show no boundary inside this image. */
 #include "hooks/viewport.h"
 #include "magic137_03.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define BMAGIC_CORONA_RAY_STEP_COUNT 8
 
@@ -42,7 +42,7 @@ MATCH void BMagic_CoronaStart(void) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
-    if (SEAM_EXPR(g_Battle.encounter != BATTLE_ENC_RANDOM,
+    if (PORT_EXPR(g_Battle.encounter != BATTLE_ENC_RANDOM,
                   g_Battle.encounter != BATTLE_ENC_RANDOM &&
                       g_Battle.active_battler >= BATTLE_PARTY_CHARACTERS_COUNT)) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].voice_bank_offset == 0x29) {

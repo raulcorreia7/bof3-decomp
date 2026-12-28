@@ -1,6 +1,6 @@
 /* The enemy actors: scripts, target choice and actions. */
 #include "battle_03.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -340,7 +340,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
     u8 index;
     u8 pick;
 
-    Seam_GuardFormationTarget(g_Battle.party_count, BATTLE_TWO_TARGET_COUNT, BATTLE_THREE_TARGET_COUNT,
+    Port_GuardFormationTarget(g_Battle.party_count, BATTLE_TWO_TARGET_COUNT, BATTLE_THREE_TARGET_COUNT,
                               g_SaveData.party.formation, ARRAY_COUNT(s_BattlePartialPartyTargetWeights),
                               ARRAY_COUNT(s_BattleFullPartyTargetWeights), Battle_SlotIsBlocked, rand, GAME_NONE);
     switch (g_Battle.party_count) {

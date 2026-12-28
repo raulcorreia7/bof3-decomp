@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_801AFFD8 */
 MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, void* projection) {
@@ -15,7 +15,7 @@ MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, v
     setVector(&rot, ((LOW(pos->x.fixed) >> 9) - 0x4000), ((LOW(pos->y.fixed) >> 9) - 0x4000),
               (-LOH(COORD_INT(pos->z)) / 2));
     RotTrans(&rot, &projected, &flag);
-    Seam_ReturnIfZeroDepth(projected.vz, out);
+    Port_ReturnIfZeroDepth(projected.vz, out);
     out[0] = ((in[0] * 1000) / projected.vz);
     out[1] = ((in[1] * 1000) / projected.vz);
 }

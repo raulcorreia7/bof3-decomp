@@ -1,5 +1,5 @@
 #include "magic073_03.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #include "overlays/bmagic/shared/Effect_LaunchSparkleBurst.inc.c"
 
@@ -155,7 +155,7 @@ MATCH u8 BMagic_VitalizeCountBusy(void) {
     i     = 0;
     do {
         if (!(Battle_SlotIsBlocked((i + 3) & BYTE_MASK) & BYTE_MASK) &&
-            SEAM_EXPR(g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6,
+            PORT_EXPR(g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6,
                       ((i & BYTE_MASK) < BATTLE_ENEMY_SLOT_COUNT) &&
                           g_BattleEnemyBattlers[i & BYTE_MASK].header.mode == 6)) {
             count++;

@@ -1,5 +1,5 @@
 #include "battle_15.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The queued hit and the recovery effects: heal, cure, drain, revive and the status inflictions. */
 
@@ -1072,7 +1072,7 @@ MATCH void Battle_CastLightning(void) {
 MATCH void Battle_HalveDamage(void) {
     Battle_MarkDamageApplied();
 
-    if (BATTLER_IS_PLAYER(SEAM_EXPR(g_Battle.active_battler, g_Battle.target))) {
+    if (BATTLER_IS_PLAYER(PORT_EXPR(g_Battle.active_battler, g_Battle.target))) {
         g_Game.members[g_Battle.target].u.turn.action_flags.value |= BATTLER_ACTION_DAMAGE_HALVED;
         return;
     }
@@ -1534,7 +1534,7 @@ MATCH void Battle_CastOvum(void) {
     u32 battler;
 
     battler = g_Battle.target;
-    if (SEAM_EXPR(0, !BATTLER_IS_PLAYER(battler)) ||
+    if (PORT_EXPR(0, !BATTLER_IS_PLAYER(battler)) ||
         (g_Game.members[battler].u.turn.action_flags.value &
          (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_DRAGON_FORM)) == 0u) {
         if (BATTLER_IS_PLAYER(battler)) {
@@ -1703,7 +1703,7 @@ MATCH void Battle_StopTurns(void) {
     base                 = g_Battle.turn_cursor - 1;
     g_Battle.action_lock = 4;
     slot                 = base & BYTE_MASK;
-    if (SEAM_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot)) {
+    if (PORT_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot)) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
                 Battle_RestoreQueuedItem(slot);
@@ -1711,7 +1711,7 @@ MATCH void Battle_StopTurns(void) {
             }
             base += 1;
             slot = base & BYTE_MASK;
-        } while (SEAM_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot));
+        } while (PORT_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot));
     }
 }
 
@@ -1818,13 +1818,13 @@ MATCH void Battle_CastSuperCombo(void) {
             if (i < 7) {
                 weight = g_BattleSuperComboWeights[i];
             }
-            value = (Battle_CalcDamage(SEAM_EXPR(base[0], g_Battle.active_battler),
-                                       SEAM_EXPR(base[0x20], g_Battle.target), BATTLE_ELEMENT_FROM_WEAPON) *
+            value = (Battle_CalcDamage(PORT_EXPR(base[0], g_Battle.active_battler),
+                                       PORT_EXPR(base[0x20], g_Battle.target), BATTLE_ELEMENT_FROM_WEAPON) *
                      weight) /
                     10;
             total += value;
             i++;
-        } while (i < SEAM_EXPR(base[0x62], g_Battle.super_combo_hits));
+        } while (i < PORT_EXPR(base[0x62], g_Battle.super_combo_hits));
     }
     if (total >= 10000) {
         total = 9999;
@@ -2682,8 +2682,8 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
     compare_byte = compare_value & BYTE_MASK;
     if ((battler_index & BYTE_MASK) < 3U) {
         entry = (u8*)(g_Game.current);
-        if (SEAM_EXPR(*(entry + 0x86), g_Game.current->chr.equip.accessories[0]) == compare_byte ||
-            SEAM_EXPR(*(entry + 0x87), g_Game.current->chr.equip.accessories[1]) == compare_byte) {
+        if (PORT_EXPR(*(entry + 0x86), g_Game.current->chr.equip.accessories[0]) == compare_byte ||
+            PORT_EXPR(*(entry + 0x87), g_Game.current->chr.equip.accessories[1]) == compare_byte) {
             return false;
         }
     }
@@ -2692,14 +2692,14 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
 
 /* func_800A3688 */
 MATCH static s32 Battle_LacksArmor(s32 battler_index, s32 compare_value) {
-    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x85),
-                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value));
+    return PORT_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x85),
+                     Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value));
 }
 
 /* func_800A36BC */
 MATCH static u8 Battle_LacksHelmet(s32 battler_index, s32 compare_value) {
-    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x84),
-                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value));
+    return PORT_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x84),
+                     Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value));
 }
 
 /* Non-volatile scratchpad work cell (0x1F800044), read/saved/restored around

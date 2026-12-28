@@ -388,9 +388,9 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
     s32       flag;
 
     factor                 = g_AreaMyriaStationPanelShifts[half];
-    g_ScratchPad.screen[0] = (Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) - 0x40) + half * 0xC0 -
+    g_ScratchPad.screen[0] = (Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) - 0x40) + half * 0xC0 -
                              SELF(Actor)->screen_y * factor;
-    g_ScratchPad.screen[1] = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) - 0x40;
+    g_ScratchPad.screen[1] = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) - 0x40;
 
     i = 0;
     do {
@@ -494,7 +494,7 @@ MATCH void Area_Update(void) {
     s8        bias;
 
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
-        Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
+        Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 
     for (i = 0; i < 2; i++) {
@@ -503,16 +503,16 @@ MATCH void Area_Update(void) {
         SetShadeTex(prim, 0);
         bias                      = g_AreaMyriaStationGateShifts[i];
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
-            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7) + (s16)(SELF(Actor)->screen_y * bias + 0x40);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7) + (s16)(SELF(Actor)->screen_y * bias + 0x40);
         bias                      = g_AreaMyriaStationGateShifts[i];
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
-            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + (s16)(SELF(Actor)->screen_y * bias - 0x40);
-        x                         = Seam_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
-        y                         = Seam_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
+            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + (s16)(SELF(Actor)->screen_y * bias - 0x40);
+        x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+        y                         = Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
         g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2;
         g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 + 0x180;
-        x1                        = Seam_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
-        y1                        = Seam_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
+        x1                        = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+        y1                        = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2;
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 + 0x180;
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],

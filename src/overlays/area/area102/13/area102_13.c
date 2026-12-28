@@ -84,8 +84,8 @@ MATCH static void Area_PillarDraw(s32 steps) {
 
     phase   = (g_FrameCount * 4) & 7;
     step    = phase * steps;
-    x       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
-    y       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
+    x       = Port_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
+    y       = Port_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
     height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
     i       = 0;
     corners = g_ScratchPadVectors;
@@ -123,8 +123,8 @@ MATCH s32 Area_IsPillarOnScreen(void) {
     s32 depth;
     s32 flag;
 
-    vx = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
-    vy = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
+    vx = Port_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
+    vy = Port_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
     vz = -(COORD_INT(SELF(Actor)->pos.z) / 2);
     setVector(&g_ScratchPadVectors[0], vx, vy, vz);
     RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
@@ -262,8 +262,8 @@ MATCH static void Area_LeaningPillarDraw(s32 steps) {
 
     phase   = (g_FrameCount * 4) & 7;
     step    = phase * steps;
-    x       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
-    y       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
+    x       = Port_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
+    y       = Port_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
     height  = (s16) - (COORD_INT(SELF(Actor)->pos.z) / 2);
     i       = 0;
     corners = g_ScratchPadVectors;

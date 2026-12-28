@@ -268,10 +268,10 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + SELF(PartyMember)->arg.count) & 0xF) * 256;
     g_ScratchPad.cells.halves[3] =
-        FIXED_MUL(Seam_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 1), g_ScratchPad.cells.halves[4]) -
+        FIXED_MUL(Port_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 1), g_ScratchPad.cells.halves[4]) -
         g_ScratchPad.cells.halves[4] * 6;
     g_ScratchPad.cells.halves[6] = 0x80;
-    wobble = FIXED_MUL(Seam_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 2), g_ScratchPad.cells.halves[4]) - 0x80;
+    wobble = FIXED_MUL(Port_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 2), g_ScratchPad.cells.halves[4]) - 0x80;
     g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[4] * 8 - wobble;
     if (SELF(PartyMember)->arg.count < 16) {
         g_ScratchPad.cells.halves[0] =
@@ -294,9 +294,9 @@ MATCH static void BMagic_FocusAuraDrawRing(void) {
     for (i = 1; i <= 64; i++) {
         g_ScratchPad.cells.halves[5] = ((RANDOM_MASK(3) + i + SELF(PartyMember)->arg.count) & 0xF) * 256;
         g_ScratchPad.cells.halves[3] =
-            FIXED_MUL(Seam_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 1), g_ScratchPad.cells.halves[4]) -
+            FIXED_MUL(Port_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 1), g_ScratchPad.cells.halves[4]) -
             g_ScratchPad.cells.halves[4] * 6;
-        wobble = FIXED_MUL(Seam_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 2), g_ScratchPad.cells.halves[4]) - 0x80;
+        wobble = FIXED_MUL(Port_ShlI32(rsin(g_ScratchPad.cells.halves[5]), 2), g_ScratchPad.cells.halves[4]) - 0x80;
         g_ScratchPad.cells.halves[7] = g_ScratchPad.cells.halves[4] * 8 - wobble;
         g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;

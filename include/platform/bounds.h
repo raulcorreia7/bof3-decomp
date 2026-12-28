@@ -34,30 +34,30 @@
 
 #else
 
-SEAM_HELPER static inline int InBounds(u32 index, u32 count) {
+PORT_HELPER static inline int InBounds(u32 index, u32 count) {
     return index < count;
 }
 
-SEAM_HELPER static inline u32 SafeIndex(u32 index, u32 count, u32 fallback) {
+PORT_HELPER static inline u32 SafeIndex(u32 index, u32 count, u32 fallback) {
     return InBounds(index, count) ? index : fallback;
 }
 
-SEAM_HELPER static inline u8 ReadU8(const u8* table, u32 count, u32 index, u8 fallback) {
+PORT_HELPER static inline u8 ReadU8(const u8* table, u32 count, u32 index, u8 fallback) {
     return table != NULL && InBounds(index, count) ? table[index] : fallback;
 }
 
-SEAM_HELPER static inline int GridInBounds(s32 x, s32 y, s32 width, s32 height) {
+PORT_HELPER static inline int GridInBounds(s32 x, s32 y, s32 width, s32 height) {
     return width > 0 && height > 0 && x >= 0 && y >= 0 && x < width && y < height;
 }
 
-SEAM_HELPER static inline u8 GridReadU8(const u8* grid, s32 x, s32 y, s32 width, s32 height) {
+PORT_HELPER static inline u8 GridReadU8(const u8* grid, s32 x, s32 y, s32 width, s32 height) {
     if (grid == NULL || !GridInBounds(x, y, width, height)) {
         return 0u;
     }
     return grid[(size_t)y * (size_t)width + (size_t)x];
 }
 
-SEAM_HELPER static inline void GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
+PORT_HELPER static inline void GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
     if (grid == NULL || !GridInBounds(x, y, width, height)) {
         return;
     }

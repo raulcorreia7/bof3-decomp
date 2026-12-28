@@ -1,9 +1,9 @@
 /* The actor route move and the walk steps around it. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* AreaLoad omits the row count. Each point is three s16s, excluding final word padding. */
-SEAM_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
+PORT_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
     u8 count;
 
     switch ((AreaId)area) {
@@ -164,7 +164,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         work = &g_Actors[count];
         PORT(work = (i < ENTITY_MAX) ? &g_Actors[i] : &g_Actors[0];)
     } else {
-        Seam_OnOutOfBounds(key, PARTY_ACTOR_COUNT, key = 0);
+        Port_OnOutOfBounds(key, PARTY_ACTOR_COUNT, key = 0);
         work = &g_PartyActors[key];
     }
     SELF_SET(work);
@@ -226,13 +226,13 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SetTransMatrix(&matrix);
     world = g_GameArea.area_id;
     PORT(selector = Area_SafeRoutePointSelector(world, selector);)
-    setVector(&rot, Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
-              Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
-              Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
+    setVector(&rot, Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
+              Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
+              Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
-    out[0] = Seam_ShlI32(trans.vx, 9);
-    out[1] = Seam_ShlI32(trans.vy, 9);
-    out[2] = -Seam_ShlI32(trans.vz, 1);
+    out[0] = Port_ShlI32(trans.vx, 9);
+    out[1] = Port_ShlI32(trans.vy, 9);
+    out[2] = -Port_ShlI32(trans.vz, 1);
     PopMatrix();
 }
 
@@ -265,10 +265,10 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
         g_CurrentActor->walk_dest_x =
             SELF(Actor)->pos.x.fixed +
-            Seam_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
+            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
         g_CurrentActor->walk_dest_y =
             SELF(Actor)->pos.y.fixed +
-            Seam_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
+            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->args[0] = step_x >> ShiftMask(distance & BYTE_MASK);
             SELF(Actor)->args[1] = step_y >> ShiftMask(distance & BYTE_MASK);

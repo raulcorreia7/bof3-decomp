@@ -243,9 +243,9 @@ MATCH void Area_ToppleCrash(void) {
         prim->y0 = prim->y1 = SPAD(0)->screen[1] - SELF(Actor)->timer;
         prim->x1 = prim->x3 = sxy[0] + SELF(Actor)->timer;
         prim->y2 = prim->y3 = SPAD(0)->screen[1] + SELF(Actor)->timer;
-        Area_ApplyTileToQuad(Seam_ShlI32(0xD - SELF(Actor)->timer, 19) + ((0xBA00u << 16) | 0x9124u), prim, 1);
-        Area_CellAddPrim(Seam_ShlI32(SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN, 9),
-                         Seam_ShlI32(SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN, 9), 6, sizeof(POLY_FT4));
+        Area_ApplyTileToQuad(Port_ShlI32(0xD - SELF(Actor)->timer, 19) + ((0xBA00u << 16) | 0x9124u), prim, 1);
+        Area_CellAddPrim(Port_ShlI32(SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN, 9),
+                         Port_ShlI32(SELF(Actor)->pos.y.fixed + AREA_CELL_ORIGIN, 9), 6, sizeof(POLY_FT4));
     }
 
     SELF(Actor)->timer += 1;
