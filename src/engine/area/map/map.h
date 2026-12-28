@@ -246,8 +246,8 @@ void Area_StepPartyActors(void);
     if ((Area_TestCondition((parts)->head.id) << 24) == 0) { \
         return;                                              \
     }                                                        \
-    (ox) = ((ox) - 0x80) << 7;                               \
-    (oy) = ((oy) - 0x80) << 7
+    (ox) = Seam_ShlI32((ox) - 0x80, 7);                      \
+    (oy) = Seam_ShlI32((oy) - 0x80, 7)
 
 /* Decrement the actor timer and run Actor_MovementUpdate until it reaches zero, then invoke on_expire. */
 static inline void Area_StepActorTimer(Actor* work, Callback on_expire) {
