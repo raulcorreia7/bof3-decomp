@@ -52,10 +52,10 @@ MATCH void Area_FenceArcUpdate(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        SELF(Actor)->vel.x   = (g_AreaColonyFenceArcSpans[i].x0 << 16) | 0x8000;
-        SELF(Actor)->vel.y   = (g_AreaColonyFenceArcSpans[i].y0 << 16) | 0x8000;
-        SELF(Actor)->args[0] = (g_AreaColonyFenceArcSpans[i].x_end << 16) | 0x8000;
-        SELF(Actor)->args[1] = (g_AreaColonyFenceArcSpans[i].y_end << 16) | 0x8000;
+        SELF(Actor)->vel.x   = TO_COORD(g_AreaColonyFenceArcSpans[i].x0) | 0x8000;
+        SELF(Actor)->vel.y   = TO_COORD(g_AreaColonyFenceArcSpans[i].y0) | 0x8000;
+        SELF(Actor)->args[0] = TO_COORD(g_AreaColonyFenceArcSpans[i].x_end) | 0x8000;
+        SELF(Actor)->args[1] = TO_COORD(g_AreaColonyFenceArcSpans[i].y_end) | 0x8000;
         Area_FenceArcDrawSpan(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
     g_AreaColonyFenceArcStepHandlers[SELF(Actor)->header.step]();
@@ -675,7 +675,7 @@ MATCH static u8 Area_LaserTraceMirror0(u32 frame) {
     t       = elapsed;
     off     = ((s32)g_PartyActors[0].angle.z >> 9) & 3;
     limit   = g_AreaColonyMirror0Steps[off].duration;
-    dx      = g_FacingCellSteps[g_AreaColonyMirror0Steps[off].heading].x << 16;
+    dx      = TO_COORD(g_FacingCellSteps[g_AreaColonyMirror0Steps[off].heading].x);
     mx      = elapsed;
     if (limit < t) {
         mx = limit;
@@ -726,12 +726,12 @@ MATCH static u8 Area_LaserTraceMirror1(s32 t, u32 stage) {
         &g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = g_FacingCellSteps[step->heading].x << 16;
+    dx       = TO_COORD(g_FacingCellSteps[step->heading].x);
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed + dx * (u16)moved_x;
-    dy      = g_FacingCellSteps[step->heading].y << 16;
+    dy      = TO_COORD(g_FacingCellSteps[step->heading].y);
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;
@@ -779,12 +779,12 @@ MATCH static u8 Area_LaserTraceMirror2(s32 t, u32 stage) {
         &g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = g_FacingCellSteps[step->heading].x << 16;
+    dx       = TO_COORD(g_FacingCellSteps[step->heading].x);
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[SafeIndex((u8)stage, PARTY_ACTOR_COUNT, 0u)].pos.x.fixed + dx * (u16)moved_x;
-    dy      = g_FacingCellSteps[step->heading].y << 16;
+    dy      = TO_COORD(g_FacingCellSteps[step->heading].y);
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;

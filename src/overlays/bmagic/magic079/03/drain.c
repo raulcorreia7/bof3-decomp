@@ -242,14 +242,14 @@ MATCH static void BMagic_DrainOrbDraw(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer & 0xF;
     if (SELF(PartyMember)->header.step >= 2) {
         g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
-        g_ScratchPad.cells.halves[0] = *angle + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+        g_ScratchPad.cells.halves[0] = *angle + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
         if (SELF(PartyMember)->header.mode != 0 && SELF(PartyMember)->arg.count != 0) {
             g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
-            g_ScratchPad.cells.halves[0] = *angle + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+            g_ScratchPad.cells.halves[0] = *angle + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
         }
     } else {
         g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
-        g_ScratchPad.cells.halves[0] = *angle + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+        g_ScratchPad.cells.halves[0] = *angle + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
     }
     for (ring = 1; ring < 25; ring++) {
         g_ScratchPad.cells.halves[3] = g_ScratchPad.cells.halves[2];
@@ -268,7 +268,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                         g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
                 } else {
                     g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                        g_ScratchPad.cells.halves[7] + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
                 }
                 /* FAKE: a volatile read keeps this arm apart from case 3's equal arm, which cross-jumping merges; best pure C 2 opcode hunks. */
                 hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count)
@@ -285,7 +285,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                         g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
                 } else {
                     g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                        g_ScratchPad.cells.halves[7] + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
                 }
                 hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->arg.count
                                                           : SELF(PartyMember)->arg.count < ring;
@@ -297,7 +297,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             default:
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
                 g_ScratchPad.cells.halves[0] =
-                    g_ScratchPad.cells.halves[7] + ((rsin(g_ScratchPad.cells.halves[6] << 8) << 2) >> 12);
+                    g_ScratchPad.cells.halves[7] + (Seam_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
                 break;
         }
         g_ScratchPadVectors[1].vx = sway.vx + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);

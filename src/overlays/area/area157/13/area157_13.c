@@ -66,30 +66,30 @@ MATCH void Area_Update(void) {
     SetShadeTex(prim, 0);
     if (SELF(Actor)->direction != 0) {
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
-            ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) | 0x40;
+            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
         bias                      = g_AreaCaerXhanLockDoorSpawns[AREA_ROW_SCALE_OFFSET + SELF(Actor)->counter];
         product                   = SELF(Actor)->screen_y * bias;
         offset                    = product - 0x40;
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) - offset;
+            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7) - offset;
         bias                      = g_AreaCaerXhanLockDoorSpawns[AREA_ROW_SCALE_OFFSET + SELF(Actor)->counter];
         product                   = SELF(Actor)->screen_y * bias;
         offset                    = product + 0x40;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) - offset;
+            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) - offset;
     } else {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
-            ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) | 0x40;
+            Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;
         bias    = g_AreaCaerXhanLockDoorSpawns[AREA_ROW_SCALE_OFFSET + SELF(Actor)->counter];
         product = SELF(Actor)->screen_y * bias;
         offset  = product + 0x40;
-        corner  = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7);
+        corner  = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F, 7);
         corner += offset;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = corner;
         bias    = g_AreaCaerXhanLockDoorSpawns[AREA_ROW_SCALE_OFFSET + SELF(Actor)->counter];
         product = SELF(Actor)->screen_y * bias;
         offset  = product - 0x40;
-        corner  = ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7);
+        corner  = Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7);
         corner += offset;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = corner;
     }

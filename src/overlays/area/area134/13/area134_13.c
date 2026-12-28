@@ -747,7 +747,7 @@ MATCH static void Area_BlackShipAmmoniteSeedVelocity(void) {
         Coord x = {work->vel.x};
         Coord y = {sample_y};
 
-        work->vel.z = Area_HeightSample(x.fixed, y.fixed) << 0x10;
+        work->vel.z = Seam_ShlI32(Area_HeightSample(x.fixed, y.fixed), 0x10);
     }
     work->args[1]      = 0;
     SELF(Actor)->timer = 10;

@@ -2164,7 +2164,7 @@ MATCH void Fairy_SelectMember(void) {
     }
     Fairy_DrawMemberGrid();
     Fairy_DrawCursorFrame(((g_Commu02Selection & 1) * 0x88) + 0x20,
-                          ((((s32)(g_Commu02Selection << 0x18) >> 0x19) * 0x38) + 0x2B) & HALF_MASK, 1, 6);
+                          ((((s32)Seam_ShlI32(g_Commu02Selection, 0x18) >> 0x19) * 0x38) + 0x2B) & HALF_MASK, 1, 6);
     Fairy_DrawHeaderMessage();
 }
 
@@ -2200,7 +2200,7 @@ MATCH void Fairy_NameMemberAsk(void) {
     }
     Fairy_DrawMemberGrid();
     Fairy_DrawCursorFrame(((g_Commu02Selection & 1) * 0x88) + 0x20,
-                          ((((s32)(g_Commu02Selection << 0x18) >> 0x19) * 0x38) + 0x2B) & HALF_MASK, 0, 6);
+                          ((((s32)Seam_ShlI32(g_Commu02Selection, 0x18) >> 0x19) * 0x38) + 0x2B) & HALF_MASK, 0, 6);
 }
 
 /* Slides the joined members apart: the picked one eases into its grid cell, the rest slide out to the sides. */

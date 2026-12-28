@@ -146,17 +146,17 @@ MATCH static void Area_BlockRoomDrawGate(void) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
-        ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + 0x40;
+        Seam_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + 0x40;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy =
-        ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F) << 7) + ((u16)SELF(Actor)->screen_y + 0x40);
+        Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F, 7) + ((u16)SELF(Actor)->screen_y + 0x40);
     g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy =
-        ((FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y - 0x40);
-    x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
-    y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+        Seam_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) + (s16)(SELF(Actor)->screen_y - 0x40);
+    x                         = Seam_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+    y                         = Seam_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
     g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 + 0x40;
     g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 + 0x180;
-    x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
-    y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+    x1                        = Seam_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+    y1                        = Seam_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
     g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 + 0x40;
     g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 + 0x180;
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
@@ -300,7 +300,7 @@ MATCH static void Area_BlockRoomLiftLower(void) {
 
     z                             = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x10;
     COORD_INT(SELF(Actor)->pos.z) = z;
-    if ((z << 16) <= 0) {
+    if (Seam_ShlI32(z, 16) <= 0) {
         Area_CellClearPalette((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
                               (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1));
         SELF(Actor)->header.step = 1;

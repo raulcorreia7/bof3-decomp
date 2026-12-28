@@ -242,7 +242,7 @@ MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
         ApplyMatrixLV(&mat, &in, &out);
         quad->corner[i].vx = quad->pos.x + out.vx;
         quad->corner[i].vy = quad->pos.y + out.vy;
-        quad->corner[i].vz = quad->pos.z + (out.vz << 8);
+        quad->corner[i].vz = quad->pos.z + Seam_ShlI32(out.vz, 8);
         i++;
     } while (i < 4);
 }
@@ -429,7 +429,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     i = 0;
     setVector(&direction, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8,
-              rcos(line->yaw) << 4);
+              Seam_ShlI32(rcos(line->yaw), 4));
     Camera_SetMatrix(&camera);
     do {
         prim = GFX_CURSOR(LINE_G2);

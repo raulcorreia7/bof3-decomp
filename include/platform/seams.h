@@ -47,8 +47,11 @@
   #define Seam_SafeRem(val, den)                         RemSafe(val, den)
   #define Seam_SafeModU32(val, den)                      ((val) % (den))
   #define Seam_ShlI32(value, shift)                      Shl32(value, shift)
-  #define Seam_ReadLE16(ptr)                             (*(const u16*)(ptr))
+  #define Seam_ReadLE16(ptr)                             (*(u16*)(ptr))
+  #define Seam_ReadS16(ptr)                              (*(s16*)(ptr))
+  #define Seam_WriteLE16(ptr, value)                     (*(u16*)(ptr) = (u16)(value))
   #define Seam_ReadLE32(ptr)                             (*(u32*)(ptr))
+  #define Seam_ReadS32(ptr)                              (*(s32*)(ptr))
   #define Seam_WriteLE32(ptr, value)                     (*(s32*)(ptr) = (s32)(value))
   #define Seam_ReadVolatileLow16(ptr)                    (*(volatile u16*)(ptr))
   #define Seam_WriteVolatileLow16(ptr, value)            (*(u16*)(ptr) = (u16)(value))
@@ -181,10 +184,32 @@ SEAM_HELPER static inline u16 Seam_ReadLE16(const void* ptr) {
     return (u16)((u16)bytes[0] | ((u16)bytes[1] << 8));
 }
 
+SEAM_HELPER static inline s16 Seam_ReadS16(const void* ptr) {
+    return (s16)Seam_ReadLE16(ptr);
+}
+
+SEAM_HELPER static inline void Seam_WriteLE16(void* ptr, u16 value) {
+    u8* bytes = (u8*)ptr;
+
+    bytes[0] = (u8)(value & 0xFFu);
+    bytes[1] = (u8)((value >> 8) & 0xFFu);
+}
+
 SEAM_HELPER static inline u32 Seam_ReadLE32(const void* ptr) {
     const u8* bytes = (const u8*)ptr;
 
     return Seam_PackBytesLE32(bytes[0], bytes[1], bytes[2], bytes[3]);
+}
+
+SEAM_HELPER static inline s32 Seam_ReadS32(const void* ptr) {
+    return (s32)Seam_ReadLE32(ptr);
+}
+
+SEAM_HELPER static inline u16 Seam_ReadIndexedU16(const void* base, u32 count, u32 index, u32 stride) {
+    if (base == NULL || index >= count) {
+        return 0u;
+    }
+    return Seam_ReadLE16((const u8*)base + (size_t)index * (size_t)stride);
 }
 
 SEAM_HELPER static inline void Seam_WriteLE32(void* ptr, s32 value) {

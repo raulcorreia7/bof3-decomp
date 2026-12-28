@@ -320,16 +320,16 @@ MATCH static u8 Area_GaistRunSparks(void) {
                     }
                     break;
                 case 2:
-                    effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
-                    effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
+                    effect->x     = Seam_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = Seam_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
                     if (--effect->timer == 0) {
                         effect->active = 0;
                     }
                     break;
                 case 3:
-                    effect->x     = (rcos(effect->angle) << 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
-                    effect->z     = (rsin(effect->angle) << 4) + SELF(Actor)->pos.y.fixed;
+                    effect->x     = Seam_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = Seam_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
                     if (SELF(Actor)->vars[3] == 2) {
                         effect->speed = RANDOM_MASK(0x7F) + 128;
@@ -505,8 +505,8 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }
 
-    y = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + 0x10;
-    x = ((COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7) + 0x10;
+    y = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7) + 0x10;
+    x = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7) + 0x10;
     for (i = 0; i < 2; i++) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         GFX_SET_DRAW_MODE(tpage);

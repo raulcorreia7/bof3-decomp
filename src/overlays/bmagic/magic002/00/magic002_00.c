@@ -25,9 +25,9 @@ MATCH void BMagic_OrbSpawn(void) {
     g_BattleEffects[index].vars[3]     = 40;
     g_BattleEffects[index].arg.count   = 0;
     g_BattleEffects[index].vars[4] =
-        ((g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value) << 16) / 10;
+        Seam_ShlI32(g_Battle.selected_actor->screen_x.signed_value - g_Game.members[0].screen_x.signed_value, 16) / 10;
     g_BattleEffects[index].vars[5] =
-        ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
+        Seam_ShlI32(g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value, 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
     g_BattleEffects[index].script_pc                 = 0x100;
     g_BattleActiveEffect->target.effect              = &g_BattleEffects[index];

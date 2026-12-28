@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* A window colour (D_80033A08 = g_AreaPaletteArena[1][4]): retail adds the style byte offset. */
-#define UI_WINDOW_COLOR(offset) (*(u16*)((u8*)&g_AreaPaletteArena[1][4] + (offset)))
+#define UI_WINDOW_COLOR(offset) Seam_ReadLE16((u8*)&g_AreaPaletteArena[1][4] + (offset))
 
 /* func_801AE3F0 */
 MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u8 palette) {

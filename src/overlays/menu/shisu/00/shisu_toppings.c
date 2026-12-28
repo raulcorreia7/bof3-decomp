@@ -92,7 +92,7 @@ MATCH void Shisu_DropBase(void) {
     p = &g_ShisuBaseActor.pos.z.fixed;
     *p += 0x200000;
     h = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-    if ((h << 16) < *p) {
+    if (Seam_ShlI32(h, 16) < *p) {
         *p                       = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
         g_ShisuBaseActor.vars[3] = 1;
     } else {

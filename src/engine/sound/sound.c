@@ -859,8 +859,11 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
 
     /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
-    track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT));
-    if ((PORT(current != GAME_NONE&&) track_id != *(u16*)((u8*)g_BGMTracks + (current << BGM_TRACK_SHIFT))) ||
+    track_id = SEAM_EXPR(*(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT)),
+                         Seam_ReadIndexedU16(g_BGMTracks, BGM_TRACK_COUNT, (u32)bgm_id & BYTE_MASK, BGM_TRACK_SIZE));
+    if ((SEAM_EXPR(track_id != *(u16*)((u8*)g_BGMTracks + (current << BGM_TRACK_SHIFT)),
+                   current != GAME_NONE &&
+                       track_id != Seam_ReadIndexedU16(g_BGMTracks, BGM_TRACK_COUNT, current, BGM_TRACK_SIZE))) ||
         (current == GAME_NONE)) {
         EMI_ArchiveLoad(track_id);
         return 1;

@@ -295,8 +295,8 @@ MATCH static void Area_ZubloDrawRing(void) {
     Camera_SetMatrix(camera);
     angle = (u16)SELF(Actor)->gravity;
     org   = *(VECTOR*)&SELF(Actor)->vel.x;
-    pt[0] = org.vx + (rcos(angle) << 5);
-    pt[1] = org.vy + (rsin(angle) << 5);
+    pt[0] = org.vx + Seam_ShlI32(rcos(angle), 5);
+    pt[1] = org.vy + Seam_ShlI32(rsin(angle), 5);
     pt[2] = org.vz - SELF(AreaRingDepthView)->depth;
     if (pt[2] < SELF(Actor)->vel.z) {
         pt[2] = SELF(Actor)->vel.z;
@@ -314,8 +314,8 @@ MATCH static void Area_ZubloDrawRing(void) {
         setXY2(prim, a.vx, a.vy, b.vx, b.vy);
         angle += ONE / 16;
         org.vz += TO_COORD(16);
-        pt[0] = org.vx + (rcos(angle) << 5);
-        pt[1] = org.vy + (rsin(angle) << 5);
+        pt[0] = org.vx + Seam_ShlI32(rcos(angle), 5);
+        pt[1] = org.vy + Seam_ShlI32(rsin(angle), 5);
         pt[2] = org.vz - SELF(AreaRingDepthView)->depth;
         if (pt[2] < SELF(Actor)->vel.z) {
             pt[2] = SELF(Actor)->vel.z;
@@ -657,7 +657,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
-        height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
+        height                    = Area_HeightSample(Seam_ShlI32(x + 0x4000, 9), Seam_ShlI32(y + 0x4000, 9));
         g_ScratchPadVectors[0].vz =
             (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
@@ -666,7 +666,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         row_step                  = cell_y * 128;
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
-        height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
+        height                    = Area_HeightSample(Seam_ShlI32(x + 0x4000, 9), Seam_ShlI32(y + 0x4000, 9));
         g_ScratchPadVectors[1].vz =
             (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
@@ -674,7 +674,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         y                         = SPAD_SCREEN_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
-        height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
+        height                    = Area_HeightSample(Seam_ShlI32(x + 0x4000, 9), Seam_ShlI32(y + 0x4000, 9));
         g_ScratchPadVectors[2].vz =
             (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
@@ -682,7 +682,7 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         y                         = SPAD_SCREEN_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
-        height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
+        height                    = Area_HeightSample(Seam_ShlI32(x + 0x4000, 9), Seam_ShlI32(y + 0x4000, 9));
         g_ScratchPadVectors[3].vz =
             (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[3] * SELF(Actor)->sort_key) / 128;
 
@@ -801,8 +801,8 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
     s32       z;
     s32       height;
 
-    x       = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
-    y       = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
+    x       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
+    y       = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
     height  = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     height  = -height;
     i       = 0;
@@ -831,8 +831,8 @@ MATCH static void Area_ColumnDraw(s32 steps, s32 radius) {
         RotTransPers4(&corners[1], &corners[2], &corners[3], &corners[0], (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, (s32*)&prim->x0, &depth, &flag);
         part   = (7 - i) * 8 + (7 - phase);
-        radius = part * (radius << 18) / 128 & (0xF8 << 16);
-        Area_ApplyTileToQuad((part / 4 << 19) | (0xBA00u << 16) | 0x9124, prim, 1);
+        radius = part * Seam_ShlI32(radius, 18) / 128 & (0xF8 << 16);
+        Area_ApplyTileToQuad(Seam_ShlI32(part / 4, 19) | (0xBA00u << 16) | 0x9124, prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(POLY_FT4));
     }
 }
@@ -854,8 +854,8 @@ MATCH static void Area_ColumnDrawRing(s32 radius) {
     s32     depth;
     s32     flag;
 
-    x = (COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7;
-    y = (COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7;
+    x = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7);
+    y = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7);
     z = (s16)Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2;
     z = -z;
     setVector(&g_ScratchPadVectors[0], x, y, z);

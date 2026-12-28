@@ -24,7 +24,9 @@ MATCH static void Battle_RollEnemyDrops(void) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
         }
-        if (chances.chance[g_BattleCurrentEnemy->drops[i].rate] < RANDOM_MASK(BYTE_MASK)) {
+        if (SEAM_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
+                      ReadU8(chances.chance, BATTLE_DROP_RATE_COUNT, g_BattleCurrentEnemy->drops[i].rate, 0)) <
+            RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
         Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);

@@ -494,7 +494,7 @@ MATCH static void EMI_UpdateStream(void) {
             if (next == EMI_CALLBACK_SLOT_COUNT) {
                 *slot = 1;
             }
-            *(u16*)(slot + 8) = 0;
+            Seam_WriteLE16(slot + 8, 0);
             count++;
         } while ((g_EmiRingStates[*slot] & 0x80) == 0);
     }
@@ -592,7 +592,7 @@ MATCH void EMI_SectorUploadImage(void) {
     entry += index << 2;
     v                 = entry[3];
     g_EmiUploadRect.x = (v << 5);
-    h                 = (*(u16*)(entry + 2) & 0x3F);
+    h                 = (Seam_ReadLE16(entry + 2) & 0x3F);
     g_EmiUploadRect.y = (h << 5);
     if (((v << 5) < 0x3E9) && ((h << 5) < 0x1F5)) {
         LoadImage(&g_EmiUploadRect, MEM_PTR(u32, g_EmiStream.ring_base + (index << 11)));

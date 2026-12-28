@@ -3,20 +3,20 @@
 #define AREA_ENTRY_CELL_AWAY_STEP(screen_y_value, edge)                                                           \
     actor = SELF(Actor);                                                                                          \
     if (actor->direction != 0) {                                                                                  \
-        if (abs(g_Game.members[0].pos.y.fixed - ((((s32)COORD_INT(actor->pos.y) + (edge)) << 16) | 0x8000)) <=    \
+        if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(actor->pos.y) + (edge)) | 0x8000)) <=    \
             COORD_HALF) {                                                                                         \
-            if (abs(g_Game.members[0].pos.x.fixed - ((s32)COORD_INT(actor->pos.x) << 16)) <= TO_COORD(1) ||       \
-                abs(g_Game.members[0].pos.x.fixed - (((s32)COORD_INT(actor->pos.x) + 1) << 16)) <= TO_COORD(1)) { \
+            if (abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(actor->pos.x))) <= TO_COORD(1) ||     \
+                abs(g_Game.members[0].pos.x.fixed - TO_COORD((s32)COORD_INT(actor->pos.x) + 1)) <= TO_COORD(1)) { \
                 screen_y           = screen_y_value;                                                              \
                 actor->screen_y    = screen_y;                                                                    \
                 actor->header.step = 3;                                                                           \
             }                                                                                                     \
         }                                                                                                         \
     } else {                                                                                                      \
-        if (abs(g_Game.members[0].pos.x.fixed - ((((s32)COORD_INT(actor->pos.x) + (edge)) << 16) | 0x8000)) <=    \
+        if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(actor->pos.x) + (edge)) | 0x8000)) <=    \
             COORD_HALF) {                                                                                         \
-            if (abs(g_Game.members[0].pos.y.fixed - ((s32)COORD_INT(actor->pos.y) << 16)) <= TO_COORD(1) ||       \
-                abs(g_Game.members[0].pos.y.fixed - (((s32)COORD_INT(actor->pos.y) + 1) << 16)) <= TO_COORD(1)) { \
+            if (abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(actor->pos.y))) <= TO_COORD(1) ||     \
+                abs(g_Game.members[0].pos.y.fixed - TO_COORD((s32)COORD_INT(actor->pos.y) + 1)) <= TO_COORD(1)) { \
                 screen_y           = screen_y_value;                                                              \
                 actor->screen_y    = screen_y;                                                                    \
                 actor->header.step = 3;                                                                           \

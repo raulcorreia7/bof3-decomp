@@ -148,9 +148,9 @@ MATCH static void Area_ZombieDragonSplitModel(void) {
         state->rotation.vx    = 0;
         state->rotation.vy    = 0;
         state->rotation.vz    = 0;
-        state->normal.word[0] = ((s32)(state->normal.word[0] << 16) >> 23);
-        state->normal.word[1] = ((state->normal.word[1] << 16) >> 23);
-        state->normal.word[2] = ((state->normal.word[2] << 16) >> 23);
+        state->normal.word[0] = ((s32)Seam_ShlI32(state->normal.word[0], 16) >> 23);
+        state->normal.word[1] = ((Seam_ShlI32(state->normal.word[1], 16)) >> 23);
+        state->normal.word[2] = ((Seam_ShlI32(state->normal.word[2], 16)) >> 23);
         p                     = (u16*)&dest->points[0].x;
         n                     = 0;
         do {
@@ -798,7 +798,7 @@ MATCH void Area_ZombieDragonSpawnEffect(void) {
         slot->type         = 0x51;
         slot->header.mode  = 0xA;
         slot->pos.y.fixed  = TO_COORD(65) + COORD_HALF;
-        slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, TO_COORD(65) + COORD_HALF) << 0x10;
+        slot->pos.z.fixed  = Seam_ShlI32(Area_HeightSample(slot->pos.x.fixed, TO_COORD(65) + COORD_HALF), 0x10);
         return;
     }
     g_ScriptState->cursor -= 2;

@@ -168,9 +168,10 @@ MATCH static void Area_WarpFollowerCloser(s32 target_x, s32 target_y) {
     }
     for (left = tries; left > 0; left--) {
         Area_DirectionToPoint(target_x, target_y, &direction);
-        SELF(Actor)->pos.x.fixed = start_x + (g_FacingStepOffsets[(u8)direction].x << 1) * left;
+        SELF(Actor)->pos.x.fixed = start_x + Seam_ShlI32(g_FacingStepOffsets[(u8)direction].x, 1) * left;
         /* FAKE: non-const view of the facing table on the second read keeps retail's store order. */
-        SELF(Actor)->pos.y.fixed = start_y + ((*(Offset2(*)[8])g_FacingStepOffsets)[(u8)direction].y << 1) * left;
+        SELF(Actor)->pos.y.fixed =
+            start_y + Seam_ShlI32((*(Offset2(*)[8])g_FacingStepOffsets)[(u8)direction].y, 1) * left;
         height = Area_HeightReadStep(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (u8)direction);
         if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
                                  SELF(Actor)->voice_flags.scene_flag, height) &
@@ -179,14 +180,14 @@ MATCH static void Area_WarpFollowerCloser(s32 target_x, s32 target_y) {
         }
         tried = SELF(Actor)->pos.x.fixed;
         for (i = 1; i < tries - left - 1; i++) {
-            SELF(Actor)->pos.x.fixed = tried + (i << 16);
+            SELF(Actor)->pos.x.fixed = tried + Seam_ShlI32(i, 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
             if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
                                      SELF(Actor)->voice_flags.scene_flag, height) &
                   BYTE_MASK)) {
                 break;
             }
-            SELF(Actor)->pos.x.fixed = tried - (i << 16);
+            SELF(Actor)->pos.x.fixed = tried - Seam_ShlI32(i, 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
             if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
                                      SELF(Actor)->voice_flags.scene_flag, height) &
@@ -200,14 +201,14 @@ MATCH static void Area_WarpFollowerCloser(s32 target_x, s32 target_y) {
         tried_y                  = SELF(Actor)->pos.y.fixed;
         SELF(Actor)->pos.x.fixed = tried;
         for (i = 1; i < tries - left - 1; i++) {
-            SELF(Actor)->pos.y.fixed = tried_y + (i << 16);
+            SELF(Actor)->pos.y.fixed = tried_y + Seam_ShlI32(i, 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
             if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
                                      SELF(Actor)->voice_flags.scene_flag, height) &
                   BYTE_MASK)) {
                 break;
             }
-            SELF(Actor)->pos.y.fixed = tried_y - (i << 16);
+            SELF(Actor)->pos.y.fixed = tried_y - Seam_ShlI32(i, 16);
             height                   = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
             if (!(Game_TestPlacement(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed,
                                      SELF(Actor)->voice_flags.scene_flag, height) &
