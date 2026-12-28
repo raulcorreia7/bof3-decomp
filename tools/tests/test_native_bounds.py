@@ -64,7 +64,7 @@ def _build_and_run_bounds(
 _EXAMINE_HARNESS = """\
 #include <assert.h>
 #include <stddef.h>
-#include "engine/game/00/game_00.h"
+#include "engine/area/map/area_move_route.c"
 
 static ScratchPad scratch;
 uptr TestAddress(unsigned long address) {
@@ -123,6 +123,16 @@ s32 Area_TestCellCodeAhead(u8 code) {
 
 int main(void) {
     TileRun run;
+
+    /* The three passengers board at distinct offsets. Padding is not another point. */
+    assert(Area_SafeRoutePointSelector(AREA_ID_LOOP_ELEVATOR, 1) == 1);
+    assert(Area_SafeRoutePointSelector(AREA_ID_LOOP_ELEVATOR, 2) == 2);
+    assert(Area_SafeRoutePointSelector(AREA_ID_LOOP_ELEVATOR, 3) == 0);
+    assert(Area_SafeRoutePointSelector(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 3) == 3);
+    assert(Area_SafeRoutePointSelector(AREA_ID_MYRIA_STATION_AFTER_SAMPLES, 4) == 0);
+    assert(Area_SafeRoutePointSelector(AREA_ID_NO_TEXT_25, 6) == 6);
+    assert(Area_SafeRoutePointSelector(AREA_ID_NO_TEXT_25, 7) == 0);
+    assert(Area_SafeRoutePointSelector(AREA_ID_TITLE_INTRO, 255) == 0);
 
     SELF_SET(&actor);
     g_Game.current = &current_member;
@@ -253,7 +263,7 @@ def test_actor_find_examine_record_and_callers(
         ],
         host_psyq_headers,
     )
-    assert run.returncode == 0, run.stderr
+    assert run.returncode == 0, run.stdout + run.stderr
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")

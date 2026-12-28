@@ -129,8 +129,9 @@ MATCH void Area_DesertMapDrawCells(void) {
     g_ScratchPad.cells.halves[1] = sy;
     g_AreaTileOriginY            = sy;
 
+    VIEWPORT_DESERT_SPAN(side);
     for (row = 0; row < g_ScratchPad.cells.words[1]; row++) {
-        for (col = 0; col < g_ScratchPad.cells.words[2]; col++) {
+        for (col = VIEWPORT_DESERT_FIRST; col < VIEWPORT_DESERT_END(g_ScratchPad.cells.words[2]); col++) {
             if (g_AreaCellPrimFreeIndex >= VIEWPORT_CELL_CAPACITY) {
                 continue;
             }
@@ -141,8 +142,8 @@ MATCH void Area_DesertMapDrawCells(void) {
                     (row + 1) * g_AreaDesertMapScanRows[index + 5] / 2;
 
             block                     = g_AreaDesertMapBlockGrid[(y & 0xF0) | ((x & 0xF0) >> 4)];
-            g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-            g_ScratchPadVectors[0].vy = (y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+            g_ScratchPadVectors[0].vx = Seam_ShlI32(x, 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+            g_ScratchPadVectors[0].vy = Seam_ShlI32(y, 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             cell_index                = ((block & 0xF0) | (y & 0xF)) * 0x60 + (((block & 0xF) << 4) | (x & 0xF));
             rec                       = (s8*)&AREA_MAP_CELLS[cell_index];
             g_ScratchPadCellCursor    = rec;
