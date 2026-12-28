@@ -82,11 +82,13 @@ The [documentation index](docs/README.md) lists every page. Key guides:
 
 ## Credits
 
-Thanks to the developers who contributed matching code, symbol naming, and reverse-engineering research to this decompilation:
+Thanks to the developers who contributed matching code, symbol naming, and reverse-engineering research to `bof3-decomp`:
 
-- **Kevin Kline** ([@kerokline](https://github.com/kerokline)): function matching, `Coord` constructor frame analysis, and codebase refactors.
-- **masentow** ([@masentow](https://github.com/masentow)): function matching and naming across SLUS, battle, menus, scenarios, and areas.
-- **Landon Hobbs** ([@landonhobbs9-bit](https://github.com/landonhobbs9-bit)): battle mechanics reverse engineering, resistance/stat tables, and symbol naming.
+- **Kevin Kline** ([@kerokline](https://github.com/kerokline)): 123 commits matching functions across `SLUS`, battle, menus, fishing, spells, scenarios, and areas; discovered how `Coord` constructor locals explain spare PS1 stack frame bytes (eliminating 30+ `FAKE_STACK_PADS`); also authored [BreathOfFire3PCPort](https://github.com/kerokline/BreathOfFire3PCPort).
+- **masentow** ([@masentow](https://github.com/masentow)): 22 commits matching and naming functions across `SLUS`, battle (`Battle_TurnNextPick`, `Battle_CellAddPrims`), fishing (`Fishing_FishStepHeading`, `Fishing_ShopDrawLureList`), menus and shops (`Menu_DrawGlyphAt`, `Menu_DrawGenePanel`, `Menu_SkillInkSub3Step2`), Fairy Village (`Fairy_DrawMusicRoom`), battle magic (`BMagic_TornadoStart`, `BMagic_IdentifyDrawResistances`), scenarios (`Scene_BuildSphereMesh`), and areas (`Area_BuildMinimap`, `Area_LiftBeamDraw`, `Area_HeShellsDrawGate`, `Area_MyriaStationSetTileCodes`).
+- **Landon Hobbs** ([@landonhobbs9-bit](https://github.com/landonhobbs9-bit)): 14 commits and research reverse-engineering and naming battle mechanics, stat change tables (`g_BattleStatChangeStats`), dragon transformations, enemy skill learning, resistance rate tables, Influence and Examine flags, enemy event triggers, area-entry party spawn/placement, and Myria Station panel shifts.
+
+Community research and PS1 decompilation tooling referenced by this project: [BoF3-Data-Doc](https://github.com/GlitchedDragon-dev/BoF3-Data-Doc) (GlitchedDragon-dev), [bof3-notes](https://github.com/glitch-in-the-herring/bof3-notes) / save and script editors (glitch-in-the-herring), [vast_violence](https://github.com/abyssonym/vast_violence) (abyssonym), `decomp-permuter` and `asm-differ` (simonlindholm), `m2c` (matt-kempster), `maspsx` (mkst), and `psx_psyq_signatures` (lab313ru).
 
 ## Provenance
 
