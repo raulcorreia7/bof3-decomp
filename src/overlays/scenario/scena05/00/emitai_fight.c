@@ -194,6 +194,7 @@ MATCH void Scene_EmitaiFightRun(void) {
             }
             g_ScenarioState.sub_step = 27;
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
+                PORT(default:)
                 case 1:
                     Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9),
                                            AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
@@ -204,9 +205,6 @@ MATCH void Scene_EmitaiFightRun(void) {
                                            AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
                     g_GamePrevSelection = 0x4E;
                     break;
-                    SAFETY_DEFAULT_STMT(Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9),
-                                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
-                                        g_GamePrevSelection = 0x4E)
             }
             break;
         case 27:

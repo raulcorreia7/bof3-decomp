@@ -39,7 +39,7 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
     flag    = 1;
     lead    = (u8)*script++;
     handler = PORT_EXPR(&g_AreaScriptTests[(s8)lead],
-                        ((u32)(s32)(s8)lead < (u32)AREA_SCRIPT_TEST_COUNT) ? &g_AreaScriptTests[(s8)lead] : NULL);
+                        InBounds(lead, AREA_SCRIPT_TEST_COUNT) ? &g_AreaScriptTests[lead] : NULL);
     for (;;) {
         op = *script;
         if (op == AREA_SETUP_CONTROL_CHAIN_END) {

@@ -65,13 +65,13 @@ s32 func_801F4FA4(s32 x, s32 y);
     *ent                = ev
 
 /* Kept: `entry` is a member name of the scenario handler record, so it cannot be an argument without an indirect call; the do/while form moves bytes. */
-#define GAME_RUN_SCENARIO_ENTRY(entry)                                                                         \
-    saved  = SELF(Actor);                                                                                      \
-    result = PORT_EXPR(g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y),      \
-                       ((u32)g_ScenarioState.scenario_id < (u32)SCENARIO_COUNT &&                              \
-                        g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id] != NULL &&                        \
-                        g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry != NULL)                   \
-                           ? g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y) \
+#define GAME_RUN_SCENARIO_ENTRY(entry)                                                                    \
+    saved  = SELF(Actor);                                                                                 \
+    result = PORT_EXPR(g_ScenarioHandlers[(s32)g_ScenarioState.scenario_id]->entry(handler_x, handler_y), \
+                       (InBounds(g_ScenarioState.scenario_id, SCENARIO_COUNT) &&                          \
+                        g_ScenarioHandlers[g_ScenarioState.scenario_id] != NULL &&                        \
+                        g_ScenarioHandlers[g_ScenarioState.scenario_id]->entry != NULL)                   \
+                           ? g_ScenarioHandlers[g_ScenarioState.scenario_id]->entry(handler_x, handler_y) \
                            : 0)
 
 /* Kept: it returns from the member and takes the flag value after a branch; tested as an inline, the bytes move. */
