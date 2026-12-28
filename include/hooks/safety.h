@@ -357,9 +357,9 @@ PORT_HELPER static inline int Safety_SndSlotHasSep(const s8* voices, u32 count, 
               return;                                                    \
       } while (0)
 
-PORT_HELPER static inline void Safety_EmiDispatchRingStep(Safety_VoidAction* steps, u32 count, u32 index) {
-    if (steps != NULL && InBounds(index, count) && steps[index] != NULL) {
-        steps[index]();
+PORT_HELPER static inline void Safety_EmiDispatchRingStep(const uptr* steps, u32 count, u32 index) {
+    if (steps != NULL && InBounds(index, count) && steps[index] != 0u) {
+        ((Safety_VoidAction)steps[index])();
     }
 }
 

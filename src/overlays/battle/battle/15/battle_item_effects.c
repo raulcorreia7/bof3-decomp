@@ -152,11 +152,11 @@ MATCH void Battle_ApplyQueuedHit(void) {
         }
     }
 
-    if (Port_DeferDrainApply() && (*Hook_DeferredDrainKind() == 1 || *Hook_DeferredDrainKind() == 2)) {
+    if (Port_DeferDrainApply() && (*Hook_DeferredDrainType() == 1 || *Hook_DeferredDrainType() == 2)) {
         s16 drain_value = 0;
         s16 gained      = 0;
 
-        if (*Hook_DeferredDrainKind() == 1) {
+        if (*Hook_DeferredDrainType() == 1) {
             if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != HALF_MASK) {
                 drain_value = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
             }
@@ -198,7 +198,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
             Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
         }
         g_Battle.action->drain_flags = 0;
-        *Hook_DeferredDrainKind()    = 0;
+        *Hook_DeferredDrainType()    = 0;
     }
 }
 
@@ -470,7 +470,7 @@ MATCH static void Battle_DrainHP(void) {
         }
         g_Battle.action->drain_flags = 1;
         if (Port_DeferDrainApply()) {
-            PORT(*Hook_DeferredDrainKind() = 1;)
+            PORT(*Hook_DeferredDrainType() = 1;)
             return;
         }
         if (g_Battle.active_battler < 3) {
@@ -517,7 +517,7 @@ MATCH void Battle_DrainAP(void) {
         g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
         if (Port_DeferDrainApply()) {
-            PORT(*Hook_DeferredDrainKind() = 2;)
+            PORT(*Hook_DeferredDrainType() = 2;)
             return;
         }
         if (g_Battle.active_battler < 3) {

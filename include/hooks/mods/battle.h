@@ -25,7 +25,7 @@
   #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)                 ((void)0)
   #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out, retail_body) retail_body
   #define HOOK_IMMUNITY_OWNER_PTR(current, member)                                                  ((u8*)(current))
-  #define Hook_DeferredDrainKind()                                                                  ((u8*)0)
+  #define Hook_DeferredDrainType()                                                                  ((u8*)0)
   #define HOOK_REVIVE_IF(base, attacker, target, body)       \
       if ((RANDOM_MASK(3) != 0) && (((base) & 0x4000) != 0)) \
       body
@@ -176,9 +176,9 @@ PORT_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_or
     return 1;
 }
 
-PORT_HELPER static inline u8* Hook_DeferredDrainKind(void) {
-    static u8 s_kind = 0u;
-    return &s_kind;
+PORT_HELPER static inline u8* Hook_DeferredDrainType(void) {
+    static u8 s_type = 0u;
+    return &s_type;
 }
 
   #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)                          \
