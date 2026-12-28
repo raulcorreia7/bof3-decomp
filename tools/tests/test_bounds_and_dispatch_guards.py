@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -671,3 +672,71 @@ def test_area_sources_use_composable_seams() -> None:
         encoding="utf-8"
     )
     assert "LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
+
+
+def _parse_dispatch_entries(source: str, table_name: str) -> list[str]:
+    match = re.search(
+        rf"\b(?:SceneActorCallback|Callback)\s+{re.escape(table_name)}\s*\[[^\]]+\][^=]*=\s*\{{(.*?)\}};",
+        source,
+        re.S,
+    )
+    assert match is not None, f"{table_name} definition not found"
+    body = re.sub(r"/\*.*?\*/", "", match.group(1), flags=re.S)
+    return [entry.strip() for entry in body.split(",") if entry.strip()]
+
+
+def test_merged_dispatch_tables_and_no_split_overlay_tables() -> None:
+    scena10_h = (ROOT / "src/overlays/scenario/scena10/00/scena10_00.h").read_text(
+        encoding="utf-8"
+    )
+    scena10_c = (ROOT / "src/overlays/scenario/scena10/00/scena10_00.c").read_text(
+        encoding="utf-8"
+    )
+    count_match = re.search(
+        r"^#define\s+SCENE_ACTOR_DISPATCH_COUNT\s+(\d+)\b", scena10_h, re.M
+    )
+    assert count_match is not None and int(count_match.group(1)) >= 13
+    scena10_entries = _parse_dispatch_entries(scena10_c, "g_SceneActorDispatch")
+    assert len(scena10_entries) == int(count_match.group(1))
+    assert scena10_entries[10] == "NULL"
+    assert "Scene_BeginCaveTrigger" in scena10_entries[11]
+    assert "Scene_BeginGaistTalk" in scena10_entries[12]
+
+    area075_h = (ROOT / "src/overlays/area/area075/13/area075_13.h").read_text(
+        encoding="utf-8"
+    )
+    area075_c = (ROOT / "src/overlays/area/area075/13/area075_13.c").read_text(
+        encoding="utf-8"
+    )
+    step_match = re.search(r"^#define\s+AREA075_STEP_COUNT\s+(\d+)\b", area075_h, re.M)
+    assert step_match is not None and int(step_match.group(1)) >= 15
+    area075_entries = _parse_dispatch_entries(area075_c, "g_SteelShoreSteps")
+    assert len(area075_entries) == int(step_match.group(1))
+    assert "&g_SteelShoreSteps[2]" in area075_c
+    # area_scripts starts at &g_SteelShoreSteps[2] and must cover indices 0..12.
+    assert "Scene_SelectPickupScript" in area075_entries[10]
+    assert "Scene_SpawnPartsWindows" in area075_entries[11]
+    assert "Area_ScrollBothRopes" in area075_entries[12]
+    assert "Area_RunContestPhase" in area075_entries[13]
+    assert "Area_TrackScrollYUntilAreaChange" in area075_entries[14]
+
+    # Ensure no unreferenced Callback or SceneActorCallback tables remain split
+    # out past the end of another overlay dispatch table.
+    table_decl = re.compile(r"\b(?:SceneActorCallback|Callback)\s+(\w+)\s*\[")
+    for sub in ("area", "scenario"):
+        base = ROOT / "src/overlays" / sub
+        sources = {
+            p: p.read_text(encoding="utf-8")
+            for p in sorted(base.rglob("*"))
+            if p.suffix in {".c", ".h"}
+        }
+        combined = "\n".join(sources.values())
+        unreferenced = []
+        for path, text in sources.items():
+            if path.suffix != ".c":
+                continue
+            for m in table_decl.finditer(text):
+                name = m.group(1)
+                if len(re.findall(rf"\b{re.escape(name)}\b", combined)) <= 1:
+                    unreferenced.append(f"{path.relative_to(ROOT)}:{name}")
+        assert not unreferenced, f"unreferenced split callback tables: {unreferenced}"

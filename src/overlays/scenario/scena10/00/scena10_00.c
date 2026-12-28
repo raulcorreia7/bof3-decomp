@@ -2468,12 +2468,16 @@ MATCH void Scene_MarkVoyageFlag(void) {
 }
 
 /* func_801FDA9C */
-MATCH void Scene_BeginCaveTrigger(void) {
+MATCH void Scene_BeginCaveTrigger(void* entity, void* scene_flags) {
+    (void)entity;
+    (void)scene_flags;
     SCENE_START_STEP(0xA, 1);
 }
 
 /* func_801FDAD4 */
-MATCH void Scene_BeginGaistTalk(void) {
+MATCH void Scene_BeginGaistTalk(void* entity, void* scene_flags) {
+    (void)entity;
+    (void)scene_flags;
     SCENE_CLEAR_ACTOR_START_STEP(0xD, 5);
 }
 
@@ -2810,12 +2814,10 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
     (SceneActorCallback)(void (*)(void))Scene_BeginShipLaunch,
     (SceneActorCallback)(void (*)(void))Scene_BeginShipReturn,
     (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
-    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
-u8       D_801FE9A4[SCENE_RODATA_FILL_BYTES] ALIGNED(4)                           = {0x00, 0x00, 0x00, 0x00};
-/* D_801FE9A8 */
-Callback g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT] ALIGNED(4) = {
-    (Callback)Scene_BeginCaveTrigger,
-    (Callback)Scene_BeginGaistTalk,
+    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag,
+    NULL,
+    Scene_BeginCaveTrigger,
+    Scene_BeginGaistTalk,
 };
 
 /* D_801FE9B0 */
