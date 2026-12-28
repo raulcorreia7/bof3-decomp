@@ -48,7 +48,7 @@
   #define Seam_SafeModU32(val, den)                      ((val) % (den))
   #define Seam_ShlI32(value, shift)                      Shl32(value, shift)
   #define Seam_ReadLE16(ptr)                             (*(const u16*)(ptr))
-  #define Seam_ReadLE32(ptr)                             (*(const u32*)(ptr))
+  #define Seam_ReadLE32(ptr)                             (*(u32*)(ptr))
   #define Seam_WriteLE32(ptr, value)                     (*(s32*)(ptr) = (s32)(value))
   #define Seam_ReadVolatileLow16(ptr)                    (*(volatile u16*)(ptr))
   #define Seam_WriteVolatileLow16(ptr, value)            (*(u16*)(ptr) = (u16)(value))
