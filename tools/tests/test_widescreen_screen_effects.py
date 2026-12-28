@@ -17,6 +17,8 @@ extern int s_ws_left;
 extern int s_ws_right;
 #define HOOK_VIEWPORT_LEFT()  (s_ws_left)
 #define HOOK_VIEWPORT_RIGHT() (s_ws_right)
+extern int s_cue_culling;
+#define VIEWPORT_WORLDMAP_CLOUD_DEPTH(otz, cue) (s_cue_culling ? (cue) : (otz))
 """
 
 HARNESS = r"""
@@ -81,6 +83,7 @@ static TestPanel* g_UIPanelCurrent;
 static int16_t   s_seen_panel_x;
 int              s_ws_left;
 int              s_ws_right;
+int              s_cue_culling;
 
 #define GFX_CURSOR(type)       (&s_tiles[s_tile_count])
 #define GFX_AddPrim(layer, sz) ((void)(sz), s_tile_layers[s_tile_count++] = (layer))
@@ -304,6 +307,18 @@ int main(void) {
     SetViewport(-300, 620);
     assert(VIEWPORT_CLOUD_START() == -2);
     assert(VIEWPORT_CLOUD_END(3) == 4);
+
+    /* A visible cloud may have zero fog. The host can retain historical cue culling. */
+    s_tile_count = 0;
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 0, 0, GFX_LAYER_UI, sizeof(TILE));
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(0, 200, 0, GFX_LAYER_UI, sizeof(TILE));
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 1, 1u << 17, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 1);
+    s_cue_culling = 1;
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 0, 0, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 1);
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 1, 0, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 2);
 
     /* Extreme asymmetric mine vignette stays inside widened 16-gon ring. */
     SetViewport(-500, 320);

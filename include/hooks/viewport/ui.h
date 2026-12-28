@@ -30,7 +30,7 @@
   #define VIEWPORT_IRIS_OUTER_RADIUS(r)                            (r)
   #define VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi, c)                ((void)0)
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range)                     (range)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) GFX_AddPrim((layer), (size))
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(z, cue, flag, layer, len) GFX_AddPrim((layer), (len))
   #define VIEWPORT_DISPATCH_UI_PANEL(fn)                           (fn)()
   #define VIEWPORT_PANEL_OFF_RIGHT()                               (SCREEN_WIDTH)
   #define VIEWPORT_PANEL_OFF_LEFT(x)                               (x)
@@ -144,11 +144,15 @@ PORT_HELPER static inline int DecompWs_ShouldSubmitCloud(s32 depth, u32 flag) {
 }
 
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) \
-      do {                                                         \
-          if (DecompWs_ShouldSubmitCloud((depth), (u32)(flag))) {  \
-              GFX_AddPrim((layer), (size));                        \
-          }                                                        \
+  /* OTZ tests visibility independently of fog. Hosts can retain legacy cue culling. */
+  #ifndef VIEWPORT_WORLDMAP_CLOUD_DEPTH
+    #define VIEWPORT_WORLDMAP_CLOUD_DEPTH(otz, cue) (otz)
+  #endif
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(z, cue, flag, layer, len)                                  \
+      do {                                                                                          \
+          if (DecompWs_ShouldSubmitCloud(VIEWPORT_WORLDMAP_CLOUD_DEPTH((z), (cue)), (u32)(flag))) { \
+              GFX_AddPrim((layer), (len));                                                          \
+          }                                                                                         \
       } while (0)
 
 PORT_HELPER static inline int DecompWs_UiPanelDispatchBegin(s16* pos_vx, int is_message_box, s32 panel_state, s32 left,

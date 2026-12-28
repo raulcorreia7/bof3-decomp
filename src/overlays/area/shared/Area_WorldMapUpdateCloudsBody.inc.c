@@ -65,7 +65,7 @@
                         &depth_cue, &flag);                                                                     \
     (void)otz;                                                                                                  \
     Area_ApplyTileToQuad(width | WORLD_CLOUD_DIM_PART_WORD, prim, 1);                                           \
-    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(otz, flag, GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));                        \
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(otz, depth_cue, flag, GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));             \
     HOOK_END_FIELD_DRAW();                                                                                      \
     for (row = 0; row < (2 - width) * 4 + 1; row++) {                                                           \
         for (col = 0; col < (2 - width) * 4; col++) {                                                           \

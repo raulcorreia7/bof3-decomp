@@ -1278,7 +1278,9 @@ def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
-def test_le_seams_handle_unaligned_and_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
+def test_le_seams_handle_unaligned_and_bounds(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
     source = """\
 #include <assert.h>
 #include "common/util.h"
