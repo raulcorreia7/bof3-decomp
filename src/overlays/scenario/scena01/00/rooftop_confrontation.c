@@ -18,7 +18,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 g_ScriptVars[3]            = 0;
                 g_SndVoiceTargetVolume[23] = 0x7F;
                 g_SndVoiceVolume[23]       = 0;
-                Scene_SetupParty(6);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 3);
                 Area_ScrollStartRoute(0);
                 g_AreaSceneMode = 1;
             }
@@ -30,7 +30,7 @@ MATCH void Scene_RooftopConfrontationRun(void) {
                 g_ScriptVars[3]            = 0;
                 g_SndVoiceTargetVolume[23] = 0x7F;
                 g_SndVoiceVolume[23]       = 0;
-                Scene_SetupParty(6);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 3);
                 Area_ScrollStartRoute(0);
                 g_AreaSceneMode = 1;
             }

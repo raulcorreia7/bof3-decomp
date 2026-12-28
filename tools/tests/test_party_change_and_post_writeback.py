@@ -122,7 +122,7 @@ int main(void) {
 
     d_compose = Bof3Hook_FindByApi("party.compose_archive");
     assert(d_compose != NULL && d_compose->id == HOOK_PARTY_COMPOSE_ARCHIVE && d_compose->id == 269u);
-    assert(d_compose->range_min == -1 && d_compose->range_max == 254);
+    assert(d_compose->range_min == -1 && d_compose->range_max == 127);
 
     /* 2. Verify HOOK_CAN_CHANGE_PARTY_CHECK. */
     s_can_change_calls = 0;

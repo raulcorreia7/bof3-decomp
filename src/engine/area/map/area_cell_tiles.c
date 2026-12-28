@@ -1133,8 +1133,9 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 3;
                 break;
             default:
-                GridWriteU8(g_AreaCellCodes, column, row, g_AreaMapBundle.width, g_AreaMapBundle.height,
-                            entry[1].word >> (cond * 16));
+                if (GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
+                    *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> (cond * 16);
+                }
                 i += 2;
                 break;
         }

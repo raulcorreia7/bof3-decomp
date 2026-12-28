@@ -590,13 +590,13 @@ MATCH void Battle_EnemyUpdateIdle(void) {
 
     g_BattleEnemyMode3StepHandlers[SELF(PartyMember)->header.step]();
     if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
-        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
+        if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_CONFUSED_SWAY_DIR) {
             if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
             }
         } else {
             if (--g_BattleEffects[SELF(PartyMember)->slot].arg.sway < -11) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
             }
         }
         work = SELF(PartyMember);
@@ -795,7 +795,7 @@ MATCH void Battle_EnemyDamageStart(void) {
 
 /* func_801E4104 */
 MATCH void Battle_EnemyNextSubStepAfterAnim(void) {
-    if ((Battle_IsEnemyBlockedOnce() & BYTE_MASK) != 0u) {
+    if ((HOOK_ROUND_END_FAST_HP_WAIT(SELF(PartyMember), Battle_IsEnemyBlockedOnce()) & BYTE_MASK) != 0u) {
         SELF(PartyMember)->sub.sub_step += 1u;
     }
 }
@@ -836,7 +836,8 @@ MATCH void Battle_EnemyDamageEnd(void) {
         }
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
         enemy = g_BattleCurrentEnemy;
-        flags = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        flags = enemy->turn.damage_flags.value &
+                ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
         enemy->turn.damage_flags.value = flags & ~BATTLER_DAMAGE_ROW_PRESENT;
         SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
@@ -1019,13 +1020,8 @@ FIX_HELPER static inline void Battle_EnemyApplyAPChange(EnemyBattler* enemy) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = enemy->ap - enemy->turn.ap_change;
-    if (next < 0) {
-        next = 0;
-    } else if (next > enemy->stats.max_ap) {
-        next = enemy->stats.max_ap;
-    }
-    enemy->ap = next;
+    next      = enemy->ap - enemy->turn.ap_change;
+    enemy->ap = ClampU16(next, 0u, enemy->stats.max_ap);
     Battle_QueueActionEffect(enemy->turn.ap_change, SELF(PartyMember)->slot);
 }
 
@@ -1040,7 +1036,7 @@ MATCH void Battle_EnemyApplyHPChange(void) {
         g_BattleCurrentEnemy->status = STATUS_KO;
     } else {
         if (g_BattleCurrentEnemy->turn.hp_change < 0 PORT(|| Battle_EnemyTurnRegenHeals())) {
-            SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6)));
         }
         remainder                = g_BattleCurrentEnemy->hp - g_BattleCurrentEnemy->turn.hp_change;
         cap                      = g_BattleCurrentEnemy->stats.max_hp;
@@ -1273,9 +1269,9 @@ MATCH void Battle_EnemyReact(void) {
 
     Battle_RequestEnemyScript(4);
     enemy = g_BattleCurrentEnemy;
-    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_4) != 0u) {
+    if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_REACT_ANIM) != 0u) {
         Battle_IsEnemyBlocked();
-    } else if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_5) != 0u) {
+    } else if ((enemy->turn.damage_flags.value & BATTLER_DAMAGE_REACT_BLOCKED) != 0u) {
         Battle_IsEnemyBlockedOnce();
     }
 }

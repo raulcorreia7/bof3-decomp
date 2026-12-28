@@ -5,7 +5,7 @@ name: ci
 
 on:
   pull_request:
-    types: [labeled, synchronize, reopened]
+    types: [labeled]
   workflow_dispatch:
   workflow_call:
 
@@ -180,8 +180,12 @@ jobs:
       - name: Configure cache directories
         run: |
           echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "CCACHE_SLOPPINESS=time_macros,include_file_mtime,include_file_ctime" >> "$GITHUB_ENV"
           if [ "${{ runner.environment }}" = "self-hosted" ] && [ -d /cache ]; then
             echo "UV_CACHE_DIR=/cache/uv" >> "$GITHUB_ENV"
+            if [ -d /cache/ccache ]; then
+              echo "CCACHE_DIR=/cache/ccache" >> "$GITHUB_ENV"
+            fi
           else
             echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> "$GITHUB_ENV"
           fi
@@ -210,7 +214,7 @@ jobs:
       - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Build check-headers and native-smoke (ARCHIVE)
         run: |
-          cmake --build build/cmake --target check-headers native-smoke -j "$(nproc)"
+          cmake --build build/cmake --target check-headers native-smoke -j "$(nproc)" -- -l "$(nproc)"
           python3 tools/checks/psx_plain.py build/cmake/plain-flags.txt
           python3 tools/checks/host_c32.py
 

@@ -12,6 +12,48 @@ u16             g_AreaWsCellPacketCount;
 static POLY_FT4 s_AreaWsExtPrims[VIEWPORT_EXT_CELL_CAPACITY][GFX_BUFFER_COUNT];
 static u8*      s_AreaWsExtRecords[AREA_CELL_GRID_ROWS][VIEWPORT_EXT_SLICE_CAPACITY];
 static u16      s_AreaWsExtRecordCounts[AREA_CELL_GRID_ROWS];
+static u32      s_AreaWsCacheGen;
+
+typedef struct ViewportRingExtents {
+    AreaMapBundle* bundle;
+    s32            margin;
+    int            rotated;
+    s32            active_inset;
+    s32            pad_c;
+    s32            pad_r;
+} ViewportRingExtents;
+
+SEAM_HELPER void Viewport_InvalidateCellCache(void) {
+    s_AreaWsCacheGen++;
+}
+
+SEAM_HELPER POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT] {
+    return s_AreaWsExtPrims;
+}
+
+SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
+    s32 zoom_pad;
+
+    out->margin  = VIEWPORT_MAX_MARGIN();
+    out->rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != VIEWPORT_CAMERA_DEFAULT_PITCH);
+    if (out->margin <= 0 && !out->rotated) {
+        return 0;
+    }
+    out->bundle = AREA_MAP_BUNDLE;
+    if (out->bundle == NULL || out->bundle->width <= 2 || out->bundle->height <= 2 ||
+        g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
+        return 0;
+    }
+    out->active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
+    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
+        out->active_inset = MaxS32(out->active_inset - 2, 0);
+    }
+    out->active_inset = MaxS32(out->active_inset, 0);
+    zoom_pad          = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / VIEWPORT_ZOOM_PAD_DIV) : 0;
+    out->pad_c = MinS32(DecompWs_ExtPadCols(out->margin, out->rotated) + zoom_pad, VIEWPORT_EXT_MAX_PAD_COLS);
+    out->pad_r = MinS32(DecompWs_ExtPadRows(out->margin, out->rotated) + zoom_pad * 2, VIEWPORT_EXT_MAX_PAD_ROWS);
+    return 1;
+}
 
 SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
     setaddr(g_AreaCellPacketLists[row][list].tail, pkt);
@@ -19,48 +61,22 @@ SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt)
 }
 
 SEAM_HELPER void Area_CellDrawExtendedRing(void) {
-    s32            margin;
-    int            rotated;
-    s32            active_inset;
-    s32            zoom_pad;
-    s32            pad_c;
-    s32            pad_r;
-    s32            origin_x;
-    s32            origin_y;
-    s32            bank;
-    s32            width;
-    s32            height;
-    s32            ext_count;
-    s32            px;
-    s32            py;
-    AreaMapBundle* bundle;
-    s16*           screen_xy;
+    ViewportRingExtents ext;
+    s32                 origin_x;
+    s32                 origin_y;
+    s32                 bank;
+    s32                 width;
+    s32                 height;
+    s32                 ext_count;
+    s32                 px;
+    s32                 py;
+    s16*                screen_xy;
 
-    margin  = VIEWPORT_MAX_MARGIN();
-    rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);
-    if (margin <= 0 && !rotated) {
+    if (!Viewport_ComputeRingExtents(&ext)) {
         return;
     }
-    bundle = AREA_MAP_BUNDLE;
-    if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||
-        g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
-        return;
-    }
-    width        = bundle->width;
-    height       = bundle->height;
-    active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
-    if (active_inset < 0) {
-        active_inset = 0;
-    }
-    zoom_pad = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / 300) : 0;
-    pad_c    = DecompWs_ExtPadCols(margin, rotated) + zoom_pad;
-    if (pad_c > 28) {
-        pad_c = 28;
-    }
-    pad_r = DecompWs_ExtPadRows(margin, rotated) + zoom_pad * 2;
-    if (pad_r > 48) {
-        pad_r = 48;
-    }
+    width     = ext.bundle->width;
+    height    = ext.bundle->height;
     origin_x  = g_AreaMap.tile_origin_x;
     origin_y  = g_AreaMap.tile_origin_y;
     bank      = g_GfxBufferIndex;
@@ -70,9 +86,9 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
         const s32 cull_left  = HOOK_VIEWPORT_LEFT();
         const s32 cull_right = HOOK_VIEWPORT_RIGHT();
 
-    for (px = -pad_r; px <= 55 + pad_r; px++) {
-        s32 clamped_row = (px < 0) ? 0 : ((px >= (AREA_CELL_GRID_ROWS - 1)) ? (AREA_CELL_GRID_ROWS - 2) : px);
-        for (py = -pad_c; py < AREA_CELL_GRID_COLS + pad_c; py++) {
+    for (px = -ext.pad_r; px <= VIEWPORT_CELL_LAST_SLICE + ext.pad_r; px++) {
+        s32 clamped_row = ClampS32(px, 0, AREA_CELL_GRID_ROWS - 2);
+        for (py = -ext.pad_c; py < AREA_CELL_GRID_COLS + ext.pad_c; py++) {
             s32       tile_x;
             s32       tile_y;
             u16       tile;
@@ -94,7 +110,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             POLY_FT4* top_prim;
             POLY_FT4* wall_prim;
 
-            if (px >= 0 && px < 0x37 && py >= active_inset && py < AREA_CELL_GRID_COLS - active_inset) {
+            if (DecompWs_InMainRingCell(px, py, g_AreaMap.grid_row, ext.active_inset)) {
                 continue;
             }
             tile_x = DecompWs_ExtTileX(origin_x, px, py);
@@ -119,7 +135,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             gte_rtps();
             gte_stsz(&sz);
             gte_stsxy(screen_xy);
-            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, rotated) ||
+            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, ext.rotated) ||
                 VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
                 continue;
             }
@@ -236,10 +252,15 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
     u8* end        = record + cell_words * 4;
     u8* cmd        = record + 4;
 
-    while (cmd < end) {
+    while (cmd + 4 <= end) {
         CellDrawCallback draw;
+        s32              step_bytes;
 
         if (cmd[2] == 0) {
+            break;
+        }
+        step_bytes = cmd[2] * 4;
+        if (step_bytes > (s32)(end - cmd)) {
             break;
         }
         if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {
@@ -248,7 +269,7 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
             draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);
             HOOK_END_FIELD_DRAW();
         }
-        cmd += cmd[2] * 4;
+        cmd += step_bytes;
     }
 }
 
@@ -264,22 +285,15 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     static s32            s_cached_margin     = 0;
     static int            s_cached_rotated    = 0;
     static u16            s_cached_area_id    = 0;
+    static u32            s_cached_gen        = 0;
     static int            s_cache_valid       = 0;
-    s32            margin;
-    int            rotated;
-    s32            active_inset;
-    s32            zoom_pad;
-    s32            pad_c;
-    s32            pad_r;
-    s32            origin_x;
-    s32            origin_y;
-    s32            i;
-    AreaMapBundle* bundle;
-    u8*            record;
+    ViewportRingExtents   ext;
+    s32                   origin_x;
+    s32                   origin_y;
+    s32                   i;
+    u8*                   record;
 
-    margin  = VIEWPORT_MAX_MARGIN();
-    rotated = (g_AreaCameraAngle.vz != ANGLE_45) || (g_AreaCameraAngle.vx != -682);
-    if (margin <= 0 && !rotated) {
+    if (!Viewport_ComputeRingExtents(&ext)) {
         if (s_cache_valid) {
             for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
                 s_AreaWsExtRecordCounts[i] = 0;
@@ -287,58 +301,33 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
             s_cache_valid = 0;
         }
         return;
-    }
-    bundle = AREA_MAP_BUNDLE;
-    if (bundle == NULL || bundle->width <= 2 || bundle->height <= 2 ||
-        g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
-        if (s_cache_valid) {
-            for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
-                s_AreaWsExtRecordCounts[i] = 0;
-            }
-            s_cache_valid = 0;
-        }
-        return;
-    }
-    active_inset = VIEWPORT_RING_INSET(g_AreaRingInset);
-    if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
-        active_inset = active_inset < 2 ? 0 : active_inset - 2;
-    }
-    if (active_inset < 0) {
-        active_inset = 0;
-    }
-    zoom_pad = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / 300) : 0;
-    pad_c    = DecompWs_ExtPadCols(margin, rotated) + zoom_pad;
-    if (pad_c > 28) {
-        pad_c = 28;
-    }
-    pad_r = DecompWs_ExtPadRows(margin, rotated) + zoom_pad * 2;
-    if (pad_r > 48) {
-        pad_r = 48;
     }
     origin_x = g_AreaMap.tile_origin_x;
     origin_y = g_AreaMap.tile_origin_y;
-    if (s_cache_valid && s_cached_bundle == bundle && s_cached_offset == g_AreaMapBundle.cell_record_offset &&
-        s_cached_origin_x == origin_x && s_cached_origin_y == origin_y && s_cached_grid_row == g_AreaMap.grid_row &&
-        s_cached_inset == active_inset && s_cached_pad_r == pad_r && s_cached_pad_c == pad_c &&
-        s_cached_margin == margin && s_cached_rotated == rotated && s_cached_area_id == g_GameArea.area_id) {
+    if (s_cache_valid && s_cached_gen == s_AreaWsCacheGen && s_cached_bundle == ext.bundle &&
+        s_cached_offset == g_AreaMapBundle.cell_record_offset && s_cached_origin_x == origin_x &&
+        s_cached_origin_y == origin_y && s_cached_grid_row == g_AreaMap.grid_row &&
+        s_cached_inset == ext.active_inset && s_cached_pad_r == ext.pad_r && s_cached_pad_c == ext.pad_c &&
+        s_cached_margin == ext.margin && s_cached_rotated == ext.rotated && s_cached_area_id == g_GameArea.area_id) {
         return;
     }
     for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
         s_AreaWsExtRecordCounts[i] = 0;
     }
-    s_cached_bundle   = bundle;
+    s_cached_bundle   = ext.bundle;
     s_cached_offset   = g_AreaMapBundle.cell_record_offset;
     s_cached_origin_x = origin_x;
     s_cached_origin_y = origin_y;
     s_cached_grid_row = g_AreaMap.grid_row;
-    s_cached_inset    = active_inset;
-    s_cached_pad_r    = pad_r;
-    s_cached_pad_c    = pad_c;
-    s_cached_margin   = margin;
-    s_cached_rotated  = rotated;
+    s_cached_inset    = ext.active_inset;
+    s_cached_pad_r    = ext.pad_r;
+    s_cached_pad_c    = ext.pad_c;
+    s_cached_margin   = ext.margin;
+    s_cached_rotated  = ext.rotated;
     s_cached_area_id  = g_GameArea.area_id;
+    s_cached_gen      = s_AreaWsCacheGen;
     s_cache_valid     = 1;
-    record   = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
+    record            = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
     while (*(u32*)record != 0) {
         s32 cell_words = ((AreaMapCellHeader*)record)->words_02;
         s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;
@@ -352,9 +341,10 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
         if (cell_words <= 0) {
             break;
         }
-        if (raw_row >= -pad_r && raw_row <= 55 + pad_r && col >= -pad_c && col <= 27 + pad_c &&
-            !DecompWs_InMainRingCell(raw_row, col, g_AreaMap.grid_row, active_inset)) {
-            s32 slice = (raw_row < 0) ? 0 : ((raw_row >= 0x37) ? 0x36 : raw_row);
+        if (raw_row >= -ext.pad_r && raw_row <= VIEWPORT_CELL_LAST_SLICE + ext.pad_r && col >= -ext.pad_c &&
+            col <= VIEWPORT_CELL_MAX_COL + ext.pad_c &&
+            !DecompWs_InMainRingCell(raw_row, col, g_AreaMap.grid_row, ext.active_inset)) {
+            s32 slice = ClampS32(raw_row, 0, VIEWPORT_CELL_MAX_DRAW_ROW);
             u16 n     = s_AreaWsExtRecordCounts[slice];
             if (n < VIEWPORT_EXT_SLICE_CAPACITY) {
                 s_AreaWsExtRecords[slice][n]   = record;
@@ -382,7 +372,7 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
     s32 slice;
 
     Area_PrepareExtendedRecords();
-    for (slice = 0; slice < 0x37; slice++) {
+    for (slice = 0; slice < VIEWPORT_CELL_LAST_SLICE; slice++) {
         Area_DrawExtendedRecordsSlice(slice);
     }
 }

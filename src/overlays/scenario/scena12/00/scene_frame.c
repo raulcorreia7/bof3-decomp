@@ -563,7 +563,7 @@ MATCH void Scene_RunShipBoarding(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 6);
             g_ScenarioState.sub_step = 21;
             break;
         case 21:
@@ -929,7 +929,7 @@ MATCH void Scene_RunBoostGame(void) {
                 SYS_SetFlag(g_SceneFlags, 0x16);
                 g_ScenarioState.sub_step = 40;
             } else {
-                Scene_SetupParty(6);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 0x23);
                 g_ScenarioState.sub_step = 21;
             }
             break;

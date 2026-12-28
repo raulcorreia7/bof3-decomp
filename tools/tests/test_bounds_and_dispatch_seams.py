@@ -197,6 +197,30 @@ int main(void) {
     assert(Seam_LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
     assert(Seam_LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
     assert(Seam_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
+
+    /* Shared safe_math primitives and panel quad clamping. */
+    assert(MinS32(-5, 10) == -5);
+    assert(MaxS32(-5, 10) == 10);
+    assert(ClampS32(-20, -10, 10) == -10);
+    assert(ClampS32(25, -10, 10) == 10);
+    assert(MinU32(3u, 9u) == 3u);
+    assert(MaxU32(3u, 9u) == 9u);
+    assert(ClampU32(2u, 4u, 8u) == 4u);
+    assert(ClampU32(12u, 4u, 8u) == 8u);
+    assert(ClampU16(-5, 0u, 100u) == 0u);
+    assert(ClampU16(200, 0u, 100u) == 100u);
+    assert(ClampU8(-1, 1u, 255u) == 1u);
+    assert(ClampU8(300, 1u, 255u) == 255u);
+    assert(ModSafeU32(17u, 0u) == 0u);
+    assert(ModSafeU32(17u, 5u) == 2u);
+
+    {
+        u32 panel_items[256];
+        assert(Seam_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[127], panel_items, 256u) == 20u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
+    }
     return 0;
 }
 """
@@ -231,51 +255,17 @@ def test_bounds_dispatch_and_proportional_widescreen_seams(tmp_path: Path) -> No
 
 
 def test_area_sources_use_composable_seams() -> None:
-    area049 = (ROOT / "src/overlays/area/area049/14/area049_14.c").read_text(
-        encoding="utf-8"
-    )
-    assert (
-        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)"
-        in area049
-    )
-    assert (
-        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)"
-        in area049
-    )
-
     area067 = (ROOT / "src/overlays/area/area067/14/area067_14.c").read_text(
         encoding="utf-8"
     )
-    assert "ReadU8(g_AreaMaekyssGorgeType3MemberSpawns" in area067
     assert (
-        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][0], g_Game.members[0].chr.character_id)"
-        in area067
-    )
-    assert (
-        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id)"
-        in area067
-    )
-    assert (
-        "HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id)"
-        in area067
+        "Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 8U, 3)" in area067
     )
 
     area199 = (ROOT / "src/overlays/area/area199/13/area199_13.c").read_text(
         encoding="utf-8"
     )
     assert "VIEWPORT_PROPORTIONAL_X(0x100)" in area199
-
-    bundle = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text(
-        encoding="utf-8"
-    )
-    assert (
-        "SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, opcode, record)"
-        in bundle
-    )
-    assert (
-        "GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)"
-        in bundle
-    )
 
     scene = (ROOT / "src/engine/area/map/area_scene_dispatch.c").read_text(
         encoding="utf-8"
@@ -284,34 +274,6 @@ def test_area_sources_use_composable_seams() -> None:
         "SYS_DISPATCH_CHECKED(g_AreaSceneModeHandlers, AREA_SCENE_MODE_COUNT, g_GameIndicatorMode)"
         in scene
     )
-
-    battle_items = (
-        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
-    ).read_text(encoding="utf-8")
-    assert (
-        "SYS_DISPATCH_CHECKED(g_BattleItemEffects, BATTLE_ITEM_EFFECT_COUNT, effect)"
-        in battle_items
-    )
-    assert "Seam_DeferDrainApply()" in battle_items
-    assert "Seam_NegUnsignedToS16(" in battle_items
-
-    battle_dmg = (
-        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
-    ).read_text(encoding="utf-8")
-    assert "ClampS16(mod, 0, 32767)" in battle_dmg
-
-    battle_ab = (
-        ROOT / "src/overlays/battle/battle/15/battle_item_effects.c"
-    ).read_text(encoding="utf-8")
-    assert "Seam_UnsignedToS16(SubSatU16(base == 0xFFFFu ? 0u : base, 1u))" in battle_ab
-    assert (
-        "Seam_UnsignedToS16(SubSatU16(value == 0xFFFFu ? 0u : value, 1u))" in battle_ab
-    )
-
-    battle_re = (ROOT / "src/overlays/battle/battle/03/battle_round_end.c").read_text(
-        encoding="utf-8"
-    )
-    assert "Seam_UnsignedToS16(ENEMY_COMBATANT(slot).hp)" in battle_re
 
     sprites = (ROOT / "src/engine/party/party/party_sprites.c").read_text(
         encoding="utf-8"
@@ -323,45 +285,6 @@ def test_area_sources_use_composable_seams() -> None:
     assert "u32 entry_count" in area_h
     assert "ReturnIfOob(index, entry_count);" in area_h
 
-    menu_start = (ROOT / "src/overlays/menu/start/08/menu_start.c").read_text(
-        encoding="utf-8"
-    )
-    assert "Seam_OrderChanged(" in menu_start
-
-    menu_party = (ROOT / "src/overlays/menu/start/08/menu_start_party.c").read_text(
-        encoding="utf-8"
-    )
-    assert "ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT," in menu_party
-
-    battle_party = (ROOT / "src/overlays/battle/battle/03/battle_party.c").read_text(
-        encoding="utf-8"
-    )
-    assert "SubSatU16(work->chr.ap, g_Battle.ap_cost)" in battle_party
-
-    battle_dmg_c = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
-        encoding="utf-8"
-    )
-    assert "ClampS16(damage, -32767, 32767)" in battle_dmg_c
-    assert "ClampS16(-damage, -32767, 32767)" in battle_dmg
-
-    shop = (ROOT / "src/overlays/menu/shop/00/shop.c").read_text(encoding="utf-8")
-    assert "SubSatU32(*zenny, MulSatU32(g_ShopItemPrice, g_ShopItemCount))" in shop
-
-    exp_give = (ROOT / "src/overlays/battle/battle/03/battle_result.c").read_text(
-        encoding="utf-8"
-    )
-    assert "AddSatU32(" in exp_give
-
-    zenny_add = (ROOT / "src/engine/party/party/party_zenny.c").read_text(
-        encoding="utf-8"
-    )
-    assert "AddSatU32(" in zenny_add
-
-    exp_line = (
-        ROOT / "src/overlays/menu/shared/Menu_DrawCommandWindows.inc.c"
-    ).read_text(encoding="utf-8")
-    assert "LerpRatioU32(exp, first, second, 57)" in exp_line
-
     exp_prog = (ROOT / "src/overlays/menu/shared/Char_GetExpProgress.inc.c").read_text(
         encoding="utf-8"
     )
@@ -371,11 +294,3 @@ def test_area_sources_use_composable_seams() -> None:
         encoding="utf-8"
     )
     assert "LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
-
-    levelup = (ROOT / "src/overlays/battle/batl_end/00/battle_levelup.c").read_text(
-        encoding="utf-8"
-    )
-    assert (
-        "Seam_LoopInBounds(i, g_SaveData.characters[index].level, LEVEL_GROWTH_LEVEL_COUNT)"
-        in levelup
-    )

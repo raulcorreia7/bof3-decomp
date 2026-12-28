@@ -1,5 +1,7 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
+#include "common/bounds.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 #include "start_08.h"
 
 /* func_801E4ED4 */
@@ -448,8 +450,8 @@ MATCH void SAVE_RunLoadRestore(void) {
 
             src  = (u8*)&g_SaveData;
             dest = &g_ScenarioState.scenario_id;
-            memcpy(dest, src, 0x10);
-            g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[*dest];
+            memcpy(dest, src, PSX_SIZEOF(ScenarioState));
+            g_SceneFlags = (u32*)g_SaveData.scene_flag_rows[SafeIndex(*dest, SCENARIO_COUNT, 0u)];
         }
         g_ScriptVars[0] = g_SaveData.script_vars[0];
         g_ScriptVars[1] = g_SaveData.script_vars[1];
@@ -462,6 +464,8 @@ MATCH void SAVE_RunLoadRestore(void) {
         Seam_ClearMaskIf(&g_ScenarioState.flags_01, SCENARIO_STATE_SCRIPT_ACTIVE,
                          g_ScenarioState.step == 0 && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0u);
         Seam_ZeroBytes(&g_UIMessageState, sizeof(g_UIMessageState));
+        PORT(g_AreaScrollMode = 0;)
+        VIEWPORT_INVALIDATE_CELL_CACHE();
         g_GameEntrySubstate = 4;
         g_MenuCampStep      = 0;
         HOOK_EVENT(HOOK_GAME_LOADED);

@@ -69,7 +69,7 @@ MATCH void Battle_DefeatEnemy(void) {
     Battle_SetEnemyDefeated(g_BattleCurrentEnemy->enemy_id.byte.type);
     GFX_PaletteFreeFadeTarget(SELF(void));
     g_BattleCurrentEnemy->turn.damage_flags.value &=
-        ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_STANCE;
     SELF(PartyMember)->header.step  = 0;

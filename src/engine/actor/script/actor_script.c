@@ -1,5 +1,6 @@
 /* The actor script run: copy, switch, stage, select, request, seek and the animation steps. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Selects the stream record `record_index` through Actor_SelectSprite, copies `size` bytes from the work-area cursor to the staging buffer advanced by size * the work-area byte at +0x05, then leaves the cursor at the copy end. */
 /* func_8014D54C */
@@ -71,7 +72,8 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         if (!(SELF(Actor)->active_flags & 0x2)) {
             modes                = (u8(*)[3])g_PartyArchiveMembers;
             hint                 = g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK;
-            SELF(Actor)->angle.x = modes[hint][SELF(Actor)->script_section];
+            SELF(Actor)->angle.x = HOOK_PARTY_ARCHIVE_MEMBER_ID(hint, SELF(Actor)->script_section,
+                                                                modes[hint][SELF(Actor)->script_section]);
             SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }

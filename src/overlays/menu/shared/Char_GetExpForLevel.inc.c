@@ -9,7 +9,7 @@ MATCH s32 Char_GetExpForLevel(s32 character, s32 level) {
     s32          base;
 
     temp = (u32)(level & BYTE_MASK);
-    if (temp >= HOOK_CAP(level, LEVEL_GROWTH_LEVEL_COUNT) + 1) {
+    if (temp >= HOOK_LEVEL_LIMIT(LEVEL_GROWTH_LEVEL_COUNT) + 1) {
         return -1;
     }
     count = 0;
@@ -17,7 +17,8 @@ MATCH s32 Char_GetExpForLevel(s32 character, s32 level) {
     if (temp == 0) {
         goto done;
     }
-    base = (character & BYTE_MASK) * 0x318;
+    base = (character & BYTE_MASK) *
+           HOOK_SELECT(0x318, HOOK_TABLE_COUNT(level_growth, LEVEL_GROWTH_LEVEL_COUNT) * sizeof(LevelGrowth));
 again:
     total += ((LevelGrowth*)((u8*)g_LevelGrowth + base))[count & BYTE_MASK].exp;
     count += 1;

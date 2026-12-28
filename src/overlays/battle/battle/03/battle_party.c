@@ -285,7 +285,7 @@ MATCH void Battle_PartyRunIdle(void) {
         PartyMember* battler = g_Game.current;
 
         if (HAS_STATUS(*battler, STATUS_CONFUSED)) {
-            if (battler->u.turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
+            if (battler->u.turn.damage_flags.value & BATTLER_DAMAGE_CONFUSED_SWAY_DIR) {
                 PartyMember* work = SELF(PartyMember);
                 s8           level;
 
@@ -293,7 +293,7 @@ MATCH void Battle_PartyRunIdle(void) {
                 level                          = g_BattleEffects[slot].arg.sway + 1;
                 g_BattleEffects[slot].arg.sway = level;
                 if (level >= 12) {
-                    g_Game.current->u.turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                    g_Game.current->u.turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
                 }
             } else {
                 PartyMember* work = SELF(PartyMember);
@@ -303,7 +303,7 @@ MATCH void Battle_PartyRunIdle(void) {
                 level                          = g_BattleEffects[slot].arg.sway - 1;
                 g_BattleEffects[slot].arg.sway = level;
                 if (level < -11) {
-                    g_Game.current->u.turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
+                    g_Game.current->u.turn.damage_flags.value ^= BATTLER_DAMAGE_CONFUSED_SWAY_DIR;
                 }
             }
             actor = SELF(PartyMember);
@@ -577,7 +577,7 @@ MATCH void Battle_PartyDamageStart(void) {
 
 /* func_801E019C */
 MATCH void Battle_PartyWaitHitAnim(void) {
-    if (Script_AnimStepOnce() != 0u) {
+    if (HOOK_ROUND_END_FAST_HP_WAIT(SELF(PartyMember), Script_AnimStepOnce()) != 0u) {
         SELF(PartyMember)->sub.sub_step += 1u;
         if (!HAS_STATUS(*g_Game.current, STATUS_PARALYZED)) {
             Battle_PartyPickAnimScript();
@@ -615,7 +615,7 @@ MATCH void Battle_PartyDamageEnd(void) {
         }
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
         g_Game.current->u.turn.damage_flags.value &=
-            ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+            ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
         if ((Battle_IsPartyDefeated() & BYTE_MASK) != 0) {
             g_Battle.outcome.result |= BATTLE_RESULT_DEFEAT;
         }
@@ -783,9 +783,9 @@ MATCH void Battle_PartyKnockoutStart(void) {
             SELF(PartyMember)->sub.sub_step = 4;
         } else {
             Battle_ClearSlotPending(SELF(PartyMember)->slot);
-            w = g_Game.current;
-            flags =
-                w->u.turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+            w     = g_Game.current;
+            flags = w->u.turn.damage_flags.value &
+                    ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
             w->u.turn.damage_flags.value    = flags & ~BATTLER_DAMAGE_ROW_PRESENT;
             SELF(PartyMember)->header.mode  = 3;
             SELF(PartyMember)->header.step  = 0;
@@ -936,9 +936,10 @@ MATCH void Battle_PartyEnterMode3(void) {
     PartyMember* work;
 
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
-    work                            = g_Game.current;
-    work->u.turn.damage_flags.value = work->u.turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 |
-                                                                          BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER);
+    work = g_Game.current;
+    work->u.turn.damage_flags.value =
+        work->u.turn.damage_flags.value &
+        ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN | BATTLER_DAMAGE_NUMBER);
     work->u.turn.damage_flags.value = work->u.turn.damage_flags.value & ~BATTLER_DAMAGE_ROW_PRESENT;
     SELF(PartyMember)->header.mode  = 3;
     SELF(PartyMember)->header.step  = 0;
@@ -1037,7 +1038,7 @@ MATCH void Battle_PartyKnockoutRelease(void) {
     flags = work->u.turn.damage_flags.value;
     if ((flags & BATTLER_DAMAGE_FORM_EFFECT_PLAYING) == 0u) {
         cell   = SELF(PartyMember);
-        masked = flags & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
+        masked = flags & ~(BATTLER_DAMAGE_REACT_ANIM | BATTLER_DAMAGE_REACT_BLOCKED | BATTLER_DAMAGE_TAKEN);
         masked &= ~BATTLER_DAMAGE_ROW_PRESENT;
         work->u.turn.damage_flags.value = masked;
         Battle_ClearSlotPending(cell->slot);
@@ -1061,13 +1062,8 @@ FIX_HELPER static inline void Battle_PartyApplyAPChange(PartyMember* work) {
         return;
     }
     /* ap_change is signed: negative heals, positive drains. */
-    next = work->chr.ap - work->u.turn.ap_change;
-    if (next < 0) {
-        next = 0;
-    } else if (next > work->chr.stats.max_ap) {
-        next = work->chr.stats.max_ap;
-    }
-    work->chr.ap = next;
+    next         = work->chr.ap - work->u.turn.ap_change;
+    work->chr.ap = ClampU16(next, 0u, work->chr.stats.max_ap);
 }
 
 /* func_801E1494 */
@@ -1086,9 +1082,9 @@ MATCH void Battle_PartyApplyHPChange(void) {
         Battle_PlayEffectSE(1);
     } else {
         if (value >= 0 PORT(&&(value != 0 || work->u.turn.ap_change >= 0))) {
-            Battle_PlayEffectSE(0);
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, Battle_PlayEffectSE(0));
         } else {
-            SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6));
+            HOOK_ROUND_END_HEAL_SE(SELF(PartyMember)->slot, SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 6)));
         }
         entry         = g_Game.current;
         amount        = entry->chr.hp - entry->u.turn.hp_change;
@@ -1301,9 +1297,9 @@ MATCH void Battle_PartyReact(void) {
     Battle_PartyRequestFacingAnim();
     work  = g_Game.current;
     flags = work->u.turn.damage_flags.value;
-    if ((flags & BATTLER_DAMAGE_UNK_4) != 0u) {
+    if ((flags & BATTLER_DAMAGE_REACT_ANIM) != 0u) {
         Battle_StepActorAnim();
-    } else if ((flags & BATTLER_DAMAGE_UNK_5) != 0u) {
+    } else if ((flags & BATTLER_DAMAGE_REACT_BLOCKED) != 0u) {
         Battle_IsPartyMemberBlocked();
     }
 }

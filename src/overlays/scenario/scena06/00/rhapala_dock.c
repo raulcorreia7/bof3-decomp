@@ -10,7 +10,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
         case 0:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 1;
-                Scene_SetupParty(3);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 4);
                 g_ScenarioState.sub_step = 1;
             }
             break;

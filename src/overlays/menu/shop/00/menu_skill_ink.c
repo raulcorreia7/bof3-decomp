@@ -4,6 +4,8 @@
 
 /* The skill ink steps and their sub steps. */
 
+/* The skill ink steps and their sub steps. */
+
 static void Menu_SkillInkInitPanels(void);
 
 /* func_801DF978 */

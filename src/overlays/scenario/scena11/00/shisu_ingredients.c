@@ -63,7 +63,7 @@ MATCH void Scene_ShisuIngredientsRun(void) {
         }
         case 15:
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 5);
             g_ScenarioState.sub_step = 0x10;
             break;
         case 16:

@@ -26,6 +26,7 @@
       } while (0)
 
   #define ReturnIfNull(ptr)                 ((void)0)
+  #define ReturnValueIfNull(ptr, ret)       ((void)0)
   #define ReturnIfOob(idx, limit)           ((void)0)
   #define ReturnIfZero(value)               ((void)0)
   #define BreakIfOob(idx, limit)            ((void)0)
@@ -53,14 +54,14 @@ SEAM_HELPER static inline u8 GridReadU8(const u8* grid, s32 x, s32 y, s32 width,
     if (grid == NULL || !GridInBounds(x, y, width, height)) {
         return 0u;
     }
-    return grid[y * width + x];
+    return grid[(size_t)y * (size_t)width + (size_t)x];
 }
 
 SEAM_HELPER static inline void GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s32 height, u8 value) {
     if (grid == NULL || !GridInBounds(x, y, width, height)) {
         return;
     }
-    grid[y * width + x] = value;
+    grid[(size_t)y * (size_t)width + (size_t)x] = value;
 }
 
   #define ReturnIfNull(ptr)    \
@@ -68,6 +69,13 @@ SEAM_HELPER static inline void GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s3
           if ((ptr) == NULL) { \
               return;          \
           }                    \
+      } while (0)
+
+  #define ReturnValueIfNull(ptr, ret) \
+      do {                            \
+          if ((ptr) == NULL) {        \
+              return (ret);           \
+          }                           \
       } while (0)
 
   #define ReturnIfOob(idx, limit)          \

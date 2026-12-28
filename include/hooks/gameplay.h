@@ -46,23 +46,23 @@ SEAM_HELPER static inline u8 Hook_EnemyCritBase(u32 event_flags, u32 crit_mask) 
   #define TURN_REGEN_ACTIVE(hp, ap)                     ((hp) != 0 || (ap) != 0)
   #define TURN_REGEN_FLAGS(hp, ap)                                                                                    \
       Hook_TurnRegenFlags((hp), (ap), (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED), (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED))
-  #define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                   \
-      do {                                                                                                      \
-          s32 hook_slot__                             = (s32)(slot);                                            \
-          ENEMY_COMBATANT(hook_slot__).turn.hp_change = (ENEMY_COMBATANT(hook_slot__).status & STATUS_UNK_0)    \
-                                                            ? -(ENEMY_COMBATANT(hook_slot__).stats.max_hp >> 1) \
-                                                            : 0;                                                \
-          ENEMY_COMBATANT(hook_slot__).turn.ap_change = 0;                                                      \
-          HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(hook_slot__).turn.hp_change, hook_slot__);            \
-          HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(hook_slot__).turn.ap_change, hook_slot__);            \
-          if (Hook_ApplyEnemyTurnRegen(                                                                         \
-                  ENEMY_COMBATANT(hook_slot__).turn.hp_change, ENEMY_COMBATANT(hook_slot__).turn.ap_change,     \
-                  &ENEMY_COMBATANT(hook_slot__).header.mode, &ENEMY_COMBATANT(hook_slot__).header.step,         \
-                  &ENEMY_COMBATANT(hook_slot__).pick, &ENEMY_COMBATANT(hook_slot__).sub_step,                   \
-                  &ENEMY_COMBATANT(hook_slot__).turn.target_flags, (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED),      \
-                  (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED))) {                                                    \
-              Battle_SetSlotPending(hook_slot__);                                                               \
-          }                                                                                                     \
+  #define TURN_REGEN_ENEMY(slot, retail_stmt)                                                                     \
+      do {                                                                                                        \
+          s32 hook_slot__                             = (s32)(slot);                                              \
+          ENEMY_COMBATANT(hook_slot__).turn.hp_change = (ENEMY_COMBATANT(hook_slot__).status & STATUS_REGEN_HALF) \
+                                                            ? -(ENEMY_COMBATANT(hook_slot__).stats.max_hp >> 1)   \
+                                                            : 0;                                                  \
+          ENEMY_COMBATANT(hook_slot__).turn.ap_change = 0;                                                        \
+          HOOK_UPDATE(HOOK_TURN_REGEN_HP, ENEMY_COMBATANT(hook_slot__).turn.hp_change, hook_slot__);              \
+          HOOK_UPDATE(HOOK_TURN_REGEN_AP, ENEMY_COMBATANT(hook_slot__).turn.ap_change, hook_slot__);              \
+          if (Hook_ApplyEnemyTurnRegen(                                                                           \
+                  ENEMY_COMBATANT(hook_slot__).turn.hp_change, ENEMY_COMBATANT(hook_slot__).turn.ap_change,       \
+                  &ENEMY_COMBATANT(hook_slot__).header.mode, &ENEMY_COMBATANT(hook_slot__).header.step,           \
+                  &ENEMY_COMBATANT(hook_slot__).pick, &ENEMY_COMBATANT(hook_slot__).sub_step,                     \
+                  &ENEMY_COMBATANT(hook_slot__).turn.target_flags, (BATTLE_HIT_HP | BATTLE_HIT_HP_LANDED),        \
+                  (BATTLE_HIT_AP | BATTLE_HIT_AP_LANDED))) {                                                      \
+              Battle_SetSlotPending(hook_slot__);                                                                 \
+          }                                                                                                       \
       } while (0)
   #define ENEMY_TRIGGER_CRITICAL(enemy)                                                                      \
       do {                                                                                                   \

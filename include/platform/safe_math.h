@@ -5,6 +5,25 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
+#ifndef S16_MAX
+  #define S16_MAX 32767
+#endif
+#ifndef S16_MIN
+  #define S16_MIN (-32768)
+#endif
+#ifndef U16_MAX
+  #define U16_MAX 65535u
+#endif
+#ifndef S32_MIN
+  #define S32_MIN (-2147483647 - 1)
+#endif
+#ifndef U32_MAX
+  #define U32_MAX 0xFFFFFFFFu
+#endif
+#ifndef SHIFT_MASK_32
+  #define SHIFT_MASK_32 31u
+#endif
+
 /*
  * Organic checked arithmetic helpers.
  *
@@ -20,9 +39,18 @@
   #define DivSafeU32(num, den)                   ((num) / (den))
   #define RemSafe(val, den)                      ((val) % (den))
   #define ModSafe(val, den)                      ((val) % (den))
+  #define ModSafeU32(val, den)                   ((val) % (den))
   #define Shl32(value, shift)                    ((value) << (shift))
   #define ShiftMask(shift)                       (shift)
+  #define MinS32(a, b)                           ((a) < (b) ? (a) : (b))
+  #define MaxS32(a, b)                           ((a) > (b) ? (a) : (b))
+  #define ClampS32(value, min_value, max_value)  (value)
+  #define MinU32(a, b)                           ((a) < (b) ? (a) : (b))
+  #define MaxU32(a, b)                           ((a) > (b) ? (a) : (b))
+  #define ClampU32(value, min_value, max_value)  (value)
   #define ClampS16(value, min_value, max_value)  (value)
+  #define ClampU16(value, min_value, max_value)  (value)
+  #define ClampU8(value, min_value, max_value)   (value)
   #define SubSatU16(left, right)                 ((left) - (right))
   #define SubSatU32(left, right)                 ((left) - (right))
   #define MulSatU32(left, right)                 ((left) * (right))
@@ -31,12 +59,36 @@
 
 #else
 
+SEAM_HELPER static inline s32 MinS32(s32 a, s32 b) {
+    return a < b ? a : b;
+}
+
+SEAM_HELPER static inline s32 MaxS32(s32 a, s32 b) {
+    return a > b ? a : b;
+}
+
+SEAM_HELPER static inline s32 ClampS32(s32 value, s32 min_value, s32 max_value) {
+    return MinS32(MaxS32(value, min_value), max_value);
+}
+
+SEAM_HELPER static inline u32 MinU32(u32 a, u32 b) {
+    return a < b ? a : b;
+}
+
+SEAM_HELPER static inline u32 MaxU32(u32 a, u32 b) {
+    return a > b ? a : b;
+}
+
+SEAM_HELPER static inline u32 ClampU32(u32 value, u32 min_value, u32 max_value) {
+    return MinU32(MaxU32(value, min_value), max_value);
+}
+
 SEAM_HELPER static inline s32 DivSafe(s32 num, s32 den) {
     if (den == 0) {
         return 0;
     }
-    if (num == (-2147483647 - 1) && den == -1) {
-        return (-2147483647 - 1);
+    if (num == S32_MIN && den == -1) {
+        return S32_MIN;
     }
     return num / den;
 }
@@ -46,7 +98,7 @@ SEAM_HELPER static inline u32 DivSafeU32(u32 num, u32 den) {
 }
 
 SEAM_HELPER static inline s32 RemSafe(s32 val, s32 den) {
-    if (den == 0 || (val == (-2147483647 - 1) && den == -1)) {
+    if (den == 0 || (val == S32_MIN && den == -1)) {
         return 0;
     }
     return val % den;
@@ -59,22 +111,28 @@ SEAM_HELPER static inline s32 ModSafe(s32 val, s32 den) {
     return val % den;
 }
 
+SEAM_HELPER static inline u32 ModSafeU32(u32 val, u32 den) {
+    return den != 0u ? val % den : 0u;
+}
+
 SEAM_HELPER static inline s32 Shl32(s32 value, u32 shift) {
-    return (s32)((u32)value << (shift & 31u));
+    return (s32)((u32)value << (shift & SHIFT_MASK_32));
 }
 
 SEAM_HELPER static inline u32 ShiftMask(u32 shift) {
-    return shift & 31u;
+    return shift & SHIFT_MASK_32;
 }
 
 SEAM_HELPER static inline s16 ClampS16(s32 value, s32 min_value, s32 max_value) {
-    if (value < min_value) {
-        return (s16)min_value;
-    }
-    if (value > max_value) {
-        return (s16)max_value;
-    }
-    return (s16)value;
+    return (s16)ClampS32(value, min_value, max_value);
+}
+
+SEAM_HELPER static inline u16 ClampU16(s32 value, u16 min_value, u16 max_value) {
+    return (u16)ClampS32(value, (s32)min_value, (s32)max_value);
+}
+
+SEAM_HELPER static inline u8 ClampU8(s32 value, u8 min_value, u8 max_value) {
+    return (u8)ClampS32(value, (s32)min_value, (s32)max_value);
 }
 
 SEAM_HELPER static inline u16 SubSatU16(u32 left, u32 right) {
@@ -86,8 +144,8 @@ SEAM_HELPER static inline u32 SubSatU32(u32 left, u32 right) {
 }
 
 SEAM_HELPER static inline u32 MulSatU32(u32 left, u32 right) {
-    if (left != 0u && right > 0xFFFFFFFFu / left) {
-        return 0xFFFFFFFFu;
+    if (left != 0u && right > U32_MAX / left) {
+        return U32_MAX;
     }
     return left * right;
 }
@@ -100,8 +158,7 @@ SEAM_HELPER static inline u32 AddSatU32(u32 current, s32 delta, u32 limit) {
         if (magnitude >= current) {
             return 0u;
         }
-        current -= magnitude;
-        return current > limit ? limit : current;
+        return MinU32(current - magnitude, limit);
     }
     magnitude = (u32)delta;
     if (magnitude > limit || current >= limit - magnitude) {
@@ -127,7 +184,7 @@ SEAM_HELPER static inline u32 LerpRatioU32(u32 value, u32 start, u32 end, u32 sc
     }
     span     = end - start;
     progress = value - start;
-    if (progress <= 0xFFFFFFFFu / scale) {
+    if (progress <= U32_MAX / scale) {
         return (progress * scale) / span;
     }
     /* Exact overflow-free floor((progress * scale) / span) in pure 32-bit math

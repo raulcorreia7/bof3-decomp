@@ -1,4 +1,5 @@
 #include "magic131_03.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 #define BMAGIC_KAISER_BREATH_MODE_COUNT        8
@@ -192,9 +193,13 @@ MATCH static void BMagic_KaiserBreathLoadCharacterForm(void) {
         return;
     }
     if (g_Battle.scroll_dir & 0x2) {
-        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index]);
+        HOOK_EMI_LOAD_DRAGON_ARCHIVE(
+            g_Battle.dragon_form, 1, g_SaveData.emi_loaded_character_index,
+            g_BattleDragonArchives[g_Battle.dragon_form][1][g_SaveData.emi_loaded_character_index]);
     } else {
-        EMI_ArchiveLoad(g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index]);
+        HOOK_EMI_LOAD_DRAGON_ARCHIVE(
+            g_Battle.dragon_form, 0, g_SaveData.emi_loaded_character_index,
+            g_BattleDragonArchives[g_Battle.dragon_form][0][g_SaveData.emi_loaded_character_index]);
     }
     SELF(PartyMember)->header.mode += 1;
 }

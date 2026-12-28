@@ -429,20 +429,9 @@ MATCH void Area_CellResetPacketLists(void) {
 MATCH void Area_CellSortPackets(void) {
     s32 i;
     s32 j;
-
-#if !defined(TARGET_PSX)
-    for (i = 1; i < VIEWPORT_CELL_PACKET_COUNT; i++) {
-        u32 key    = VIEWPORT_CELL_PACKETS[i];
-        u32 key_hi = key >> 16;
-        j          = i - 1;
-        while (j >= 0 && (VIEWPORT_CELL_PACKETS[j] >> 16) > key_hi) {
-            VIEWPORT_CELL_PACKETS[j + 1] = VIEWPORT_CELL_PACKETS[j];
-            j--;
-        }
-        VIEWPORT_CELL_PACKETS[j + 1] = key;
-    }
-#else
     u32 current;
+
+    VIEWPORT_SORT_CELL_PACKETS();
     for (i = 0; i < VIEWPORT_CELL_PACKET_COUNT; i++) {
         for (j = i + 1; j < VIEWPORT_CELL_PACKET_COUNT; j++) {
             current = VIEWPORT_CELL_PACKETS[i];
@@ -453,7 +442,6 @@ MATCH void Area_CellSortPackets(void) {
             }
         }
     }
-#endif
 }
 
 /* Initializes the field map renderer: sets the geometry screen, offset and back color, resets the 0x400 double FT4 primitives, seeds the camera position and scroll state from g_AreaScrollTargetX/g_AreaScrollTargetY, clears the 0x38 by 0x1C cell table, fills the identity draw order and builds the first view through Area_BundleApplyObjects, Area_BundleRunOpcodes and Area_CellIndex. */
@@ -466,6 +454,7 @@ MATCH void Area_InitMapRenderer(void) {
     s32       target_y;
 
     HOOK_FIELD_CAMERA_RESET();
+    VIEWPORT_INVALIDATE_CELL_CACHE();
     SetGeomScreen(1000);
     SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);

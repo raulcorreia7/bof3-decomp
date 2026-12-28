@@ -25,7 +25,8 @@
 #endif
 
 /* Only hosts with a provider need draw-local context across calls. */
-#if defined(HOOK_VALUE) || defined(HOOK_EVENT) || (!MATCHING && !PSX_ABI && defined(BOF3_HOOK_ABI_PROVIDER))
+#if defined(HOOK_VALUE) || defined(HOOK_EVENT) || defined(HOOK_TEXT_DRAW_BEGIN) || \
+    (!MATCHING && !PSX_ABI && defined(BOF3_HOOK_ABI_PROVIDER))
   #define HOOK_PROVIDER_ENABLED 1
 #else
   #define HOOK_PROVIDER_ENABLED 0

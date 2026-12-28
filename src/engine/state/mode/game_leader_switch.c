@@ -1,5 +1,6 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 #include "sys/exe.h"
 #include "platform/seams.h"
 
@@ -421,7 +422,8 @@ MATCH void Game_PersonalActionUpdate(void) {
     if (g_Game.input != 0) {
         g_Game.current->u.field.mode.unsigned_value = 0U;
     } else {
-        g_PersonalActionHandlers[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        HOOK_PERSONAL_ACTION_CALL(g_PersonalActionHandlers,
+                                  g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

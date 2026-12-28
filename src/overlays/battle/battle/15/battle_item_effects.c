@@ -62,10 +62,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 
     HOOK_UPDATE(HOOK_HIT_HP, g_Battle.target_record->hp_change, g_Battle.target);
-    if (g_Battle.target_record->hp_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
-        g_Battle.target_record->hp_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
-    CLAMP_MIN(g_Battle.target_record->hp_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
+    HOOK_CLAMP_DAMAGE_RANGE(
+        g_Battle.target_record->hp_change, if (g_Battle.target_record->hp_change >= 10000) {
+            g_Battle.target_record->hp_change = 9999;
+        } CLAMP_MIN(g_Battle.target_record->hp_change, -9999););
     if (g_Battle.target_record->hp_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->hp_change > 0) {
@@ -110,10 +110,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
     }
 
     HOOK_UPDATE(HOOK_HIT_AP, g_Battle.target_record->ap_change, g_Battle.target);
-    if (g_Battle.target_record->ap_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
-        g_Battle.target_record->ap_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
-    CLAMP_MIN(g_Battle.target_record->ap_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)));
+    HOOK_CLAMP_DAMAGE_RANGE(
+        g_Battle.target_record->ap_change, if (g_Battle.target_record->ap_change >= 10000) {
+            g_Battle.target_record->ap_change = 9999;
+        } CLAMP_MIN(g_Battle.target_record->ap_change, -9999););
     if (g_Battle.target_record->ap_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->ap_change > 0) {
@@ -1894,12 +1894,7 @@ MATCH void Battle_CastSuperCombo(void) {
             i++;
         } while (i < SEAM_EXPR(base[0x62], g_Battle.super_combo_hits));
     }
-    if (total >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999)) + 1) {
-        total = HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
-    if (total < -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999))) {
-        total = -HOOK_VALUE(HOOK_LIMIT_DAMAGE, HOOK_CAP(damage, 9999));
-    }
+    HOOK_CLAMP_DAMAGE_RANGE(total, if (total >= 10000) { total = 9999; } if (total < -9999) { total = -9999; });
     g_Battle.target_record->hp_change = total;
 }
 
@@ -2666,7 +2661,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
 
     damage = (damage * g_BattleHealRates[resistance]) / 10000;
     damage = HOOK_VALUE(HOOK_HEAL_AMOUNT, damage, battler_index, g_Battle.action_id);
-    return ClampS16(-damage, -32767, 32767);
+    return HOOK_CALC_HEAL_RETURN(damage);
 }
 
 /* Applies the status bits named by status_mask to one battler (players below 3,
@@ -2689,9 +2684,9 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_POISONED;
     }
-    if ((status_mask & STATUS_UNK_0) && !(status & STATUS_UNK_0)) {
+    if ((status_mask & STATUS_REGEN_HALF) && !(status & STATUS_REGEN_HALF)) {
         acc = &g_Battle.pending_status;
-        *acc |= STATUS_UNK_0;
+        *acc |= STATUS_REGEN_HALF;
     }
     if ((status_mask & STATUS_UNK_1) && !(status & STATUS_UNK_1)) {
         acc = &g_Battle.pending_status;
@@ -2814,8 +2809,8 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     if (status_mask & STATUS_POISONED) {
         status &= ~STATUS_POISONED;
     }
-    if (status_mask & STATUS_UNK_0) {
-        status &= ~STATUS_UNK_0;
+    if (status_mask & STATUS_REGEN_HALF) {
+        status &= ~STATUS_REGEN_HALF;
     }
     if (status_mask & STATUS_UNK_1) {
         status &= ~STATUS_UNK_1;

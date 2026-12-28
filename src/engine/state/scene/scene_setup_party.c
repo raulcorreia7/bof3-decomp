@@ -1,5 +1,8 @@
 /* The scene party setup. */
+#include "common/bounds.h"
+#include "common/safe_math.h"
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 #include "sys/exe.h"
 
 static void Scene_PlacePartyMembers(s32 count, u8* ids);
@@ -19,11 +22,16 @@ MATCH s32 Scene_SetupParty(u32 scene) {
     s32  i;
     s32  j;
 
-    lists   = ((AreaLoad*)g_AreaLoads[g_GameAreaId])->scripts_14;
-    ids     = lists[(u8)scene];
+    ReturnValueIfOob(g_GameAreaId, AREA_COUNT, 1);
+    ReturnValueIfNull(g_AreaLoads[g_GameAreaId], 1);
+    lists = ((AreaLoad*)g_AreaLoads[g_GameAreaId])->scripts_14;
+    ReturnValueIfNull(lists, 1);
+    ids = lists[(u8)scene];
+    ReturnValueIfNull(ids, 1);
     count   = *ids & 0xF;
     command = *ids++;
     type    = command & 0xC0;
+    ReturnValueIfOob(count, PARTY_SLOT_COUNT + 1u, 1);
     if (type == 0) {
         size = g_PartySize;
         if (size != count)
@@ -71,7 +79,7 @@ MATCH s32 Scene_SetupParty(u32 scene) {
         if (g_PartySize < (u32)count)
             return 1;
     }
-    Scene_PlacePartyMembers(g_PartySize, ids);
+    Scene_PlacePartyMembers(SEAM_EXPR(g_PartySize, MinS32(g_PartySize, count)), ids);
     ids += count;
     command &= 0x30;
     if (command & 0x20)

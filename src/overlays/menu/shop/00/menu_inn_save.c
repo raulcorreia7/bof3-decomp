@@ -69,7 +69,7 @@ MATCH void Menu_InnMenuAskStay(void) {
 
     MENU_DRAW_HEADER();
     if (g_MenuFontParam != -1) {
-        TEXT_Format(g_UITextFormatBuffer, g_InnCostFormat, g_ShopStockParam * 10);
+        TEXT_Format(g_UITextFormatBuffer, g_InnCostFormat, HOOK_INN_COST_VALUE(g_ShopStockParam * 10, g_GameAreaId));
         UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
@@ -139,15 +139,19 @@ MATCH void Menu_InnMenuChooseStay(void) {
         if (mode == 0) {
             rate = &g_ShopStockParam;
             gold = &g_SaveData.zenny;
-            if (*gold >= HOOK_VALUE(HOOK_INN_COST, *rate * 10, g_GameAreaId)) {
-                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-                *gold -= HOOK_VALUE(HOOK_INN_COST, *rate * 10, g_GameAreaId);
-                g_MenuPhaseState += 2;
-                return;
-            }
-            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-            g_MenuPhaseState += 1;
-            return;
+            HOOK_INN_SPEND_OR_FAIL(
+                gold, *rate * 10, g_GameAreaId,
+                {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+                    *gold -= *rate * 10;
+                    g_MenuPhaseState += 2;
+                    return;
+                },
+                {
+                    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
+                    g_MenuPhaseState += 1;
+                    return;
+                });
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         g_MenuPhaseState += 2;

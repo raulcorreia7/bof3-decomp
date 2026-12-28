@@ -205,7 +205,9 @@
 #if MATCHING
   #define HOOK_SELECT(matching_expr, host_expr) (matching_expr)
   #define HOOK_LEVEL_LIMIT(default_count)       (default_count)
-  #define HOOK_PROTO(params)                    ()
+  #ifndef HOOK_PROTO
+    #define HOOK_PROTO(params) ()
+  #endif
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -215,7 +217,9 @@ SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
 
   #define HOOK_LEVEL_LIMIT(default_count)                                                                      \
       Hook_MinU32((u32)HOOK_TABLE_COUNT(level_growth, (default_count)), (u32)HOOK_CAP(level, (default_count)))
-  #define HOOK_PROTO(params) params
+  #ifndef HOOK_PROTO
+    #define HOOK_PROTO(params) params
+  #endif
 #endif
 
 #if MATCHING || !defined(HOOK_BATTLE_POLL_SPAWN)

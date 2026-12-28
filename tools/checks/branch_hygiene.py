@@ -51,6 +51,8 @@ _ENHANCED_ALLOWED_PREFIXES = (
     "include/game/",
     "include/menu/",
     "include/slus/",
+    "native/hook_descriptors.c",
+    "cmake/native.cmake",
     "config/hooks.toml",
     "config/kept/",
     "config/naming_tags.toml",

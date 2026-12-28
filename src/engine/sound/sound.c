@@ -837,15 +837,16 @@ MATCH void SND_SetBankLayout(u32 layout) {
 /* func_80161B24 */
 MATCH void SND_BGMStart(u8 bgm_id, u8 cue_level, u8 cue_shape) {
     if (bgm_id != GAME_NONE) {
-        HOOK_UPDATE(HOOK_BGM_TRACK, bgm_id);
-        if ((SND_BGMRequest(bgm_id) & BYTE_MASK) != 0) {
-            while (!EMI_IsReady()) {
-                SYS_ThreadWait(1);
+        HOOK_BGM_START_RESOLVE(bgm_id, {
+            if ((SND_BGMRequest(bgm_id) & BYTE_MASK) != 0) {
+                while (!EMI_IsReady()) {
+                    SYS_ThreadWait(1);
+                }
             }
-        }
-        if (g_SaveData.snd_bgm_id != bgm_id) {
-            SND_BGMPlay(bgm_id, cue_level, cue_shape);
-        }
+            if (g_SaveData.snd_bgm_id != bgm_id) {
+                SND_BGMPlay(bgm_id, cue_level, cue_shape);
+            }
+        });
     }
 }
 
@@ -855,7 +856,7 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
     u16 track_id;
 
-    HOOK_UPDATE(HOOK_BGM_TRACK, bgm_id);
+    HOOK_BGM_VALIDATE_OR_RETURN(bgm_id, return 0);
     /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
     track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT));
@@ -873,7 +874,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
     u32 index;
 
     if ((selection_id & BYTE_MASK) != GAME_NONE) {
-        HOOK_UPDATE(HOOK_BGM_TRACK, selection_id);
+        HOOK_BGM_VALIDATE_OR_RETURN(selection_id, return);
         index = (selection_id & BYTE_MASK) * BGM_TRACK_SIZE;
         SND_SeqPlay(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], 0, 0);
         SND_SeqFadeIn(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], (u8)cue_level, (u8)cue_shape);

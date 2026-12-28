@@ -58,6 +58,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             SYS_ClearFlag(g_Scenario2Flags + 0x20, 0x3E);
             g_ScriptVars[0] = 1;
+            HOOK_SCENE_WYNDIA_CASE20_PREPARE();
             HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 4);
             g_ScenarioState.sub_step = 21;
             break;
@@ -86,6 +87,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
+            HOOK_SCENE_WYNDIA_CASE40_PREPARE();
             HOOK_SCENE_SETUP_PARTY_OR_RECOVER(9, 7);
             g_ScenarioState.sub_step = 41;
             break;
@@ -98,6 +100,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 50:
+            HOOK_SCENE_WYNDIA_CASE50_PREPARE();
             HOOK_SCENE_SETUP_PARTY_OR_RECOVER(10, 5);
             g_ScenarioState.sub_step = 51;
             break;
@@ -343,17 +346,8 @@ MATCH void Scene_RunWyndiaEscape(void) {
             if (g_Game.members[1].u.field.mode.unsigned_value == 3) {
                 break;
             }
-            g_ScriptVars[2]          = 0;
-            g_ScenarioState.sub_step = 121;
-#if !defined(MATCHING)
-            if (Scene_SetupParty(2) != 0) {
-                g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
-                g_ScriptVars[0]          = 0xF;
-                g_ScenarioState.sub_step = 122;
-            }
-#else
-            Scene_SetupParty(2);
-#endif
+            g_ScriptVars[2] = 0;
+            HOOK_SCENE_WYNDIA_CASE120_SETUP(g_ScenarioState.sub_step = 121);
             break;
         case 121:
             g_ScriptVars[0]          = 1;
@@ -528,13 +522,7 @@ MATCH void Scene_RunCastleTalk(void) {
 
     timer = &g_ScenarioState.sub_step;
     if (*timer == 0 && g_GameRequest != GAME_REQUEST_MESSAGE) {
-#if !defined(MATCHING)
-        if (Scene_SetupParty(1) != 0) {
-            Game_ClearScriptActive();
-        }
-#else
-        Scene_SetupParty(1);
-#endif
+        HOOK_SCENE_CASTLE_TALK_SETUP();
         g_ScenarioState.step = 0;
         *timer               = 0;
     }

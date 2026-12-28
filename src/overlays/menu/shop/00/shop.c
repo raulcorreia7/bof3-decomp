@@ -287,10 +287,10 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemCategory = pick[1];
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
-        g_ShopItemPrice    = HOOK_VALUE(
+        g_ShopItemPrice    = HOOK_SHOP_CLAMP_PRICE(HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
-            g_ShopItemCategory, g_ShopItemId);
-        g_ShopItemCountMax = Seam_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_CAP(stack, ITEM_STACK_MAX));
+            g_ShopItemCategory, g_ShopItemId));
+        g_ShopItemCountMax = Seam_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_LIMIT_ITEM_CLAMPED());
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         HOOK_SHOP_CLAMP_BUY_COUNT(held, g_ShopItemCount, g_ShopItemCountMax);
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
@@ -348,7 +348,7 @@ MATCH void Shop_BuyChooseCount(void) {
     } else if (buttons & PADLright) {
         g_ShopItemCount = cursor + 1;
     }
-    if ((s8)g_ShopItemCount <= 0) {
+    if (SEAM_EXPR((s8)g_ShopItemCount <= 0, (cursor == 1 && (buttons & PADLleft)) || g_ShopItemCount == 0)) {
         g_ShopItemCount = 1;
     }
     if ((u8)g_ShopItemCountMax < g_ShopItemCount) {
@@ -358,11 +358,11 @@ MATCH void Shop_BuyChooseCount(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     if (buttons & PADLdown) {
-        g_ShopItemCount -= 0xA;
+        g_ShopItemCount = SEAM_EXPR(g_ShopItemCount - 0xA, (g_ShopItemCount > 0xA) ? (g_ShopItemCount - 0xA) : 1);
     } else if (buttons & PADLup) {
-        g_ShopItemCount += 0xA;
+        g_ShopItemCount = HOOK_SHOP_ADD_TEN_CLAMPED(g_ShopItemCount, g_ShopItemCountMax);
     }
-    if ((s8)g_ShopItemCount <= 0) {
+    if (SEAM_EXPR((s8)g_ShopItemCount <= 0, g_ShopItemCount == 0)) {
         g_ShopItemCount = 1;
     }
     if ((u8)g_ShopItemCountMax < g_ShopItemCount) {
