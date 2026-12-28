@@ -537,21 +537,17 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
 
 /* func_801F400C */
 MATCH void Area_SpawnPartySlot1Actor(void) {
-    u8 index;
-    FAKE(s16 y;)
-    FAKE(s16 x;)
-    PORT(s32 y;)
-    PORT(s32 x;)
+    u8  index;
+    s32 y;
+    s32 x;
     u8  selection;
     s32 result;
 
     SELF_SET(&g_Game.members[1]);
     index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][1], g_Game.members[1].chr.character_id);
     ReturnIfOob(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
-    FAKE(y = g_Game.members[1].screen_y.signed_value;)
-    FAKE(x = g_Game.members[1].screen_x.signed_value;)
-    PORT(y = g_Game.members[1].pos.y.fixed;)
-    PORT(x = g_Game.members[1].pos.x.fixed;)
+    y = HOOK_SELECT(g_Game.members[1].screen_y.signed_value, g_Game.members[1].pos.y.fixed);
+    x = HOOK_SELECT(g_Game.members[1].screen_x.signed_value, g_Game.members[1].pos.x.fixed);
     selection =
         ReadU8(g_AreaMaekyssGorgeType3MemberSpawns, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0u);
     result = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
@@ -562,21 +558,17 @@ MATCH void Area_SpawnPartySlot1Actor(void) {
 
 /* func_801F4098 */
 MATCH void Area_SpawnPartySlot2Actor(void) {
-    u8 index;
-    FAKE(s16 y;)
-    FAKE(s16 x;)
-    PORT(s32 y;)
-    PORT(s32 x;)
+    u8  index;
+    s32 y;
+    s32 x;
     u8  selection;
     s32 result;
 
     SELF_SET(&g_Game.members[2]);
     index = HOOK_SELECT(g_SaveData.party.order[PARTY_ORDER_FIELD][2], g_Game.members[2].chr.character_id);
     ReturnIfOob(index, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES);
-    FAKE(y = g_Game.members[2].screen_y.signed_value;)
-    FAKE(x = g_Game.members[2].screen_x.signed_value;)
-    PORT(y = g_Game.members[2].pos.y.fixed;)
-    PORT(x = g_Game.members[2].pos.x.fixed;)
+    y = HOOK_SELECT(g_Game.members[2].screen_y.signed_value, g_Game.members[2].pos.y.fixed);
+    x = HOOK_SELECT(g_Game.members[2].screen_x.signed_value, g_Game.members[2].pos.x.fixed);
     selection =
         ReadU8(g_AreaMaekyssGorgeType3MemberSpawns, AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES, index, 0u);
     result = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);

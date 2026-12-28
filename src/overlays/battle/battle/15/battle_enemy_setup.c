@@ -219,7 +219,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
         g_BattleEnemyBattlers[(u8)enemy_slot].identified = 0;
         *source |= 0x40;
         g_Battle.enemy_count++;
-        (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, (u8)enemy_slot);
+        (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, enemy_slot);
     }
 }
 
