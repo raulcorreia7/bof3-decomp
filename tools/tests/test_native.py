@@ -1080,6 +1080,34 @@ int main(void) {
     assert(!drawn && sprite.header.flags);
     draw(0, -129);
     assert(!drawn && sprite.header.flags);
+    /* The sand fan uses a different projected pitch on alternate facings. */
+    assert(DecompWs_DesertPad(0, 1) == 0);
+    assert(DecompWs_DesertPad(1, 0) == 1);
+    assert(DecompWs_DesertPad(416, 1) == 21);
+    assert(DecompWs_DesertPad(416, 0) == 16);
+    /* The next row must connect the step to this room, never to a
+     * disconnected surface. A sculpted edge retains its platform. */
+    {
+        const u32 entries[5] = { 0, 0, 0, 0, 1u << 30 };
+        const u16 caps[4] = { 4, 0, 4, 4 };
+        const u16 tiles[8] = { 1, 0, 1, 0, 2, 4, 0, 0 };
+        const u16 gap[6] = { 1, 0, 0, 0, 1, 2 };
+        const s8 flat[4] = { -24, -24, -24, -24 };
+        const s8 ledge[4] = { 16, -24, 16, -24 };
+        const u16 rotated[6] = { 1, 1, 2, 0, 0, 4 };
+        assert(DecompWs_SteppedEdge(entries, tiles, 2, 4, 0, 0, 0));
+        assert(DecompWs_SteppedEdge(entries, rotated, 3, 2, 0, 0, 1));
+        assert(!DecompWs_SteppedEdge(entries, tiles, 2, 2, 0, 0, 0));
+        assert(!DecompWs_SteppedEdge(entries, tiles, 2, 4, 1, 0, 0));
+        assert(!DecompWs_SteppedEdge(entries, tiles, 2, 4, 0, 3, 1));
+        assert(!DecompWs_SteppedEdge(entries, tiles, 2, 4, 0, 2, 0));
+        assert(!DecompWs_SteppedEdge(entries, gap, 2, 3, 0, 0, 0));
+        assert(!DecompWs_SteppedEdge(entries, caps, 2, 2, 0, 0, 0));
+        assert(DecompWs_WallList(0, 0, 12, 1, flat) == 0);
+        assert(DecompWs_WallList(1, 1u << 15, 11, 1, flat) == 1);
+        assert(DecompWs_WallList(0, 0, 12, 1, ledge) == 2);
+        assert(DecompWs_WallList(1, 0, 11, 0, flat) == 3);
+    }
     /* Floor-div outer-ring coordinate mapping and bijection inverse. */
     {
         int px, py, origin_x = 12, origin_y = 34;
