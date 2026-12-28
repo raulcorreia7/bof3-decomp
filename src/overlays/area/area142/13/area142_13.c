@@ -59,11 +59,9 @@ MATCH static void Area_DreamDrawSpiral(s32 timer) {
     s32          i;
     s32          angle;
     s32          next_angle;
-    /* FAKE: The outer angle needs s1 to preserve the retail loop's saved-register allocation. */
-    FAKE_REG(s32, outer_angle, "s1");
-    s32 rim_y;
-    s32 shade;
-    s32 color;
+    s32          rim_y;
+    s32          shade;
+    s32          color;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
@@ -90,18 +88,14 @@ MATCH static void Area_DreamDrawSpiral(s32 timer) {
             SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos(next_angle) >> 3) / 3);
         slice->inner_band.y2 = slice->outer_band.y0 = SCREEN_HALF_HEIGHT + (rsin(next_angle) >> 4) / 3;
         angle                                       = i << 8;
-        outer_angle                                 = i + 2;
-        outer_angle <<= 8;
-        slice->inner_band.x3 = slice->outer_band.x1 =
-            SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos(outer_angle) >> 3) / 3);
-        slice->inner_band.y3 = slice->outer_band.y1 = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 4) / 3;
-        slice->outer_band.x2 = SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos(outer_angle) >> 2) / 3);
-        slice->outer_band.y2 = SCREEN_HALF_HEIGHT + (rsin(outer_angle) >> 3) / 3;
-        outer_angle          = i + 3;
-        outer_angle <<= 8;
+        slice->inner_band.x3                        = slice->outer_band.x1 =
+            SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos((i + 2) << 8) >> 3) / 3);
+        slice->inner_band.y3 = slice->outer_band.y1 = SCREEN_HALF_HEIGHT + (rsin((i + 2) << 8) >> 4) / 3;
+        slice->outer_band.x2 = SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos((i + 2) << 8) >> 2) / 3);
+        slice->outer_band.y2 = SCREEN_HALF_HEIGHT + (rsin((i + 2) << 8) >> 3) / 3;
+        slice->outer_band.x3 = SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos((i + 3) << 8) >> 2) / 3);
+        rim_y                = rsin((i + 3) << 8);
         i++;
-        slice->outer_band.x3 = SCREEN_HALF_WIDTH + VIEWPORT_ARENA_RADIUS((rcos(outer_angle) >> 2) / 3);
-        rim_y                = rsin(outer_angle);
 
         /* A blue wave turns with the timer, a red one half a turn against it; the rim colours go blue first. */
         shade           = (u32)abs(GFX_COLOR_NEUTRAL - timer) >> 1;

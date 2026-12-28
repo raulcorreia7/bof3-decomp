@@ -80,7 +80,21 @@ MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
 
 /* func_801F2F34 */
 MATCH s32 Area_StartDurandalMasterEvent(void) {
-    AREA_START_SCRIPT_MASTER_EVENT(5);
+    s32    request;
+    Actor* record1;
+    Actor* record2;
+
+    Game_SetScriptActive();
+    record1                          = g_ScriptActor;
+    request                          = 4;
+    record1->header.mode             = request;
+    record2                          = g_ScriptActor;
+    record2->script_index            = 0;
+    g_ScriptActor->script_cursor     = 0;
+    g_ScriptVars[3]                  = g_ScriptActor - g_Actors;
+    g_SaveData.scene_event.mode      = request;
+    g_SaveData.scene_event.selection = 5;
+    return 0;
 }
 
 /* func_801F2FD0 */
