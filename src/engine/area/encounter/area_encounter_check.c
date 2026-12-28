@@ -1,6 +1,7 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 
 #define ENCOUNTER_THRESHOLD_PAD_BYTES 16
 
@@ -17,6 +18,8 @@ MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     u8* entry;
     u8* cursor;
 
+    SAFETY_ENCOUNTER_FIND_ZONE_RETURN(g_EncounterZones, AREA_COUNT, NULL, 666u, MAP_ZONE_SIZE, g_GameArea.area_id,
+                                      bounds_x, bounds_y);
     entry  = (u8*)g_EncounterZones[g_GameArea.area_id];
     x      = bounds_x & BYTE_MASK;
     y      = bounds_y & BYTE_MASK;
@@ -61,7 +64,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     }
     entry = (const EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x),
                                                          COORD_INT(g_Game.members[0].pos.y));
-    total = s_EncounterStepThresholds[entry->rate * 2];
+    total = s_EncounterStepThresholds[SafeIndex(SAFETY_ENCOUNTER_RATE(entry) * 2, ENCOUNTER_STEP_THRESHOLD_COUNT, 0u)];
     if (total == 0) {
         g_EncounterStepThreshold = 0;
         return;
@@ -73,7 +76,8 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
             goto check;
     }
     roll = rand();
-    cap  = s_EncounterStepThresholds[entry->rate * 2 + 1];
+    cap =
+        s_EncounterStepThresholds[SafeIndex(SAFETY_ENCOUNTER_RATE(entry) * 2 + 1, ENCOUNTER_STEP_THRESHOLD_COUNT, 0u)];
     roll &= 0x1F;
     if (cap < roll)
         roll = cap;
@@ -93,7 +97,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
             off += sizeof(PartyMember);
         } while (match < bound_a);
         if (match < (avail & BYTE_MASK))
-            total *= 2;
+            total = SAFETY_ENCOUNTER_HOLY_MANTLE(total);
     }
     limit = avail & BYTE_MASK;
     if (limit > 0) {
@@ -133,8 +137,8 @@ MATCH s32 Area_EncounterCanStart(void) {
     if (g_Game.flags & 0x20) {
         g_EncounterStepThreshold = 0;
     }
-    if (((EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)))
-            ->rate == 0) {
+    if (SAFETY_ENCOUNTER_RATE((EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x),
+                                                                     COORD_INT(g_Game.members[0].pos.y))) == 0) {
         g_EncounterStepThreshold = 0;
     }
     if (g_EncounterStepThreshold == 0) {
@@ -236,7 +240,7 @@ MATCH static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir) {
     s8  slot;
     s32 diff;
 
-    slot = Actor_FindInRange(x, y, SELF(Actor)->voice_flags.scene_flag);
+    slot = SAFETY_VALIDATE_ACTOR_SLOT(Actor_FindInRange(x, y, SELF(Actor)->voice_flags.scene_flag), ACTOR_COUNT);
     if (slot != -1) {
         if ((g_Actors[slot].vars[3] != 8) && (g_Actors[slot].message_id != 0xFFFF)) {
             diff = COORD_INT(g_Actors[slot].pos.z);

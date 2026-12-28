@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 #include "hooks/viewport.h"
 
 static void SND_SeqInstallFuncs(void);
@@ -110,7 +111,8 @@ MATCH void SND_StepSlotCounter(s32 slot, s32 amount) {
     u32 index;
     s8  value;
 
-    index                         = slot & HALF_MASK;
+    index = slot & HALF_MASK;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     value                         = g_SndVoiceFadeCounters[index] + amount;
     g_SndVoiceFadeCounters[index] = value;
     if (value >= 0x7F) {
@@ -124,7 +126,8 @@ MATCH void SND_VoiceDecreaseTargetVolume(s32 slot, s32 amount) {
     u32 index;
     s8  volume;
 
-    index                         = slot & HALF_MASK;
+    index = slot & HALF_MASK;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     volume                        = g_SndVoiceTargetVolume[index] - amount;
     g_SndVoiceTargetVolume[index] = volume;
     if (volume <= 0) {
@@ -140,7 +143,8 @@ MATCH void SND_VoicePanLower(s32 voice, s32 amount) {
     s16  position;
     s16  target_pan;
 
-    index                        = voice & HALF_MASK;
+    index = voice & HALF_MASK;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     position                     = g_SndVoicePanPosition[index] - amount;
     g_SndVoicePanPosition[index] = position;
     target_pan_slot              = &g_SndVoiceTargetPan[index];
@@ -159,7 +163,8 @@ MATCH void SND_VoicePanRaise(s32 voice, s32 amount) {
     s16  position;
     s16  target_pan;
 
-    index                        = voice & HALF_MASK;
+    index = voice & HALF_MASK;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     position                     = g_SndVoicePanPosition[index] + amount;
     g_SndVoicePanPosition[index] = position;
     target_pan_slot              = &g_SndVoiceTargetPan[index];
@@ -176,6 +181,7 @@ MATCH void SND_StartVolumeSweep(s32 voice) {
     u16 index;
 
     index = voice;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     SsUtAutoVol(index, g_SndVoiceVolume[index], (s8)g_SndVoiceTargetVolume[index], 1);
     g_SndVoiceVolume[index] = g_SndVoiceTargetVolume[index];
 }
@@ -186,6 +192,7 @@ MATCH void SND_StartPanSweep(s32 voice) {
     u16 index;
 
     index = voice;
+    ReturnIfOob(index, SND_VOICE_COUNT);
     SsUtAutoPan(index, g_SndVoicePan[index], g_SndVoiceTargetPan[index], 1);
     g_SndVoicePan[index] = g_SndVoiceTargetPan[index];
 }
@@ -196,6 +203,7 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
     s16 seq;
 
     seq = sequence;
+    SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, sep_slot);
     SsSepStop(g_SelectionEffectVoices[sep_slot], seq);
     if (g_SndBGMMuted == 0u) {
         D_8018B418 = 0x1FFF;
@@ -210,6 +218,7 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
 /* Resolves the effect group's entry in the s8 table at g_SelectionEffectVoices and forwards it, with the caller's effect id, to SsSepStop. */
 /* func_8015D404 */
 MATCH void SND_SeqStop(s32 group, s16 sequence) {
+    SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, group & HALF_MASK);
     SsSepStop(g_SelectionEffectVoices[group & HALF_MASK], sequence);
 }
 
@@ -219,6 +228,7 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
     u16 vA;
     u16 vB;
 
+    SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, group & HALF_MASK);
     vA         = g_SndBGMVolumeA;
     vB         = g_SndBGMVolumeB;
     D_8018B418 = vA;
@@ -232,6 +242,7 @@ MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
     if (g_SndBGMMuted != 0) {
         return;
     }
+    SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, group & HALF_MASK);
     D_8018B418 = 0x7FF;
     D_8018B41A = 0x7FF;
     SsSepSetCrescendo(g_SelectionEffectVoices[group & HALF_MASK], sequence, volume, time);
@@ -243,6 +254,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
     if (g_SndBGMMuted != 0) {
         return;
     }
+    SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, group & HALF_MASK);
     D_8018B418 = 0x3FF;
     D_8018B41A = 0x3FF;
     SsSepSetDecrescendo(g_SelectionEffectVoices[group & HALF_MASK], sequence, volume, time);
@@ -252,6 +264,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
 /* func_8015D554 */
 MATCH void SND_SeqFadeOut(u32 effect_group, s32 effect_id, s32 cue_level, s32 cue_shape) {
     if (g_SndBGMMuted == 0) {
+        SAFETY_SND_RETURN_IF_NO_SEP(g_SelectionEffectVoices, SND_SLOT_COUNT, effect_group & HALF_MASK);
         D_8018B418 = 0x1F;
         D_8018B41A = 0x1F;
         SsSepSetDecrescendo(g_SelectionEffectVoices[effect_group & HALF_MASK], effect_id, cue_level, cue_shape);
@@ -331,8 +344,8 @@ MATCH void SND_SEQueueSelection(s32 se_id) {
 /* Latches the g_SndVolumeLevels u16 level-table entries at left_index and right_index into the volume cells g_SndSEVolumeL (volL) and g_SndSEVolumeR (volR) that SND_SEPlay forwards to SsUtSetDetVVol. */
 /* func_8015D7C8 */
 MATCH void SND_SEQueueVolume(s32 se_id, s32 left_index, s32 right_index) {
-    g_SndSEVolumeL = g_SndVolumeLevels[left_index & HALF_MASK];
-    g_SndSEVolumeR = g_SndVolumeLevels[right_index & HALF_MASK];
+    g_SndSEVolumeL = g_SndVolumeLevels[SafeIndex(left_index & HALF_MASK, SND_VOLUME_LEVEL_COUNT, 0u)];
+    g_SndSEVolumeR = g_SndVolumeLevels[SafeIndex(right_index & HALF_MASK, SND_VOLUME_LEVEL_COUNT, 0u)];
     SND_SEPlay(se_id & HALF_MASK);
 }
 
@@ -348,6 +361,8 @@ MATCH void SND_SEPlay(u16 se_id) {
     (void)HOOK_EVENT(HOOK_SE_PLAY, se_id);
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
+    ReturnIfOob(g_SndSEBank, SND_BANK_COUNT);
+    ReturnIfNull(g_SndSEReaders[g_SndSEBank]);
     g_SndSEReaders[EMI_SE_ID_BANK(se_id)]();
 
     if (g_SndSEUseVolume == 0x80) {
@@ -510,7 +525,7 @@ queue_special0:
     goto queue_update;
 
 queue_array_guard:
-    if (g_SndVoiceStatus[g_SndSELastVoice] != 0) {
+    if (g_SndVoiceStatus[SafeIndex(g_SndSELastVoice, SND_VOICE_COUNT, 0u)] != 0) {
         return;
     }
     if (g_SndSELayers == 1) {
@@ -760,7 +775,8 @@ MATCH void SND_SetBankLayout(u32 layout) {
     u32 seq6;
     u32 spu6;
 
-    row                           = layout & BYTE_MASK;
+    row = layout & BYTE_MASK;
+    ReturnIfOob(row, SND_LAYOUT_COUNT);
     header0                       = PSX_ARENA_SND_HEAP;
     g_EmiBanks[0].vab_id          = 0;
     seq0                          = header0 + g_SndBankHeaderSize[row][0];
@@ -887,6 +903,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
 /* func_80161CD0 */
 MATCH void SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape) {
     if (selection_id != GAME_NONE) {
+        ReturnIfOob(selection_id, BGM_TRACK_COUNT);
         SND_SeqFadeOut(g_BGMTracks[selection_id].sep_slot, g_BGMTracks[selection_id].sequence, cue_level & BYTE_MASK,
                        cue_shape & BYTE_MASK);
     }

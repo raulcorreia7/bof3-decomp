@@ -1,6 +1,7 @@
 /* The request and the entry of an area change. */
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 
 static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
@@ -29,6 +30,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     u8        counter;
     u8        size;
 
+    ReturnIfOob(area_id, AREA_COUNT);
     HOOK_FUNC_VOID(HOOK_FUNC_GAME_AREA_LOAD, area_id, entry_x, entry_y, entry_facing);
     (void)HOOK_EVENT(HOOK_AREA_LEAVE, g_GameAreaId, area_id);
     if ((entry_facing & 0x80u) != 0)
@@ -53,6 +55,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         EMI_ArchiveLoad((u32)(area_id + EMI_SLOT_AREA));
         while (EMI_IsReady() == 0)
             SYS_ThreadWait(1u);
+        SAFETY_RETURN_IF_AREA_LOAD_NULL(g_AreaLoads, g_GameAreaId, AREA_COUNT, entry);
         entry              = (AreaLoad*)g_AreaLoads[g_GameAreaId];
         g_GameRequestFlags = entry->flags;
         GFX_PaletteReset();
@@ -63,6 +66,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     g_GameCellType = Area_GetZoneType(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
 
+    SAFETY_RETURN_IF_AREA_LOAD_NULL(g_AreaLoads, g_GameAreaId, AREA_COUNT, entry);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     if (entry->matrix != 0) {
         SetColorMatrix((MATRIX*)entry->matrix);
@@ -82,6 +86,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         (void)HOOK_EVENT(HOOK_CHAPTER_CHANGE, counter, g_ScenarioState.scenario_id);
     }
 
+    SAFETY_RETURN_IF_AREA_LOAD_NULL(g_AreaLoads, g_GameAreaId, AREA_COUNT, entry);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
     Area_RunSetupStream(entry->setup_stream);
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];
@@ -141,7 +146,8 @@ MATCH static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_f
     g_PartyGatherOriginX     = entry_index;
     g_PartyGatherOriginY     = entry_flags;
     for (i = 0; i < g_PartySize; i++) {
-        g_Game.members[i].u.field.mode.unsigned_value = s_EntityModes[entry_mode & BYTE_MASK];
+        g_Game.members[i].u.field.mode.unsigned_value =
+            s_EntityModes[SafeIndex(entry_mode & BYTE_MASK, GAME_ENTRY_MODE_COUNT, 0u)];
         g_Game.members[i].status.field.flags.unsigned_value |= 0x2;
     }
 }

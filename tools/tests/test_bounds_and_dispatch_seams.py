@@ -36,6 +36,7 @@ static s32 s_ws_right = 320;
 #define HOOK_VIEWPORT_RIGHT() (s_ws_right)
 
 #include "platform/seams.h"
+#include "hooks/safety.h"
 #include "hooks/viewport.h"
 
 static s32 s_calls;
@@ -221,6 +222,84 @@ int main(void) {
         assert(Seam_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
         assert(Seam_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
     }
+    {
+        u32 panel_items[256];
+        assert(Seam_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[127], panel_items, 256u) == 20u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
+        assert(Seam_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
+    }
+
+    /* Root-cause safety seams (include/hooks/safety.h). */
+    assert(SAFETY_ENCOUNTER_HOLY_MANTLE(0u) == 0u);
+    assert(SAFETY_ENCOUNTER_HOLY_MANTLE(64u) == 128u);
+    assert(SAFETY_ENCOUNTER_HOLY_MANTLE(127u) == 254u);
+    assert(SAFETY_ENCOUNTER_HOLY_MANTLE(128u) == 255u);
+    assert(SAFETY_ENCOUNTER_HOLY_MANTLE(200u) == 255u);
+    assert(SAFETY_VALIDATE_ACTOR_SLOT(-2, 30) == -1);
+    assert(SAFETY_VALIDATE_ACTOR_SLOT(-1, 30) == -1);
+    assert(SAFETY_VALIDATE_ACTOR_SLOT(0, 30) == 0);
+    assert(SAFETY_VALIDATE_ACTOR_SLOT(29, 30) == 29);
+    assert(SAFETY_VALIDATE_ACTOR_SLOT(30, 30) == -1);
+    {
+        u8 zones[2 * 8] = {
+            10, 10, 20, 20, 3, 0, 0, 0,
+            0,  0,  5,  5,  5, 0, 0, 0,
+        };
+        const void* list[2] = {zones, NULL};
+        u8* found = Safety_EncounterFindZone(list, 2u, zones, 2u, 8u, 0, 15, 15);
+        assert(found == zones && found[4] == 3);
+        assert(Safety_EncounterFindZone(list, 2u, zones, 2u, 8u, 0, 99, 99) == NULL);
+        assert(Safety_EncounterFindZone(list, 2u, zones, 2u, 8u, 1, 1, 1) == NULL);
+        assert(Safety_EncounterFindZone(list, 2u, zones, 2u, 8u, 5, 1, 1) == NULL);
+    }
+    assert(SAFETY_TEXT_GLYPH_OFFSET('0', '0') == 0);
+    assert(SAFETY_TEXT_GLYPH_OFFSET('A', '0') == ('A' - '0'));
+    assert(SAFETY_TEXT_GLYPH_OFFSET(1, '0') == 0);
+    assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0x20u, 0x20u, 0u, 0u) == 1);
+    assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0x20u, 0x20u, 2u, 0u) == 0);
+    assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0x20u, 0x20u, 3u, 0u) == 0);
+    assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0x20u, 0x20u, 4u, 0u) == 0);
+    assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0u, 0x20u, 0u, 0u) == 0);
+    {
+        u32 pixels[2] = {0x7FFF7FFFu, 0x00000000u};
+        u8 out[16];
+        memset(out, 0xAA, sizeof(out));
+        Safety_ExpandRGB555(pixels, out, 2);
+        assert(out[0] == 0xF8 && out[1] == 0xF8 && out[2] == 0xAA);
+        memset(out, 0xAA, sizeof(out));
+        Safety_ExpandRGB555(pixels, out, 7);
+        assert(out[0] == 0xF8 && out[6] == 0x00 && out[7] == 0xAA);
+    }
+    {
+        s32 failures = 0;
+        SAFETY_LOGO_CD_RETRY_BEGIN();
+        SAFETY_LOGO_CD_RETRY_RESET(failures);
+        failures = 1;
+        assert(!SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures));
+        SAFETY_LOGO_CD_RETRY_RESET(failures);
+        assert(failures == 0);
+        for (s32 r = 0; r < SAFETY_LOGO_CD_MAX_RETRIES; r++) {
+            SAFETY_LOGO_CD_RETRY_RESET(failures);
+            failures = 1;
+        }
+        assert(SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures));
+    }
+    {
+        u16 pc = 0u;
+        u8 res = 0u;
+        assert(Safety_ScriptRevPrep(&pc, 0u, &res) == 0);
+        assert(Safety_ScriptRevPrep(&pc, 4u, &res) == 1 && pc == 8u && res == 1u);
+        res = 0u;
+        assert(Safety_ScriptRevPrep(&pc, 4u, &res) == 1 && pc == 8u && res == 0u);
+        pc = 1u;
+        assert(Safety_ScriptRevPrep(&pc, 3u, &res) == 1 && pc == 6u && res == 1u);
+    }
+    assert(SAFETY_LEVEL_AT_MAX(98u, 99u) == 0);
+    assert(SAFETY_LEVEL_AT_MAX(99u, 99u) == 1);
+    assert(SAFETY_LEVEL_AT_MAX(120u, 99u) == 1);
+    assert(SAFETY_SAT_ADD_U16(65530u, 100) == 65535u);
+    assert(SAFETY_SAT_ADD_U16(100u, 50) == 150u);
     return 0;
 }
 """

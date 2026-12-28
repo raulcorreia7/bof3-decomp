@@ -1,6 +1,7 @@
 /* The area scene draw: the actor and grid actor swap and draw. */
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/safety.h"
 #include "hooks/viewport.h"
 
 /* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
@@ -66,7 +67,7 @@ MATCH void Area_DrawActors(void) {
     s32 index;
 
     if (g_AreaDrawFlags & AREA_DRAW_SORTED_RECORDS) {
-        count = g_AreaDrawActorCount;
+        count = SAFETY_AREA_DRAW_COUNT_LIMIT(g_AreaDrawActorCount, AREA_DRAW_ACTOR_CAPACITY);
         i     = 0;
         if ((count - 1) > 0) {
             do {
@@ -83,7 +84,7 @@ MATCH void Area_DrawActors(void) {
                     } while (index >= start);
                 }
                 i++;
-                count = g_AreaDrawActorCount;
+                count = SAFETY_AREA_DRAW_COUNT_LIMIT(g_AreaDrawActorCount, AREA_DRAW_ACTOR_CAPACITY);
             } while ((i & BYTE_MASK) < (count - 1));
         }
         if (g_AreaDrawActorCount != 0) {
@@ -94,7 +95,7 @@ MATCH void Area_DrawActors(void) {
                 HOOK_BEGIN_FIELD_SPRITE(SELF(Actor));
                 Area_DrawObjectSprite();
                 HOOK_END_FIELD_DRAW();
-            } while ((u8)i < g_AreaDrawActorCount);
+            } while ((u8)i < SAFETY_AREA_DRAW_COUNT_LIMIT(g_AreaDrawActorCount, AREA_DRAW_ACTOR_CAPACITY));
         }
     }
 }
@@ -137,7 +138,7 @@ MATCH void Area_DrawGridActors(void) {
     u32                          actor_key;
     FAKE_STACK_PADS(u8, 16);
 
-    count = g_AreaGridActorCount;
+    count = SAFETY_AREA_DRAW_COUNT_LIMIT(g_AreaGridActorCount, AREA_GRID_ACTOR_CAPACITY);
     scene = 0;
     if ((count - 1) > 0) {
         do {
@@ -161,7 +162,7 @@ MATCH void Area_DrawGridActors(void) {
                 } while (scan >= lowest);
             }
             scene += 1;
-            count = g_AreaGridActorCount;
+            count = SAFETY_AREA_DRAW_COUNT_LIMIT(g_AreaGridActorCount, AREA_GRID_ACTOR_CAPACITY);
         } while (scene < (count - 1));
     }
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -180,10 +181,12 @@ MATCH void Area_DrawGridActors(void) {
         if (g_AreaDrawFlags & AREA_DRAW_APPEND_AREA_PRIMITIVES) {
             merged = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].head;
             if (merged != NULL) {
-                OT_TYPE** slot = &g_GfxOTHeads[g_AreaDrawMode];
-                OT_TYPE*  head = *slot;
-                setaddr(head, merged);
-                *slot = (OT_TYPE*)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].tail;
+                SAFETY_TEXT_IF_IN_BOUNDS(g_AreaDrawMode, GFX_LAYER_COUNT, {
+                    OT_TYPE** slot = &g_GfxOTHeads[g_AreaDrawMode];
+                    OT_TYPE*  head = *slot;
+                    setaddr(head, merged);
+                    *slot = (OT_TYPE*)g_AreaCellPacketLists[scene][g_GfxBufferIndex + 4].tail;
+                })
             }
         }
         layer = scene;
@@ -213,10 +216,9 @@ MATCH void Area_DrawGridActors(void) {
             {
                 if (g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) {
                     cell = packet_index;
-                    CatPrim(g_GfxOTHeads[g_AreaDrawMode],
-                            &g_AreaCellPrims[VIEWPORT_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex]);
-                    g_GfxOTHeads[g_AreaDrawMode] =
-                        (OT_TYPE*)&g_AreaCellPrims[VIEWPORT_CELL_PACKETS[cell] & 0xFFF][g_GfxBufferIndex];
+                    SAFETY_AREA_OT_ADD_PRIM(g_GfxOTHeads, g_AreaDrawMode, GFX_LAYER_COUNT,
+                                            &g_AreaCellPrims[SafeIndex(VIEWPORT_CELL_PACKETS[cell] & 0xFFF,
+                                                                       DECOMP_CELL_STORAGE, 0u)][g_GfxBufferIndex]);
                 }
                 packet_index += 1;
             }

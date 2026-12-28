@@ -1,5 +1,6 @@
 /* The scenario dispatch. */
 #include "engine/game/00/game_00.h"
+#include "hooks/safety.h"
 #include "shared/etc.h"
 
 #define FAIRY_ACTIVE_THRESHOLD_COUNT 10
@@ -8,6 +9,8 @@
 MATCH void Game_ScenarioDispatch(s32 handler_index) {
     /* Native builds skip scenario 0, whose dispatch table retail leaves NULL. */
     ReturnIfZero(g_ScenarioState.scenario_id);
+    SAFETY_RETURN_IF_DISPATCH_ROW_NULL(g_ScenarioDispatchHandlers, g_ScenarioState.scenario_id, SCENARIO_COUNT,
+                                       handler_index & BYTE_MASK);
     g_ScenarioDispatchHandlers[g_ScenarioState.scenario_id][handler_index & BYTE_MASK]();
 }
 

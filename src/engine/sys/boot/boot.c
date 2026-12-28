@@ -1,6 +1,7 @@
 /* The boot: the main loop, the hardware and display init, the threads and the exception screen. */
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
+#include "hooks/safety.h"
 #include "slus/exports.h"
 
 #define EXCEPTION_REG_COUNT         40
@@ -172,18 +173,18 @@ MATCH static void SYS_StartLogo(void) {
     u32*     stack_addr;
 
     if (HOOK_LOGO_MOVIE() == 0) {
-        SYS_LoadExe(g_LogoExePath);
+        SAFETY_SYS_RUN_LOGO_EXE(g_LogoExePath, {
+            stack_addr               = &g_LogoHeader.exec.s_addr;
+            *stack_addr              = SYS_LOGO_STACK;
+            g_LogoHeader.exec.s_size = 0;
 
-        stack_addr               = &g_LogoHeader.exec.s_addr;
-        *stack_addr              = SYS_LOGO_STACK;
-        g_LogoHeader.exec.s_size = 0;
-
-        StopCallback();
-        PadStop();
-        StopCARD();
-        EnterCriticalSection();
-        Exec(&g_LogoHeader.exec, 0, 0);
-        ExitCriticalSection();
+            StopCallback();
+            PadStop();
+            StopCARD();
+            EnterCriticalSection();
+            Exec(&g_LogoHeader.exec, 0, 0);
+            ExitCriticalSection();
+        })
     }
     SYS_InitHardware();
 

@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 #include "platform/item.h"
 
 /* Adds value to the matching key slot, capping at 99; inserts a new slot and flags scratch on success. */
@@ -23,10 +24,13 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     }
     limit                       = HOOK_LIMIT_ITEM_CLAMPED();
     g_ScratchPad.cells.bytes[0] = 0;
-    keys                        = g_ItemCategoryIds[category & BYTE_MASK];
-    vals                        = g_ItemCategoryCounts[category & BYTE_MASK];
+    ReturnValueIfOob(category & BYTE_MASK, ITEM_CATEGORY_COUNT, false);
+    keys = g_ItemCategoryIds[category & BYTE_MASK];
+    vals = g_ItemCategoryCounts[category & BYTE_MASK];
     Seam_GuardVitalItemAdd((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, vals, key, &g_ScratchPad.cells.bytes[0],
                            Item_VitalHas, Item_VitalAdd);
+    ReturnValueIfNull(keys, false);
+    ReturnValueIfNull(vals, false);
     i = 0;
     do {
         if (*keys == key) {
@@ -37,6 +41,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
                 return true;
             }
             *vals = limit;
+            SAFETY_NOTIFY_ITEM_CLAMPED(category & BYTE_MASK, item_id, current, limit);
             return false;
         }
         keys++;
@@ -51,7 +56,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
             *keys                       = item_id;
             *vals                       = SEAM_EXPR(count, MinU32(count, limit));
             g_ScratchPad.cells.bytes[0] = 1;
-            (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, count);
+            (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, SEAM_EXPR(count, *vals));
             return true;
         }
         keys++;

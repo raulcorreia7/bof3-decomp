@@ -1,5 +1,6 @@
 /* The transfer queue, the RGB555 expand and the LZSS decode. */
 #include "engine/slus/slus.h"
+#include "hooks/safety.h"
 
 /* func_8014E6D0 */
 MATCH void GFX_UpdateTransferQueue(void) {
@@ -20,17 +21,19 @@ MATCH void GFX_UpdateTransferQueue(void) {
             rect.x = table1[index];
             rect.y = table2[index];
             record = PSX_UNPACK_ADDR(u16, g_GfxTransferSources[index]);
-            setWH(&rect, *record++, *record++);
-            type = *(s32*)record;
-            if (type == 1) {
-                GFX_ExpandRGB555((u32*)(record + 2), rect);
-            } else if (type == 2) {
-                GFX_DecodeLzss((u32*)(record + 2), rect);
-            } else {
-                LoadImage(&rect, (u32*)(record + 2));
-            }
+            SAFETY_IF_NOT_NULL(record, {
+                setWH(&rect, *record++, *record++);
+                type = *(s32*)record;
+                if (type == 1) {
+                    GFX_ExpandRGB555((u32*)(record + 2), rect);
+                } else if (type == 2) {
+                    GFX_DecodeLzss((u32*)(record + 2), rect);
+                } else {
+                    LoadImage(&rect, (u32*)(record + 2));
+                }
+            })
             i++;
-        } while ((u8)i < g_GfxTransferCount);
+        } while ((u8)i < SAFETY_GFX_QUEUE_LIMIT(g_GfxTransferCount, GFX_TRANSFER_QUEUE_COUNT));
     }
     g_GfxTransferCount = 0;
 }
@@ -43,25 +46,11 @@ MATCH void GFX_ExpandRGB555(u32* pixels, RECT rect) {
     s32 count;
     s32 remaining;
 
+    SAFETY_GFX_RETURN_IF_BAD_IMAGE(pixels, rect.w, rect.h);
     count     = rect.w * rect.h * 2;
     dest      = g_GfxUploadCursor;
     remaining = count;
-    while (remaining > 0) {
-        color   = *pixels++;
-        dest[0] = PSX_COLOR_R(color);
-        color >>= 5;
-        dest[1] = PSX_COLOR_R(color);
-        color >>= 5;
-        dest[2] = PSX_COLOR_R(color);
-        color >>= 6;
-        dest[3] = PSX_COLOR_R(color);
-        color >>= 5;
-        dest[4] = PSX_COLOR_R(color);
-        color >>= 5;
-        dest[5] = PSX_COLOR_R(color);
-        dest += 6;
-        remaining -= 6;
-    }
+    SAFETY_GFX_EXPAND_RGB555(pixels, dest, count, remaining, color);
     LoadImage(&rect, (u32*)g_GfxUploadCursor);
     if (count & 0x3) {
         count += 4 - count % 4;
@@ -90,6 +79,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
     s32 k;
     u8  c;
 
+    SAFETY_GFX_RETURN_IF_BAD_IMAGE(packed, rect.w, rect.h);
     written = 0;
     src     = (u8*)(packed + 1);
     dest    = g_GfxUploadCursor;
@@ -122,6 +112,7 @@ MATCH void GFX_DecodeLzss(u32* packed, RECT rect) {
             i |= (len & 0xF0) << 4;
             len = (len & 0xF) + 2;
             for (k = 0; k <= len; k++) {
+                SAFETY_LZSS_BREAK_IF_FULL(written, count);
                 written++;
                 c         = ring[(i + k) & LZSS_RING_MASK];
                 *dest++   = c;

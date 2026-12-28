@@ -6,7 +6,7 @@ MATCH void CD_Update(void) {
     Callback callbacks[CD_STATE_COUNT];
 
     memcpy(callbacks, g_CDStateHandlers, sizeof(callbacks));
-    callbacks[g_EmiStream.cd_state]();
+    SYS_DISPATCH_CHECKED(callbacks, CD_STATE_COUNT, g_EmiStream.cd_state);
 }
 
 /* Returns without observable side effects. */

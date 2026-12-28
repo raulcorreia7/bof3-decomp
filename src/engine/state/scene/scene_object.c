@@ -1,8 +1,10 @@
 /* The scene object dispatch and the handlers beside it. */
 #include "engine/game/00/game_00.h"
+#include "hooks/safety.h"
 
 /* func_801A86D4 */
 MATCH void Scene_DispatchObject(Actor* record) {
+    SAFETY_RETURN_IF_SCENE_ACTOR_INVALID(g_SceneObjects, SCENE_ACTOR_HANDLER_COUNT, record);
     g_SceneObjects[record->callback_index](record, &g_SaveData.scene_event_flags);
 }
 

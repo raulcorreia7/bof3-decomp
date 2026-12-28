@@ -1,6 +1,7 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 #include "platform/seams.h"
 
 #define ENCOUNTER_REACH_PAD_BYTES 0x20
@@ -132,7 +133,7 @@ MATCH static bool Area_EncounterPlaceParty(void) {
     FAKE_STACK_PADS(u8, 8);
 
     mode  = g_SaveData.party.formation;
-    count = Party_CountOrder(PARTY_ORDER_BATTLE);
+    count = SAFETY_ENCOUNTER_PARTY_LIMIT(Party_CountOrder(PARTY_ORDER_BATTLE), BATTLE_PARTY_CHARACTERS_COUNT);
     slot  = g_EncounterPartySlots;
     i     = 0;
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
@@ -172,8 +173,8 @@ MATCH static bool Area_EncounterPlaceParty(void) {
                 break;
             }
         }
-        g_EncounterOriginX = x;
-        g_EncounterOriginY = y;
+        SAFETY_ENCOUNTER_NUDGE_COMMIT(i, ARRAY_COUNT(s_EncounterOriginNudges), g_EncounterOriginX, g_EncounterOriginY,
+                                      x, y);
     }
     for (i = 0; i < count; i++) {
         if ((Area_EncounterPlacePartySlot(mode, s_PartySlotOrder[i], (u8)(count - 1), g_EncounterScrollDir) &
@@ -204,8 +205,10 @@ MATCH static bool Area_EncounterPlacePartySlot(s32 table_index, s32 table_slot, 
     s32 mask_a;
     s32 neg_b;
 
-    arg2b     = entry_index & BYTE_MASK;
-    index     = arg2b * arg2b + (table_index & BYTE_MASK);
+    arg2b = entry_index & BYTE_MASK;
+    index = arg2b * arg2b + (table_index & BYTE_MASK);
+    ReturnValueIfOob(index * PARTY_SLOT_COUNT + (table_slot & BYTE_MASK), FORMATION_COUNT * PARTY_SLOT_COUNT, 0);
+    ReturnValueIfOob(table_slot & BYTE_MASK, PARTY_SLOT_COUNT, 0);
     entry     = ((table_slot & BYTE_MASK) * 8) + ((u8*)g_FormationPartyOffsets + (index * 0x18));
     current_a = *(s32*)entry;
     neg_a     = -current_a;
@@ -394,6 +397,7 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
             i = g_EncounterScrollDir;
             slot =
                 g_EncounterPlacedEnemyCount + ((g_EncounterRolledEnemyCount * (g_EncounterRolledEnemyCount - 1)) >> 1);
+            slot = SafeIndex(slot, ENCOUNTER_ENEMY_OFFSET_COUNT, 0u);
             y    = s_EncounterEnemyOffsets[slot].y;
             x    = s_EncounterEnemyOffsets[slot].x + TO_COORD(5);
             type = ENCOUNTER_ENEMIES + entry->id;
@@ -439,7 +443,8 @@ MATCH static bool Area_EncounterFilterReachableEnemies(void) {
         if (record->active != 0) {
             inner = 0;
             for (;;) {
-                if (inner >= (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
+                if (inner >= (SAFETY_ENCOUNTER_PARTY_LIMIT(Party_CountOrder(PARTY_ORDER_BATTLE), PARTY_SLOT_COUNT) &
+                              BYTE_MASK)) {
                     break;
                 }
                 if ((Area_CanWalkBetween(COORD_INT(g_AreaEncounterPlacement.party[inner].x),
