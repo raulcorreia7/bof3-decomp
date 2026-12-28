@@ -27,6 +27,10 @@ SEAM_HELPER void Viewport_InvalidateCellCache(void) {
     s_AreaWsCacheGen++;
 }
 
+SEAM_HELPER POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT] {
+    return s_AreaWsExtPrims;
+}
+
 SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     s32 zoom_pad;
 
@@ -131,7 +135,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(void) {
             gte_rtps();
             gte_stsz(&sz);
             gte_stsxy(screen_xy);
-            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, rotated) ||
+            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, ext.rotated) ||
                 VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
                 continue;
             }
@@ -248,10 +252,15 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
     u8* end        = record + cell_words * 4;
     u8* cmd        = record + 4;
 
-    while (cmd < end) {
+    while (cmd + 4 <= end) {
         CellDrawCallback draw;
+        s32              step_bytes;
 
         if (cmd[2] == 0) {
+            break;
+        }
+        step_bytes = cmd[2] * 4;
+        if (step_bytes > (s32)(end - cmd)) {
             break;
         }
         if (cmd[3] < AREA_CELL_DRAW_HANDLER_COUNT) {
@@ -260,7 +269,7 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(u8* record) {
             draw((draw == Area_DrawCellPlume) ? NULL : cmd, cell_x, cell_y);
             HOOK_END_FIELD_DRAW();
         }
-        cmd += cmd[2] * 4;
+        cmd += step_bytes;
     }
 }
 
@@ -363,7 +372,7 @@ SEAM_HELPER void Area_DrawExtendedRecords(void) {
     s32 slice;
 
     Area_PrepareExtendedRecords();
-    for (slice = 0; slice < 0x37; slice++) {
+    for (slice = 0; slice < VIEWPORT_CELL_LAST_SLICE; slice++) {
         Area_DrawExtendedRecordsSlice(slice);
     }
 }
