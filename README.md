@@ -72,13 +72,21 @@ Every matching, portability, UB, header, and build fix lands on `main` first and
 
 ## Docs
 
-The [documentation index](docs/README.md) lists every page. The ones most readers need:
+The [documentation index](docs/README.md) lists every page. Key guides:
 
-- [Build and verify](docs/build.md): what do I need, and which command does what?
-- [Tools reference](tools/README.md): which CMake target or script runs a task?
-- [Conventions](docs/conventions.md) and [naming](docs/naming.md): how do I write and name code?
-- [Portability](docs/portability.md) and [seams](docs/seams.md): how does the same C build for PS1 and 64-bit hosts?
-- [Layout](docs/layout.md): where do source, headers, and symbols live?
+- [Build and verify](docs/build.md): requirements, `make` targets, native bundling, and build modes.
+- [Layout](docs/layout.md) and [units](docs/units.md): where each subsystem and retail object lives.
+- [Matching](docs/matching.md), [conventions](docs/conventions.md), and [naming](docs/naming.md): how to match, clean, and name code.
+- [Portability](docs/portability.md) and [seams](docs/seams.md): how the same C builds for PS1 and 64-bit hosts.
+- [Contributing](CONTRIBUTING.md), [tools reference](tools/README.md), and [CI runners](docs/ci.md): workflow, scripts, and check coverage.
+
+## Credits
+
+Thanks to the developers who contributed matching code, symbol naming, and reverse-engineering research to this decompilation:
+
+- **Kevin Kline** ([@kerokline](https://github.com/kerokline)): function matching, `Coord` constructor frame analysis, and codebase refactors.
+- **masentow** ([@masentow](https://github.com/masentow)): function matching and naming across SLUS, battle, menus, scenarios, and areas.
+- **Landon Hobbs** ([@landonhobbs9-bit](https://github.com/landonhobbs9-bit)): battle mechanics reverse engineering, resistance/stat tables, and symbol naming.
 
 ## Provenance
 
