@@ -512,35 +512,20 @@ MATCH static void Area_ClaimPartySlot2Type3(void) {
 
 /* func_801F3F48 */
 MATCH s32 Area_StartWellMasterEvent(void) {
-    /* CLEANUP: the shift-and-subtract run is GCC's exact division of the pointer difference, so
-     * the readable form is the actor index g_ScriptActor - g_Actors (the same as in
-     * area059 func_801F2F34). */
-    /* FAKE: the product needs the retail temporary registers. */
-    FAKE_REG(s32, step, "v1");
-    FAKE_REG(s32, part, "a0");
     s32    request;
     Actor* record1;
     Actor* record2;
-    /* FAKE: pin carries the record row in a1 so the difference recycles
-     * into it (subu a1,a1,v1). */
-    FAKE_REG(Actor*, record, "a1");
-    /* FAKE: pin carries the g_Actors row in v1; unpinned the address
-     * materialization sinks and the schedule breaks. */
-    FAKE_REG(sptr, base, "v1");
 
     Game_SetScriptActive();
-    record1               = g_ScriptActor;
-    request               = 4;
-    record1->header.mode  = request;
-    record2               = g_ScriptActor;
-    record2->script_index = 5;
-    record                = g_ScriptActor;
-    base                  = (sptr)g_Actors;
-    record->script_cursor = 0;
-    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                             = 3;
+    record1                          = g_ScriptActor;
+    request                          = 4;
+    record1->header.mode             = request;
+    record2                          = g_ScriptActor;
+    record2->script_index            = 5;
+    g_ScriptActor->script_cursor     = 0;
+    g_ScriptVars[3]                  = (s8)(g_ScriptActor - g_Actors);
     g_SaveData.scene_event.mode      = request;
-    g_SaveData.scene_event.selection = step;
+    g_SaveData.scene_event.selection = 3;
     return 0;
 }
 

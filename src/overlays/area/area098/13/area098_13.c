@@ -881,7 +881,21 @@ MATCH void Area_ChangeAreaEvent(void) {
 
 /* func_801F5EBC */
 MATCH s32 Area_DeisStartMasterEvent(void) {
-    AREA_START_SCRIPT_MASTER_EVENT(9);
+    s32    request;
+    Actor* record1;
+    Actor* record2;
+
+    Game_SetScriptActive();
+    record1                          = g_ScriptActor;
+    request                          = 4;
+    record1->header.mode             = request;
+    record2                          = g_ScriptActor;
+    record2->script_index            = 0;
+    g_ScriptActor->script_cursor     = 0;
+    g_ScriptVars[3]                  = (s8)(g_ScriptActor - g_Actors);
+    g_SaveData.scene_event.mode      = request;
+    g_SaveData.scene_event.selection = 9;
+    return 0;
 }
 
 /* D_801F5F58 */
