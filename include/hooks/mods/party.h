@@ -18,7 +18,7 @@
   #define HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(scene_id, var0_val) \
       Scene_SetupParty((scene_id));                               \
       g_ScriptVars[0] = (var0_val)
-  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, var_ref, val)             Scene_SetupParty((scene_id))
+  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, target, val)              Scene_SetupParty((scene_id))
   #define HOOK_SCENE_SETUP_PARTY_OR_JUMP(scene_id, var0_val, step_val, sub_val) Scene_SetupParty((scene_id))
   #define HOOK_SCENE_SETUP_PARTY_FALLBACK_VAR0(res, val)                        ((void)0)
   #define HOOK_SCENE_STASH_PARTY_EXCEPT_RYU_ADULT()                                    \
@@ -334,11 +334,11 @@ PORT_HELPER static inline void Hook_PartyFinalizeMemberLoad(u8* var2, s32 slot, 
           }                                                       \
       } while (0)
 
-  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, var_ref, val) \
-      do {                                                          \
-          if (Scene_SetupParty((scene_id)) != 0) {                  \
-              (var_ref) = (val);                                    \
-          }                                                         \
+  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, target, val) \
+      do {                                                         \
+          if (Scene_SetupParty((scene_id)) != 0) {                 \
+              (target) = (val);                                    \
+          }                                                        \
       } while (0)
 
   #define HOOK_SCENE_SETUP_PARTY_OR_JUMP(scene_id, var0_val, step_val, sub_val) \

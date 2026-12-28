@@ -40,8 +40,7 @@
   #define SAFETY_MSG_RETURN_IF_NEG_INDEX(idx)                             ((void)0)
   #define SAFETY_MSG_RETURN_IF_NONE(req, none_val)                        ((void)0)
   #define SAFETY_AREA_LOAD(loads, area_id)                                ((loads)[(area_id)])
-  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr) ((table)[(idx)](cursor_ptr))
-  #define SAFETY_AREA_SCRIPT_TEST_OR_TRUE(table, count, idx, cursor_ptr)  ((table)[(idx)](cursor_ptr))
+  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr) ((table)[(idx)](cursor_ptr) & BYTE_MASK)
   #define SAFETY_DEFAULT_STMT(stmt)
   #define SAFETY_SETUP_PLACE_INDEX(member, area_id, idx)                                                         \
       (member).u.field.index = PSX_PACK_ADDR(((uptr*)((AreaLoad*)g_AreaLoads[(area_id)])->actor_indices)[(idx)])
@@ -109,6 +108,15 @@ enum {
 };
 
 typedef void (*Safety_VoidAction)(void);
+typedef u8 (*Safety_ScriptTestFn)(u8** cursor);
+
+PORT_HELPER static inline u32 Safety_AreaScriptTest(const Safety_ScriptTestFn* table, u32 count, s32 idx,
+                                                    u8** cursor_ptr, u32 fallback) {
+    if (table == NULL || !InBounds((u32)idx, count) || table[(u32)idx] == NULL) {
+        return fallback;
+    }
+    return (u32)(table[(u32)idx](cursor_ptr) & 0xFFu);
+}
 
 PORT_HELPER static inline u8* Safety_EncounterFindZone(const void* const* zones_list, u32 list_count,
                                                        const void* zones_base, u32 zone_count, u32 zone_size,
@@ -244,29 +252,25 @@ PORT_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u3
           }                                        \
       } while (0)
 
-  #define SAFETY_AREA_LOAD(loads, area_id) (((u32)(area_id) < (u32)AREA_COUNT) ? (loads)[(area_id)] : NULL)
+  #define SAFETY_AREA_LOAD(loads, area_id) (InBounds((u32)(area_id), (u32)AREA_COUNT) ? (loads)[(u32)(area_id)] : NULL)
 
-  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr)   \
-      (((u32)(s32)(idx) < (u32)(count) && (table)[(u32)(s32)(idx)] != NULL) \
-           ? ((table)[(u32)(s32)(idx)](cursor_ptr) & BYTE_MASK)             \
-           : 0u)
-
-  #define SAFETY_AREA_SCRIPT_TEST_OR_TRUE(table, count, idx, cursor_ptr)    \
-      (((u32)(s32)(idx) < (u32)(count) && (table)[(u32)(s32)(idx)] != NULL) \
-           ? ((table)[(u32)(s32)(idx)](cursor_ptr) & BYTE_MASK)             \
-           : 1u)
+  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr)        \
+      Safety_AreaScriptTest((table), (u32)(count), (s32)(idx), (cursor_ptr), 0u)
 
   #define SAFETY_DEFAULT_STMT(stmt) \
       default:                      \
           stmt;                     \
           break;
 
-  #define SAFETY_SETUP_PLACE_INDEX(member, area_id, idx)                                    \
-      do {                                                                                  \
-          uptr* port_indices__ = (uptr*)((AreaLoad*)g_AreaLoads[(area_id)])->actor_indices; \
-          if (port_indices__ != NULL) {                                                     \
-              (member).u.field.index = PSX_PACK_ADDR(port_indices__[(idx)]);                \
-          }                                                                                 \
+  #define SAFETY_SETUP_PLACE_INDEX(member, area_id, idx)                                          \
+      do {                                                                                        \
+          u32 port_area__ = (u32)(area_id);                                                       \
+          if (InBounds(port_area__, (u32)AREA_COUNT) && g_AreaLoads[port_area__] != NULL) {       \
+              uptr* port_indices__ = (uptr*)((AreaLoad*)g_AreaLoads[port_area__])->actor_indices; \
+              if (port_indices__ != NULL) {                                                       \
+                  (member).u.field.index = PSX_PACK_ADDR(port_indices__[(idx)]);                  \
+              }                                                                                   \
+          }                                                                                       \
       } while (0)
 
 PORT_HELPER static inline void Safety_DispatchStep(void (*step)(void)) {
