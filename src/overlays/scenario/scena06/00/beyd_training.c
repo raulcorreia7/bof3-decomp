@@ -155,7 +155,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0]          = 1;
                 g_ScenarioState.sub_step = 0x24;
-                Scene_SetupParty(3);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 3);
             }
             break;
         case 36:

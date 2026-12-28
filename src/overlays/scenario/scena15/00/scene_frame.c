@@ -1448,7 +1448,7 @@ MATCH void Scene_RunStationVisions(void) {
         case 20:
             Scene_BandSpawn(0x440000, 0x20000, 4, 0xFF, 0);
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 3);
             g_ScenarioState.sub_step = 0x15;
             break;
         case 21:

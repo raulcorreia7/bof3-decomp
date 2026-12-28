@@ -189,12 +189,20 @@ SEAM_HELPER static inline int Hook_HitChanceMode(s32 pct) {
   #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)                     \
       ((delta) = (s16)HOOK_VALUE(HOOK_HIT_CHANCE, (delta), (attacker), (target), 4))
 
-  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target)                                               \
-      do {                                                                                                        \
-          s32 hook_pct__  = (s32)HOOK_VALUE(HOOK_HIT_CHANCE, (hit_pct), (attacker), (target), 3);                 \
-          int hook_mode__ = Hook_HitChanceMode(hook_pct__);                                                       \
-          (ret_out)       = (hook_mode__ > 0) ? 0 : ((hook_mode__ < 0) ? 1 : ((RANDOM_PERCENT()) >= hook_pct__)); \
-      } while (0)
+SEAM_HELPER static inline s32 Hook_StatusHitCheck(s32 hit_pct, s32 random_pct) {
+    int mode = Hook_HitChanceMode(hit_pct);
+    if (mode > 0) {
+        return 0;
+    }
+    if (mode < 0) {
+        return 1;
+    }
+    return random_pct >= hit_pct;
+}
+
+  #define HOOK_STATUS_HIT_CHECK(ret_out, hit_pct, attacker, target)                                          \
+      ((ret_out) = Hook_StatusHitCheck((s32)HOOK_VALUE(HOOK_HIT_CHANCE, (hit_pct), (attacker), (target), 3), \
+                                       (s32)(RANDOM_PERCENT())))
 
 SEAM_HELPER static inline s32 Hook_ClampDamageRange(s32 val, s32 limit) {
     s32 clamped_limit = ClampS32(limit, 0, S16_MAX);
@@ -251,28 +259,32 @@ SEAM_HELPER static inline u8* Hook_RoundEndVoicesClearFlag(void) {
     return &s_clear_before_regen;
 }
 
-    #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()                                           \
-        do {                                                                                    \
-            u8 hook_v__;                                                                        \
-            u8 hook_clear__ = 1u;                                                               \
-            for (hook_v__ = SND_RESERVED_VOICE_FIRST; hook_v__ < SND_VOICE_COUNT; hook_v__++) { \
-                if (g_SndVoiceStatus[hook_v__] != 0) {                                          \
-                    hook_clear__ = 0u;                                                          \
-                    break;                                                                      \
-                }                                                                               \
-            }                                                                                   \
-            *Hook_RoundEndVoicesClearFlag() = hook_clear__;                                     \
-        } while (0)
+SEAM_HELPER static inline u8 Hook_RoundEndVoicesAllClear(const s32* voice_status, u32 first_voice, u32 voice_count) {
+    u32 voice;
 
-    #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt)               \
-        do {                                                          \
-            u8* hook_flag__ = Hook_RoundEndVoicesClearFlag();         \
-            if (g_Battle.outcome.result == 0 && *hook_flag__ != 0u) { \
-                *hook_flag__ = 0u;                                    \
-            } else {                                                  \
-                voice_loop_stmt;                                      \
-                *hook_flag__ = 0u;                                    \
-            }                                                         \
+    for (voice = first_voice; voice < voice_count; voice++) {
+        if (voice_status[voice] != 0) {
+            return 0u;
+        }
+    }
+    return 1u;
+}
+
+SEAM_HELPER static inline int Hook_RoundEndShouldSkipVoiceWait(s32 outcome_result, u8* clear_flag) {
+    int skip    = (outcome_result == 0 && *clear_flag != 0u);
+    *clear_flag = 0u;
+    return skip;
+}
+
+    #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()                                                  \
+        (*Hook_RoundEndVoicesClearFlag() =                                                             \
+             Hook_RoundEndVoicesAllClear(g_SndVoiceStatus, SND_RESERVED_VOICE_FIRST, SND_VOICE_COUNT))
+
+    #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt)                                                       \
+        do {                                                                                                  \
+            if (!Hook_RoundEndShouldSkipVoiceWait(g_Battle.outcome.result, Hook_RoundEndVoicesClearFlag())) { \
+                voice_loop_stmt;                                                                              \
+            }                                                                                                 \
         } while (0)
   #endif
 

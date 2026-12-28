@@ -71,20 +71,24 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
           return 1;                                                                                             \
       } while (0)
 
-  #define HOOK_PARTY_ADD_ZENNY(zenny, amount, skip_earned)                                    \
-      do {                                                                                    \
-          u32 hook_limit__ = (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU));   \
-          u32 hook_sum__   = AddSatU32((zenny)[0], (u32)(amount), 0xFFFFFFFFU);               \
-          (zenny)[0]       = hook_sum__ > hook_limit__ ? hook_limit__ : hook_sum__;           \
-          if (((skip_earned) & BYTE_MASK) == 0) {                                             \
-              g_TotalZennyEarned = AddSatU32(g_TotalZennyEarned, (u32)(amount), 0xFFFFFFFFU); \
-          }                                                                                   \
-          if (hook_limit__ < hook_sum__) {                                                    \
-              (zenny)[0] = hook_limit__;                                                      \
-              return 0;                                                                       \
-          }                                                                                   \
-          return 1;                                                                           \
-      } while (0)
+SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, u32 amount, u8 skip_earned, u32 zenny_limit,
+                                                 u32* total_earned) {
+    u32 sum = AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
+
+    zenny[0] = sum > zenny_limit ? zenny_limit : sum;
+    if (skip_earned == 0u) {
+        *total_earned = AddSatU32(*total_earned, amount, 0xFFFFFFFFU);
+    }
+    if (zenny_limit < sum) {
+        zenny[0] = zenny_limit;
+        return 0;
+    }
+    return 1;
+}
+
+  #define HOOK_PARTY_ADD_ZENNY(zenny, amount, skip_earned)                                                          \
+      return Hook_PartyAddZenny((zenny), (u32)(amount), (u8)(skip_earned),                                          \
+                                (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)), &g_TotalZennyEarned)
 
   #define HOOK_LIMIT_ITEM_CLAMPED()                                                               \
       Hook_ClampItemStackLimit((s32)HOOK_VALUE(HOOK_LIMIT_ITEM, HOOK_CAP(stack, ITEM_STACK_MAX)))

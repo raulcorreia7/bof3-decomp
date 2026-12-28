@@ -258,6 +258,21 @@ SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)                                    \
       Hook_ApplySceneSetupRecovery(Scene_SetupParty((scene_id)), &g_ScriptVars[0], (u8)(target_step))
 
+SEAM_HELPER static inline void Hook_CheckWyndiaDuoMembers(const u8* order, u32 slot_count, u8 nina_id, u8 rei_id,
+                                                          int* has_nina, int* has_rei) {
+    u32 i;
+
+    *has_nina = 0;
+    *has_rei  = 0;
+    for (i = 0u; i < slot_count; i++) {
+        if (order[i] == nina_id) {
+            *has_nina = 1;
+        } else if (order[i] == rei_id) {
+            *has_rei = 1;
+        }
+    }
+}
+
   #define HOOK_SCENE_ENSURE_WYNDIA_DUO()                                                                           \
       do {                                                                                                         \
           if (!Hook_IsWyndiaDuoParty(g_PartySize, g_PartyFieldOrder, CHAR_ID_NINA_ADULT, CHAR_ID_REI)) {           \
@@ -277,13 +292,8 @@ SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_
               }                                                                                                    \
               EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);            \
               Party_BattlersBuild(PARTY_ORDER_FIELD);                                                              \
-              for (hook_i__ = 0; hook_i__ < PARTY_SLOT_COUNT; hook_i__++) {                                        \
-                  if (g_PartyFieldOrder[hook_i__] == CHAR_ID_NINA_ADULT) {                                         \
-                      hook_has_nina__ = 1;                                                                         \
-                  } else if (g_PartyFieldOrder[hook_i__] == CHAR_ID_REI) {                                         \
-                      hook_has_rei__ = 1;                                                                          \
-                  }                                                                                                \
-              }                                                                                                    \
+              Hook_CheckWyndiaDuoMembers(g_PartyFieldOrder, PARTY_SLOT_COUNT, CHAR_ID_NINA_ADULT, CHAR_ID_REI,     \
+                                         &hook_has_nina__, &hook_has_rei__);                                       \
               if (!hook_has_nina__) {                                                                              \
                   Party_MemberJoin(CHAR_ID_NINA_ADULT);                                                            \
               }                                                                                                    \
