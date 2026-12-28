@@ -1,6 +1,7 @@
 #include "engine/slus/slus.h"
 #include "hooks/gameplay.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 #include "hooks/text.h"
 #include "platform/seams.h"
 
@@ -8,6 +9,7 @@
 MATCH void UI_MessageStartArea(s32 message_index) {
     u32 handle;
 
+    SAFETY_MSG_RETURN_IF_NEG_INDEX(message_index);
     handle = *MEM_PTR(u16, SLUS_LOAD_ADDRESS + (s16)message_index * 2);
     handle += SLUS_LOAD_ADDRESS;
     g_UIMessageScript       = MEM_PTR(u8, handle);
@@ -161,6 +163,7 @@ MATCH void UI_MessageDrawScript(void) {
                         p = saved++;
                         flags &= ~TEXT_STREAM_IN_SUB;
                     }
+                    SAFETY_MSG_BREAK_IF_OUTER_END(flags, TEXT_STREAM_IN_SUB);
                     break;
                 case STRING_NEWLINE:
                     HOOK_TextNewline(pen);
@@ -180,16 +183,17 @@ MATCH void UI_MessageDrawScript(void) {
                     saved = p;
                     count = CHARACTER_NAME_LENGTH + 1;
                     p     = (u8*)&g_CharNameStreamBase +
-                            g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
+                            g_CharSlot[SafeIndex(g_Game.members[0].chr.character_id, CHAR_ID_SLOT_COUNT, 0u)] *
+                                PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY,
-                                     g_CharSlot[g_Game.members[0].chr.character_id]);
+                                     g_CharSlot[SafeIndex(g_Game.members[0].chr.character_id, CHAR_ID_SLOT_COUNT, 0u)]);
                     break;
                 case STRING_INSERT:
                     flags |= TEXT_STREAM_IN_SUB;
                     p++;
                     saved = p;
                     count = CHARACTER_NAME_LENGTH + 1;
-                    p     = (u8*)&g_CharNameStreamBase + *p * PARTY_RECORD_STRIDE;
+                    p     = (u8*)&g_CharNameStreamBase + SafeIndex(*p, CHAR_INDEX_COUNT, 0u) * PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                     break;
                 case STRING_COLOR:
@@ -261,7 +265,7 @@ MATCH void UI_MessageDispatchState(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageStateStepHandlers;
-    handlers.steps[g_UIMessageState.state]();
+    SYS_DISPATCH_CHECKED(handlers.steps, 8U, g_UIMessageState.state);
 }
 
 /* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
@@ -387,9 +391,9 @@ MATCH void UI_MessageRunScript(void) {
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
-                CHAN_RETURN(chan)                   = CHAN_CURSOR(chan);
-                idx                                 = g_CharSlot[g_Game.members[0].chr.character_id];
-                loop                                = 0;
+                CHAN_RETURN(chan) = CHAN_CURSOR(chan);
+                idx               = g_CharSlot[SafeIndex(g_Game.members[0].chr.character_id, CHAR_ID_SLOT_COUNT, 0u)];
+                loop              = 0;
                 chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
                 CHAN_CURSOR(chan)                   = (u8*)&g_CharNameStreamBase + idx * PARTY_RECORD_STRIDE;
                 break;
@@ -399,20 +403,22 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan) = next4;
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
                 CHAN_RETURN(chan)                   = next4;
-                idx                                 = *g_UIMessageState.cursor;
+                idx                                 = SafeIndex(*g_UIMessageState.cursor, CHAR_INDEX_COUNT, 0u);
                 chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
                 CHAN_CURSOR(chan)                   = (u8*)&g_CharNameStreamBase + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_STYLE:
-                entry_cursor                                           = MS_CURSOR_AT(s3, choice_mode);
-                MS_CURSOR_AT(s3, choice_mode)                          = entry_cursor + 1;
-                p                                                      = g_UIMessageState.cursor;
-                entry                                                  = g_UIMessageChoiceMotions[entry_cursor[1]].mode;
-                s3[MS_DELTA(choice_mode, choice_step)]                 = 0;
-                s3[MS_DELTA(choice_mode, step)]                        = 0;
-                s3[0]                                                  = entry;
-                HALF_AT(s3, MS_DELTA(choice_mode, choice_timer))       = g_UIMessageChoiceMotions[*p].timer;
-                HALF_AT(s3, MS_DELTA(choice_mode, window.cue_counter)) = (s8)g_UIMessageChoiceMotions[*p].scroll_delta;
+                entry_cursor                  = MS_CURSOR_AT(s3, choice_mode);
+                MS_CURSOR_AT(s3, choice_mode) = entry_cursor + 1;
+                p                             = g_UIMessageState.cursor;
+                entry = g_UIMessageChoiceMotions[SafeIndex(entry_cursor[1], UI_MESSAGE_CHOICE_MOTION_COUNT, 0u)].mode;
+                s3[MS_DELTA(choice_mode, choice_step)] = 0;
+                s3[MS_DELTA(choice_mode, step)]        = 0;
+                s3[0]                                  = entry;
+                HALF_AT(s3, MS_DELTA(choice_mode, choice_timer)) =
+                    g_UIMessageChoiceMotions[SafeIndex(*p, UI_MESSAGE_CHOICE_MOTION_COUNT, 0u)].timer;
+                HALF_AT(s3, MS_DELTA(choice_mode, window.cue_counter)) =
+                    (s8)g_UIMessageChoiceMotions[SafeIndex(*p, UI_MESSAGE_CHOICE_MOTION_COUNT, 0u)].scroll_delta;
                 break;
             case STRING_COLOR:
             case STRING_BOX:
@@ -466,7 +472,8 @@ MATCH void UI_MessageRunScript(void) {
                 g_UIMessageState.index += 1;
                 break;
         }
-        if (CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT) {
+        if (SAFETY_MSG_NO_WAIT_SHOULD_LOOP(CHAN_FLAGS(chan), FRONTEND_FLAG_NO_INPUT_WAIT, CHAN_STATE(chan),
+                                           MESSAGE_STATE_RUN_SCRIPT)) {
             loop = 1;
         }
         CHAN_CURSOR(chan) += 1;
@@ -492,7 +499,7 @@ MATCH void UI_MessageTickChoiceTimer(void) {
 MATCH void UI_MessageUpdateEnd(void) {
     Callback table[UI_MESSAGE_END_STEP_COUNT] = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
 
-    table[g_UIMessageState.step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_END_STEP_COUNT, g_UIMessageState.step);
 }
 
 /* On a pad press or an advance or latch request, moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
@@ -533,7 +540,7 @@ MATCH void UI_MessageConfirmWhenClosed(void) {
 MATCH void UI_MessageUpdatePage(void) {
     Callback table[UI_MESSAGE_PAGE_STEP_COUNT] = {UI_MessageWaitInput, UI_MessagePhaseEnd};
 
-    table[g_UIMessageState.step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_PAGE_STEP_COUNT, g_UIMessageState.step);
 }
 
 /* Draws the wait marker and steps on at a pad press or an advance request. */
@@ -590,7 +597,7 @@ MATCH void UI_MessageRunChoice(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageChoiceStateStepHandlers;
-    handlers.steps[g_UIMessageState.step]();
+    SYS_DISPATCH_CHECKED(handlers.steps, 8U, g_UIMessageState.step);
 }
 
 /* Opens the choice panel, starts the message panel closing and steps on. */
@@ -678,7 +685,7 @@ MATCH void UI_MessageDispatchAnswerStep(void) {
                 g_UIMessageWindow.last_row);
     id = g_UIMessageWindow.step_id;
     if (id < 0x80u) {
-        ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps[id]();
+        SAFETY_MSG_DISPATCH_AREA_STEP(g_AreaLoads, g_GameArea.area_id, AREA_COUNT, id);
     } else {
         UI_MessageDispatchStep();
     }
@@ -722,6 +729,7 @@ MATCH void UI_MessageEndAfterChoice(void) {
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 
+    SAFETY_MSG_RETURN_IF_NEG_INDEX(g_UIMessageState.request);
     entry                  = *MEM_PTR(u16, SLUS_LOAD_ADDRESS + g_UIMessageState.request * 2);
     g_UIMessageState.count = 8;
     g_UIMessageState.state = 1;
@@ -739,7 +747,7 @@ MATCH void UI_MessageUpdateScrollChoice(void) {
     StepHandlers6 handlers;
 
     handlers = g_UIMessageScrollStateStepHandlers;
-    handlers.steps[g_UIMessageState.step]();
+    SYS_DISPATCH_CHECKED(handlers.steps, 6U, g_UIMessageState.step);
 }
 
 /* Closes the front-end panel. */
@@ -776,6 +784,7 @@ MATCH void UI_MessageScrollChoice(void) {
 
         step  = &g_UIMessageState.step;
         *step = *step + 1;
+        SAFETY_MSG_RETURN_AFTER_CONFIRM();
     }
     action = INPUT_REPEATED(*pad, (PADLup | PADLdown));
     if ((action & PADLup) != 0) {
@@ -811,8 +820,7 @@ MATCH void UI_MessageUpdateStepCloseChoice(void) {
                 g_UIMessageWindow.last_row);
     step_id = g_UIMessageWindow.step_id;
     if (step_id < 128) {
-        handlers = ((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->steps;
-        handlers[step_id]();
+        SAFETY_MSG_DISPATCH_AREA_STEP(g_AreaLoads, g_GameArea.area_id, AREA_COUNT, step_id);
     } else {
         UI_MessageDispatchStep();
     }
@@ -852,7 +860,7 @@ MATCH void UI_MessageResumeScript(void) {
 MATCH void UI_MessageUpdateBoxEnd(void) {
     Callback table[UI_MESSAGE_BOX_END_STEP_COUNT] = {UI_MessageTickBoxEnd, UI_MessageConfirmWhenClosed};
 
-    table[g_UIMessageState.step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_BOX_END_STEP_COUNT, g_UIMessageState.step);
 }
 
 /* Counts g_UIMessageStateTimer down, then moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
@@ -884,7 +892,7 @@ MATCH void UI_MessageDispatchChoiceMode(void) {
     ModeHandlers6 handlers;
 
     handlers = g_UIMessageChoiceModeHandlers;
-    handlers.modes[g_UIMessageState.choice_mode]();
+    SYS_DISPATCH_CHECKED(handlers.modes, 6U, g_UIMessageState.choice_mode);
 }
 
 /* The choice mode with no effect. */
@@ -899,7 +907,7 @@ MATCH void UI_MessageChoiceIdle(void) {
 MATCH void UI_MessageUpdateChoice(void) {
     Callback table[UI_MESSAGE_CHOICE_STEP_COUNT] = {UI_MessageNextChoice, UI_MessagePrevChoice};
 
-    table[g_UIMessageState.choice_step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_CHOICE_STEP_COUNT, g_UIMessageState.choice_step);
     if (g_UIMessageState.choice_timer != 0xFFFFu) {
         g_UIMessageState.choice_timer -= 1;
     }
@@ -950,7 +958,7 @@ enum {
 MATCH void UI_MessageChoiceRampUpdate(void) {
     Callback table[UI_MESSAGE_RAMP_STEP_COUNT] = {UI_MessageChoiceRampBegin, UI_MessageChoiceRampStep};
 
-    table[g_UIMessageState.choice_step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_RAMP_STEP_COUNT, g_UIMessageState.choice_step);
     if (g_UIMessageState.choice_timer != CHOICE_TIMER_DISABLED) {
         g_UIMessageState.choice_timer -= 1;
     }
@@ -1056,7 +1064,7 @@ MATCH void UI_MessageChoiceBob(void) {
 MATCH void UI_MessageChoiceShiftUpdate(void) {
     Callback table[UI_MESSAGE_SHIFT_STEP_COUNT] = {UI_MessageChoiceShiftBegin, UI_MessageChoiceShiftStep};
 
-    table[g_UIMessageState.choice_step]();
+    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_SHIFT_STEP_COUNT, g_UIMessageState.choice_step);
 }
 
 /* Shifts the cue counter left by four, copies the choice timer beside it and moves to the shift step. */

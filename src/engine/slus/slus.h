@@ -37,22 +37,23 @@
 #define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
-#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                         \
-    do {                                                                                        \
-        u16 value;                                                                              \
-                                                                                                \
-        g_UIMessageState.request = g_AnswerMessages[(row) + g_UIMessageWindow.selection_index]; \
-        switch (g_UIMessageWindow.selection_index) {                                            \
-            case 0:                                                                             \
-                value = (delay0);                                                               \
-                break;                                                                          \
-            case 1:                                                                             \
-                value = (delay1);                                                               \
-                break;                                                                          \
-            default:                                                                            \
-                return;                                                                         \
-        }                                                                                       \
-        g_ScriptVars[0] = (u8)value;                                                            \
+#define SLUS_SELECT_ANSWER_MESSAGE(row, delay0, delay1)                                                          \
+    do {                                                                                                         \
+        u16 value;                                                                                               \
+                                                                                                                 \
+        g_UIMessageState.request =                                                                               \
+            g_AnswerMessages[SafeIndex((row + g_UIMessageWindow.selection_index), UI_ANSWER_MESSAGE_COUNT, 0u)]; \
+        switch (g_UIMessageWindow.selection_index) {                                                             \
+            case 0:                                                                                              \
+                value = (delay0);                                                                                \
+                break;                                                                                           \
+            case 1:                                                                                              \
+                value = (delay1);                                                                                \
+                break;                                                                                           \
+            default:                                                                                             \
+                return;                                                                                          \
+        }                                                                                                        \
+        g_ScriptVars[0] = (u8)value;                                                                             \
     } while (0)
 
 /* Force the word's top byte to the bundle tag and run its bundle-list entry. */
@@ -85,6 +86,7 @@
     s16 tone;                                                                                                        \
     s16 voice;                                                                                                       \
                                                                                                                      \
+    ReturnIfOob(g_SndSERecord, SND_SE_BANK_RECORD_COUNT);                                                            \
     g_SndSEVABId          = (bank);                                                                                  \
     record                = g_SndSERecord * 4;                                                                       \
     g_SndSEAliasBank      = (se_records)[record];                                                                    \

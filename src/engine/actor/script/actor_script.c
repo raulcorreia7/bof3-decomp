@@ -1,6 +1,7 @@
 /* The actor script run: copy, switch, stage, select, request, seek and the animation steps. */
 #include "engine/slus/slus.h"
 #include "hooks/mods.h"
+#include "hooks/safety.h"
 
 /* Selects the stream record `record_index` through Actor_SelectSprite, copies `size` bytes from the work-area cursor to the staging buffer advanced by size * the work-area byte at +0x05, then leaves the cursor at the copy end. */
 /* func_8014D54C */
@@ -118,7 +119,8 @@ MATCH void Script_Seek(u16 position) {
     Actor* first_work;
     u8*    entries;
 
-    first_work                    = SELF(Actor);
+    first_work = SELF(Actor);
+    ReturnIfNull(first_work->script);
     entries                       = first_work->script;
     first_work->script_step_count = entries[1];
     current_work                  = SELF(Actor);
@@ -169,6 +171,9 @@ MATCH u8 Script_AnimStepReverse(void) {
     count                   = SELF(Actor)->anim_delay - 1;
     SELF(Actor)->anim_delay = count;
     if ((count & BYTE_MASK) == 0) {
+        ReturnValueIfNull(SELF(Actor)->script, result);
+        ReturnValueIfNull(SELF(Actor)->range_54.table, result);
+        SAFETY_SCRIPT_REV_PREP(SELF(Actor)->script_pc, SELF(Actor)->script_step_count, result);
         if (SELF(Actor)->script_pc == 0) {
             SELF(Actor)->script_pc = SELF(Actor)->script_step_count * 2;
             result                 = 1;

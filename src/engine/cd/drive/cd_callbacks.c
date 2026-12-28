@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/safety.h"
 
 /* Latches the last CdSync callback result bytes and marks the async sync status. */
 /* func_801621E8 */
@@ -52,9 +53,10 @@ MATCH void CD_OnReady(u8 status, u8* result) {
 
     state = g_EmiEntryType;
     if ((state == 0) || (state == 4) || (state == 6) || ((u16)(state - 8) < 2) || (state == 10)) {
-        g_EmiEntryTypes[g_EmiEntryType]();
+        SYS_DISPATCH_CHECKED(g_EmiEntryTypes, EMI_ENTRY_TYPE_COUNT, g_EmiEntryType);
     } else {
         slot = g_EmiRingSlot;
+        SAFETY_CD_READY_GUARD_SLOT(slot, EMI_CALLBACK_SLOT_COUNT, fail);
         if ((g_EmiRingStates[slot] & 0x80) == 0) {
         fail:
             g_EmiReadStatus = 1;
@@ -80,7 +82,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
             return;
         }
 
-        g_EmiEntryTypes[g_EmiEntryType]();
+        SYS_DISPATCH_CHECKED(g_EmiEntryTypes, EMI_ENTRY_TYPE_COUNT, g_EmiEntryType);
         cursor = &g_EmiRingSlot;
         (*cursor)++;
         if (*cursor == 0x18) {

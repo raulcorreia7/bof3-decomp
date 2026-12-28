@@ -1,4 +1,5 @@
 #include "logo/logo.h"
+#include "hooks/safety.h"
 
 /* func_801CE930 */
 MATCH s32 Logo_StartStream(u32 disc_lba) {
@@ -18,7 +19,9 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     g_LogoCDFilterChannel = 1;
     CdIntToPos(disc_lba, (CdlLOC*)&g_LogoStreamLoc);
     failures = 0;
+    SAFETY_LOGO_CD_RETRY_BEGIN();
     do {
+        SAFETY_LOGO_CD_RETRY_RESET(failures);
         if (CdControl(CdlSetfilter, &g_LogoCDFilterFile, 0) == 0) {
             failures++;
         }
@@ -27,6 +30,9 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
         }
         if (CdRead2(mode) == 0) {
             failures++;
+        }
+        if (SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures)) {
+            return -1;
         }
     } while (failures != 0);
     do {

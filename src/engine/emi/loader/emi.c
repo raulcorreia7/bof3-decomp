@@ -1,5 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/overlay.h"
+#include "hooks/safety.h"
 #include "platform/emi.h"
 
 static void EMI_ArchiveStart(void);
@@ -107,7 +108,7 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
 /* Returns one loader slot's disc start LBA from the file table. */
 /* func_80162160 */
 MATCH static DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
-    return HOOK_EMI_SLOT_LBA(emi_id, g_EmiSlotLbas[emi_id]);
+    return HOOK_EMI_SLOT_LBA(emi_id, g_EmiSlotLbas[SafeIndex(emi_id, EMI_SLOT_COUNT + 1, 0u)]);
 }
 
 /* Resets EMI transfer counters, converts the current LBA to CdlLOC, and arms the next loader phase. */
@@ -147,12 +148,13 @@ MATCH void EMI_ReadToc(void) {
     volatile u32* loader_word;
     s32           next_count;
 
-    tag_index             = 7;
-    loader_word           = &g_EmiRingBase;
-    loader_state          = SIBLING_ADDR(loader_word, EMIStream, ring_base, state, u8);
-    header_address        = *loader_word;
-    tag_count             = 7;
-    header                = MEM_PTR(u8, header_address);
+    tag_index      = 7;
+    loader_word    = &g_EmiRingBase;
+    loader_state   = SIBLING_ADDR(loader_word, EMIStream, ring_base, state, u8);
+    header_address = *loader_word;
+    tag_count      = 7;
+    header         = MEM_PTR(u8, header_address);
+    ReturnIfNull(header);
     g_EmiHeaderEntryCount = (u32*)header;
     g_EmiTocCursor.bytes  = header;
 
@@ -179,6 +181,7 @@ MATCH void EMI_ReadToc(void) {
     entry   = (u32*)(g_EmiTocCursor.bytes + 0x20);
     offsets = sector_offsets + 2;
     do {
+        BreakIfOob(tag_index, EMI_ARCHIVE_SLOT_COUNT);
         next_offset += (entry[-4] + 0x7FFu) >> 11;
         *offsets = next_offset;
         entry += 4;
@@ -213,7 +216,8 @@ MATCH void EMI_LoadCompressed(void) {
     s8*           flag;
     volatile u32* handlers;
 
-    flag            = &g_EmiStream.ring_slot;
+    flag = &g_EmiStream.ring_slot;
+    ReturnIfOob(*flag, EMI_CALLBACK_SLOT_COUNT);
     handlers        = (u32*)((flag + 0x2F));
     handlers[*flag] = g_EmiLoadArg;
     /* FAKE: barrier reproduces slot index reload ordering. */
@@ -245,6 +249,7 @@ MATCH void EMI_LoadToVRAM(void) {
         g_EmiVRAMEntryCount = (packed >> 8) & 0x3F;
     }
 
+    ReturnIfOob(g_EmiStream.ring_slot, EMI_CALLBACK_SLOT_COUNT);
     g_EmiRingStates[g_EmiStream.ring_slot] = 3;
     dispatch                               = g_EmiVRAMStep;
     next_index                             = g_EmiVRAMStep + 1;
@@ -276,8 +281,10 @@ MATCH void EMI_VABLoadHeader(void) {
         word         = *table_word;
         g_EmiVABSlot = slot;
 
-        word           = g_EmiBankLinks[word].index;
-        index          = word;
+        ReturnIfOob(word, SND_BANK_COUNT);
+        word  = g_EmiBankLinks[word].index;
+        index = word;
+        ReturnIfOob(index, SND_BANK_COUNT);
         g_EmiEntryBank = index;
         /* FAKE: barrier pins index store before entry lookup. */
         /* FAKE: barrier reproduces store then reload ordering. */
@@ -310,6 +317,8 @@ MATCH void EMI_VABLoadBody(void) {
     u8  source_index;
 
     if (g_EmiStream.step == 0) {
+        ReturnIfOob(g_EmiStream.entry_bank, SND_BANK_COUNT);
+        ReturnIfOob(g_EmiStream.ring_slot, EMI_CALLBACK_SLOT_COUNT);
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiStream.entry_bank].vab_id);
         entry_index = g_EmiStream.entry_bank;
@@ -328,6 +337,7 @@ MATCH void EMI_VABLoadBody(void) {
         g_EmiSourceIndex                                                     = source_index;
     }
 
+    ReturnIfOob(g_EmiStream.ring_slot, EMI_CALLBACK_SLOT_COUNT);
     g_EmiRingStates[g_EmiStream.ring_slot] = 4;
     g_EmiStream.step += 1;
 }
@@ -335,6 +345,7 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
+    ReturnIfOob(g_EmiStream.entry_bank, SND_BANK_COUNT);
     Seam_GuardEmiLoadSE(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
                         &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
     if (g_EmiStream.step == 0) {
@@ -349,6 +360,7 @@ MATCH void EMI_LoadSE(void) {
 /* func_80162A6C */
 MATCH void EMI_LoadSequence(void) {
     if (g_EmiStream.step == 0) {
+        ReturnIfOob(g_EmiStream.entry_bank, SND_BANK_COUNT);
         g_EmiStream.load_arg = g_EmiBanks[g_EmiStream.entry_bank].sequence_buffer;
         g_EmiBanks[g_EmiStream.entry_bank].flags |= 2;
     }
@@ -374,7 +386,9 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         return 0;
     }
 #endif
-    if (((g_EmiStreamFlags & 0x20u) != 0) && (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
+    ReturnValueIfOob(slot, EMI_ARCHIVE_SLOT_COUNT, 0);
+    if (((g_EmiStreamFlags & 0x20u) != 0) && SAFETY_EMI_TOC_NOT_NULL(g_EmiTocCursor.slots) &&
+        (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
         return 0;
     }
 
@@ -389,6 +403,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiStream.step = result;
         g_EmiStartSector = first_sector;
     } else {
+        ReturnValueIfNull(g_EmiTocCursor.slots, 0);
         g_EmiStartSector = g_EmiSlotSectors[slot];
         toc_entry        = g_EmiTocCursor.slots - -slot;
         g_EmiBytesLeft   = toc_entry->size;
@@ -484,20 +499,22 @@ MATCH static void EMI_UpdateStream(void) {
         count = 0;
     } while (0);
     CD_Update();
-    if ((g_EmiRingStates[g_EmiRingIndex] & 0x80) == 0) {
-        slot = (s8*)(head + 8);
-        do {
-            ((Callback)callbacks.steps[g_EmiRingStates[*slot] & 0x7F])();
-            g_EmiRingStates[*slot] = 0xFF;
-            next                   = *slot + 1;
-            *slot                  = next;
-            if (next == EMI_CALLBACK_SLOT_COUNT) {
-                *slot = 1;
-            }
-            *(u16*)(slot + 8) = 0;
-            count++;
-        } while ((g_EmiRingStates[*slot] & 0x80) == 0);
-    }
+    SAFETY_EMI_IF_RING_INDEX_VALID(g_EmiRingIndex, EMI_CALLBACK_SLOT_COUNT, {
+        if ((g_EmiRingStates[g_EmiRingIndex] & 0x80) == 0) {
+            slot = (s8*)(head + 8);
+            do {
+                SAFETY_EMI_DISPATCH_RING_STEP(callbacks.steps, EMI_RING_STEP_COUNT, g_EmiRingStates[*slot] & 0x7F);
+                g_EmiRingStates[*slot] = 0xFF;
+                next                   = *slot + 1;
+                *slot                  = next;
+                if (next == EMI_CALLBACK_SLOT_COUNT) {
+                    *slot = 1;
+                }
+                *(u16*)(slot + 8) = 0;
+                count++;
+            } while ((g_EmiRingStates[*slot] & 0x80) == 0);
+        }
+    })
     if (count == 0) {
         u8* read_progress = &g_EmiStream.state;
 
@@ -613,6 +630,7 @@ MATCH void EMI_VABUploadBody(void) {
 
     slot  = &g_EmiStream.ring_index;
     index = *slot;
+    ReturnIfOob(index, EMI_CALLBACK_SLOT_COUNT);
     state = (s32*)&g_EmiStream.ring_handlers[index];
     if (*state != -1) {
         while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {
@@ -622,7 +640,8 @@ MATCH void EMI_VABUploadBody(void) {
         g_EmiStream.upload_bytes_left = g_EmiUploadCursor;
         *state                        = 0;
     }
-    ring   = &g_EmiStream.ring_base;
+    ring = &g_EmiStream.ring_base;
+    ReturnIfOob(g_EmiStream.upload_bank, SND_BANK_COUNT);
     sizes  = (s32*)g_EmiStream.ring_sizes;
     result = SsVabTransBodyPartly(MEM_PTR(u8, *ring + (g_EmiStream.ring_index << 11)), sizes[g_EmiStream.ring_index],
                                   g_EmiBanks[g_EmiStream.upload_bank].vab_id);

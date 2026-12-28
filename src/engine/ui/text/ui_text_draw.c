@@ -1,5 +1,6 @@
 /* The text draw: glyphs, queue, strings and draw mode. */
 #include "engine/slus/slus.h"
+#include "hooks/safety.h"
 #include "hooks/text.h"
 
 /* Seed the retail cursor one pixel below the requested origin. */
@@ -44,9 +45,10 @@ MATCH u8* HOOK_TextDrawRun(HOOK_TextPen* pen, u8 palette, u8 byte_count, u8* tex
     current_palette = palette;
     count           = byte_count;
     saved           = 0;
+    SAFETY_TEXT_RETURN_IF_EMPTY_RUN(count, str);
     UI_TextAddDrawMode(0);
     clut   = (palette & TEXT_PALETTE_COLOR_MASK) | STAGE_PALETTE_CLUT;
-    index  = (palette & TEXT_PALETTE_SHADE_MASK) >> 3;
+    index  = SafeIndex((palette & TEXT_PALETTE_SHADE_MASK) >> 3, TEXT_NUMBER_SHADE_BYTES - 1u, 0u);
     shade  = g_NumberRowShades[index];
     height = TEXT_GLYPH_HEIGHT - g_NumberRowShades[index + 1];
 
@@ -83,8 +85,10 @@ MATCH u8* HOOK_TextDrawRun(HOOK_TextPen* pen, u8 palette, u8 byte_count, u8* tex
                 break;
             case STRING_VAR:
                 str++;
-                HOOK_TextObserve(g_TextVariables[*str], HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *str);
-                HOOK_TextDrawRun(pen, current_palette & BYTE_MASK, TEXT_VARIABLE_LENGTH, &g_TextVariables[*str][0]);
+                SAFETY_TEXT_IF_IN_BOUNDS(*str, TEXT_VARIABLE_SLOTS, {
+                    HOOK_TextObserve(g_TextVariables[*str], HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *str);
+                    HOOK_TextDrawRun(pen, current_palette & BYTE_MASK, TEXT_VARIABLE_LENGTH, &g_TextVariables[*str][0]);
+                })
                 break;
             case STRING_SPACE:
                 (void)HOOK_TextPlace(pen, g_UITextCursorX, g_UITextCursorY, *str, HOOK_TEXT_NORMAL, current_palette,
@@ -96,9 +100,11 @@ MATCH u8* HOOK_TextDrawRun(HOOK_TextPen* pen, u8 palette, u8 byte_count, u8* tex
             default:
                 if (!HOOK_TextPlace(pen, g_UITextCursorX, g_UITextCursorY, *str, HOOK_TEXT_NORMAL, current_palette,
                                     str)) {
-                    (GFX_CURSOR(SPRT))->u0 = (((*str - TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
+                    (GFX_CURSOR(SPRT))->u0 =
+                        ((SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
                     glyph_y =
-                        (((*str - TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT) + TEXT_FONT_V_OFFSET;
+                        ((SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT) +
+                        TEXT_FONT_V_OFFSET;
                     (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
                     setWH((GFX_CURSOR(SPRT)), TEXT_GLYPH_WIDTH, height);
                     UI_TextQueueGlyph(HOOK_TEXT_X(pen, g_UITextCursorX), HOOK_TEXT_Y(pen, g_UITextCursorY), clut,
@@ -169,9 +175,10 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
     HOOK_TEXT_PEN(x, TEXT_SMALL_LINE_HEIGHT);
     left = x;
     str  = (u8*)text;
+    SAFETY_TEXT_RETURN_IF_EMPTY_RUN(byte_count, str);
     UI_TextAddDrawMode(0);
     clut  = (palette & TEXT_PALETTE_COLOR_MASK) | STAGE_PALETTE_CLUT;
-    index = ((u32)palette & TEXT_PALETTE_SHADE_MASK) >> 3;
+    index = SafeIndex(((u32)palette & TEXT_PALETTE_SHADE_MASK) >> 3, TEXT_SMALL_SHADE_BYTES - 1u, 0u);
     c     = *str;
     /* FAKE: the non-const read keeps the retail load order of the table bytes. */
     shade = ((u8*)g_TextRowShades)[index];
@@ -194,20 +201,25 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
             case STRING_END:
                 break;
             case STRING_NUM:
-                str++;
-                if (!HOOK_TextPlace(pen, x, y, *str, HOOK_TEXT_SMALL_ALT, palette, str - 1)) {
-                    setUV0((GFX_CURSOR(SPRT)), (((*str + TEXT_FONT_ALT_BIAS) % TEXT_FONT_ALT_COLS) * TEXT_GLYPH_WIDTH),
-                           (shade + ((*str + TEXT_FONT_ALT_BIAS) / TEXT_FONT_ALT_COLS) * TEXT_SMALL_HEIGHT));
-                    setWH((GFX_CURSOR(SPRT)), TEXT_GLYPH_WIDTH, TEXT_SMALL_HEIGHT - trim);
-                    UI_TextQueueGlyph(HOOK_TEXT_X(pen, x), HOOK_TEXT_Y(pen, y), clut, shade);
-                }
-                x += TEXT_GLYPH_WIDTH;
+                SAFETY_TEXT_IF_HAS_NEXT_BYTE(byte_count, {
+                    str++;
+                    if (!HOOK_TextPlace(pen, x, y, *str, HOOK_TEXT_SMALL_ALT, palette, str - 1)) {
+                        setUV0((GFX_CURSOR(SPRT)),
+                               (((*str + TEXT_FONT_ALT_BIAS) % TEXT_FONT_ALT_COLS) * TEXT_GLYPH_WIDTH),
+                               (shade + ((*str + TEXT_FONT_ALT_BIAS) / TEXT_FONT_ALT_COLS) * TEXT_SMALL_HEIGHT));
+                        setWH((GFX_CURSOR(SPRT)), TEXT_GLYPH_WIDTH, TEXT_SMALL_HEIGHT - trim);
+                        UI_TextQueueGlyph(HOOK_TEXT_X(pen, x), HOOK_TEXT_Y(pen, y), clut, shade);
+                    }
+                    x += TEXT_GLYPH_WIDTH;
+                })
                 break;
             default:
                 if (!HOOK_TextPlace(pen, x, y, *str, HOOK_TEXT_SMALL, palette, str)) {
-                    (GFX_CURSOR(SPRT))->u0 = (((*str - TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
+                    (GFX_CURSOR(SPRT))->u0 =
+                        ((SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
                     glyph_y =
-                        (((*str - TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_SMALL_HEIGHT) + TEXT_SMALL_V_OFFSET;
+                        ((SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_SMALL_HEIGHT) +
+                        TEXT_SMALL_V_OFFSET;
                     (GFX_CURSOR(SPRT))->v0 = (shade + glyph_y);
                     setWH((GFX_CURSOR(SPRT)), TEXT_GLYPH_WIDTH, TEXT_SMALL_HEIGHT - trim);
                     UI_TextQueueGlyph(HOOK_TEXT_X(pen, x), HOOK_TEXT_Y(pen, y), clut, shade);
@@ -258,6 +270,7 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     x0     = x;
     shade  = GFX_COLOR_NEUTRAL;
     sprite = GFX_CURSOR(SPRT);
+    SAFETY_TEXT_RETURN_IF_EMPTY_CSTR(str);
     do {
         if (*str == '\n') {
             HOOK_TextNewline(pen);
@@ -268,8 +281,10 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
                 sprite->clut = color;
                 setRGB0(sprite, shade, shade, shade);
                 setWH(sprite, TEXT_GLYPH_WIDTH, TEXT_GLYPH_HEIGHT);
-                sprite->u0 = (((*str - TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
-                value      = ((*str - TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT + TEXT_FONT_V_OFFSET;
+                sprite->u0 =
+                    ((SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH);
+                value = (SAFETY_TEXT_GLYPH_OFFSET(*str, TEXT_FONT_FIRST_CHAR) / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT +
+                        TEXT_FONT_V_OFFSET;
                 setXY0(sprite, HOOK_TEXT_X(pen, x), HOOK_TEXT_Y(pen, y));
                 sprite->v0 = value;
                 SetSprt(sprite);
@@ -314,6 +329,7 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
     cl      = cl & TEXT_PALETTE_CLUT_MASK;
     color   = (cl | STAGE_PALETTE_CLUT);
     start_x = X;
+    SAFETY_TEXT_RETURN_IF_EMPTY_CSTR(p);
     do {
         cc = *p;
         if (cc == '\n') {

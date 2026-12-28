@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/safety.h"
 #include "hooks/text.h"
 
 #define MESSAGE_WINDOW_PAD_BYTES 3
@@ -16,7 +17,7 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH       ((POLY_FT4*)g_GfxPrimCursor)
 
 /* The glyph's cell in the font sheet: 31 glyphs of 8 by 12 texels per row, from '0', below the first 72 rows. */
-#define GLYPH_INDEX (*text - TEXT_FONT_FIRST_CHAR)
+#define GLYPH_INDEX SAFETY_TEXT_GLYPH_OFFSET(*text, TEXT_FONT_FIRST_CHAR)
 #define GLYPH_U     ((GLYPH_INDEX % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH)
 #define GLYPH_V     (((GLYPH_INDEX / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT) + TEXT_FONT_V_OFFSET)
 
@@ -24,7 +25,7 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH_Y     HOOK_TEXT_Y(pen, WINDOW->window.text.y)
 
 /* Rows the glyph loses for the current row offset. */
-#define ROW_OFFSET  g_TextRowOffsets[WINDOW->row_offset_index]
+#define ROW_OFFSET  g_TextRowOffsets[SafeIndex(WINDOW->row_offset_index, TEXT_ROW_OFFSET_COUNT, 0u)]
 #define GLYPH_BOTTOM                                                                                                \
     (GLYPH_Y + ((u16)((u16)WINDOW->window.cue_counter + 12) -                                                       \
                 ((s32)(((((s32)((u16)WINDOW->window.cue_counter << 0x10) >> 0xC) + 192) / 12) * ROW_OFFSET) >> 4)))
@@ -44,6 +45,7 @@ MATCH void HOOK_TextDrawAnimated(HOOK_TextPen* pen, s32 color, u8* text) {
     s32 index;
     s32 width;
 
+    ReturnIfNull(text);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 1) & HALF_MASK);
     if (!HOOK_TextPlace(pen, WINDOW->window.text.x, WINDOW->window.text.y, *text, HOOK_TEXT_ANIMATED, color, text)) {
         index       = color & TEXT_PALETTE_COLOR_MASK;
