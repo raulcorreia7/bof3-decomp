@@ -396,50 +396,6 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         steps[SELF(Actor)->header.mode]();                                                                         \
     }
 
-/* Write the actor index of `record` (its distance from the actor table `base`) in script variable 3 as its own block; `part` and `step` are the caller's pinned temporaries. */
-/* FAKE: retail divides byte delta by 0x8C with a shift-subtract sequence; native host computes the Actor pointer difference directly. */
-#define AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step)                                              \
-    do {                                                                                                      \
-        FAKE((record) = (Actor*)((sptr)(record) - (base)); (part) = ((sptr)(record) << 3) - (sptr)(record);   \
-             (part) = ((part) << 2) - (sptr)(record); (step) = ((part) << 9) - (part); (part) = (step) << 18; \
-             (step) = -((step) + (part)); (step) >>= 3; g_ScriptVars[3] = (s8)(step);)                        \
-        PORT(g_ScriptVars[3] = (s8)((record) - (const Actor*)(base));)                                        \
-    } while (0)
-
-/* Starts a master-apprentice scene event for the active script actor with `selection_val` as the master selection.
- * Plain-block statement macro so the pinned register temps and order fence match retail scheduling. */
-#define AREA_START_SCRIPT_MASTER_EVENT(selection_val)                       \
-    /* FAKE: the product needs the retail temporary registers. */           \
-    FAKE_REG(s32, step, "v1");                                              \
-    FAKE_REG(s32, part, "a0");                                              \
-    s32    request;                                                         \
-    Actor* record1;                                                         \
-    Actor* record2;                                                         \
-    /* FAKE: pin carries the record row in a1 so the difference recycles */ \
-    /* into it (subu a1,a1,v1). */                                          \
-    FAKE_REG(Actor*, record, "a1");                                         \
-    /* FAKE: pin carries the g_Actors row in v1; unpinned the address */    \
-    /* materialization sinks and the schedule breaks. */                    \
-    FAKE_REG(sptr, base, "v1");                                             \
-                                                                            \
-    Game_SetScriptActive();                                                 \
-    record1               = g_ScriptActor;                                  \
-    request               = 4;                                              \
-    record1->header.mode  = request;                                        \
-    record2               = g_ScriptActor;                                  \
-    base                  = (sptr)g_Actors;                                 \
-    record2->script_index = 0;                                              \
-    /* FAKE: a block boundary keeps the g_Actors row materialized before */ \
-    /* the unk_77 store. */                                                 \
-    FAKE_ORDER_FENCE();                                                     \
-    record                = g_ScriptActor;                                  \
-    record->script_cursor = 0;                                              \
-    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);               \
-    step                             = (selection_val);                     \
-    g_SaveData.scene_event.mode      = request;                             \
-    g_SaveData.scene_event.selection = step;                                \
-    return 0
-
 /* Sets `switch_flag` in the 4-switch puzzle (flags 109..112) and sets completion flag 113 once all four are active. */
 #define AREA_SWITCH_PUZZLE_FIRST    109
 #define AREA_SWITCH_PUZZLE_END      113

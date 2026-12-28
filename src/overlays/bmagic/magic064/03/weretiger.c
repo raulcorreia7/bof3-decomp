@@ -669,9 +669,7 @@ MATCH void BMagic_WeretigerDimUp(void) {
 /* func_801F0EEC */
 MATCH static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     SPRT* prim;
-    /* FAKE: the task pointer must stay in v0 across the branch; an unpinned local lands in v1, and the best pure-C body is 0x14C against retail's 0x150. */
-    FAKE_REG(PartyMember*, task, "v0");
-    u16 tpage;
+    u16   tpage;
 
     tpage = GetTPage(TPAGE_DEPTH_15BIT, blend & BYTE_MASK, 832, 256);
     GFX_SET_DRAW_MODE(tpage);
@@ -680,11 +678,9 @@ MATCH static void BMagic_WeretigerDrawSprite(u32 sprite, s32 blend, s32 color) {
     SetSprt(prim);
     setRGB0(prim, color, color, color);
     if ((sprite & BYTE_MASK) < 2) {
-        task = SELF(PartyMember);
-        setXY0(prim, task->screen_x.value - 32, task->screen_y.value - 64);
+        setXY0(prim, SELF(PartyMember)->screen_x.value - 32, SELF(PartyMember)->screen_y.value - 64);
     } else {
-        task = SELF(PartyMember);
-        setXY0(prim, task->screen_x.value - 40, task->screen_y.value - 64);
+        setXY0(prim, SELF(PartyMember)->screen_x.value - 40, SELF(PartyMember)->screen_y.value - 64);
     }
     setUV0(prim, g_BMagicWeretigerSpriteUVs[sprite & BYTE_MASK].x, g_BMagicWeretigerSpriteUVs[sprite & BYTE_MASK].y);
     setWH(prim, 80, 72);
