@@ -2,7 +2,7 @@
 #include "common/bounds.h"
 #include "engine/game/00/game_00.h"
 
-SEAM_HELPER static inline int AreaAction_HasScripts(void) {
+PORT_HELPER static inline int AreaAction_HasScripts(void) {
     AreaLoad* area = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
 
     return area != NULL && area->area_scripts != NULL;

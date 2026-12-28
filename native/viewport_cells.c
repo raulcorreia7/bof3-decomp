@@ -38,16 +38,16 @@ enum {
 
 static AreaCellCorners s_ZigSurface[ZIG_MAP_H * ZIG_MAP_W];
 
-SEAM_HELPER static int Viewport_WideSea(void) {
+PORT_HELPER static int Viewport_WideSea(void) {
     return g_GameArea.area_id == AREA_ID_ZIG_BOAT_ARRIVAL && VIEWPORT_MAX_MARGIN() > 0 &&
            AREA_MAP_BUNDLE->width == ZIG_MAP_W && AREA_MAP_BUNDLE->height == ZIG_MAP_H;
 }
 
-SEAM_HELPER static int Viewport_OceanTile(u16 tile) {
+PORT_HELPER static int Viewport_OceanTile(u16 tile) {
     return tile >= ZIG_SEA_FIRST_TILE && tile <= ZIG_SEA_LAST_TILE;
 }
 
-SEAM_HELPER void* Viewport_RingSurface(void) {
+PORT_HELPER void* Viewport_RingSurface(void) {
     const AreaCellCorners* row;
     s8                     crest[ZIG_SEA_LAST + 2];
     s32                    x;
@@ -105,12 +105,12 @@ static const ViewportSea s_SeaSwatches[] = {
     {AREA_ID_KOMBINAT_ARRIVAL,      120, 60,  116, 0,  0,   0,   0,  0, 60},
 };
 
-SEAM_HELPER static int Viewport_FlatCell(s32 x, s32 y, s8 level) {
+PORT_HELPER static int Viewport_FlatCell(s32 x, s32 y, s8 level) {
     const s8* cell = AREA_MAP_CELLS[y * AREA_MAP_BUNDLE->width + x].corner_height;
     return cell[0] == level && cell[1] == level && cell[2] == level && cell[3] == level;
 }
 
-SEAM_HELPER static const ViewportSea* Viewport_OpenWater(s32 margin) {
+PORT_HELPER static const ViewportSea* Viewport_OpenWater(s32 margin) {
     u32 i;
 
     if (margin > 0) {
@@ -129,13 +129,13 @@ SEAM_HELPER static const ViewportSea* Viewport_OpenWater(s32 margin) {
     return NULL;
 }
 
-SEAM_HELPER static s32 Viewport_RepeatCoord(s32 at, s32 source) {
+PORT_HELPER static s32 Viewport_RepeatCoord(s32 at, s32 source) {
     return source + (s32)((u32)(at - source) % SEA_REPEAT);
 }
 
 /* Only empty sea beyond a known coast may be extended. The ship, pier, cave
  * ledges, and every existing tile keep their own heights and material. */
-SEAM_HELPER static u16 Viewport_SeaTile(const ViewportSea* sea, s32 x, s32 y) {
+PORT_HELPER static u16 Viewport_SeaTile(const ViewportSea* sea, s32 x, s32 y) {
     s32 source_x;
     s32 source_y;
 
@@ -174,13 +174,13 @@ typedef struct ViewportRingExtents {
     s32            pad_r;
 } ViewportRingExtents;
 
-SEAM_HELPER void Viewport_InvalidateCellCache(void) {
+PORT_HELPER void Viewport_InvalidateCellCache(void) {
     s_AreaWsCacheGen++;
 }
 
-SEAM_HELPER POLY_FT4 (*Area_GetExtendedPrims(void)) [GFX_BUFFER_COUNT] { return s_AreaWsExtPrims; }
+PORT_HELPER POLY_FT4 (*Area_GetExtendedPrims(void)) [GFX_BUFFER_COUNT] { return s_AreaWsExtPrims; }
 
-SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
+PORT_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     s32 zoom_pad;
 
     out->margin  = VIEWPORT_MAX_MARGIN();
@@ -204,7 +204,7 @@ SEAM_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     return 1;
 }
 
-SEAM_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
+PORT_HELPER static inline void Viewport_LinkPacket(s32 row, s32 list, void* pkt) {
     setaddr(g_AreaCellPacketLists[row][list].tail, pkt);
     g_AreaCellPacketLists[row][list].tail = (P_TAG*)pkt;
 }
@@ -224,13 +224,13 @@ enum {
     FISH_NORTH     = -4
 };
 
-SEAM_HELPER static int Viewport_FishingPond(const ViewportRingExtents* ext) {
+PORT_HELPER static int Viewport_FishingPond(const ViewportRingExtents* ext) {
     return ext->margin > 0 && ext->bundle->width == FISH_LAST_COL + 2 && ext->bundle->height == FISH_LAST_ROW + 2 &&
            (g_GameArea.area_id == AREA_ID_FISHING_YRAAL || g_GameArea.area_id == AREA_ID_FISHING_RHAPALA ||
             g_GameArea.area_id == AREA_ID_FISHING_DAUNA);
 }
 
-SEAM_HELPER static u16 Viewport_FishingTile(s32 tile_x, s32 tile_y, s8* out_corners) {
+PORT_HELPER static u16 Viewport_FishingTile(s32 tile_x, s32 tile_y, s8* out_corners) {
     const s32 x      = ClampS32(tile_x, 1, FISH_LAST_COL);
     const s32 y      = ClampS32(tile_y, 1, FISH_LAST_ROW);
     const s32 left   = tile_x > FISH_LAST_COL;
@@ -263,19 +263,19 @@ enum {
     VILLAGE_TILE_MASK   = 255
 };
 
-SEAM_HELPER static int Viewport_VillageShore(const ViewportRingExtents* ext) {
+PORT_HELPER static int Viewport_VillageShore(const ViewportRingExtents* ext) {
     return ext->margin > 0 && g_GameArea.area_id >= AREA_ID_FAIRY_VILLAGE_176 &&
            g_GameArea.area_id <= AREA_ID_FAIRY_VILLAGE_185 && ext->bundle->width == 80 && ext->bundle->height == 100;
 }
 
-SEAM_HELPER static u16 Viewport_VillageFloor(s32 x, s32 y) {
+PORT_HELPER static u16 Viewport_VillageFloor(s32 x, s32 y) {
     if (x < VILLAGE_SHORE_LEFT || x > VILLAGE_SHORE_RIGHT || y <= VILLAGE_WATER_EDGE || y > VILLAGE_WATER_LAST - 2) {
         return 0;
     }
     return AREA_MAP_GRID_ROW(VILLAGE_WATER_EDGE)[x];
 }
 
-SEAM_HELPER static u32 Viewport_VillageMaterial(u32 edge, s32 x, s32 y) {
+PORT_HELPER static u32 Viewport_VillageMaterial(u32 edge, s32 x, s32 y) {
     /* The seabed occupies two pairs of vertical tiles and a flat deep tile.
      * Retain the current area's palette, page, lights and western draw order. */
     static const u8 slope[VILLAGE_SLOPE_ROWS] = {212, 228, 213, 229};
@@ -287,7 +287,7 @@ SEAM_HELPER static u32 Viewport_VillageMaterial(u32 edge, s32 x, s32 y) {
     return (edge & ~(u32)VILLAGE_TILE_MASK) | uv;
 }
 
-SEAM_HELPER void Area_CellDrawExtendedRing(s32 depth_threshold) {
+PORT_HELPER void Area_CellDrawExtendedRing(s32 depth_threshold) {
     ViewportRingExtents ext;
     const ViewportSea*  sea;
     int                 ocean;
@@ -544,7 +544,7 @@ SEAM_HELPER void Area_CellDrawExtendedRing(s32 depth_threshold) {
     }
 }
 
-SEAM_HELPER static void Area_DrawCellRecordCommands(const ViewportRecord* placement) {
+PORT_HELPER static void Area_DrawCellRecordCommands(const ViewportRecord* placement) {
     u8* record     = AREA_MAP_BYTES + placement->offset;
     s32 cell_words = ((AreaMapCellHeader*)record)->words_02;
     s32 cell_x     = placement->column;
@@ -576,7 +576,7 @@ SEAM_HELPER static void Area_DrawCellRecordCommands(const ViewportRecord* placem
 
 /* A repeated water record must have a matching neighbour with identical
  * geometry, material and visibility condition. */
-SEAM_HELPER static int Viewport_WavePair(const u8* previous, const u8* record, s32 x, s32 y) {
+PORT_HELPER static int Viewport_WavePair(const u8* previous, const u8* record, s32 x, s32 y) {
     enum {
         WAVE_COMMAND_WORDS = 6,
         WAVE_BYTES         = 28
@@ -586,7 +586,7 @@ SEAM_HELPER static int Viewport_WavePair(const u8* previous, const u8* record, s
            record[6] == WAVE_COMMAND_WORDS && record[7] == 0 && memcmp(previous + 4, record + 4, WAVE_BYTES - 4) == 0;
 }
 
-SEAM_HELPER static void Viewport_PlaceRecord(const ViewportRingExtents* ext, const u8* record, s32 x, s32 y) {
+PORT_HELPER static void Viewport_PlaceRecord(const ViewportRingExtents* ext, const u8* record, s32 x, s32 y) {
     const s32 dx      = x - g_AreaMap.tile_origin_x;
     const s32 dy      = y - g_AreaMap.tile_origin_y;
     const s32 raw_row = dx + dy;
@@ -609,7 +609,7 @@ SEAM_HELPER static void Viewport_PlaceRecord(const ViewportRingExtents* ext, con
 
 /* The first pair at columns 2 and 4 owns the west edge and northwest corner.
  * The final half-depth row borders the shore and only repeats westward. */
-SEAM_HELPER static void Viewport_FishingWater(const ViewportRingExtents* ext, const u8* record, s32 x, s32 y) {
+PORT_HELPER static void Viewport_FishingWater(const ViewportRingExtents* ext, const u8* record, s32 x, s32 y) {
     s32 col;
     s32 row;
     if (y < 2 || y > FISH_WATER_END || (y != FISH_WATER_END && (y & 1)) || x < 4 || x > FISH_LAST_COL || (x & 1)) {
@@ -629,7 +629,7 @@ SEAM_HELPER static void Viewport_FishingWater(const ViewportRingExtents* ext, co
     }
 }
 
-SEAM_HELPER static void Viewport_VillageWater(const ViewportRingExtents* ext, const u8* record, s32 x) {
+PORT_HELPER static void Viewport_VillageWater(const ViewportRingExtents* ext, const u8* record, s32 x) {
     const s32 first_pair = VILLAGE_SHORE_LEFT + 3;
     s32       col;
     s32       row;
@@ -643,7 +643,7 @@ SEAM_HELPER static void Viewport_VillageWater(const ViewportRingExtents* ext, co
     }
 }
 
-SEAM_HELPER void Area_PrepareExtendedRecords(void) {
+PORT_HELPER void Area_PrepareExtendedRecords(void) {
     static AreaMapBundle* s_cached_bundle   = NULL;
     static u32            s_cached_offset   = 0;
     static s32            s_cached_origin_x = 0;
@@ -714,7 +714,7 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     /* Commands occupy whole words before the optional height table. A
      * malformed length cannot supply a donor beyond that section. */
     remaining_words = (s32)ext.bundle->height_offset - g_AreaMapBundle.cell_record_offset;
-    while (remaining_words > 0 && Seam_ReadLE32(record) != 0) {
+    while (remaining_words > 0 && Port_ReadLE32(record) != 0) {
         const s32 cell_words = ((AreaMapCellHeader*)record)->words_02;
         const s32 cell_x     = ((AreaMapCellHeader*)record)->x_01;
         const s32 cell_y     = ((AreaMapCellHeader*)record)->y_00;
@@ -748,7 +748,7 @@ SEAM_HELPER void Area_PrepareExtendedRecords(void) {
     }
 }
 
-SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
+PORT_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
     u16 i;
     u16 count;
 
@@ -761,7 +761,7 @@ SEAM_HELPER void Area_DrawExtendedRecordsSlice(s32 scene) {
     }
 }
 
-SEAM_HELPER void Area_DrawExtendedRecords(void) {
+PORT_HELPER void Area_DrawExtendedRecords(void) {
     s32 slice;
 
     Area_PrepareExtendedRecords();

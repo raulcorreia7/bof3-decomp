@@ -59,31 +59,31 @@
 
 #else
 
-SEAM_HELPER static inline s32 MinS32(s32 a, s32 b) {
+PORT_HELPER static inline s32 MinS32(s32 a, s32 b) {
     return a < b ? a : b;
 }
 
-SEAM_HELPER static inline s32 MaxS32(s32 a, s32 b) {
+PORT_HELPER static inline s32 MaxS32(s32 a, s32 b) {
     return a > b ? a : b;
 }
 
-SEAM_HELPER static inline s32 ClampS32(s32 value, s32 min_value, s32 max_value) {
+PORT_HELPER static inline s32 ClampS32(s32 value, s32 min_value, s32 max_value) {
     return MinS32(MaxS32(value, min_value), max_value);
 }
 
-SEAM_HELPER static inline u32 MinU32(u32 a, u32 b) {
+PORT_HELPER static inline u32 MinU32(u32 a, u32 b) {
     return a < b ? a : b;
 }
 
-SEAM_HELPER static inline u32 MaxU32(u32 a, u32 b) {
+PORT_HELPER static inline u32 MaxU32(u32 a, u32 b) {
     return a > b ? a : b;
 }
 
-SEAM_HELPER static inline u32 ClampU32(u32 value, u32 min_value, u32 max_value) {
+PORT_HELPER static inline u32 ClampU32(u32 value, u32 min_value, u32 max_value) {
     return MinU32(MaxU32(value, min_value), max_value);
 }
 
-SEAM_HELPER static inline s32 DivSafe(s32 num, s32 den) {
+PORT_HELPER static inline s32 DivSafe(s32 num, s32 den) {
     if (den == 0) {
         return 0;
     }
@@ -93,64 +93,64 @@ SEAM_HELPER static inline s32 DivSafe(s32 num, s32 den) {
     return num / den;
 }
 
-SEAM_HELPER static inline u32 DivSafeU32(u32 num, u32 den) {
+PORT_HELPER static inline u32 DivSafeU32(u32 num, u32 den) {
     return den != 0u ? num / den : 0u;
 }
 
-SEAM_HELPER static inline s32 RemSafe(s32 val, s32 den) {
+PORT_HELPER static inline s32 RemSafe(s32 val, s32 den) {
     if (den == 0 || (val == S32_MIN && den == -1)) {
         return 0;
     }
     return val % den;
 }
 
-SEAM_HELPER static inline s32 ModSafe(s32 val, s32 den) {
+PORT_HELPER static inline s32 ModSafe(s32 val, s32 den) {
     if (den <= 0) {
         return 0;
     }
     return val % den;
 }
 
-SEAM_HELPER static inline u32 ModSafeU32(u32 val, u32 den) {
+PORT_HELPER static inline u32 ModSafeU32(u32 val, u32 den) {
     return den != 0u ? val % den : 0u;
 }
 
-SEAM_HELPER static inline s32 Shl32(s32 value, u32 shift) {
+PORT_HELPER static inline s32 Shl32(s32 value, u32 shift) {
     return (s32)((u32)value << (shift & SHIFT_MASK_32));
 }
 
-SEAM_HELPER static inline u32 ShiftMask(u32 shift) {
+PORT_HELPER static inline u32 ShiftMask(u32 shift) {
     return shift & SHIFT_MASK_32;
 }
 
-SEAM_HELPER static inline s16 ClampS16(s32 value, s32 min_value, s32 max_value) {
+PORT_HELPER static inline s16 ClampS16(s32 value, s32 min_value, s32 max_value) {
     return (s16)ClampS32(value, min_value, max_value);
 }
 
-SEAM_HELPER static inline u16 ClampU16(s32 value, u16 min_value, u16 max_value) {
+PORT_HELPER static inline u16 ClampU16(s32 value, u16 min_value, u16 max_value) {
     return (u16)ClampS32(value, (s32)min_value, (s32)max_value);
 }
 
-SEAM_HELPER static inline u8 ClampU8(s32 value, u8 min_value, u8 max_value) {
+PORT_HELPER static inline u8 ClampU8(s32 value, u8 min_value, u8 max_value) {
     return (u8)ClampS32(value, (s32)min_value, (s32)max_value);
 }
 
-SEAM_HELPER static inline u16 SubSatU16(u32 left, u32 right) {
+PORT_HELPER static inline u16 SubSatU16(u32 left, u32 right) {
     return right >= left ? 0u : (u16)(left - right);
 }
 
-SEAM_HELPER static inline u32 SubSatU32(u32 left, u32 right) {
+PORT_HELPER static inline u32 SubSatU32(u32 left, u32 right) {
     return right >= left ? 0u : (left - right);
 }
 
-SEAM_HELPER static inline u32 MulSatU32(u32 left, u32 right) {
+PORT_HELPER static inline u32 MulSatU32(u32 left, u32 right) {
     if (left != 0u && right > U32_MAX / left) {
         return U32_MAX;
     }
     return left * right;
 }
 
-SEAM_HELPER static inline u32 AddSatU32(u32 current, s32 delta, u32 limit) {
+PORT_HELPER static inline u32 AddSatU32(u32 current, s32 delta, u32 limit) {
     u32 magnitude;
 
     if (delta < 0) {
@@ -167,7 +167,7 @@ SEAM_HELPER static inline u32 AddSatU32(u32 current, s32 delta, u32 limit) {
     return current + magnitude;
 }
 
-SEAM_HELPER static inline u32 LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
+PORT_HELPER static inline u32 LerpRatioU32(u32 value, u32 start, u32 end, u32 scale) {
     u32 span;
     u32 progress;
     u32 quotient;

@@ -99,8 +99,8 @@ MATCH static void Area_EffectRowsSpawn(void) {
         if (row != NULL) {
             row->active      = 1;
             row->life        = 8;
-            row->pos.x.fixed = SELF(Actor)->pos.x.fixed + (rcos(angle) << 4);
-            row->pos.y.fixed = SELF(Actor)->pos.y.fixed + (rsin(angle) << 4);
+            row->pos.x.fixed = SELF(Actor)->pos.x.fixed + Port_ShlI32(rcos(angle), 4);
+            row->pos.y.fixed = SELF(Actor)->pos.y.fixed + Port_ShlI32(rsin(angle), 4);
             row->pos.z.fixed = SELF(Actor)->pos.z.fixed;
             row->z_depth     = 0x1800;
             row->shade       = 0xC0;

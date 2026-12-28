@@ -3,7 +3,7 @@
 #include "hooks/mods.h"
 #include "hooks/safety.h"
 #include "hooks/text.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_80150224 */
 MATCH void UI_MessageStartArea(s32 message_index) {
@@ -42,7 +42,7 @@ MATCH u8* UI_MessageGetText(u32 resource_id) {
     base   = HOOK_TABLE_PTR(u8, shared_messages, MEM_PTR(u8, RESOURCE_TABLE_BASE));
     entry  = (u32*)(base + (RESOURCE_ID_GROUP_WORD(resource_id)));
     group  = base + *entry;
-    offset = *(u16*)(group + (RESOURCE_ID_INDEX(resource_id) * 2));
+    offset = Port_ReadLE16(group + (RESOURCE_ID_INDEX(resource_id) * 2));
     HOOK_TextObserve(group + offset, HOOK_TEXT_SHARED, RESOURCE_ID_GROUP_WORD(resource_id) / 4,
                      RESOURCE_ID_INDEX(resource_id));
     return group + offset;
@@ -163,7 +163,7 @@ MATCH void UI_MessageDrawScript(void) {
                         p = saved++;
                         flags &= ~TEXT_STREAM_IN_SUB;
                     }
-                    SAFETY_MSG_BREAK_IF_OUTER_END(flags, TEXT_STREAM_IN_SUB);
+                    PORT(else return;)
                     break;
                 case STRING_NEWLINE:
                     HOOK_TextNewline(pen);
@@ -175,7 +175,7 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     saved = p;
                     count = TEXT_VARIABLE_LENGTH + 1;
-                    p     = Seam_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
+                    p     = Port_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                     break;
                 case STRING_GOTO:
@@ -213,7 +213,7 @@ MATCH void UI_MessageDrawScript(void) {
 
                         index = *p;
                         p     = MEM_PTR(u8, g_TextArenaLinkOffset + SLUS_LOAD_ADDRESS);
-                        p += *(u16*)((index << 1) + (uptr)p);
+                        p += PORT_EXPR(*(u16*)((index << 1) + (uptr)p), Port_ReadLE16((u8*)(uptr)p + (index << 1)));
                         HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);
                     }
                     break;
@@ -387,7 +387,7 @@ MATCH void UI_MessageRunScript(void) {
                 block                               = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = TEXT_VARIABLE_LENGTH + 1;
                 CHAN_CURSOR(chan) =
-                    Seam_TextVarCursor(&g_TextVariables[0][0], block, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
+                    Port_TextVarCursor(&g_TextVariables[0][0], block, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
@@ -453,11 +453,11 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[Seam_ClampS32(
+                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[Port_ClampS32(
                             g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2)];
                     } else {
                         chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays
-                            [Seam_ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) + 1];
+                            [Port_ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) + 1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
                         chan[MS_DELTA(flags, count)] = 3;
@@ -485,7 +485,7 @@ MATCH void UI_MessageRunScript(void) {
 MATCH void UI_MessageTickChoiceTimer(void) {
     u8 frames_left;
 
-    frames_left            = Seam_DecByteTimer(&g_UIMessageState.count);
+    frames_left            = Port_DecByteTimer(&g_UIMessageState.count);
     g_UIMessageState.count = frames_left;
     if ((frames_left & BYTE_MASK) == 0) {
         g_UIMessageState.state = 0;
@@ -729,7 +729,7 @@ MATCH void UI_MessageEndAfterChoice(void) {
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 
-    SAFETY_MSG_RETURN_IF_NEG_INDEX(g_UIMessageState.request);
+    PORT(if (g_UIMessageState.request == MESSAGE_NONE) return;)
     entry                  = *MEM_PTR(u16, SLUS_LOAD_ADDRESS + g_UIMessageState.request * 2);
     g_UIMessageState.count = 8;
     g_UIMessageState.state = 1;

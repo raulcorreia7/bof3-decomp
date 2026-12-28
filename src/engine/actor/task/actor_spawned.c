@@ -27,7 +27,7 @@ MATCH void Actor_Clear(void) {
 MATCH void Actor_Free(u8 record_index) {
     ReturnIfOob(record_index, ACTOR_SLOT_COUNT);
     (void)HOOK_EVENT(HOOK_ACTOR_DESPAWN, record_index, g_SpawnedActors[record_index].area_slot);
-    Seam_ZeroBytes(&g_SpawnedActors[record_index], sizeof(g_SpawnedActors[record_index]));
+    Port_ZeroBytes(&g_SpawnedActors[record_index], sizeof(g_SpawnedActors[record_index]));
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;
     g_SpawnedActors[record_index].header.step  = 0;
@@ -89,7 +89,7 @@ MATCH void Actor_PaletteFadesApply(void) {
     for (i = 0; i < PALETTE_FADE_COUNT; i++) {
         fade = &g_PaletteFades[i];
         if (fade->flags & PALETTE_FADE_ACTIVE) {
-            Seam_OnZeroEntry(s_PaletteFadeDivisors, fade->table_index, ARRAY_COUNT(s_PaletteFadeDivisors), continue);
+            Port_OnZeroEntry(s_PaletteFadeDivisors, fade->table_index, ARRAY_COUNT(s_PaletteFadeDivisors), continue);
             divisor   = s_PaletteFadeDivisors[fade->table_index];
             src_bank  = fade->saved_byte / divisor;
             src_cell  = fade->saved_byte % divisor;

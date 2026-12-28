@@ -1,7 +1,8 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
 #include "hooks/mods.h"
-#include "platform/seams.h"
+#include "hooks/viewport.h"
+#include "platform/port.h"
 
 static void Shop_InitMainPanels(void);
 static void Shop_PickPricePercent(u16* result_code);
@@ -208,7 +209,7 @@ MATCH void Shop_BuyOpen(void) {
         while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel                         = &g_UIPanelTasks[i + 3];
             panel->v.equip_stat.order     = i;
-            panel->pos.vx                 = MENU_PANEL_HIDDEN_X;
+            panel->pos.vx                 = VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X);
             panel->pos.vy                 = i * 54 + 62;
             panel->active                 = 1;
             panel->panel                  = 7;
@@ -219,7 +220,7 @@ MATCH void Shop_BuyOpen(void) {
             i++;
         }
     }
-    g_UIPanelTasks[8].pos.vx                = SCREEN_WIDTH;
+    g_UIPanelTasks[8].pos.vx                = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[8].pos.vy                = 0x3E;
     g_UIPanelTasks[8].active                = 1;
     g_UIPanelTasks[8].panel                 = 7;
@@ -290,7 +291,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemPrice    = HOOK_SHOP_CLAMP_PRICE(HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
             g_ShopItemCategory, g_ShopItemId));
-        g_ShopItemCountMax = Seam_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_LIMIT_ITEM_CLAMPED());
+        g_ShopItemCountMax = Port_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, HOOK_LIMIT_ITEM_CLAMPED());
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         HOOK_SHOP_CLAMP_BUY_COUNT(held, g_ShopItemCount, g_ShopItemCountMax);
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
@@ -348,7 +349,7 @@ MATCH void Shop_BuyChooseCount(void) {
     } else if (buttons & PADLright) {
         g_ShopItemCount = cursor + 1;
     }
-    if (SEAM_EXPR((s8)g_ShopItemCount <= 0, (cursor == 1 && (buttons & PADLleft)) || g_ShopItemCount == 0)) {
+    if (PORT_EXPR((s8)g_ShopItemCount <= 0, (cursor == 1 && (buttons & PADLleft)) || g_ShopItemCount == 0)) {
         g_ShopItemCount = 1;
     }
     if ((u8)g_ShopItemCountMax < g_ShopItemCount) {
@@ -358,11 +359,11 @@ MATCH void Shop_BuyChooseCount(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     if (buttons & PADLdown) {
-        g_ShopItemCount = SEAM_EXPR(g_ShopItemCount - 0xA, (g_ShopItemCount > 0xA) ? (g_ShopItemCount - 0xA) : 1);
+        g_ShopItemCount = PORT_EXPR(g_ShopItemCount - 0xA, (g_ShopItemCount > 0xA) ? (g_ShopItemCount - 0xA) : 1);
     } else if (buttons & PADLup) {
         g_ShopItemCount = HOOK_SHOP_ADD_TEN_CLAMPED(g_ShopItemCount, g_ShopItemCountMax);
     }
-    if (SEAM_EXPR((s8)g_ShopItemCount <= 0, g_ShopItemCount == 0)) {
+    if (PORT_EXPR((s8)g_ShopItemCount <= 0, g_ShopItemCount == 0)) {
         g_ShopItemCount = 1;
     }
     if ((u8)g_ShopItemCountMax < g_ShopItemCount) {
@@ -520,7 +521,7 @@ MATCH void Shop_BuyChooseMember(void) {
             g_UIPanelTasks[6].panel          = 7;
             g_UIPanelTasks[6].mode           = 6;
             g_UIPanelTasks[6].state          = 2;
-            g_UIPanelTasks[6].pos.vx         = -0x96;
+            g_UIPanelTasks[6].pos.vx         = VIEWPORT_PANEL_OFF_LEFT(-0x96);
             g_UIPanelTasks[6].pos.vy         = 0x74;
             g_UIPanelTasks[6].v.member.order = g_InoculationCursor;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -632,7 +633,7 @@ MATCH void Shop_RunSell(void) {
 MATCH void Shop_SellOpen(void) {
     u8* state;
 
-    g_UIPanelTasks[7].pos.vx         = SCREEN_WIDTH;
+    g_UIPanelTasks[7].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[7].pos.vy         = 0x3E;
     g_UIPanelTasks[7].active         = 1;
     g_UIPanelTasks[7].panel          = 7;
@@ -935,7 +936,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_UICursorPanelId   = 7;
     g_UICursorPanelMode = 3;
     *p                  = 0;
-    g_ShopSellPanelX    = SCREEN_WIDTH;
+    g_ShopSellPanelX    = VIEWPORT_PANEL_OFF_RIGHT();
     g_ShopSellPanelY    = 0x3E;
     p -= 14 * sizeof(MenuPanelTask);
     *p                    = 1;

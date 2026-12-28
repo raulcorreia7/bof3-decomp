@@ -99,8 +99,8 @@ MATCH void Area_FreighterDrawGate(void) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        COORD_INT(x) = (((g_AreaFreighterQuadParts[part].cell.packed >> 24) - 0x80) << 7) + 0x40;
-        COORD_INT(y) = ((((g_AreaFreighterQuadParts[part].cell.packed >> 16) & BYTE_MASK) - 0x80) << 7) + 0x40;
+        COORD_INT(x) = Port_ShlI32((g_AreaFreighterQuadParts[part].cell.packed >> 24) - 0x80, 7) + 0x40;
+        COORD_INT(y) = Port_ShlI32(((g_AreaFreighterQuadParts[part].cell.packed >> 16) & BYTE_MASK) - 0x80, 7) + 0x40;
         for (corner = 0; corner < AREA086_QUAD_CORNER_COUNT; corner++) {
             g_ScratchPadVectors[corner].vx =
                 COORD_INT(x) -

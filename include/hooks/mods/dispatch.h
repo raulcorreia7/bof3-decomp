@@ -211,12 +211,16 @@
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
-SEAM_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
+PORT_HELPER static inline u32 Hook_MinU32(u32 a, u32 b) {
     return a < b ? a : b;
 }
 
-  #define HOOK_LEVEL_LIMIT(default_count)                                                                      \
-      Hook_MinU32((u32)HOOK_TABLE_COUNT(level_growth, (default_count)), (u32)HOOK_CAP(level, (default_count)))
+PORT_HELPER static inline u32 Hook_LevelLimitValue(u32 default_count) {
+    u32 limit = Hook_MinU32((u32)HOOK_TABLE_COUNT(level_growth, default_count), (u32)HOOK_CAP(level, default_count));
+    return Hook_MinU32(limit, default_count);
+}
+
+  #define HOOK_LEVEL_LIMIT(default_count)       Hook_LevelLimitValue((u32)(default_count))
   #ifndef HOOK_PROTO
     #define HOOK_PROTO(params) params
   #endif

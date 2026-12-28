@@ -2,7 +2,7 @@
 
 #include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define BMAGIC_CHILL_RAY_STEP_COUNT   4
 #define BMAGIC_CHILL_FLASH_STEP_COUNT 6
@@ -67,7 +67,7 @@ MATCH static void BMagic_ChillStart(void) {
         src++;
     }
     g_GfxPalettePending = 1;
-    if (SEAM_EXPR(g_Battle.encounter != BATTLE_ENC_RANDOM,
+    if (PORT_EXPR(g_Battle.encounter != BATTLE_ENC_RANDOM,
                   g_Battle.encounter != BATTLE_ENC_RANDOM &&
                       g_Battle.active_battler >= BATTLE_PARTY_CHARACTERS_COUNT)) {
         if (g_BattleEnemyBattlers[g_Battle.active_battler - BATTLE_PARTY_CHARACTERS_COUNT].voice_bank_offset == 0x29) {

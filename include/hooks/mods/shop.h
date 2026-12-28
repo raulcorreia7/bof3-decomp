@@ -36,7 +36,10 @@
 
   #include "platform/safe_math.h"
 
-SEAM_HELPER static inline int Hook_ClampZenny(u32* zenny, u32 sum, u32 zenny_limit) {
+PORT_HELPER static inline int Hook_ClampZenny(u32* zenny, u32 sum, u32 zenny_limit) {
+    if (zenny == NULL) {
+        return 0;
+    }
     if (zenny_limit < sum) {
         zenny[0] = zenny_limit;
         return 1;
@@ -44,16 +47,19 @@ SEAM_HELPER static inline int Hook_ClampZenny(u32* zenny, u32 sum, u32 zenny_lim
     return 0;
 }
 
-SEAM_HELPER static inline u8 Hook_ClampItemStackLimit(s32 raw_limit) {
+PORT_HELPER static inline u8 Hook_ClampItemStackLimit(s32 raw_limit) {
     return ClampU8(raw_limit, 1u, 255u);
 }
 
-SEAM_HELPER static inline s32 Hook_ClampNonNegCost(s32 raw_cost) {
+PORT_HELPER static inline s32 Hook_ClampNonNegCost(s32 raw_cost) {
     return MaxS32(raw_cost, 0);
 }
 
-SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u8* count_out, s32* max_out) {
+PORT_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u8* count_out, s32* max_out) {
     s32 cap = (s32)Hook_ClampItemStackLimit(stack_cap);
+    if (count_out == NULL || max_out == NULL) {
+        return;
+    }
     if (held >= cap) {
         *count_out = 0;
         *max_out   = 0;
@@ -63,20 +69,19 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
     }
 }
 
-  #define HOOK_ZENNY_CAP_AND_RETURN(zenny, sum)                                                                 \
-      do {                                                                                                      \
-          if (Hook_ClampZenny((zenny), (sum), (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)))) { \
-              return 0;                                                                                         \
-          }                                                                                                     \
-          return 1;                                                                                             \
-      } while (0)
+  #define HOOK_ZENNY_CAP_AND_RETURN(zenny, sum) \
+      return Hook_ClampZenny((zenny), (u32)(sum), (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU))) ? 0 : 1
 
-SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, s32 amount, u8 skip_earned, u32 zenny_limit,
+PORT_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, s32 amount, u8 skip_earned, u32 zenny_limit,
                                                  u32* total_earned) {
-    u32 sum = AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
+    u32 sum;
 
+    if (zenny == NULL) {
+        return 1;
+    }
+    sum      = AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
     zenny[0] = sum > zenny_limit ? zenny_limit : sum;
-    if (skip_earned == 0u) {
+    if (skip_earned == 0u && total_earned != NULL) {
         *total_earned = AddSatU32(*total_earned, amount, 0xFFFFFFFFU);
     }
     if (zenny_limit < sum) {
@@ -95,7 +100,7 @@ SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, s32 amount, u8 skip
 
   #define HOOK_SHOP_CLAMP_PRICE(price)            Hook_ClampNonNegCost((s32)(price))
 
-SEAM_HELPER static inline u8 Hook_ShopAddTenClamped(u8 count, s32 max_c) {
+PORT_HELPER static inline u8 Hook_ShopAddTenClamped(u8 count, s32 max_c) {
     return (u8)MinU32((u32)count + 10u, (u32)(u8)max_c);
 }
 
@@ -106,19 +111,25 @@ SEAM_HELPER static inline u8 Hook_ShopAddTenClamped(u8 count, s32 max_c) {
 
   #define HOOK_INN_COST_VALUE(base, area_id) Hook_ClampNonNegCost((s32)HOOK_VALUE(HOOK_INN_COST, (base), (area_id)))
 
-  #define HOOK_INN_SPEND_OR_FAIL(zenny, base, area_id, ok_body, fail_body)   \
-      do {                                                                   \
-          u32 hook_inn_cost__ = (u32)HOOK_INN_COST_VALUE((base), (area_id)); \
-          if (*(zenny) >= hook_inn_cost__) {                                 \
-              SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));                     \
-              *(zenny) -= hook_inn_cost__;                                   \
-              g_MenuPhaseState += 2;                                         \
-              return;                                                        \
-          }                                                                  \
-          fail_body                                                          \
+PORT_HELPER static inline int Hook_InnSpend(u32* zenny, u32 cost) {
+    if (zenny == NULL || *zenny < cost) {
+        return 0;
+    }
+    *zenny -= cost;
+    return 1;
+}
+
+  #define HOOK_INN_SPEND_OR_FAIL(zenny, base, area_id, ok_body, fail_body)           \
+      do {                                                                           \
+          if (Hook_InnSpend((zenny), (u32)HOOK_INN_COST_VALUE((base), (area_id)))) { \
+              SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));                             \
+              g_MenuPhaseState += 2;                                                 \
+              return;                                                                \
+          }                                                                          \
+          fail_body                                                                  \
       } while (0)
 
-SEAM_HELPER static inline int Hook_ShouldClearSkillInk(s32 added, int keep_on_full) {
+PORT_HELPER static inline int Hook_ShouldClearSkillInk(s32 added, int keep_on_full) {
     return added != 0 || !keep_on_full;
 }
 

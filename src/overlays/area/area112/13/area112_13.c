@@ -1,6 +1,6 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define AREA112_RELAY_PORTAL_SCRIPTS_COUNT           2
 #define AREA112_RELAY_PORTAL_SCRIPTS_14_STREAM_BYTES 388
@@ -108,7 +108,7 @@ MATCH static void Area_RelayUpdateGateCells(void) {
             for (y = g_AreaRelayPortalGateSpans[COORD_INT(SELF(Actor)->pos.x)].y0;
                  y < g_AreaRelayPortalGateSpans[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
                 shade = g_AreaRelayPortalGateShades[flag][n++];
-                value = (shade << 24) | (shade << 16) | (shade << 8) | shade;
+                value = Port_ShlI32(shade, 24) | Port_ShlI32(shade, 16) | Port_ShlI32(shade, 8) | shade;
                 /* FAKE: integer cell address; cells[y * width + x] folds both terms into one shift. */
                 ((AreaCellCorners*)((u8*)AREA_MAP_CELLS + (y * AREA_MAP_BUNDLE->width << 2) + (x << 2)))->word = value;
             }
@@ -143,8 +143,8 @@ MATCH static void Area_RelayDrawGate(void) {
             prim = (POLY_FT4*)g_GfxPrimCursor;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            COORD_INT(x) = (((quad->cell.packed >> 24) - 0x80) << 7) + 0x40;
-            COORD_INT(y) = ((((quad->cell.packed >> 16) & 0xFF) - 0x80) << 7) + 0x40;
+            COORD_INT(x) = Port_ShlI32((quad->cell.packed >> 24) - 0x80, 7) + 0x40;
+            COORD_INT(y) = Port_ShlI32(((quad->cell.packed >> 16) & 0xFF) - 0x80, 7) + 0x40;
             for (corner = 0; corner < 4; corner++) {
                 g_ScratchPadVectors[corner].vx =
                     COORD_INT(x) -
@@ -240,7 +240,7 @@ MATCH static void Area_RelayChoiceDestination(void) {
     if (SYS_TestFlag(g_Scenario13Flags, 0x10) == 0) {
         g_UIMessageState.request = MSG_AREA112_WARP_LOCK_FAILED;
         /* FAKE: retail reaches g_SceneEventFlags as g_Scenario13Flags + 0x38. */
-        SYS_ClearFlag(SEAM_EXPR(g_Scenario13Flags + 0x38, g_SaveData.scene_event_flags), 0x33);
+        SYS_ClearFlag(PORT_EXPR(g_Scenario13Flags + 0x38, g_SaveData.scene_event_flags), 0x33);
     }
 }
 

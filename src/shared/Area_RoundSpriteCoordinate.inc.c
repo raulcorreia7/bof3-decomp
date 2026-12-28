@@ -6,7 +6,7 @@ MATCH s32 Area_RoundSpriteCoordinate(s32 pair, s32 step) {
     if ((step >= 0) && ((u16)pair != 0)) {
         high = pair >> 16;
         pair &= HALF_MASK;
-        pair |= (high + 1) << 16;
+        pair |= Port_ShlI32(high + 1, 16);
     }
     return pair >> 16;
 }

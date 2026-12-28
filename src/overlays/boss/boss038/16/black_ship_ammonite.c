@@ -1,5 +1,6 @@
 /* boss038: one source file; the bytes show no boundary inside this image. */
 #include "boss038_16.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 /* func_800C1804 */
@@ -25,6 +26,7 @@ MATCH static void Boss_InitAmmoniteScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 2) != 0) {
         Battle_LoadEnemyBattler((g_BattleCurrentEnemy->slot - 3) & BYTE_MASK,
                                 Battle_FindEnemySlotById(ENEMY_ID_AMMONITE_ALT) & BYTE_MASK);
+        (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, (g_BattleCurrentEnemy->slot - 3) & BYTE_MASK);
     }
 }
 

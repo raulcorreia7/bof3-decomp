@@ -34,7 +34,7 @@
   #if TARGET_PSX
     #define VIEWPORT_SORT_CELL_PACKETS() ((void)0)
   #else
-SEAM_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 count) {
+PORT_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 count) {
     s32 i;
 
     for (i = 1; i < count; i++) {
@@ -84,7 +84,7 @@ extern POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT];
 
 /* The desert scans along the compass heading. A diagonal stride spans two
  * ground axes. Keep all 44 or 56 rows in the original depth buckets. */
-SEAM_HELPER static inline s32 DecompWs_DesertPad(s32 margin, s32 cardinal) {
+PORT_HELPER static inline s32 DecompWs_DesertPad(s32 margin, s32 cardinal) {
     const s32 pitch = cardinal ? 18 : 24;
     const s32 added = (margin + pitch - 1) / pitch;
     const s32 limit = cardinal ? 21 : 16;
@@ -97,7 +97,7 @@ SEAM_HELPER static inline s32 DecompWs_DesertPad(s32 margin, s32 cardinal) {
 
 /* Only a step from a foreground rim onto ordinary terrain crosses the
  * battle layer boundary. Continuous caps hide the void and nearby rooms. */
-SEAM_HELPER static inline int DecompWs_SteppedEdge(const u32* entries, const u16* grid, s32 width, s32 height, s32 x,
+PORT_HELPER static inline int DecompWs_SteppedEdge(const u32* entries, const u16* grid, s32 width, s32 height, s32 x,
                                                    s32 y, int south) {
     const s32  across    = south ? width : 1;
     const s32  along     = south ? 1 : width;
@@ -128,7 +128,7 @@ SEAM_HELPER static inline int DecompWs_SteppedEdge(const u32* entries, const u16
 /* The battle layer draws after all terrain. A backdrop wall at a step belongs
  * in its terrain row so nearer floors cover it. Sculpted heights in an empty
  * cell still support an authored platform. */
-SEAM_HELPER static inline s32 DecompWs_WallList(s32 bank, s32 flags, s32 shift, int step, const s8* heights) {
+PORT_HELPER static inline s32 DecompWs_WallList(s32 bank, s32 flags, s32 shift, int step, const s8* heights) {
     if (step && heights[0] == heights[1] && heights[0] == heights[2] && heights[0] == heights[3]) {
         return bank;
     }
@@ -158,7 +158,7 @@ SEAM_HELPER static inline s32 DecompWs_WallList(s32 bank, s32 flags, s32 shift, 
   #define VIEWPORT_PACKET_INDEX_TYPE    u16
   #define VIEWPORT_RESET_CELL_PACKETS() (g_AreaWsCellPacketCount = 0)
 
-SEAM_HELPER static inline u16 DecompWs_EmitCellPacket(u32* packets, u16* count, u16 capacity, u32 value) {
+PORT_HELPER static inline u16 DecompWs_EmitCellPacket(u32* packets, u16* count, u16 capacity, u32 value) {
     u16 idx = *count;
 
     if (idx < capacity) {
@@ -178,7 +178,7 @@ SEAM_HELPER static inline u16 DecompWs_EmitCellPacket(u32* packets, u16* count, 
   #define VIEWPORT_INVALIDATE_CELL_CACHE()        Viewport_InvalidateCellCache()
   #define VIEWPORT_CELL_STORAGE_DEFINE()          typedef int DecompWs_CellStorageGuard_t
 
-SEAM_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 count) {
+PORT_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 count) {
     s32 i;
 
     for (i = 1; i < count; i++) {
@@ -210,29 +210,29 @@ SEAM_HELPER static inline void DecompWs_InsertionSortPackets(u32* packets, s32 c
       } while (0)
 
 /* Exact mathematical floor division by 2 for signed tile-ring offsets. */
-SEAM_HELPER static inline s32 DecompWs_FloorDiv2(s32 n) {
+PORT_HELPER static inline s32 DecompWs_FloorDiv2(s32 n) {
     return (n < 0) ? ((n - 1) / 2) : (n / 2);
 }
 
-SEAM_HELPER static inline s32 DecompWs_ExtTileX(s32 origin_x, s32 px, s32 py) {
+PORT_HELPER static inline s32 DecompWs_ExtTileX(s32 origin_x, s32 px, s32 py) {
     return origin_x + DecompWs_FloorDiv2(px + 1) + py;
 }
 
-SEAM_HELPER static inline s32 DecompWs_ExtTileY(s32 origin_y, s32 px, s32 py) {
+PORT_HELPER static inline s32 DecompWs_ExtTileY(s32 origin_y, s32 px, s32 py) {
     return origin_y + DecompWs_FloorDiv2(px) - py;
 }
 
-SEAM_HELPER static inline s32 DecompWs_ExtPadCols(s32 margin, int rotated) {
+PORT_HELPER static inline s32 DecompWs_ExtPadCols(s32 margin, int rotated) {
     s32 pad = margin > 0 ? ((margin + 15) / 16) + 4 : 0;
     return ClampS32(pad, rotated ? VIEWPORT_EXT_ROT_MIN_COLS : 0, VIEWPORT_EXT_MAX_PAD_COLS);
 }
 
-SEAM_HELPER static inline s32 DecompWs_ExtPadRows(s32 margin, int rotated) {
+PORT_HELPER static inline s32 DecompWs_ExtPadRows(s32 margin, int rotated) {
     s32 pad = margin > 0 ? ((margin + 11) / 12) + 6 : 0;
     return ClampS32(pad, rotated ? VIEWPORT_EXT_ROT_MIN_ROWS : 0, VIEWPORT_EXT_MAX_PAD_ROWS);
 }
 
-SEAM_HELPER static inline int DecompWs_InMainRingCell(s32 raw_row, s32 col, s32 grid_row, s32 col_offset) {
+PORT_HELPER static inline int DecompWs_InMainRingCell(s32 raw_row, s32 col, s32 grid_row, s32 col_offset) {
     if (raw_row < 0 || raw_row >= VIEWPORT_CELL_LAST_SLICE) {
         return 0;
     }
@@ -245,7 +245,7 @@ SEAM_HELPER static inline int DecompWs_InMainRingCell(s32 raw_row, s32 col, s32 
     }
 }
 
-SEAM_HELPER static inline int DecompWs_InExtBandInset(s32 raw_row, s32 col, s32 pad_r, s32 pad_c, s32 inset) {
+PORT_HELPER static inline int DecompWs_InExtBandInset(s32 raw_row, s32 col, s32 pad_r, s32 pad_c, s32 inset) {
     inset = MaxS32(inset, 0);
     if (raw_row >= 0 && raw_row < VIEWPORT_CELL_LAST_SLICE && col >= inset && col < VIEWPORT_CELL_MAX_COL + 1 - inset) {
         return 0;
@@ -254,7 +254,7 @@ SEAM_HELPER static inline int DecompWs_InExtBandInset(s32 raw_row, s32 col, s32 
            col <= VIEWPORT_CELL_MAX_COL + pad_c;
 }
 
-SEAM_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
+PORT_HELPER static inline int DecompWs_InExtBand(s32 raw_row, s32 col, s32 pad_r, s32 pad_c) {
     return DecompWs_InExtBandInset(raw_row, col, pad_r, pad_c, 0);
 }
 

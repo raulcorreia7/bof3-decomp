@@ -202,11 +202,11 @@ MATCH static void Area_WallTrailSpin(void) {
         do {
             x       = fld[-3];
             /* FAKE: volatile halfword load keeps the original load and store order. */
-            y       = Seam_ReadVolatileLow16(fld);
+            y       = Port_ReadVolatileLow16(fld);
             fld[-3] = x - 0x400;
             z       = fld[-1];
-            Seam_WriteVolatileLow16(fld, y + 0x40);
-            Seam_WriteVolatileS32(fld - 1, z - 0x200);
+            Port_WriteVolatileLow16(fld, y + 0x40);
+            Port_WriteVolatileS32(fld - 1, z - 0x200);
             Area_WallTrailPush((AreaTrail*)arg);
             inner++;
         } while ((inner & BYTE_MASK) < 4u);
@@ -235,7 +235,7 @@ MATCH static void Area_WallTrailPush(AreaTrail* trail) {
     } while ((i & BYTE_MASK) != 0);
     out[0] = trail->pos.x + FIXED_MUL(trail->radius, rcos(trail->angle));
     out[1] = trail->pos.y + FIXED_MUL(trail->radius, rsin(trail->angle));
-    out[2] = trail->pos.z << 8;
+    out[2] = Port_ShlI32(trail->pos.z, 8);
     Camera_SetMatrix(scratch);
     Camera_ProjectPoint(out, trail->points);
 }
@@ -257,9 +257,10 @@ MATCH static void Area_WallTrailDraw(const void* trail) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         index = i & BYTE_MASK;
 
-        setXY2(prim, *(s16*)(((const u8*)work + (index << 2) + 24)), *(s16*)(((const u8*)work + (index << 2) + 26)),
-               *(s16*)(((const u8*)work + ((index + 1) << 2) + 24)),
-               *(s16*)(((const u8*)work + ((index + 1) << 2) + 26)));
+        setXY2(prim, Port_ReadS16((const u8*)work + (index << 2) + 24),
+               Port_ReadS16((const u8*)work + (index << 2) + 26),
+               Port_ReadS16((const u8*)work + ((index + 1) << 2) + 24),
+               Port_ReadS16((const u8*)work + ((index + 1) << 2) + 26));
 
         red = ((32u - index) * 8u);
         red = MIN(red, 0xFFu);
@@ -282,7 +283,7 @@ MATCH static void Area_WallTrailInit(AreaTrail* trail) {
 
     out[0] = trail->pos.x + FIXED_MUL(trail->radius, rcos(trail->angle));
     out[1] = trail->pos.y + FIXED_MUL(trail->radius, rsin(trail->angle));
-    out[2] = trail->pos.z << 8;
+    out[2] = Port_ShlI32(trail->pos.z, 8);
     Camera_SetMatrix(scratch);
     Camera_ProjectPoint(out, trail->points);
     i = 1;

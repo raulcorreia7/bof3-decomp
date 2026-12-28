@@ -6055,8 +6055,8 @@ MATCH void Fishing_FishAppear(void) {
     coord                            = TO_COORD(62);
     coord -= FISHING_ROW->fish_row * TO_COORD(12);
     coord -= RANDOM_MASK(0xF) << 0x10;
-    SELF(FishingState)->y_38.pos_y        = coord;
-    coord                                 = -(g_FishingSpeciesMinRows[SELF(FishingState)->cue_index][0] << 0x18);
+    SELF(FishingState)->y_38.pos_y = coord;
+    coord                          = -Port_ShlI32(g_FishingSpeciesMinRows[SELF(FishingState)->cue_index][0], 0x18);
     COORD_INT(SELF(FishingState)->bounce) = (s16)((coord >> 0x10) - (RANDOM_MASK(7) << 5));
     limit = Area_HeightSample(SELF(FishingState)->motion.fixed, SELF(FishingState)->y_38.pos_y);
     if (COORD_INT(SELF(FishingState)->bounce) == 0) {
@@ -6369,7 +6369,7 @@ MATCH void Fishing_FishFight(void) {
     span   = g_FishingRodRow->reel_cursor_size * 4;
     lower  = center - span - 0xC;
     upper  = center + span + 0xC;
-    odds   = SEAM_EXPR(&g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)],
+    odds   = PORT_EXPR(&g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)],
                        Fishing_GetPullOdds(SELF(FishingState)->cue_index));
     if (SELF(FishingState)->y_38.pos_y <= 0x8000) {
         g_SpawnedActors[5].selection   = -7;
@@ -6437,11 +6437,12 @@ MATCH void Fishing_FishFight(void) {
     }
 
     if (SELF(FishingState)->timer == 0) {
-        if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 18)) {
+        if (FISHING_ROW->ext.fishing.stamina < (Port_ShlI32(FISHING_ROW->ext.fishing.stamina_max, 16) >> 18)) {
             grade = 3;
-        } else if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+        } else if (FISHING_ROW->ext.fishing.stamina < (Port_ShlI32(FISHING_ROW->ext.fishing.stamina_max, 16) >> 17)) {
             grade = 2;
-        } else if (FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 18) * 3) {
+        } else if (FISHING_ROW->ext.fishing.stamina <
+                   (Port_ShlI32(FISHING_ROW->ext.fishing.stamina_max, 16) >> 18) * 3) {
             grade = 1;
         } else {
             grade = 0;
@@ -6463,7 +6464,7 @@ MATCH void Fishing_FishFight(void) {
             return;
         }
         if (RANDOM_MASK(0xF) < (&odds[grade << 2])[1]) {
-            if (FISHING_ROW->ext.fishing.stamina > (FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
+            if (FISHING_ROW->ext.fishing.stamina > (Port_ShlI32(FISHING_ROW->ext.fishing.stamina_max, 16) >> 20)) {
                 SELF(FishingState)->cursor_10 =
                     (rand() & (FISHING_ENTRY(SELF(FishingState)->cue_index)->size_grade & 0x7)) + 1;
                 if ((s8)SELF(FishingState)->step_index < 0) {
@@ -6521,7 +6522,7 @@ MATCH void Fishing_FishFight(void) {
         SELF(FishingState)->timer -= 1;
         if ((s8)FISHING_ROW->timer_75 > 0) {
             if ((g_FrameCount & 0xF) == 0 && SELF(FishingState)->cursor_10 >= 0 &&
-                FISHING_ROW->ext.fishing.stamina < (FISHING_ROW->ext.fishing.stamina_max << 16 >> 17)) {
+                FISHING_ROW->ext.fishing.stamina < (Port_ShlI32(FISHING_ROW->ext.fishing.stamina_max, 16) >> 17)) {
                 Fishing_FishStaminaAdd(FISHING_ROW->timer_75);
             }
         } else if ((g_FrameCount & 1) != 0) {

@@ -73,7 +73,7 @@ MATCH static void Area_RingEffectFade(void) {
     if (val > 0) {
         SELF(Actor)->vel.x = val - 1;
     }
-    Area_RingEffectDrawGlow((SELF(Actor)->vel.x << 19) >> 16);
+    Area_RingEffectDrawGlow(Port_ShlI32(SELF(Actor)->vel.x, 19) >> 16);
     if ((u8)Area_RingEffectStep() == 0) {
         Actor_Clear();
     }

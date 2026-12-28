@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
 #include "hooks/safety.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define ENCOUNTER_REACH_PAD_BYTES 0x20
 
@@ -139,7 +139,7 @@ MATCH static bool Area_EncounterPlaceParty(void) {
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         s_PartySlotOrder[i] = i;
         slot->active        = 0;
-        if (SEAM_EXPR(1, i < count && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] < CHAR_ID_SLOT_COUNT) &&
+        if (PORT_EXPR(1, i < count && g_SaveData.party.order[PARTY_ORDER_BATTLE][i] < CHAR_ID_SLOT_COUNT) &&
             ((g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 2) ||
              (g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]] == 6))) {
             slot->key = 1;

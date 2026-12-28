@@ -786,12 +786,12 @@ MATCH void BMagic_FireWhipDrawRays(void) {
             prim = GFX_CURSOR(LINE_F2);
             SetLineF2(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos(i << 6) << 4, radius);
-            g_ScratchPadVectors[0].vy = FIXED_MUL(rsin(i << 6) << 4, radius);
+            g_ScratchPadVectors[0].vx = FIXED_MUL(Port_ShlI32(rcos(i << 6), 4), radius);
+            g_ScratchPadVectors[0].vy = FIXED_MUL(Port_ShlI32(rsin(i << 6), 4), radius);
             g_ScratchPadVectors[0].vz = 0;
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
-            g_ScratchPadVectors[0].vx = FIXED_MUL(rcos((i + 1) << 6) << 4, radius);
-            g_ScratchPadVectors[0].vy = FIXED_MUL(rsin((i + 1) << 6) << 4, radius);
+            g_ScratchPadVectors[0].vx = FIXED_MUL(Port_ShlI32(rcos((i + 1) << 6), 4), radius);
+            g_ScratchPadVectors[0].vy = FIXED_MUL(Port_ShlI32(rsin((i + 1) << 6), 4), radius);
             g_ScratchPadVectors[0].vz = 0;
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             setRGB0(prim, shade, shade, shade);

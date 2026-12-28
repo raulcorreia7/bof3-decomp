@@ -1,6 +1,6 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* D_80195FBC */
 char g_GameRewardZennyFormat[GAME_REWARD_ZENNY_FORMAT_SIZE] = "%d";

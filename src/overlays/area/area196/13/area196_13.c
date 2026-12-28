@@ -1,4 +1,5 @@
 #include "area196_13.h"
+#include "hooks/viewport.h"
 
 /* area196: one source file; the bytes show no boundary inside this image. */
 
@@ -248,6 +249,44 @@ MATCH static void Area_RingScrollTexture(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(DR_MOVE));
 }
 
+static inline void Area_DesertManmoDrawSweepColumn(s32 column, s32 size, s32 shade) {
+    POLY_FT4* prim;
+
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    setXY4(prim, column, size - 0x80, column + 0x100, size - 0x80, column, size + 0x80, column + 0x100, size + 0x80);
+    setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+    setRGB0(prim, shade, shade, shade);
+    prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+    prim->clut  = getClut(0, 483);
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    setXY4(prim, column, size + 0x80, column + 0x100, size + 0x80, column, size + 0x180, column + 0x100, size + 0x180);
+    setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+    setRGB0(prim, shade, shade, shade);
+    prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+    prim->clut  = getClut(0, 483);
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+}
+
+/* Extends the two baked sweep columns across a wider viewport in 256-pixel tiles. */
+static inline void Area_DesertManmoDrawSweepColumns(s32 size, s32 shade) {
+    s32 column;
+
+    for (column = -0x80 - size - 0x100; column + 0x100 > HOOK_VIEWPORT_LEFT(); column -= 0x100) {
+        Area_DesertManmoDrawSweepColumn(column, size, shade);
+    }
+    for (column = 0x180 - size; column < HOOK_VIEWPORT_RIGHT(); column += 0x100) {
+        Area_DesertManmoDrawSweepColumn(column, size, shade);
+    }
+}
+
 /* Draws the band of light the step sweeps: four full-texture quads per column, two columns, under
  * a draw mode whose texture window grows with the sweep. */
 /* func_801F38C0 */
@@ -327,6 +366,8 @@ MATCH void Area_DesertManmoDrawSweep(void) {
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
         prim->clut  = getClut(0, 483);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        PORT(Area_DesertManmoDrawSweepColumns(size[i], shade[i]));
 
         window          = GFX_CURSOR(RECT);
         g_GfxPrimCursor = (u8*)(window + 1);

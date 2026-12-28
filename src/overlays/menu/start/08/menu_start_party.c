@@ -1,5 +1,6 @@
 /* The party and formation screens of the start menu. */
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 #include "start_08.h"
 
 static void Menu_OpenFormation(void);
@@ -606,7 +607,7 @@ MATCH static void Menu_OpenFormation(void) {
                     panel->panel             = 6;
                     panel->mode              = MENU_START_MODE_FORMATION;
                     panel->state             = 2;
-                    panel->pos.vx            = (col - 1) * 0x4B + 0x140;
+                    panel->pos.vx            = (col - 1) * 0x4B + VIEWPORT_PANEL_OFF_RIGHT();
                     panel->v.formation.index = group_base + panel_index;
                     panel->active            = 1;
                     panel->pos.vy            = row * 0x36 + 0x3E;
@@ -658,7 +659,7 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].panel  = 6;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].mode   = 0x13;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].state  = 2;
-    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx = SCREEN_WIDTH;
+    g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy = 0x3B;
     g_StartPartyListIds                              = g_PartyChangeReserveIds;
 
@@ -830,7 +831,7 @@ MATCH void Menu_ConfigScreenClose(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     i      = 0;
     value  = 4;
-    offset = -0x96;
+    offset = VIEWPORT_PANEL_OFF_LEFT(-0x96);
     for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
         g_UIPanelTasks[i + 4].state  = value;
         g_UIPanelTasks[i + 4].pos.vx = offset;

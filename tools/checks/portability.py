@@ -41,7 +41,7 @@ PACKET_SIZE_ARGS = {
     "Area_ReservePrimBytes": (0,),
 }
 KEPT = "config/kept/portability.toml"
-SEAM_PREFIXES = (
+PORT_PREFIXES = (
     "include/platform/",
     "include/hooks/",
     "include/match/",
@@ -96,15 +96,15 @@ def hide_memory_calls(text: str) -> str:
     return "".join(out) + text[i:]
 
 
-def is_seam(path: str) -> bool:
-    return path in SEAMS or path.startswith(SEAM_PREFIXES)
+def is_port_header(path: str) -> bool:
+    return path in SEAMS or path.startswith(PORT_PREFIXES)
 
 
 def scan(path: str, text: str) -> Counter[str]:
     """Count violations per rule in one file."""
     found: Counter[str] = Counter()
     plain = mask(text.replace("\\\n", ""))
-    seam = is_seam(path)
+    seam = is_port_header(path)
     if not path.startswith("include/platform/"):
         for include in INCLUDE_RE.finditer(text):
             target = resolve_include(ROOT / path, include[1], ROOT / "include")

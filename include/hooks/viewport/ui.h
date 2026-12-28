@@ -30,7 +30,7 @@
   #define VIEWPORT_IRIS_OUTER_RADIUS(r)                            (r)
   #define VIEWPORT_ENDING_SNAPSHOT_MARGINS(semi, c)                ((void)0)
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range)                     (range)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) GFX_AddPrim((layer), (size))
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(z, cue, flag, layer, len) GFX_AddPrim((layer), (len))
   #define VIEWPORT_DISPATCH_UI_PANEL(fn)                           (fn)()
   #define VIEWPORT_PANEL_OFF_RIGHT()                               (SCREEN_WIDTH)
   #define VIEWPORT_PANEL_OFF_LEFT(x)                               (x)
@@ -56,7 +56,7 @@
 
 #else /* native widescreen */
 
-SEAM_HELPER static inline void DecompWs_ExpandTile(s16* x0, s16* w, s32 left, s32 right, s32 screen_w) {
+PORT_HELPER static inline void DecompWs_ExpandTile(s16* x0, s16* w, s32 left, s32 right, s32 screen_w) {
     if (*x0 == 0 && *w >= screen_w) {
         *x0 = (s16)left;
         *w  = (s16)(*w + right - left - screen_w);
@@ -74,7 +74,7 @@ SEAM_HELPER static inline void DecompWs_ExpandTile(s16* x0, s16* w, s32 left, s3
   #define VIEWPORT_LEFT_IF(cond, val)      ((cond) ? HOOK_VIEWPORT_LEFT() : (val))
   #define VIEWPORT_RIGHT_IF(cond, val)     ((cond) ? HOOK_VIEWPORT_RIGHT() : (val))
 
-SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 width) {
+PORT_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 width) {
     return margin > 0 ? (value * (width + margin * 2)) / width : value;
 }
 
@@ -139,19 +139,23 @@ SEAM_HELPER static inline s32 DecompWs_ScaleWidth(s32 value, s32 margin, s32 wid
           }                                                                   \
       } while (0)
 
-SEAM_HELPER static inline int DecompWs_ShouldSubmitCloud(s32 depth, u32 flag) {
+PORT_HELPER static inline int DecompWs_ShouldSubmitCloud(s32 depth, u32 flag) {
     return depth > 0 && ((flag & ((1u << 31) | (1u << 17))) == 0u);
 }
 
   #define VIEWPORT_WORLDMAP_CLOUD_RANGE(range) ((range) + (VIEWPORT_MAX_MARGIN() + 15) / 16)
-  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(depth, flag, layer, size) \
-      do {                                                         \
-          if (DecompWs_ShouldSubmitCloud((depth), (u32)(flag))) {  \
-              GFX_AddPrim((layer), (size));                        \
-          }                                                        \
+  /* OTZ tests visibility independently of fog. Hosts can retain legacy cue culling. */
+  #ifndef VIEWPORT_WORLDMAP_CLOUD_DEPTH
+    #define VIEWPORT_WORLDMAP_CLOUD_DEPTH(otz, cue) (otz)
+  #endif
+  #define VIEWPORT_WORLDMAP_CLOUD_SUBMIT(z, cue, flag, layer, len)                                  \
+      do {                                                                                          \
+          if (DecompWs_ShouldSubmitCloud(VIEWPORT_WORLDMAP_CLOUD_DEPTH((z), (cue)), (u32)(flag))) { \
+              GFX_AddPrim((layer), (len));                                                          \
+          }                                                                                         \
       } while (0)
 
-SEAM_HELPER static inline int DecompWs_UiPanelDispatchBegin(s16* pos_vx, int is_message_box, s32 panel_state, s32 left,
+PORT_HELPER static inline int DecompWs_UiPanelDispatchBegin(s16* pos_vx, int is_message_box, s32 panel_state, s32 left,
                                                             s32 right, s32 screen_width, s32 hidden_x, s16* saved_vx,
                                                             s16* shifted_vx) {
     s16 saved = *pos_vx;
@@ -170,7 +174,7 @@ SEAM_HELPER static inline int DecompWs_UiPanelDispatchBegin(s16* pos_vx, int is_
     return 0;
 }
 
-SEAM_HELPER static inline void DecompWs_UiPanelDispatchEnd(s16* pos_vx, int shifted, s16 saved_vx, s16 shifted_vx) {
+PORT_HELPER static inline void DecompWs_UiPanelDispatchEnd(s16* pos_vx, int shifted, s16 saved_vx, s16 shifted_vx) {
     if (shifted && *pos_vx == shifted_vx) {
         *pos_vx = saved_vx;
     }
@@ -202,7 +206,7 @@ SEAM_HELPER static inline void DecompWs_UiPanelDispatchEnd(s16* pos_vx, int shif
   #define VIEWPORT_PILLAR_OFFSCREEN_X(sx)                                                    \
       ((s16)(sx) < HOOK_VIEWPORT_LEFT() - 0x14 || (s16)(sx) >= HOOK_VIEWPORT_RIGHT() + 0x15)
 
-SEAM_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32 right, s32 margin, s32 full) {
+PORT_HELPER static inline s32 DecompWs_TransitionPan(s32 screen_x, s32 left, s32 right, s32 margin, s32 full) {
     s32 min_x = left - margin;
     s32 max_x = right + margin;
     s32 span  = max_x - min_x;

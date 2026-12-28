@@ -302,20 +302,20 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     layer                     = row; /* row arrives as the draw layer and is then reused */
     h                         = SELF(Actor)->screen_y * (s8)g_MyriaMainHallPanelSlideDirections[index] + 0x40;
     row                       = index - 0x80;
-    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
+    g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + row, 7) - h;
     h                         = SELF(Actor)->screen_y * (s8)g_MyriaMainHallPanelSlideDirections[index] - 0x40;
-    g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
+    g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) + row, 7) - h;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
-        (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
+        Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7);
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)layer, sizeof(DR_MODE));
-    x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;
-    y                         = (g_ScratchPadVectors[0].vy + 0x4000) << 9;
+    x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+    y                         = Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
     g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
     g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z);
-    x1                        = (g_ScratchPadVectors[1].vx + 0x4000) << 9;
-    y1                        = (g_ScratchPadVectors[1].vy + 0x4000) << 9;
+    x1                        = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+    y1                        = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
     g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
     g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - COORD_INT(SELF(Actor)->pos.z);
     prim                      = GFX_CURSOR(POLY_FT4);

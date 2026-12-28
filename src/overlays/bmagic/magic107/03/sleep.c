@@ -368,7 +368,7 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.words[0] = 384;
-    g_ScratchPad.cells.words[2] = ((rsin((SELF(PartyMember)->arg.count & 0x3F) << 6) << 9) >> 12) + 0x400;
+    g_ScratchPad.cells.words[2] = (Port_ShlI32(rsin((SELF(PartyMember)->arg.count & 0x3F) << 6), 9) >> 12) + 0x400;
     y                           = FIXED_MUL(rcos(g_ScratchPad.cells.words[2]), g_ScratchPad.cells.words[0]);
     g_ScratchPad.cells.words[0] = 48;
     g_ScratchPadVectors[2].vx   = FIXED_MUL(rsin(0), g_ScratchPad.cells.words[0]);

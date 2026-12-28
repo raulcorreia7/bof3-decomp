@@ -1,4 +1,5 @@
 #include "commu04_06.h"
+#include "hooks/viewport.h"
 
 static void Fairy_SetupCopyItemPanel(void);
 
@@ -252,7 +253,7 @@ MATCH static void Fairy_SetupCopyItemPanel(void) {
     g_UIPanelTasks[0].mode      = 0;
     g_UIPanelTasks[0].state     = 2;
     g_UIPanelTasks[0].active    = 1;
-    g_UIPanelTasks[0].pos.vx    = -0xAA;
+    g_UIPanelTasks[0].pos.vx    = VIEWPORT_PANEL_OFF_LEFT(-0xAA);
     g_UIPanelTasks[0].pos.vy    = 0x3E;
     g_UIPanelTasks[0].v.vars[2] = 0;
     g_UIPanelTasks[0].v.vars[3] = 0;

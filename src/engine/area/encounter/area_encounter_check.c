@@ -18,8 +18,8 @@ MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
     u8* entry;
     u8* cursor;
 
-    SAFETY_ENCOUNTER_FIND_ZONE_RETURN(g_EncounterZones, AREA_COUNT, NULL, 666u, MAP_ZONE_SIZE, g_GameArea.area_id,
-                                      bounds_x, bounds_y);
+    SAFETY_ENCOUNTER_FIND_ZONE_RETURN(g_EncounterZones, AREA_COUNT, g_EncounterZones[0], 666u, MAP_ZONE_SIZE,
+                                      g_GameArea.area_id, bounds_x, bounds_y);
     entry  = (u8*)g_EncounterZones[g_GameArea.area_id];
     x      = bounds_x & BYTE_MASK;
     y      = bounds_y & BYTE_MASK;

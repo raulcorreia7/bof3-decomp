@@ -1,5 +1,6 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
+#include "hooks/viewport.h"
 
 static void Shisu_Task3PanelDraw(MenuPanelTask* task);
 
@@ -92,7 +93,7 @@ MATCH void Shisu_DropBase(void) {
     p = &g_ShisuBaseActor.pos.z.fixed;
     *p += 0x200000;
     h = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
-    if ((h << 16) < *p) {
+    if (Port_ShlI32(h, 16) < *p) {
         *p                       = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
         g_ShisuBaseActor.vars[3] = 1;
     } else {
@@ -249,10 +250,10 @@ MATCH void Menu_UpdateShisuTask3(void) {
 MATCH void Shisu_Task3PanelSlideOut(void) {
     u16 x;
 
-    x                        = g_UIPanelCurrent->pos.vx - 0x20;
+    x                        = g_UIPanelCurrent->pos.vx - VIEWPORT_PANEL_STEP_X(0x20);
     g_UIPanelCurrent->pos.vx = x;
-    if ((s16)x < -200) {
-        g_UIPanelCurrent->pos.vx = -0xC8;
+    if ((s16)x < VIEWPORT_PANEL_OFF_LEFT(-200)) {
+        g_UIPanelCurrent->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-0xC8);
         g_UIPanelCurrent->state  = 0;
     }
 }

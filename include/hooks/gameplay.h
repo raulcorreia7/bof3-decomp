@@ -21,13 +21,16 @@
       }
   #define ENEMY_REPRISAL_THRESHOLD(enemy) (0x46)
 #else
-SEAM_HELPER static inline u8 Hook_TurnRegenFlags(s32 hp, s32 ap, u8 hp_flags, u8 ap_flags) {
+PORT_HELPER static inline u8 Hook_TurnRegenFlags(s32 hp, s32 ap, u8 hp_flags, u8 ap_flags) {
     return (u8)(((hp != 0) ? hp_flags : 0u) | ((ap != 0) ? ap_flags : 0u));
 }
 
-SEAM_HELPER static inline int Hook_ApplyEnemyTurnRegen(s16 hp_change, s16 ap_change, u8* mode, u8* step, u8* pick,
+PORT_HELPER static inline int Hook_ApplyEnemyTurnRegen(s16 hp_change, s16 ap_change, u8* mode, u8* step, u8* pick,
                                                        u8* sub_step, u8* target_flags, u8 hp_flags, u8 ap_flags) {
     if (hp_change == 0 && ap_change == 0) {
+        return 0;
+    }
+    if (mode == NULL || step == NULL || pick == NULL || sub_step == NULL || target_flags == NULL) {
         return 0;
     }
     *mode         = 6;
@@ -38,7 +41,7 @@ SEAM_HELPER static inline int Hook_ApplyEnemyTurnRegen(s16 hp_change, s16 ap_cha
     return 1;
 }
 
-SEAM_HELPER static inline u8 Hook_EnemyCritBase(u32 event_flags, u32 crit_mask) {
+PORT_HELPER static inline u8 Hook_EnemyCritBase(u32 event_flags, u32 crit_mask) {
     return ((event_flags & crit_mask) != 0u) ? 50u : 0u;
 }
 

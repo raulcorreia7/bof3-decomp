@@ -17,6 +17,8 @@ extern int s_ws_left;
 extern int s_ws_right;
 #define HOOK_VIEWPORT_LEFT()  (s_ws_left)
 #define HOOK_VIEWPORT_RIGHT() (s_ws_right)
+extern int s_cue_culling;
+#define VIEWPORT_WORLDMAP_CLOUD_DEPTH(otz, cue) (s_cue_culling ? (cue) : (otz))
 """
 
 HARNESS = r"""
@@ -81,6 +83,7 @@ static TestPanel* g_UIPanelCurrent;
 static int16_t   s_seen_panel_x;
 int              s_ws_left;
 int              s_ws_right;
+int              s_cue_culling;
 
 #define GFX_CURSOR(type)       (&s_tiles[s_tile_count])
 #define GFX_AddPrim(layer, sz) ((void)(sz), s_tile_layers[s_tile_count++] = (layer))
@@ -305,6 +308,18 @@ int main(void) {
     assert(VIEWPORT_CLOUD_START() == -2);
     assert(VIEWPORT_CLOUD_END(3) == 4);
 
+    /* A visible cloud may have zero fog. The host can retain historical cue culling. */
+    s_tile_count = 0;
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 0, 0, GFX_LAYER_UI, sizeof(TILE));
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(0, 200, 0, GFX_LAYER_UI, sizeof(TILE));
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 1, 1u << 17, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 1);
+    s_cue_culling = 1;
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 0, 0, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 1);
+    VIEWPORT_WORLDMAP_CLOUD_SUBMIT(200, 1, 0, GFX_LAYER_UI, sizeof(TILE));
+    assert(s_tile_count == 2);
+
     /* Extreme asymmetric mine vignette stays inside widened 16-gon ring. */
     SetViewport(-500, 320);
     assert(InsideHexadecagonEllipse(-500.0, 0.0, (double)VIEWPORT_VIGNETTE_OUTER_RX(), 180.0));
@@ -469,8 +484,118 @@ def test_widescreen_screen_effect_sites_clean() -> None:
         "src/overlays/area/area189/13/area189_13.c",
         "src/overlays/area/area102/13/area102_13.c",
         "src/engine/sound/sound.c",
+        "src/overlays/area/area196/13/area196_13.c",
+        "src/overlays/area/area199/13/area199_13.c",
+        "src/overlays/battle/battle/03/battle_result.c",
+        "src/overlays/battle/battle/15/battle_gene_menu.c",
+        "src/overlays/commu/commu04/06/fairy_scene.c",
+        "src/overlays/menu/bate/00/equip_windows.c",
+        "src/overlays/menu/shisu/00/shisu_screen.c",
+        "src/overlays/menu/shisu/00/shisu_toppings.c",
+        "src/overlays/menu/shop/00/shop.c",
+        "src/overlays/menu/shop/00/menu_skill_ink.c",
+        "src/overlays/menu/start/08/menu_start.c",
+        "src/overlays/menu/start/08/menu_start_items.c",
+        "src/overlays/menu/start/08/menu_start_party.c",
+        "src/overlays/menu/start/08/menu_start_skills.c",
     ]
     for rel in sites:
         text = (ROOT / rel).read_text()
         assert "hooks/viewport.h" in text, rel
         assert "!MATCHING" not in text, rel
+
+
+def test_widescreen_viewport_completeness() -> None:
+    expected = {
+        "src/overlays/area/area196/13/area196_13.c": [
+            "PORT(Area_DesertManmoDrawSweepColumns(size[i], shade[i]))",
+            "column + 0x100 > HOOK_VIEWPORT_LEFT()",
+            "column < HOOK_VIEWPORT_RIGHT()",
+        ],
+        "src/overlays/area/area199/13/area199_13.c": [
+            "PORT(Area_DrawLightPillarExtraColumns(size[i], shade[i]))",
+            "column + 0x100 > HOOK_VIEWPORT_LEFT()",
+            "column < HOOK_VIEWPORT_RIGHT()",
+        ],
+        "src/overlays/battle/battle/03/battle_result.c": [
+            "setWH(tile, HOOK_VIEWPORT_WIDTH() * 3, SCREEN_HEIGHT)",
+        ],
+        "src/overlays/battle/battle/15/battle_menu_draw.c": [
+            "task->pos.vx -= VIEWPORT_PANEL_STEP_X(32)",
+            "task->pos.vx < VIEWPORT_PANEL_OFF_LEFT(-0xC8)",
+            "task->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-0xC8)",
+        ],
+        "src/overlays/menu/shisu/00/shisu_toppings.c": [
+            "g_UIPanelCurrent->pos.vx - VIEWPORT_PANEL_STEP_X(0x20)",
+            "(s16)x < VIEWPORT_PANEL_OFF_LEFT(-200)",
+            "g_UIPanelCurrent->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-0xC8)",
+        ],
+        "src/overlays/menu/start/08/menu_start_panels.c": [
+            "VIEWPORT_PANEL_OFF_LEFT(-180)",
+            "VIEWPORT_PANEL_OFF_LEFT(-110)",
+        ],
+        "src/overlays/menu/bate/00/equip_windows.c": [
+            "g_UIPanelTasks[0].pos.vx = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[1].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0xAA)",
+        ],
+        "src/overlays/commu/commu04/06/fairy_scene.c": [
+            "g_UIPanelTasks[0].pos.vx    = VIEWPORT_PANEL_OFF_LEFT(-0xAA)",
+        ],
+        "src/overlays/menu/shop/00/shop.c": [
+            "panel->pos.vx                 = VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X)",
+            "g_UIPanelTasks[8].pos.vx                = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[6].pos.vx         = VIEWPORT_PANEL_OFF_LEFT(-0x96)",
+            "g_UIPanelTasks[7].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_ShopSellPanelX    = VIEWPORT_PANEL_OFF_RIGHT()",
+        ],
+        "src/overlays/menu/shop/00/menu_skill_ink.c": [
+            "g_UIPanelTasks[2].pos.vx          = VIEWPORT_PANEL_OFF_LEFT(-150)",
+            "g_UIPanelTasks[3].pos.vx          = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[4].pos.vx          = VIEWPORT_PANEL_OFF_LEFT(-170)",
+            "g_MenuCommandPanelX = VIEWPORT_PANEL_OFF_LEFT(-0x96)",
+            "g_ShopSkillPanelX      = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_MenuSubPanelX           = VIEWPORT_PANEL_OFF_LEFT(-0x64)",
+            "g_MenuCommandPanelX         = VIEWPORT_PANEL_OFF_RIGHT()",
+        ],
+        "src/overlays/menu/shisu/00/shisu_screen.c": [
+            "g_UIPanelTasks[3].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0x78)",
+        ],
+        "src/overlays/menu/start/08/menu_start.c": [
+            "panel->pos.vx         = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[15].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_StartAbilityPanelX              = VIEWPORT_PANEL_OFF_LEFT(-100)",
+            "g_BattleListPanelX                = VIEWPORT_PANEL_OFF_LEFT(-100)",
+        ],
+        "src/overlays/menu/start/08/menu_start_items.c": [
+            "g_StartItemPanelX                                           = VIEWPORT_PANEL_OFF_LEFT(-0xC8)",
+            "g_UIPanelTasks[14].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_StartItemPanel.pos.vx       = VIEWPORT_PANEL_OFF_RIGHT()",
+        ],
+        "src/overlays/menu/start/08/menu_start_party.c": [
+            "panel->pos.vx            = (col - 1) * 0x4B + VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx = VIEWPORT_PANEL_OFF_RIGHT()",
+            "offset = VIEWPORT_PANEL_OFF_LEFT(-0x96)",
+        ],
+        "src/overlays/menu/start/08/menu_start_skills.c": [
+            "panel->pos.vx               = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_StartAbilityPanelX   = VIEWPORT_PANEL_OFF_RIGHT()",
+            "g_UIPanelTasks[17].pos.vx        = VIEWPORT_PANEL_OFF_RIGHT()",
+        ],
+        "src/overlays/battle/battle/15/battle_attack_command.c": [
+            "g_UIPanelTasks[16].pos.vx = VIEWPORT_PANEL_OFF_LEFT(-200)",
+            "panel->pos.vx       = VIEWPORT_PANEL_OFF_LEFT(-0xAA)",
+            "g_UIPanelTasks[18].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0xAA)",
+        ],
+        "src/overlays/battle/battle/15/battle_gene_menu.c": [
+            "g_UIPanelTasks[21].pos.vx             = VIEWPORT_PANEL_OFF_RIGHT() + 2",
+            "g_UIPanelTasks[21].pos.vx = VIEWPORT_PANEL_OFF_RIGHT() + 2",
+            "g_UIPanelTasks[18].pos.vx                                      = VIEWPORT_PANEL_OFF_LEFT(-0xA5)",
+            "g_UIPanelTasks[19].pos.vx                                      = VIEWPORT_PANEL_OFF_RIGHT() + 0x1B",
+            "g_UIPanelTasks[21].pos.vx             = VIEWPORT_PANEL_OFF_LEFT(-190)",
+            "g_UIPanelTasks[19].pos.vx            = VIEWPORT_PANEL_OFF_RIGHT() + 0x1B",
+        ],
+    }
+    for rel, needles in expected.items():
+        text = (ROOT / rel).read_text()
+        for needle in needles:
+            assert needle in text, (rel, needle)

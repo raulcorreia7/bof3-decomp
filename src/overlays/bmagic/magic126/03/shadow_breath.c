@@ -615,11 +615,11 @@ MATCH static void BMagic_ShadowBreathMoteProject(void) {
     vec[0] = (work->vars[1] >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
     vec[1] = (work->vars[2] >> 9) - AREA_CELL_ORIGIN;
-    vec[2] = -((s16)(*(u16*)((u8*)work + 0x1A)) / 2);
+    vec[2] = -((s16)(Port_ReadLE16((u8*)work + 0x1A)) / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
-    LOH(g_BMagicShadowBreathMote->vars[0])        = prim->x0;
-    ((s16*)&g_BMagicShadowBreathMote->vars[0])[1] = prim->y0;
+    LOH(g_BMagicShadowBreathMote->vars[0]) = prim->x0;
+    HIH(g_BMagicShadowBreathMote->vars[0]) = prim->y0;
 }
 
 /* D_801F125C */

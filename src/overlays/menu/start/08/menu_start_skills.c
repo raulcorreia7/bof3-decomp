@@ -1,6 +1,7 @@
 /* The skill screen of the start menu: the order list, the pack and the sort by cost. */
 #include "start_08.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 /* The start menu's skill order screen, which runs in the battle selection work area at 0x80148570: Menu_ReorderSkills moves the cursor and swaps two skills, Menu_PackSkills packs the empty slots to the end. func_80166AE4 resolves the character's ability list by party slot and ability group. */
 #define START_SKILL_ORDER_PAD_00_BYTES 0x0A
@@ -295,7 +296,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
                 panel->panel                = 6;
                 panel->active               = 1;
                 panel->state                = 10;
-                panel->pos.vx               = SCREEN_WIDTH;
+                panel->pos.vx               = VIEWPORT_PANEL_OFF_RIGHT();
                 panel->mode                 = 0;
                 panel->v.member.row         = 0;
                 panel->v.member.shaded      = 0;
@@ -423,7 +424,7 @@ MATCH void Menu_SkillsConfirmAction(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     /* FAKE: hides slot's constant so the bar read stays s1-relative; pure form 87.93%. */
     FAKE_OPAQUE(slot);
-    bar   = *(u16*)(slot - (10 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, pos.vx)));
+    bar   = Port_ReadLE16(slot - (10 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, pos.vx)));
     *slot = 1;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x31;
     toggle                                                    = &g_MenuYesNoCursor;
@@ -878,7 +879,7 @@ MATCH void Menu_SkillsOpenPanels(void) {
     panel->active          = 1;
     panel += 3;
     /* the slide x and the skill-order cells keep their own symbols: retail schedules each store separately */
-    g_StartAbilityPanelX   = 0x140;
+    g_StartAbilityPanelX   = VIEWPORT_PANEL_OFF_RIGHT();
     g_StartAbilityPanelY   = 0x3E;
     panel->mode            = MENU_START_MODE_CURSOR_FRAME;
     g_StartAbilityType     = 0;
@@ -1064,7 +1065,7 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
     g_UIPanelTasks[17].mode          = 0x14;
     g_UIPanelTasks[17].state         = 2;
     g_UIPanelTasks[17].active        = 1;
-    g_UIPanelTasks[17].pos.vx        = SCREEN_WIDTH;
+    g_UIPanelTasks[17].pos.vx        = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[17].pos.vy        = 62;
     g_BattleListCursor               = 0;
     g_UIPanelTasks[17].v.rows.first  = 0;

@@ -1,6 +1,6 @@
 /* The actor pace by the party step bits. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* Adds step moves to the actor's move counter when bit 0 of g_EncounterSteps changed since the last actor update. */
 static inline u8 Actor_PaceAddStep(s32 step, Actor* actor, u8 value_b, u8 flag_bits) {

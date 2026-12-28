@@ -362,6 +362,7 @@ MATCH void SND_SEPlay(u16 se_id) {
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
     ReturnIfOob(g_SndSEBank, SND_BANK_COUNT);
+    ReturnIfOob(g_SndSERecord, SND_SE_BANK_RECORD_COUNT);
     ReturnIfNull(g_SndSEReaders[g_SndSEBank]);
     g_SndSEReaders[EMI_SE_ID_BANK(se_id)]();
 
@@ -875,8 +876,11 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     HOOK_BGM_VALIDATE_OR_RETURN(bgm_id, return 0);
     /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
-    track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT));
-    if ((PORT(current != GAME_NONE&&) track_id != *(u16*)((u8*)g_BGMTracks + (current << BGM_TRACK_SHIFT))) ||
+    track_id = PORT_EXPR(*(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT)),
+                         Port_ReadIndexedU16(g_BGMTracks, BGM_TRACK_COUNT, bgm_id & BYTE_MASK, BGM_TRACK_SIZE));
+    if ((PORT_EXPR(track_id != *(u16*)((u8*)g_BGMTracks + (current << BGM_TRACK_SHIFT)),
+                   current != GAME_NONE &&
+                       track_id != Port_ReadIndexedU16(g_BGMTracks, BGM_TRACK_COUNT, current, BGM_TRACK_SIZE))) ||
         (current == GAME_NONE)) {
         EMI_ArchiveLoad(track_id);
         return 1;

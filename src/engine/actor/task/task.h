@@ -4,7 +4,7 @@
 #include "types.h"
 #include "hooks/mods.h"
 #include "platform/platform.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 #include "sys/actor.h"
 /* func_8014DC08 */
 extern void Actor_SelectSprite(u32 record_index);

@@ -1,7 +1,7 @@
 #include "battle_15.h"
 #include "hooks/mods.h"
 #include "shared/Effect_ShakeScreen.inc.c"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The result of a hit: the screen shake, the death touch, the damage flags and the damaged mark. */
 
@@ -163,7 +163,7 @@ MATCH u8 Battle_PickRandomLivingSlot(void) {
         }
     }
 
-    Seam_OnZeroDivisor(count, return GAME_NONE);
+    Port_OnZeroDivisor(count, return GAME_NONE);
     random_value = rand();
 
     return choices[random_value % count];
@@ -184,7 +184,7 @@ MATCH u8 Battle_PickRandomEnemySlot(void) {
         }
     }
 
-    Seam_OnZeroDivisor(count, return GAME_NONE);
+    Port_OnZeroDivisor(count, return GAME_NONE);
     random_value = rand();
 
     return choices[random_value % count];

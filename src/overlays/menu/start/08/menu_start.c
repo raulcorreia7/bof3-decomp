@@ -1,5 +1,6 @@
 /* The start menu steps: new game defaults, the first steps and the command step 6. */
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 #include "start_08.h"
 
 static void Menu_StartOpenCharacterPanels(void);
@@ -472,7 +473,7 @@ MATCH static void Menu_StartSyncPartyChange(void) {
     }
     if (count != 0)
         g_MenuPartyChanged = 1;
-    if (Seam_OrderChanged(HOOK_CAN_CHANGE_PARTY_CHECK(0, g_GameArea.area_id), s_PartyCharacterIds[0],
+    if (Port_OrderChanged(HOOK_CAN_CHANGE_PARTY_CHECK(0, g_GameArea.area_id), s_PartyCharacterIds[0],
                           g_SaveData.party.order[PARTY_ORDER_FIELD], PARTY_SLOT_COUNT)) {
         g_MenuPartyChanged = 1;
     }
@@ -672,7 +673,7 @@ MATCH static void Menu_StartOpenStatsPanels(void) {
         panel->mode           = MENU_START_MODE_STATS;
         panel->state          = 2;
         panel->active         = 1;
-        panel->pos.vx         = SCREEN_WIDTH;
+        panel->pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
         panel->pos.vy         = g_UIPanelTasks[index + 4].pos.vy;
         panel->v.member.order = i;
         i += 1;
@@ -710,7 +711,7 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[15].state = 2;
     panel->active            = 1;
     panel++;
-    g_UIPanelTasks[15].pos.vx         = SCREEN_WIDTH;
+    g_UIPanelTasks[15].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[15].pos.vy         = 116;
     g_UIPanelTasks[16].mode           = 7;
     g_UIPanelTasks[16].panel          = 6;
@@ -718,7 +719,7 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[15].v.member.order = g_PartyCursor;
     panel->active                     = 1;
     /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
-    g_StartAbilityPanelX              = -100;
+    g_StartAbilityPanelX              = VIEWPORT_PANEL_OFF_LEFT(-100);
     g_UIPanelTasks[16].pos.vy         = 120;
     g_UIPanelTasks[17].mode           = 8;
     g_UIPanelTasks[16].v.member.order = g_PartyCursor;
@@ -726,7 +727,7 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_StartNextExpPanelState          = 2;
     panel++;
     panel->active                     = 1;
-    g_BattleListPanelX                = -100;
+    g_BattleListPanelX                = VIEWPORT_PANEL_OFF_LEFT(-100);
     g_UIPanelTasks[17].pos.vy         = 168;
     g_UIPanelTasks[17].v.member.order = g_PartyCursor;
 }

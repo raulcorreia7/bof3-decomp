@@ -39,20 +39,20 @@ MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                Seam_AddPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
+                Port_AddPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
                                           (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             } else {
-                Seam_AddPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
+                Port_AddPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
                                           (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             }
             sub->cursor += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                Seam_SubPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
+                Port_SubPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
                                           (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             } else {
-                Seam_SubPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
+                Port_SubPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
                                           (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             }
             sub->cursor += 3;

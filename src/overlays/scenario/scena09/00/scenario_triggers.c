@@ -176,7 +176,7 @@ MATCH void Scene_ModeIdleSlot14(void) {
 MATCH static void Scene_ShakeCameraY(void) {
     u8 cam                   = g_SceneShakeOffsets[g_ScenarioState.timer & 3];
     g_AreaCameraRefreshCount = 2;
-    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + ((cam << 24) >> 22);
+    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + (Port_ShlI32(cam, 24) >> 22);
 }
 
 /* func_801FC5DC */

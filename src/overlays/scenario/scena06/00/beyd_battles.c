@@ -341,7 +341,7 @@ MATCH void Scene_RunBeydReward(void) {
             }
             break;
         case 5:
-            Scene_SetupParty(8);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0x17);
             SYS_SetFlag(g_SceneFlags, 0x24);
             g_ScenarioState.sub_step = 6;
             break;

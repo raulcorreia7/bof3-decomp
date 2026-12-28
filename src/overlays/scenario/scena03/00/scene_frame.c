@@ -2,7 +2,7 @@
 #include "scena03_00.h"
 #include "common/palette_fades.h"
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 static void Scene_ArmBuildQuad(Scena03Quad* quad);
 
@@ -140,7 +140,7 @@ enum {
 };
 
 /* Five retail pointers occupy three velocity words and two arguments. Wider hosts store slot IDs. */
-SEAM_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
+PORT_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
     s32* slots[SCENE_BURST_COUNT] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
 
     return slots[index];
@@ -192,7 +192,7 @@ MATCH void Scene_BurstWait(void) {
 
         PORT(s32 slot = sizeof(void*) == 4 ? 0 : *Scene_BurstSlot(SELF(Actor), i);)
         PORT(if (slot == GAME_NONE) continue;)
-        eff = SEAM_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
+        eff = PORT_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
 
         if (eff->area_slot == 0) {
             return;
@@ -242,7 +242,7 @@ MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
         ApplyMatrixLV(&mat, &in, &out);
         quad->corner[i].vx = quad->pos.x + out.vx;
         quad->corner[i].vy = quad->pos.y + out.vy;
-        quad->corner[i].vz = quad->pos.z + (out.vz << 8);
+        quad->corner[i].vz = quad->pos.z + Port_ShlI32(out.vz, 8);
         i++;
     } while (i < 4);
 }
@@ -429,7 +429,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     i = 0;
     setVector(&direction, (rsin(line->yaw) * rcos(line->pitch)) >> 8, (rsin(line->yaw) * rsin(line->pitch)) >> 8,
-              rcos(line->yaw) << 4);
+              Port_ShlI32(rcos(line->yaw), 4));
     Camera_SetMatrix(&camera);
     do {
         prim = GFX_CURSOR(LINE_G2);

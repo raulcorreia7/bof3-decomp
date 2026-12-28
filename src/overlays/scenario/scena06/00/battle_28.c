@@ -11,7 +11,7 @@ MATCH void Scene_RunLighthouseBoss(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 4);
             Area_ScrollStartRoute(0);
             g_ScenarioState.sub_step = 1;
             break;

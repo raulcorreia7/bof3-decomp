@@ -21,7 +21,7 @@
 
 #else
 
-SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 map_w, s32 map_h) {
+PORT_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 map_w, s32 map_h) {
     s32 cell_x = step_x >> 16;
     s32 cell_y = step_y >> 16;
 
@@ -35,14 +35,16 @@ SEAM_HELPER static inline int Hook_NoClipInBounds(s32 step_x, s32 step_y, s32 ma
       (HOOK_VALUE(HOOK_NO_CLIP, 0) != 0 && g_Self == (void*)g_Game.members &&                                      \
        Hook_NoClipInBounds((s32)(step_x), (s32)(step_y), (s32)g_AreaMapBundle.width, (s32)g_AreaMapBundle.height))
 
-SEAM_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
+PORT_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
     return result != 2u && result != 4u && result != 5u;
 }
 
-SEAM_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 step_x, s32 step_y,
+PORT_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 step_x, s32 step_y,
                                                       s16 (*height_read)(s32, s32)) {
     if (Hook_NoClipAllowsResult(result) && allow != 0) {
-        (void)height_read(step_x, step_y);
+        if (height_read != NULL) {
+            (void)height_read(step_x, step_y);
+        }
         return 1;
     }
     return 0;
@@ -60,7 +62,7 @@ SEAM_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 
   #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
   #define HOOK_ROCK_CELL_EMPTY(ix, iy)                                                                    \
-      (Seam_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
+      (Port_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
   #define HOOK_WALK_SPEED_INDEX(raw_speed, actor, free_flag)                                         \
       ((u8)ClampS32((s32)HOOK_VALUE(HOOK_WALK_SPEED, (raw_speed), (actor), (free_flag) != 0), 1, 5))
   #define HOOK_ENCOUNTER_ROLL_FORMATION(packed_out, count_out)                                       \
@@ -74,13 +76,13 @@ SEAM_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 
     #define HOOK_BGM_START_RESOLVE(bgm_id, body)      body
     #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt) ((void)0)
   #else
-SEAM_HELPER static inline u8* Hook_BGMStartResolvedFlag(void) {
+PORT_HELPER static inline u8* Hook_BGMStartResolvedFlag(void) {
     static u8 s_bgm_resolved = 0u;
     return &s_bgm_resolved;
 }
 
-SEAM_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_count, u8* out_id, u8* resolved_flag) {
-    if (filtered_id < 0 || filtered_id >= track_count) {
+PORT_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_count, u8* out_id, u8* resolved_flag) {
+    if (filtered_id < 0 || filtered_id >= track_count || out_id == NULL || resolved_flag == NULL) {
         return 0;
     }
     *out_id        = (u8)filtered_id;
@@ -88,12 +90,14 @@ SEAM_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_coun
     return 1;
 }
 
-SEAM_HELPER static inline void Hook_BGMStartEnd(u8* resolved_flag) {
-    *resolved_flag = 0u;
+PORT_HELPER static inline void Hook_BGMStartEnd(u8* resolved_flag) {
+    if (resolved_flag != NULL) {
+        *resolved_flag = 0u;
+    }
 }
 
-SEAM_HELPER static inline int Hook_BGMValidateId(s32 id, s32 track_count, s32* out_id) {
-    if (id < 0 || id >= track_count) {
+PORT_HELPER static inline int Hook_BGMValidateId(s32 id, s32 track_count, s32* out_id) {
+    if (id < 0 || id >= track_count || out_id == NULL) {
         return 0;
     }
     *out_id = id;

@@ -19,13 +19,13 @@
  */
 #if MATCHING
 
-  #define Seam_GuardVitalItemAdd(is_vital, vals, key, scratch_flag, vital_has, vital_add) ((void)0)
-  #define Seam_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                ((void)0)
-  #define Seam_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                    ((void)0)
+  #define Port_GuardVitalItemAdd(is_vital, vals, key, scratch_flag, vital_has, vital_add) ((void)0)
+  #define Port_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                ((void)0)
+  #define Port_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                    ((void)0)
 
 #else
 
-SEAM_HELPER static inline s32 Seam_TryVitalItemAdd(int is_vital, const u8* vals, u8 key, u8* scratch_flag,
+PORT_HELPER static inline s32 Port_TryVitalItemAdd(int is_vital, const u8* vals, u8 key, u8* scratch_flag,
                                                    bool (*vital_has)(s32), s32 (*vital_add)(u8)) {
     if (!is_vital && vals != NULL) {
         return -1;
@@ -45,7 +45,7 @@ SEAM_HELPER static inline s32 Seam_TryVitalItemAdd(int is_vital, const u8* vals,
     return 0;
 }
 
-SEAM_HELPER static inline s32 Seam_TryVitalItemRemove(int is_vital, const u8* qtys, u8 item_id,
+PORT_HELPER static inline s32 Port_TryVitalItemRemove(int is_vital, const u8* qtys, u8 item_id,
                                                       s32 (*vital_remove)(s32)) {
     if (!is_vital && qtys != NULL) {
         return -1;
@@ -56,7 +56,7 @@ SEAM_HELPER static inline s32 Seam_TryVitalItemRemove(int is_vital, const u8* qt
     return vital_remove((s32)item_id) != 0 ? 1 : 0;
 }
 
-SEAM_HELPER static inline s32 Seam_TryVitalItemCount(int is_vital, const u8* qtys, u8 item_id, bool (*vital_has)(s32)) {
+PORT_HELPER static inline s32 Port_TryVitalItemCount(int is_vital, const u8* qtys, u8 item_id, bool (*vital_has)(s32)) {
     if (!is_vital && qtys != NULL) {
         return -1;
     }
@@ -66,28 +66,28 @@ SEAM_HELPER static inline s32 Seam_TryVitalItemCount(int is_vital, const u8* qty
     return vital_has((s32)item_id) ? 1 : 0;
 }
 
-  #define Seam_GuardVitalItemAdd(is_vital, vals, key, scratch_flag, vital_has, vital_add)                \
+  #define Port_GuardVitalItemAdd(is_vital, vals, key, scratch_flag, vital_has, vital_add)                \
       do {                                                                                               \
-          s32 seam_vital_res__ =                                                                         \
-              Seam_TryVitalItemAdd((is_vital), (vals), (key), (scratch_flag), (vital_has), (vital_add)); \
-          if (seam_vital_res__ >= 0) {                                                                   \
-              return seam_vital_res__ != 0;                                                              \
+          s32 port_vital_res__ =                                                                         \
+              Port_TryVitalItemAdd((is_vital), (vals), (key), (scratch_flag), (vital_has), (vital_add)); \
+          if (port_vital_res__ >= 0) {                                                                   \
+              return port_vital_res__ != 0;                                                              \
           }                                                                                              \
       } while (0)
 
-  #define Seam_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                               \
+  #define Port_GuardVitalItemRemove(is_vital, qtys, item_id, vital_remove)                               \
       do {                                                                                               \
-          s32 seam_vital_res__ = Seam_TryVitalItemRemove((is_vital), (qtys), (item_id), (vital_remove)); \
-          if (seam_vital_res__ >= 0) {                                                                   \
-              return (u8)seam_vital_res__;                                                               \
+          s32 port_vital_res__ = Port_TryVitalItemRemove((is_vital), (qtys), (item_id), (vital_remove)); \
+          if (port_vital_res__ >= 0) {                                                                   \
+              return (u8)port_vital_res__;                                                               \
           }                                                                                              \
       } while (0)
 
-  #define Seam_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                               \
+  #define Port_GuardVitalItemCount(is_vital, qtys, item_id, vital_has)                               \
       do {                                                                                           \
-          s32 seam_vital_res__ = Seam_TryVitalItemCount((is_vital), (qtys), (item_id), (vital_has)); \
-          if (seam_vital_res__ >= 0) {                                                               \
-              return seam_vital_res__;                                                               \
+          s32 port_vital_res__ = Port_TryVitalItemCount((is_vital), (qtys), (item_id), (vital_has)); \
+          if (port_vital_res__ >= 0) {                                                               \
+              return port_vital_res__;                                                               \
           }                                                                                          \
       } while (0)
 

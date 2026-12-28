@@ -288,9 +288,9 @@ MATCH void Menu_StatsPanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx -= MENU_PANEL_STEP_X;
-    if (task->pos.vx <= -180) {
-        task->pos.vx = -180;
+    task->pos.vx -= VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx <= VIEWPORT_PANEL_OFF_LEFT(-180)) {
+        task->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-180);
         task->state  = 0;
     }
 }
@@ -345,9 +345,9 @@ MATCH void Menu_ExperiencePanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx -= MENU_PANEL_STEP_X;
-    if (task->pos.vx < -110) {
-        task->pos.vx = -110;
+    task->pos.vx -= VIEWPORT_PANEL_STEP_X(MENU_PANEL_STEP_X);
+    if (task->pos.vx < VIEWPORT_PANEL_OFF_LEFT(-110)) {
+        task->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-110);
         task->state  = 0;
     }
 }

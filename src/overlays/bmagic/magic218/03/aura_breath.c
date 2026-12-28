@@ -119,7 +119,7 @@ MATCH void BMagic_AuraBreathDomeFade(void) {
     SELF(PartyMember)->arg.count += 1;
     count                         = SELF(PartyMember)->tint.rgb.r - 1;
     SELF(PartyMember)->tint.rgb.r = count;
-    if ((count << 24) == 0) {
+    if (Port_ShlI32(count, 24) == 0) {
         g_BattleEffectBattler->param.timer -= 1;
         Effect_Reset();
     }

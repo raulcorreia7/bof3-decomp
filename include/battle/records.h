@@ -984,7 +984,7 @@ ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */
-SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, BattleActorSlot* saved) {
+PORT_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, BattleActorSlot* saved) {
     saved->battler              = battle->active_battler;
     battle->active_battler      = battle->target_selector;
     battle->target_selector     = saved->battler;
@@ -1015,7 +1015,7 @@ SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, Ba
     PORT(Battle_SwapActorSlotsHost(&(battle), &(saved)))
 
 #define BATTLE_TARGET_STAT_RECORD(target_index, stat_index)                                                     \
-    SEAM_EXPR(((s8*)g_Battle.target_record + (stat_index)),                                                     \
+    PORT_EXPR(((s8*)g_Battle.target_record + (stat_index)),                                                     \
               (((u32)(target_index) < (u32)BATTLE_PARTY_CHARACTERS_COUNT)                                       \
                    ? ((s8*)g_Game.members[(u32)(target_index)].status.stat_multipliers +                        \
                       SafeIndex((u32)(stat_index), 4u, 0u))                                                     \
@@ -1023,7 +1023,7 @@ SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, Ba
                                                       (u32)BATTLE_ENEMY_SLOT_COUNT, 0u)]                        \
                           .stat_multipliers +                                                                   \
                       SafeIndex((u32)(stat_index), 4u, 0u))))
-#define BATTLE_STAT_MULTIPLIER_CELL(record) SEAM_EXPR((record)[0x14], (record)[0])
+#define BATTLE_STAT_MULTIPLIER_CELL(record) PORT_EXPR((record)[0x14], (record)[0])
 #define BATTLE_TARGET_STAT_MULTIPLIER(target_index, stat_index)                              \
     BATTLE_STAT_MULTIPLIER_CELL(BATTLE_TARGET_STAT_RECORD((target_index), (u8)(stat_index)))
 

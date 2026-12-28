@@ -2,7 +2,7 @@
 #include "battle_03.h"
 #include "hooks/gameplay.h"
 #include "hooks/mods.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 static void Battle_ChooseEnemyTarget(u8 enemy_index);
 static u8   Battle_PickEnemyTarget(u8 enemy_index);
@@ -344,7 +344,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
     u8 index;
     u8 pick;
 
-    Seam_GuardFormationTarget(g_Battle.party_count, BATTLE_TWO_TARGET_COUNT, BATTLE_THREE_TARGET_COUNT,
+    Port_GuardFormationTarget(g_Battle.party_count, BATTLE_TWO_TARGET_COUNT, BATTLE_THREE_TARGET_COUNT,
                               g_SaveData.party.formation, ARRAY_COUNT(s_BattlePartialPartyTargetWeights),
                               ARRAY_COUNT(s_BattleFullPartyTargetWeights), Battle_SlotIsBlocked, rand, GAME_NONE);
     switch (g_Battle.party_count) {
@@ -358,7 +358,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                     total += s_BattlePartialPartyTargetWeights[g_SaveData.party.formation].weights[index];
                 }
             }
-            Seam_OnZeroDivisor(total, return GAME_NONE);
+            Port_OnZeroDivisor(total, return GAME_NONE);
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_TWO_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {
@@ -376,7 +376,7 @@ MATCH static u8 Battle_PickFormationTarget(void) {
                     total += s_BattleFullPartyTargetWeights[g_SaveData.party.formation][index];
                 }
             }
-            Seam_OnZeroDivisor(total, return GAME_NONE);
+            Port_OnZeroDivisor(total, return GAME_NONE);
             pick = RANDOM_MOD(total);
             for (index = 0; index < BATTLE_THREE_TARGET_COUNT; index++) {
                 if (Battle_SlotIsBlocked(index)) {

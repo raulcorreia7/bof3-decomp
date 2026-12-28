@@ -202,7 +202,7 @@ MATCH void Area_SpawnSpinEffect(void) {
     slot->type         = 0x33;
     COORD_SET_INT(slot->pos.x, 7);
     slot->pos.y.fixed = TO_COORD(6) + COORD_HALF;
-    slot->pos.z.fixed = (Area_HeightSample(slot->pos.x.fixed, TO_COORD(6) + COORD_HALF) << 0x10);
+    slot->pos.z.fixed = Port_ShlI32(Area_HeightSample(slot->pos.x.fixed, TO_COORD(6) + COORD_HALF), 0x10);
 }
 
 /* Dispatch handlers, indexed by work byte +0x01. */

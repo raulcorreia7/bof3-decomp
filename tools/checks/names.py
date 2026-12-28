@@ -357,7 +357,7 @@ def rejected_reason(name: str) -> str | None:
     # The helpers of include/match/match.h, include/hooks/, and provenance tags are contract keywords.
     if (
         name.startswith(("FAKE_", "HOOK_"))
-        or name in ("PORT_HELPER", "FIX_HELPER", "SEAM_HELPER", "MOD_HELPER")
+        or name in ("PORT_HELPER", "FIX_HELPER", "MOD_HELPER")
         or ADDRESS_IDENT.fullmatch(name)
     ):
         return None

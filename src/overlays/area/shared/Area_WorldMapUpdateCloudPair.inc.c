@@ -1,3 +1,4 @@
+#include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
 /* Updates and draws the two-layer world map cloud pair (bright ground shadow + drifting cloud quad). */
@@ -23,7 +24,7 @@
         return;                                                                                                 \
     }                                                                                                           \
     width = SELF(Actor)->param.cloud_layer - 2;                                                                 \
-    SELF(Actor)->pos.y.fixed += 0x800 + (width << 10);                                                          \
+    SELF(Actor)->pos.y.fixed += WORLD_CLOUD_DRIFT(width);                                                       \
     if (g_AreaMapBundle.height + 8 < COORD_INT(SELF(Actor)->pos.y)) {                                           \
         COORD_INT(SELF(Actor)->pos.y) = -8;                                                                     \
     }                                                                                                           \
@@ -33,6 +34,7 @@
             VIEWPORT_WORLDMAP_CLOUD_RANGE(WORLDMAP_CLOUD_DRAW_RANGE)) {                                         \
         return;                                                                                                 \
     }                                                                                                           \
+    HOOK_BEGIN_FIELD_MODEL(SELF(Actor));                                                                        \
     prim   = GFX_CURSOR(POLY_FT4);                                                                              \
     x_high = (SELF(Actor)->pos.x.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                             \
     y_high = (SELF(Actor)->pos.y.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                             \
@@ -63,4 +65,5 @@
     RotTransPers4(quad, q1, q2, q3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, \
                   &flag);                                                                                       \
     Area_ApplyTileToQuad(width | WORLD_CLOUD_DIM_PART_WORD, prim, 1);                                           \
-    GFX_AddPrim(4, sizeof(POLY_FT4))
+    GFX_AddPrim(4, sizeof(POLY_FT4));                                                                           \
+    HOOK_END_FIELD_DRAW()

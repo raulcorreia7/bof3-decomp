@@ -27,7 +27,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     ReturnValueIfOob(category & BYTE_MASK, ITEM_CATEGORY_COUNT, false);
     keys = g_ItemCategoryIds[category & BYTE_MASK];
     vals = g_ItemCategoryCounts[category & BYTE_MASK];
-    Seam_GuardVitalItemAdd((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, vals, key, &g_ScratchPad.cells.bytes[0],
+    Port_GuardVitalItemAdd((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, vals, key, &g_ScratchPad.cells.bytes[0],
                            Item_VitalHas, Item_VitalAdd);
     ReturnValueIfNull(keys, false);
     ReturnValueIfNull(vals, false);
@@ -54,9 +54,9 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     do {
         if ((*keys == 0) || (*vals == 0)) {
             *keys                       = item_id;
-            *vals                       = SEAM_EXPR(count, MinU32(count, limit));
+            *vals                       = PORT_EXPR(count, MinU32(count, limit));
             g_ScratchPad.cells.bytes[0] = 1;
-            (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, SEAM_EXPR(count, *vals));
+            (void)HOOK_EVENT(HOOK_ITEM_GAINED, category & BYTE_MASK, item_id, PORT_EXPR(count, *vals));
             return true;
         }
         keys++;

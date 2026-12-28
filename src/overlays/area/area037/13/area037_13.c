@@ -18,8 +18,8 @@ MATCH void Area_WyndiaBannerUpdate(void) {
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
         work                     = SELF(Actor);
-        work->pos.x.fixed        = ((s_AreaWyndiaBannerCellX[work->param.value] - 0x80) << 7) + 0x38;
-        work->pos.y.fixed        = (s_AreaWyndiaBannerCellY[work->param.value] - 0x80) << 7;
+        work->pos.x.fixed        = Port_ShlI32(s_AreaWyndiaBannerCellX[work->param.value] - 0x80, 7) + 0x38;
+        work->pos.y.fixed        = Port_ShlI32(s_AreaWyndiaBannerCellY[work->param.value] - 0x80, 7);
         work->pos.z.fixed        = s_AreaWyndiaBannerZ[work->param.value];
         work->header.step += 1;
     }

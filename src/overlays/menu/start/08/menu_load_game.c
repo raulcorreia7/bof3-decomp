@@ -461,9 +461,9 @@ MATCH void SAVE_RunLoadRestore(void) {
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1);
         }
-        Seam_ClearMaskIf(&g_ScenarioState.flags_01, SCENARIO_STATE_SCRIPT_ACTIVE,
+        Port_ClearMaskIf(&g_ScenarioState.flags_01, SCENARIO_STATE_SCRIPT_ACTIVE,
                          g_ScenarioState.step == 0 && (g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) == 0u);
-        Seam_ZeroBytes(&g_UIMessageState, sizeof(g_UIMessageState));
+        Port_ZeroBytes(&g_UIMessageState, sizeof(g_UIMessageState));
         PORT(g_AreaScrollMode = 0;)
         VIEWPORT_INVALIDATE_CELL_CACHE();
         g_GameEntrySubstate = 4;

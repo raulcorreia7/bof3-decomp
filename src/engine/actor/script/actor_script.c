@@ -187,7 +187,7 @@ MATCH u8 Script_AnimStepReverse(void) {
         SELF(Actor)->script_pc  = index;
         SELF(Actor)->anim_delay = *(u8*)(SELF(Actor)->script + index);
 
-        SELF(Actor)->frame_cells = *(u16*)(SELF(Actor)->range_54.table + selected * 2);
+        SELF(Actor)->frame_cells = Port_ReadLE16(SELF(Actor)->range_54.table + selected * 2);
     }
     return result;
 }
@@ -239,5 +239,5 @@ MATCH void Script_AnimStageStep(void) {
     selected                  = *(entries + (next_index & HALF_MASK));
     table                     = current_work->range_54.table;
     current_work->script_pc   = index + 2;
-    current_work->frame_cells = *(u16*)(table + selected * 2);
+    current_work->frame_cells = Port_ReadLE16(table + selected * 2);
 }

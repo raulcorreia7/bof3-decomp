@@ -253,7 +253,7 @@ MATCH void UI_MessageShrinkPanel(void) {
     task           = (MenuPanelTask*)g_UIPanelCurrent;
     task->u.grow.w = (task->u.grow.w - task->u.grow.width_delta);
     task->pos.vx   = (task->pos.vx + (s16)task->u.grow.width_delta / 2);
-    if ((task->u.grow.w << 16) < 0) {
+    if (Port_ShlI32(task->u.grow.w, 16) < 0) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
@@ -285,7 +285,7 @@ MATCH void UI_MessageShrinkPanel(void) {
     task           = (MenuPanelTask*)g_UIPanelCurrent;
     task->u.grow.h = (task->u.grow.h - task->u.grow.height_delta);
     task->pos.vy   = (task->pos.vy + (s16)task->u.grow.height_delta / 2);
-    if ((task->u.grow.h << 16) < 0) {
+    if (Port_ShlI32(task->u.grow.h, 16) < 0) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
