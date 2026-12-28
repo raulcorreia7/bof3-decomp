@@ -1,6 +1,7 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 #include "platform/seams.h"
 
 static void Shop_InitMainPanels(void);
@@ -208,7 +209,7 @@ MATCH void Shop_BuyOpen(void) {
         while (i < (u8)Party_CountOrder(PARTY_ORDER_FIELD)) {
             panel                         = &g_UIPanelTasks[i + 3];
             panel->v.equip_stat.order     = i;
-            panel->pos.vx                 = MENU_PANEL_HIDDEN_X;
+            panel->pos.vx                 = VIEWPORT_PANEL_OFF_LEFT(MENU_PANEL_HIDDEN_X);
             panel->pos.vy                 = i * 54 + 62;
             panel->active                 = 1;
             panel->panel                  = 7;
@@ -219,7 +220,7 @@ MATCH void Shop_BuyOpen(void) {
             i++;
         }
     }
-    g_UIPanelTasks[8].pos.vx                = SCREEN_WIDTH;
+    g_UIPanelTasks[8].pos.vx                = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[8].pos.vy                = 0x3E;
     g_UIPanelTasks[8].active                = 1;
     g_UIPanelTasks[8].panel                 = 7;
@@ -520,7 +521,7 @@ MATCH void Shop_BuyChooseMember(void) {
             g_UIPanelTasks[6].panel          = 7;
             g_UIPanelTasks[6].mode           = 6;
             g_UIPanelTasks[6].state          = 2;
-            g_UIPanelTasks[6].pos.vx         = -0x96;
+            g_UIPanelTasks[6].pos.vx         = VIEWPORT_PANEL_OFF_LEFT(-0x96);
             g_UIPanelTasks[6].pos.vy         = 0x74;
             g_UIPanelTasks[6].v.member.order = g_InoculationCursor;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -632,7 +633,7 @@ MATCH void Shop_RunSell(void) {
 MATCH void Shop_SellOpen(void) {
     u8* state;
 
-    g_UIPanelTasks[7].pos.vx         = SCREEN_WIDTH;
+    g_UIPanelTasks[7].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[7].pos.vy         = 0x3E;
     g_UIPanelTasks[7].active         = 1;
     g_UIPanelTasks[7].panel          = 7;
@@ -935,7 +936,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_UICursorPanelId   = 7;
     g_UICursorPanelMode = 3;
     *p                  = 0;
-    g_ShopSellPanelX    = SCREEN_WIDTH;
+    g_ShopSellPanelX    = VIEWPORT_PANEL_OFF_RIGHT();
     g_ShopSellPanelY    = 0x3E;
     p -= 14 * sizeof(MenuPanelTask);
     *p                    = 1;

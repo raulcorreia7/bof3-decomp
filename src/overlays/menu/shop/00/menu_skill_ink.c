@@ -1,6 +1,7 @@
 #include "shop_00.h"
 #include "hooks/gameplay.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 /* The skill ink steps and their sub steps. */
 
@@ -89,7 +90,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_UIPanelTasks[2].state           = 2;
                 panel_value                       = 7;
                 g_UIPanelTasks[2].active          = 1;
-                g_UIPanelTasks[2].pos.vx          = -150;
+                g_UIPanelTasks[2].pos.vx          = VIEWPORT_PANEL_OFF_LEFT(-150);
                 g_UIPanelTasks[3].state           = 2;
                 g_UIPanelTasks[2].pos.vy          = 116;
                 g_UIPanelTasks[3].active          = 1;
@@ -102,7 +103,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_UIPanelTasks[2].v.skills.member = panel_value;
                 g_UIPanelTasks[3].flags           = 0;
                 g_UIPanelTasks[3].v.skills.member = panel_value;
-                g_UIPanelTasks[3].pos.vx          = 320;
+                g_UIPanelTasks[3].pos.vx          = VIEWPORT_PANEL_OFF_RIGHT();
                 g_UIPanelTasks[3].pos.vy          = 62;
                 g_MenuPhaseState                  = 1;
                 g_MenuStep.sub_step++;
@@ -122,7 +123,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
             g_UIPanelTasks[4].v.skills.member = 0;
             g_UIPanelTasks[4].v.skills.cursor = 0;
             g_UIPanelTasks[4].flags           = 0;
-            g_UIPanelTasks[4].pos.vx          = -170;
+            g_UIPanelTasks[4].pos.vx          = VIEWPORT_PANEL_OFF_LEFT(-170);
             g_UIPanelTasks[4].pos.vy          = 62;
             g_MenuStep.sub_step += 2;
         }
@@ -188,7 +189,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             /* FAKE: the block steers regalloc */
             do {
                 count               = g_MenuPhaseState;
-                g_MenuCommandPanelX = -0x96;
+                g_MenuCommandPanelX = VIEWPORT_PANEL_OFF_LEFT(-0x96);
             } while (0);
             /* FAKE: the block steers regalloc */
             do {
@@ -204,7 +205,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             do {
                 count++;
                 g_ShopSkillPanelMark   = ff;
-                g_ShopSkillPanelX      = SCREEN_WIDTH;
+                g_ShopSkillPanelX      = VIEWPORT_PANEL_OFF_RIGHT();
                 g_ShopSkillPanelCursor = 0;
                 g_ShopSkillPanelFlags  = 0;
                 g_ShopSkillPanelY      = 0x3E;
@@ -280,7 +281,7 @@ MATCH void Menu_SkillInkSub2Step2(void) {
         g_UIPanelTasks[4].active          = input;
         g_UIPanelTasks[4].v.skills.member = 0;
         g_UIPanelTasks[4].v.skills.cursor = 0;
-        g_UIPanelTasks[4].pos.vx          = SCREEN_WIDTH;
+        g_UIPanelTasks[4].pos.vx          = VIEWPORT_PANEL_OFF_RIGHT();
         g_UIPanelTasks[4].pos.vy          = 0x3E;
         g_UIPanelTasks[4].flags           = 0;
         (*((s8*)(&g_MenuStep.state)))++;
@@ -648,7 +649,7 @@ MATCH static void Menu_SkillInkInitPanels(void) {
         g_UIPanelTasks[6].mode   = 0x12;
         g_UIPanelTasks[6].state  = 2;
         g_UIPanelTasks[6].active = 1;
-        g_UIPanelTasks[6].pos.vx = SCREEN_WIDTH;
+        g_UIPanelTasks[6].pos.vx = VIEWPORT_PANEL_OFF_RIGHT();
         g_UIPanelTasks[6].pos.vy = 0x26;
     }
 }
@@ -1118,7 +1119,7 @@ MATCH static void Shop_InitStep9MainPanels(void) {
     panel[0]                  = 0;
     g_ShopSubPanelMode        = 0xF;
     g_ShopMasterListMark      = 0x7F;
-    g_MenuSubPanelX           = -0x64;
+    g_MenuSubPanelX           = VIEWPORT_PANEL_OFF_LEFT(-0x64);
     g_ShopSubPanelId          = 7;
     g_ShopSubPanelState       = 2;
     g_ShopMasterListCursor    = 0;
@@ -1138,7 +1139,7 @@ MATCH static void Shop_InitStep9DetailPanels(void) {
     g_UIPanelTasks[2].panel     = 7;
     g_UIPanelTasks[2].mode      = 0x10;
     g_UIPanelTasks[2].state     = 2;
-    g_MenuCommandPanelX         = SCREEN_WIDTH;
+    g_MenuCommandPanelX         = VIEWPORT_PANEL_OFF_RIGHT();
     g_MenuCommandPanelY         = 0x3F;
     g_UIPanelTasks[2].v.vars[2] = g_UIPanelTasks[1].flags;
     *flags                      = 1;

@@ -682,9 +682,9 @@ MATCH static void Battle_PanelSlideLeft(void) {
     MenuPanelTask* task;
 
     task = g_UIPanelCurrent;
-    task->pos.vx -= 32;
-    if (task->pos.vx < -0xC8) {
-        task->pos.vx = -0xC8;
+    task->pos.vx -= VIEWPORT_PANEL_STEP_X(32);
+    if (task->pos.vx < VIEWPORT_PANEL_OFF_LEFT(-0xC8)) {
+        task->pos.vx = VIEWPORT_PANEL_OFF_LEFT(-0xC8);
         task->state  = 0;
     }
 }

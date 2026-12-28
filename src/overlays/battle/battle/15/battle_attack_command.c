@@ -1471,7 +1471,7 @@ MATCH static void Battle_CancelEquipItem(void) {
     g_Battle.selection_latch  = 0;
     g_BattleChoicePhase       = mode;
     /* g_UIPanelTasks[16].pos.vx stays an address symbol here: a g_UIPanelTasks[16] view changes the code. */
-    g_UIPanelTasks[16].pos.vx = -200;
+    g_UIPanelTasks[16].pos.vx = VIEWPORT_PANEL_OFF_LEFT(-200);
     g_Battle.phase.step       = 4;
     g_Battle.phase.sub_step   = mode;
     g_Battle.ui_step          = 1;
@@ -1685,7 +1685,7 @@ MATCH void Battle_InitItemPanel(void) {
     panel->flags        = 0;
     panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
-    panel->pos.vx       = -0xAA;
+    panel->pos.vx       = VIEWPORT_PANEL_OFF_LEFT(-0xAA);
     panel->group        = g_BattleItemCategory;
     panel->message_id   = 0;
     panel->pos.vy       = 0x3F;
@@ -1763,7 +1763,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     g_UIPanelTasks[18].v.selection.selected = GAME_NONE;
     entry_index                             = member->slot;
     g_BattleEquipPanelItems                 = &s_BattleEquipment[0];
-    g_UIPanelTasks[18].pos.vx               = -0xAA;
+    g_UIPanelTasks[18].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0xAA);
     g_UIPanelTasks[18].pos.vy               = 0x3F;
     g_UIPanelTasks[18].flags                = one;
     g_BattleChoicePhase                     = 4;

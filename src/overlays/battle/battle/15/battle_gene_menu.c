@@ -1,6 +1,7 @@
 /* The gene menu: its archives, picker, gene grid, fusion and combo lists and the gene counts. */
 #include "battle_15.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 static void Battle_SetGeneCount(void);
 static bool Battle_CanPayLeftGeneRow(void);
@@ -59,7 +60,7 @@ MATCH static void Battle_OpenMenu(void) {
 
     UI_PanelOpenTask(0x15, 5);
     menu_id                               = 0x11;
-    g_UIPanelTasks[21].pos.vx             = 0x142;
+    g_UIPanelTasks[21].pos.vx             = VIEWPORT_PANEL_OFF_RIGHT() + 2;
     g_UIPanelTasks[21].mode               = 0;
     g_UIPanelTasks[21].state              = 0;
     g_UIPanelTasks[21].pos.vy             = 0x3F;
@@ -220,7 +221,7 @@ MATCH static void Battle_GeneLeftListOpen(void) {
         *flag = 0;
         UI_PanelOpenTask(0x12, 5);
         g_UIPanelTasks[18].mode                                        = 2;
-        g_UIPanelTasks[18].pos.vx                                      = -0xA5;
+        g_UIPanelTasks[18].pos.vx                                      = VIEWPORT_PANEL_OFF_LEFT(-0xA5);
         g_BattlePanelMode                                              = 0;
         g_UIPanelTasks[18].pos.vy                                      = 0x3F;
         g_BattleTargetCursorCol                                        = 0;
@@ -364,7 +365,7 @@ MATCH static void Battle_GeneLeftListOpenConfirm(void) {
     u8  count;
 
     UI_PanelOpenTask(0x15, 5);
-    g_UIPanelTasks[21].pos.vx = 0x142;
+    g_UIPanelTasks[21].pos.vx = VIEWPORT_PANEL_OFF_RIGHT() + 2;
     g_UIPanelTasks[21].mode   = 0;
     g_UIPanelTasks[21].state  = 0;
     g_UIPanelTasks[21].pos.vy = 0x3F;
@@ -648,7 +649,7 @@ MATCH static void Battle_GeneRightListOpen(void) {
         *flag = 0;
         UI_PanelOpenTask(0x13, 5);
         g_UIPanelTasks[19].mode                                        = 3;
-        g_UIPanelTasks[19].pos.vx                                      = 0x15B;
+        g_UIPanelTasks[19].pos.vx                                      = VIEWPORT_PANEL_OFF_RIGHT() + 0x1B;
         g_UIPanelTasks[19].state                                       = 0;
         g_UIPanelTasks[19].pos.vy                                      = 0x3F;
         g_UIPanelTasks[19].u.battle.cursor                             = 0;
@@ -738,7 +739,7 @@ MATCH static void Battle_GeneRightListOpenConfirm(void) {
     u8  count;
 
     UI_PanelOpenTask(0x15, 5);
-    g_UIPanelTasks[21].pos.vx             = -190;
+    g_UIPanelTasks[21].pos.vx             = VIEWPORT_PANEL_OFF_LEFT(-190);
     g_UIPanelTasks[21].pos.vy             = 0x3F;
     g_UIPanelTasks[21].mode               = 0;
     g_UIPanelTasks[21].state              = 0;
@@ -818,7 +819,7 @@ MATCH static void Battle_GeneEditOpen(void) {
     UI_PanelOpenTask(0x13, 5);
     g_UIPanelTasks[19].mode              = 4;
     g_UIPanelTasks[19].state             = 0;
-    g_UIPanelTasks[19].pos.vx            = 0x15B;
+    g_UIPanelTasks[19].pos.vx            = VIEWPORT_PANEL_OFF_RIGHT() + 0x1B;
     counter                              = &g_Battle.ui_mode;
     count                                = *counter;
     g_UIPanelTasks[19].pos.vy            = 0x3F;

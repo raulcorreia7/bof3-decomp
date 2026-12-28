@@ -1,5 +1,6 @@
 #include "shisu_00.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 static void Shisu_CountIngredients(void);
 static s32  Shisu_GetToppingSize(void);
@@ -479,7 +480,7 @@ MATCH static void Shisu_OpenPanels(void) {
     g_UIPanelTasks[3].panel                = 1;
     g_UIPanelTasks[3].mode                 = 3;
     g_UIPanelTasks[3].state                = 2;
-    g_UIPanelTasks[3].pos.vx               = -0x78;
+    g_UIPanelTasks[3].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0x78);
     g_UIPanelTasks[3].pos.vy               = 0x3F;
     g_UIPanelTasks[3].v.selection.cursor   = 0xFF;
     g_UIPanelTasks[3].item_table           = (u8*)&g_ShisuIngredients;

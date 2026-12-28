@@ -870,7 +870,7 @@ MATCH void Battle_DrawDimOverlay(void) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, FONT_TPAGE_X, FONT_TPAGE_Y));
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    setWH(tile, 960, SCREEN_HEIGHT);
+    setWH(tile, HOOK_VIEWPORT_WIDTH() * 3, SCREEN_HEIGHT);
     setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
     setRGB0(tile, 40, 40, 40);
     PSX_SET_SEMI_TRANSPARENT(tile);

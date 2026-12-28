@@ -1,5 +1,6 @@
 #include "bate_00.h"
 #include "hooks/gameplay.h"
+#include "hooks/viewport.h"
 
 static void Menu_BateDrawTrainingResults(s32 x, s32 y);
 
@@ -256,7 +257,7 @@ MATCH void Menu_BateInitEquipPanels(void) {
     g_UIPanelTasks[0].mode   = 2;
     g_UIPanelTasks[0].state  = 2;
     g_UIPanelTasks[0].active = 1;
-    g_UIPanelTasks[0].pos.vx = 0x140;
+    g_UIPanelTasks[0].pos.vx = VIEWPORT_PANEL_OFF_RIGHT();
     g_UIPanelTasks[0].pos.vy = 0x3E;
     do {
         value = g_SaveData.party.order[PARTY_ORDER_FIELD][i];
@@ -277,7 +278,7 @@ MATCH void Menu_BateInitEquipPanels(void) {
     g_UIPanelTasks[1].mode                 = 3;
     g_UIPanelTasks[1].state                = 2;
     g_UIPanelTasks[1].active               = 1;
-    g_UIPanelTasks[1].pos.vx               = -0xAA;
+    g_UIPanelTasks[1].pos.vx               = VIEWPORT_PANEL_OFF_LEFT(-0xAA);
     g_UIPanelTasks[1].pos.vy               = 0x3E;
     g_UIPanelTasks[1].v.selection.cursor   = 0;
     g_UIPanelTasks[1].v.selection.member   = 7;

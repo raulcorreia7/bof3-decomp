@@ -1,6 +1,7 @@
 /* The item screen of the start menu: the category rows, the sort and the description panel. */
 #include "start_08.h"
 #include "hooks/mods.h"
+#include "hooks/viewport.h"
 
 static void Menu_UpdateStartSortStep(s32 step_index);
 
@@ -770,7 +771,7 @@ MATCH static void Menu_ItemsOpenPanels(void) {
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags          = byte;
     }
     value                                                       = *s_ChoiceMenuValues;
-    g_StartItemPanelX                                           = -0xC8;
+    g_StartItemPanelX                                           = VIEWPORT_PANEL_OFF_LEFT(-0xC8);
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy               = 62;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].mode          = MENU_START_MODE_CURSOR_FRAME;
     g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group        = ITEM_CATEGORY_ITEM;
@@ -1178,7 +1179,7 @@ MATCH void Menu_StartChooseMember(void) {
             g_UIPanelTasks[14].state                             = 4;
             frame -= 5;
             frame->active                     = 1;
-            g_UIPanelTasks[14].pos.vx         = SCREEN_WIDTH;
+            g_UIPanelTasks[14].pos.vx         = VIEWPORT_PANEL_OFF_RIGHT();
             g_UIPanelTasks[14].pos.vy         = 62;
             g_UIPanelTasks[14].v.equip.cursor = 0xFF;
             g_UIPanelTasks[14].v.equip.member = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor;
@@ -1581,7 +1582,7 @@ MATCH static void Menu_EquipOpenPanels(void) {
     panel->state           = 2;
     panel->active          = 1;
     panel += 6;
-    g_StartItemPanel.pos.vx       = SCREEN_WIDTH;
+    g_StartItemPanel.pos.vx       = VIEWPORT_PANEL_OFF_RIGHT();
     g_StartItemPanel.pos.vy       = 62;
     g_StartEquipCompareItems      = g_EquipPreview;
     panel->mode                   = MENU_START_MODE_CURSOR_FRAME;

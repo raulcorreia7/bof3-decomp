@@ -345,6 +345,33 @@ MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in) {
     } while (i < AREA_SHADE_FAN_SEGMENTS);
 }
 
+static inline void Area_DrawLightPillarColumn(s32 column, s32 size, s32 shade) {
+    POLY_FT4* prim;
+
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    SetShadeTex(prim, 0);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    setXY4(prim, column, size - 0x20, column + 0x100, size - 0x20, column, size + 0xE0, column + 0x100, size + 0xE0);
+    setUV4(prim, 0, 0, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF);
+    setRGB0(prim, shade, shade, shade);
+    prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
+    prim->clut  = getClut(0, 483);
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+}
+
+/* Extends the two baked pillar columns across a wider viewport in 256-pixel tiles. */
+static inline void Area_DrawLightPillarExtraColumns(s32 size, s32 shade) {
+    s32 column;
+
+    for (column = -size - 0x100; column + 0x100 > HOOK_VIEWPORT_LEFT(); column -= 0x100) {
+        Area_DrawLightPillarColumn(column, size, shade);
+    }
+    for (column = 0x200 - size; column < HOOK_VIEWPORT_RIGHT(); column += 0x100) {
+        Area_DrawLightPillarColumn(column, size, shade);
+    }
+}
+
 /* Draws the two-panel light pillar: two full-texture quads per band, sliding down as the step grows. */
 /* func_801F400C */
 MATCH static void Area_DrawLightPillar(void) {
@@ -399,6 +426,8 @@ MATCH static void Area_DrawLightPillar(void) {
         prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_QUARTER, 704, 256);
         prim->clut  = getClut(0, 483);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
+
+        PORT(Area_DrawLightPillarExtraColumns(size[i], shade[i]));
 
         window          = GFX_CURSOR(RECT);
         g_GfxPrimCursor = (u8*)(window + 1);
