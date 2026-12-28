@@ -13,14 +13,14 @@ MATCH static void Area_FloorTilesDraw(s32 depth, s32 height) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        quad[0].vx = quad[2].vx = Seam_ShlI32(g_AreaFloorTileCells[i].x, 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-        quad[0].vy = quad[1].vy = Seam_ShlI32(g_AreaFloorTileCells[i].y - 0x80, 7) - (s16)(height + AREA_CELL_HALF);
-        quad[1].vx = quad[3].vx = Seam_ShlI32(g_AreaFloorTileCells[i].x - 0x80, 7) | AREA_CELL_HALF;
-        quad[2].vy = quad[3].vy = Seam_ShlI32(g_AreaFloorTileCells[i].y - 0x80, 7) + (s16)(height - AREA_CELL_HALF);
+        quad[0].vx = quad[2].vx = Port_ShlI32(g_AreaFloorTileCells[i].x, 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        quad[0].vy = quad[1].vy = Port_ShlI32(g_AreaFloorTileCells[i].y - 0x80, 7) - (s16)(height + AREA_CELL_HALF);
+        quad[1].vx = quad[3].vx = Port_ShlI32(g_AreaFloorTileCells[i].x - 0x80, 7) | AREA_CELL_HALF;
+        quad[2].vy = quad[3].vy = Port_ShlI32(g_AreaFloorTileCells[i].y - 0x80, 7) + (s16)(height - AREA_CELL_HALF);
         quad[0].vz = quad[1].vz = quad[2].vz = quad[3].vz = depth;
         RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, &p, &flag);
-        Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | Seam_ShlI32(height, 16), prim, 1);
+        Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | Port_ShlI32(height, 16), prim, 1);
         Area_CellAddPrim(TO_COORD(g_AreaFloorTileCells[i].x), TO_COORD(g_AreaFloorTileCells[i].y),
                          g_AreaFloorTileCells[i].z, sizeof(POLY_FT4));
         i++;

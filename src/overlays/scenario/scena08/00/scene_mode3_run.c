@@ -6,7 +6,7 @@
 MATCH void Scene_RunMineDragon(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Seam_WriteLE32(g_ScriptVars, 0);
+            Port_WriteLE32(g_ScriptVars, 0);
             Scene_SetupParty(6);
             g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;
             g_AreaScrollTargetY      = g_Game.members[0].pos.y.fixed;

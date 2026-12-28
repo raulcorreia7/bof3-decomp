@@ -7,7 +7,7 @@
 
 #include "overlays/area/worlds/world00.h"
 #include "platform/platform.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 #define FISHING_ROW          ((Actor*)g_CurrentActor)
 #define FISHING_ENTRY(index) (&g_FishingSpecies.rows[(index)])
@@ -759,7 +759,7 @@ extern FishingSpecies g_FishingSpecies;
 
 /* Retail indexes g_FishingPullPatterns by cue_index * sizeof(FishingSceneCue), walking into
  * g_FishingSpecies.rows[cue_index - 1].pull_odds for species 1..22. Resolve the row in bounds on hosts. */
-SEAM_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
+PORT_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
     if (cue_index == 0 || cue_index > FISHING_SPECIES_ROW_COUNT) {
         return g_FishingPullPatterns;
     }

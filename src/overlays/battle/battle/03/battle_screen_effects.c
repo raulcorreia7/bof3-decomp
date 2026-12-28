@@ -2,7 +2,7 @@
 #include "hooks/mods.h"
 #include "hooks/mods.h"
 #include "common/bounds.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The screen flash, the pose actor and the screen fade. */
 
@@ -1392,7 +1392,7 @@ MATCH void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, voi
     s16 step_value;
     u8  counter_value;
 
-    Seam_OnZeroDivisor(*budget_max, {
+    Port_OnZeroDivisor(*budget_max, {
         *clear_flag = 0u;
         return;
     });

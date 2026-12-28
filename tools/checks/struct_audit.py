@@ -62,7 +62,7 @@ from harness import cparse
 
 BASELINE_REL = "config/kept/struct_audit.txt"
 PSYQ_PREFIX = "include/platform/psx/psyq/"
-SEAM_PREFIXES = ("include/platform/", "include/match/", "include/hooks/")
+PORT_PREFIXES = ("include/platform/", "include/match/", "include/hooks/")
 
 TYPEDEF_AGG_HEAD = re.compile(r"\btypedef\s+(struct|union|enum)\s*(?:(\w+)\s*)?\{")
 TYPEDEF_ALIAS = re.compile(
@@ -344,7 +344,7 @@ def scan_texts(
 
     # 1. Unused types (typedef struct/union/enum and plain typedef aliases).
     for rec in records:
-        if rec.path in fmt_hdrs or rec.path.startswith(SEAM_PREFIXES):
+        if rec.path in fmt_hdrs or rec.path.startswith(PORT_PREFIXES):
             continue
         if rec.name in sym_toks:
             continue
@@ -371,7 +371,7 @@ def scan_texts(
         findings.append(f"unused-type:{rec.path}:{rec.name}")
 
     for rel, name, start, end in aliases:
-        if rel in fmt_hdrs or rel.startswith(SEAM_PREFIXES) or name in sym_toks:
+        if rel in fmt_hdrs or rel.startswith(PORT_PREFIXES) or name in sym_toks:
             continue
         if tok_files[name] - {rel}:
             continue
@@ -425,7 +425,7 @@ def scan_texts(
 
     # 3. Flat 2D [N][2] coordinate/tuple arrays.
     for rel, s_txt in stripped.items():
-        if rel.startswith(SEAM_PREFIXES):
+        if rel.startswith(PORT_PREFIXES):
             continue
         for m in FLAT_2D_ARRAY.finditer(s_txt):
             findings.append(f"flat-2d-array:{rel}:{m.group(1)}")
@@ -459,7 +459,7 @@ def scan_texts(
 
     fields_after_ptr: dict[str, set[str]] = defaultdict(set)
     for rec in records:
-        if rec.path.startswith(SEAM_PREFIXES):
+        if rec.path.startswith(PORT_PREFIXES):
             continue
         fields = _top_level_fields(rec.body)
         if rec.kind == "struct":
@@ -481,7 +481,7 @@ def scan_texts(
                 findings.append(f"lp64-hazard:{rec.path}:{rec.name}.long")
 
     for rel, m_txt in masked.items():
-        if rel.startswith(SEAM_PREFIXES):
+        if rel.startswith(PORT_PREFIXES):
             continue
         for m in ASSERT_SIZE_RE.finditer(m_txt):
             if m.group(1) in ptr_types:

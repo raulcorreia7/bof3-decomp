@@ -376,7 +376,7 @@ MATCH void Scene_RunAngelTower(void) {
 MATCH static void Scene_ShakeTowerCamera(void) {
     u8 cam                   = g_SceneTowerShakeY[g_FrameCount & 0x3];
     g_AreaCameraRefreshCount = 2;
-    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + (Seam_ShlI32(cam, 24) >> 22);
+    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + (Port_ShlI32(cam, 24) >> 22);
 }
 
 /* func_801FD000 */
@@ -482,7 +482,7 @@ MATCH static SpawnedActor* Scene_SpawnTowerEffect(u8 mode) {
     s32           index;
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
-    Seam_ReturnOverflowSlotIfOutOfBounds(index, ACTOR_SLOT_COUNT, SpawnedActor);
+    Port_ReturnOverflowSlotIfOutOfBounds(index, ACTOR_SLOT_COUNT, SpawnedActor);
     slot = &g_SpawnedActors[index];
     if (index != GAME_NONE) {
         slot->header.flags = ACTOR_FLAG_IN_USE;

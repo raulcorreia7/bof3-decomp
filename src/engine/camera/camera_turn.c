@@ -116,18 +116,18 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
                 scale = 8;
             }
             scale *= speed;
-            Seam_OnZeroDivisor(scale, {
+            Port_OnZeroDivisor(scale, {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
             });
             frames = duration * (128 / scale);
-            Seam_OnZeroDivisor(frames, {
+            Port_OnZeroDivisor(frames, {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
             });
             g_CameraAngleStepValue  = TO_COORD(g_AreaCamera.angle.vz);
             g_CameraAngleStepFrames = frames;
-            g_CameraAngleStepDelta  = Seam_ShlI32((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF), 16) / frames;
+            g_CameraAngleStepDelta  = Port_ShlI32((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF), 16) / frames;
         } else {
             g_AreaCamera.angle.vz = DEG(degrees);
         }

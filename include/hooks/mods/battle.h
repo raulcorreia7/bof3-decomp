@@ -54,7 +54,7 @@
 
   #include "platform/safe_math.h"
 
-SEAM_HELPER static inline s32 Hook_EnemyChipBand(s32* damage) {
+PORT_HELPER static inline s32 Hook_EnemyChipBand(s32* damage) {
     s32 band;
 
     if (damage == NULL) {
@@ -88,7 +88,7 @@ SEAM_HELPER static inline s32 Hook_EnemyChipBand(s32* damage) {
 
   #define HOOK_ENEMY_CHIP_BAND(damage, band) ((band) = Hook_EnemyChipBand(&(damage)))
 
-SEAM_HELPER static inline void Hook_ZeroRescaledResists(int apply, u32 action_flags, u32 holy_mask, u32 fire_mask,
+PORT_HELPER static inline void Hook_ZeroRescaledResists(int apply, u32 action_flags, u32 holy_mask, u32 fire_mask,
                                                         u8* holy_res, u8* fire_res) {
     if (!apply) {
         return;
@@ -101,7 +101,7 @@ SEAM_HELPER static inline void Hook_ZeroRescaledResists(int apply, u32 action_fl
     }
 }
 
-SEAM_HELPER static inline int Hook_StepDragonAP(s32 countdown, s32 ap_cost, u8* mode, u8* step, u8* sub_step, u16* ap,
+PORT_HELPER static inline int Hook_StepDragonAP(s32 countdown, s32 ap_cost, u8* mode, u8* step, u8* sub_step, u16* ap,
                                                 s16* hp_change, s16* ap_change, u8* pick_flags, u8* target_flags,
                                                 u8 ap_hit_flag) {
     if (mode == NULL || step == NULL || sub_step == NULL || ap == NULL || hp_change == NULL || ap_change == NULL ||
@@ -131,7 +131,7 @@ SEAM_HELPER static inline int Hook_StepDragonAP(s32 countdown, s32 ap_cost, u8* 
     return 0;
 }
 
-SEAM_HELPER static inline int Hook_HitChanceMode(s32 pct) {
+PORT_HELPER static inline int Hook_HitChanceMode(s32 pct) {
     if (pct >= 100) {
         return 1;
     }
@@ -157,7 +157,7 @@ SEAM_HELPER static inline int Hook_HitChanceMode(s32 pct) {
                                BATTLER_ACTION_HOLY_RESIST_ZERO, BATTLER_ACTION_FIRE_RESIST_ZERO,                       \
                                &(enemy).stats.resistances[RES_INDEX_HOLY], &(enemy).stats.resistances[RES_INDEX_FIRE])
 
-SEAM_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_order, u32 turn_count, u32 max_turns,
+PORT_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_order, u32 turn_count, u32 max_turns,
                                                     s32* base, u32* slot, u8 none_val, void (*restore_item)(u32)) {
     u32 limit;
 
@@ -176,7 +176,7 @@ SEAM_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_or
     return 1;
 }
 
-SEAM_HELPER static inline u8* Hook_DeferredDrainKind(void) {
+PORT_HELPER static inline u8* Hook_DeferredDrainKind(void) {
     static u8 s_kind = 0u;
     return &s_kind;
 }
@@ -211,7 +211,7 @@ SEAM_HELPER static inline u8* Hook_DeferredDrainKind(void) {
   #define HOOK_ADJUST_STAT_CHANGE_DELTA(delta, attacker, target)                     \
       ((delta) = (s16)HOOK_VALUE(HOOK_HIT_CHANCE, (delta), (attacker), (target), 4))
 
-SEAM_HELPER static inline s32 Hook_StatusHitCheck(s32 hit_pct, s32 random_pct) {
+PORT_HELPER static inline s32 Hook_StatusHitCheck(s32 hit_pct, s32 random_pct) {
     int mode = Hook_HitChanceMode(hit_pct);
     if (mode > 0) {
         return 0;
@@ -226,12 +226,12 @@ SEAM_HELPER static inline s32 Hook_StatusHitCheck(s32 hit_pct, s32 random_pct) {
       ((ret_out) = Hook_StatusHitCheck((s32)HOOK_VALUE(HOOK_HIT_CHANCE, (hit_pct), (attacker), (target), 3), \
                                        (s32)(RANDOM_PERCENT())))
 
-SEAM_HELPER static inline s32 Hook_ClampDamageRange(s32 val, s32 limit) {
+PORT_HELPER static inline s32 Hook_ClampDamageRange(s32 val, s32 limit) {
     s32 clamped_limit = ClampS32(limit, 0, S16_MAX);
     return ClampS32(val, -clamped_limit, clamped_limit);
 }
 
-SEAM_HELPER static inline s32 Hook_ClampDamageNonNeg(s32 val, s32 limit) {
+PORT_HELPER static inline s32 Hook_ClampDamageNonNeg(s32 val, s32 limit) {
     s32 clamped_limit = ClampS32(limit, 0, S16_MAX);
     return ClampS32(val, 0, clamped_limit);
 }
@@ -244,7 +244,7 @@ SEAM_HELPER static inline s32 Hook_ClampDamageNonNeg(s32 val, s32 limit) {
 
   #define HOOK_CALC_HEAL_RETURN(damage) ClampS16(-(damage), -32767, 32767)
 
-SEAM_HELPER static inline void Hook_ApplyPartyExpValue(u32* exp_out, s32 exp_gain, u32 limit) {
+PORT_HELPER static inline void Hook_ApplyPartyExpValue(u32* exp_out, s32 exp_gain, u32 limit) {
     if (exp_out == NULL) {
         return;
     }
@@ -257,7 +257,7 @@ SEAM_HELPER static inline void Hook_ApplyPartyExpValue(u32* exp_out, s32 exp_gai
           &g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[(index)].chr.character_id)].exp, \
           (s32)(exp_gain), (u32)HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U)))
 
-SEAM_HELPER static inline int Hook_RoundEndIsFastHPWait(u32 phase_mode, u32 round_end_mode, u8 actor_mode,
+PORT_HELPER static inline int Hook_RoundEndIsFastHPWait(u32 phase_mode, u32 round_end_mode, u8 actor_mode,
                                                         u8 actor_step) {
     return phase_mode == round_end_mode && actor_mode == 6u && actor_step == 5u;
 }
@@ -268,7 +268,7 @@ SEAM_HELPER static inline int Hook_RoundEndIsFastHPWait(u32 phase_mode, u32 roun
            ? 1u                                                                                    \
            : (step_expr))
 
-SEAM_HELPER static inline int Hook_RoundEndShouldPlayHealSe(u32 phase_mode, u32 round_end_mode, u32 pending_flags,
+PORT_HELPER static inline int Hook_RoundEndShouldPlayHealSe(u32 phase_mode, u32 round_end_mode, u32 pending_flags,
                                                             u32 slot) {
     return phase_mode != round_end_mode || (pending_flags & ((1u << (slot & 0xFu)) - 1u)) == 0u;
 }
@@ -287,12 +287,12 @@ SEAM_HELPER static inline int Hook_RoundEndShouldPlayHealSe(u32 phase_mode, u32 
     #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()   ((void)0)
     #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt) voice_loop_stmt
   #else
-SEAM_HELPER static inline u8* Hook_RoundEndPreRegenVoiceMask(void) {
+PORT_HELPER static inline u8* Hook_RoundEndPreRegenVoiceMask(void) {
     static u8 s_pre_regen_mask = 0u;
     return &s_pre_regen_mask;
 }
 
-SEAM_HELPER static inline u8 Hook_RoundEndActiveVoiceMask(const s32* voice_status, u32 first_voice, u32 voice_count) {
+PORT_HELPER static inline u8 Hook_RoundEndActiveVoiceMask(const s32* voice_status, u32 first_voice, u32 voice_count) {
     u8  mask = 0u;
     u32 voice;
 
@@ -307,7 +307,7 @@ SEAM_HELPER static inline u8 Hook_RoundEndActiveVoiceMask(const s32* voice_statu
     return mask;
 }
 
-SEAM_HELPER static inline int Hook_RoundEndHasBlockingVoice(const s32* voice_status, u32 first_voice, u32 voice_count,
+PORT_HELPER static inline int Hook_RoundEndHasBlockingVoice(const s32* voice_status, u32 first_voice, u32 voice_count,
                                                             s32 outcome_result, u8* pre_mask) {
     u8 active    = Hook_RoundEndActiveVoiceMask(voice_status, first_voice, voice_count);
     u8 wait_mask = (outcome_result != 0) ? 0xFFu : (pre_mask != NULL ? *pre_mask : 0u);
@@ -335,7 +335,7 @@ SEAM_HELPER static inline int Hook_RoundEndHasBlockingVoice(const s32* voice_sta
         } while (0)
   #endif
 
-SEAM_HELPER static inline u8 Hook_ValidateDragonFormSlotValue(u8 slot, u8 none_val, u32 archive_count, int has_entry) {
+PORT_HELPER static inline u8 Hook_ValidateDragonFormSlotValue(u8 slot, u8 none_val, u32 archive_count, int has_entry) {
     if (slot != none_val && ((u32)slot + 4u >= archive_count || !has_entry)) {
         return none_val;
     }

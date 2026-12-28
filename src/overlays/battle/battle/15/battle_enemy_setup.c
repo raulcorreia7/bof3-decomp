@@ -1,5 +1,5 @@
 #include "battle_15.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The enemy setup of a battle: the scripted encounter and the enemy init. */
 #include "hooks/mods.h"
@@ -557,7 +557,7 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
     byte_offset = bit_index >> 5;
     byte_offset <<= 2;
     bit_mask = 1U << (bit_index & 0x1F);
-    flags    = Seam_ReadLE32(((u8*)g_EncounteredEnemies + byte_offset));
+    flags    = Port_ReadLE32(((u8*)g_EncounteredEnemies + byte_offset));
     return (flags & bit_mask) != 0;
 }
 

@@ -72,7 +72,7 @@ static s32       s_cell_code;
 #define AREA_MAP_GRID_ROW(y) (&s_grid[(y) * 4])
 #define SELF(t)          (&s_rock)
 
-static inline u16 Seam_MapGridCell(const u16* grid, s32 x, s32 y, s32 w, s32 h) {
+static inline u16 Port_MapGridCell(const u16* grid, s32 x, s32 y, s32 w, s32 h) {
     if (x < 0 || y < 0 || x >= w || y >= h) {
         return 0;
     }
@@ -133,7 +133,7 @@ int main(void) {
     assert(s_last_hx == (2 << 16));
     assert(s_last_hy == (3 << 16));
 
-    /* 2. Out-of-bounds cells are safely blocked via Seam_MapGridCell. */
+    /* 2. Out-of-bounds cells are safely blocked via Port_MapGridCell. */
     assert(Actor_RockIsCellBlocked(-1, 3) == 1);
     assert(Actor_RockIsCellBlocked(4, 3) == 1);
     assert(Actor_RockIsCellBlocked(2, -1) == 1);
@@ -193,7 +193,7 @@ s32 def(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     assert "void UI_WindowDrawPanelBox ();" in tail
     assert "s32 def(s32 raw_x, s32 raw_y , s32 stale_a2, s32 stale_a3)" in tail
     assert "grid[(raw_y)][raw_x] == 0" in tail
-    assert "Seam_MapGridCell" not in tail
+    assert "Port_MapGridCell" not in tail
 
 
 @pytest.mark.skipif(

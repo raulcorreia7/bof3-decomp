@@ -1,5 +1,5 @@
 #include "area120_13.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* area120: one source file; the bytes show no boundary inside this image. */
 
@@ -320,16 +320,16 @@ MATCH static u8 Area_GaistRunSparks(void) {
                     }
                     break;
                 case 2:
-                    effect->x     = Seam_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
-                    effect->z     = Seam_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
+                    effect->x     = Port_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = Port_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
                     if (--effect->timer == 0) {
                         effect->active = 0;
                     }
                     break;
                 case 3:
-                    effect->x     = Seam_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
-                    effect->z     = Seam_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
+                    effect->x     = Port_ShlI32(rcos(effect->angle), 4) + SELF(Actor)->pos.x.fixed - TO_COORD_HALF(5);
+                    effect->z     = Port_ShlI32(rsin(effect->angle), 4) + SELF(Actor)->pos.y.fixed;
                     effect->angle = (effect->angle + (effect->side != 0 ? 128 : -128)) & ANGLE_MASK;
                     if (SELF(Actor)->vars[3] == 2) {
                         effect->speed = RANDOM_MASK(0x7F) + 128;
@@ -366,7 +366,7 @@ MATCH void Area_GaistPulsePlace(void) {
     index = COORD_INT(SELF(Actor)->pos.x);
     COORD_SET_INT(SELF(Actor)->pos.x, g_AreaCliffGaistPulseCells[index].x);
     COORD_SET_INT(SELF(Actor)->pos.y, g_AreaCliffGaistPulseCells[index].y);
-    SELF(Actor)->vel.x   = SEAM_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
+    SELF(Actor)->vel.x   = PORT_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
@@ -381,8 +381,8 @@ MATCH void Area_GaistPulseWaitBattle(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
 
-SEAM_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
-    return Seam_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
+PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
+    return Port_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
 }
 
 /* func_801F3B84 */
@@ -505,8 +505,8 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
         part_words[i] = (((u32)part << 16) | AREA_EFFECT_PART_WORD) + part_words[i];
     }
 
-    y = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7) + 0x10;
-    x = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7) + 0x10;
+    y = Port_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7) + 0x10;
+    x = Port_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7) + 0x10;
     for (i = 0; i < 2; i++) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         GFX_SET_DRAW_MODE(tpage);

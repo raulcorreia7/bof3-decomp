@@ -429,9 +429,9 @@ MATCH static void SYS_ThreadInit(void) {
         g_SysThreads[i].state = SYS_THREAD_EMPTY;
         /* Product-then-bias keeps the multiply on the pre-increment counter, as retail does; a (i + 1) * 0xC0 spelling moves it onto the incremented counter. */
         block_offset          = i * 0xC0 + 0xC0;
-        g_SysThreads[i].work  = MEM_PTR(u8, Seam_ReadLE32(kernel + 0x10) + block_offset);
+        g_SysThreads[i].work  = MEM_PTR(u8, Port_ReadLE32(kernel + 0x10) + block_offset);
         g_SysThreads[i].stack = SYS_THREAD_STACK_BASE + (i + 1) * SYS_THREAD_STACK_SIZE;
-        Seam_WriteLE32(g_SysThreads[i].work + 0x94, 0x40000404);
+        Port_WriteLE32(g_SysThreads[i].work + 0x94, 0x40000404);
     }
 }
 
@@ -602,5 +602,5 @@ const char g_ExceptionStrings[EXCEPTION_STRINGS_SIZE] =
 /* D_80149990 */
 const char g_ExceptionHexFormat[EXCEPTION_HEX_FORMAT_BYTES] = "%08X\0\0\0";
 
-SEAM_DEFINE_CALLBACK_ACCESSOR(void, BootDrawSyncCallback, (void), SYS_CaptureDrawTime)
-SEAM_DEFINE_CALLBACK_ACCESSOR(s32, BootExceptionHandler, (void), SYS_ShowException)
+PORT_DEFINE_CALLBACK_ACCESSOR(void, BootDrawSyncCallback, (void), SYS_CaptureDrawTime)
+PORT_DEFINE_CALLBACK_ACCESSOR(s32, BootExceptionHandler, (void), SYS_ShowException)

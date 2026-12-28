@@ -38,7 +38,7 @@ MATCH s32 Script_ReadValue(u32 type) {
             return g_Game.members[0].chr.character_id;
         case SCRIPT_TEST_EVENT_FLAG:
             /* FAKE: retail reads g_SceneEventFlags as u32. */
-            return Seam_ReadLE32(g_SaveData.scene_event_flags);
+            return Port_ReadLE32(g_SaveData.scene_event_flags);
         case SCRIPT_TEST_VITAL_ITEM:
             return 1;
         default:

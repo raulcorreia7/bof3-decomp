@@ -12,7 +12,7 @@
  *
  * Under MATCHING=1 every macro expands to the exact retail C expression or a
  * no-op so GCC 2.7.2 emits byte-identical PS1 machine code. Under !MATCHING
- * each value helper is a typed SEAM_HELPER static inline function with strict
+ * each value helper is a typed PORT_HELPER static inline function with strict
  * sign-conversion safety under both C90/C11 and C++23.
  */
 #if MATCHING
@@ -103,7 +103,7 @@ enum {
 
 typedef void (*Safety_VoidAction)(void);
 
-SEAM_HELPER static inline u8* Safety_EncounterFindZone(const void* const* zones_list, u32 list_count,
+PORT_HELPER static inline u8* Safety_EncounterFindZone(const void* const* zones_list, u32 list_count,
                                                        const void* zones_base, u32 zone_count, u32 zone_size,
                                                        s32 area_id, s32 bounds_x, s32 bounds_y) {
     const u8* entry;
@@ -151,19 +151,19 @@ SEAM_HELPER static inline u8* Safety_EncounterFindZone(const void* const* zones_
       return Safety_EncounterFindZone((const void* const*)(zones_list), (u32)(list_count), (zones_base),            \
                                       (u32)(zone_count), (u32)(zone_size), (s32)(area_id), (s32)(bx), (s32)(by))
 
-SEAM_HELPER static inline u32 Safety_EncounterHolyMantleDouble(u32 total) {
+PORT_HELPER static inline u32 Safety_EncounterHolyMantleDouble(u32 total) {
     return (total >= 128u) ? 255u : (total * 2u);
 }
 
   #define SAFETY_ENCOUNTER_HOLY_MANTLE(total)     Safety_EncounterHolyMantleDouble((u32)(total))
 
-SEAM_HELPER static inline s8 Safety_ValidateActorSlot(s8 slot, s32 count) {
+PORT_HELPER static inline s8 Safety_ValidateActorSlot(s8 slot, s32 count) {
     return ((s32)slot >= 0 && (s32)slot < count) ? slot : (s8)-1;
 }
 
   #define SAFETY_VALIDATE_ACTOR_SLOT(slot, count) Safety_ValidateActorSlot((s8)(slot), (s32)(count))
 
-SEAM_HELPER static inline void Safety_EncounterNudgeCommit(s32 index, s32 count, s32* out_x, s32* out_y, s32 x_val,
+PORT_HELPER static inline void Safety_EncounterNudgeCommit(s32 index, s32 count, s32* out_x, s32* out_y, s32 x_val,
                                                            s32 y_val) {
     if (out_x != NULL && out_y != NULL && (u32)index < (u32)count) {
         *out_x = x_val;
@@ -190,7 +190,7 @@ SEAM_HELPER static inline void Safety_EncounterNudgeCommit(s32 index, s32 count,
           }                                      \
       } while (0)
 
-SEAM_HELPER static inline s32 Safety_TextGlyphOffset(s32 ch, s32 first_char) {
+PORT_HELPER static inline s32 Safety_TextGlyphOffset(s32 ch, s32 first_char) {
     return (ch >= first_char) ? (ch - first_char) : 0;
 }
 
@@ -211,7 +211,7 @@ SEAM_HELPER static inline s32 Safety_TextGlyphOffset(s32 ch, s32 first_char) {
           body                                      \
       }
 
-SEAM_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u32 state, u32 run_state) {
+PORT_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u32 state, u32 run_state) {
     return ((flags & mask) != 0u) && (state == run_state);
 }
 
@@ -226,7 +226,7 @@ SEAM_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u3
           }                                   \
       } while (0)
 
-SEAM_HELPER static inline void Safety_DispatchStep(void (*step)(void)) {
+PORT_HELPER static inline void Safety_DispatchStep(void (*step)(void)) {
     if (step != NULL) {
         step();
     }
@@ -234,19 +234,19 @@ SEAM_HELPER static inline void Safety_DispatchStep(void (*step)(void)) {
 
   #define SAFETY_MSG_DISPATCH_AREA_STEP(loads, area_id, area_count, step_id)                                     \
       do {                                                                                                       \
-          u32 seam_area__ = (u32)(area_id);                                                                      \
-          u32 seam_step__ = (u32)(step_id);                                                                      \
-          if ((uptr)(loads) != 0u && InBounds(seam_area__, (u32)(area_count)) && InBounds(seam_step__, 0x80u)) { \
-              AreaLoad* seam_load__ = (AreaLoad*)(loads)[seam_area__];                                           \
-              if (seam_load__ != NULL && seam_load__->steps != NULL) {                                           \
-                  Safety_DispatchStep(seam_load__->steps[seam_step__]);                                          \
+          u32 port_area__ = (u32)(area_id);                                                                      \
+          u32 port_step__ = (u32)(step_id);                                                                      \
+          if ((uptr)(loads) != 0u && InBounds(port_area__, (u32)(area_count)) && InBounds(port_step__, 0x80u)) { \
+              AreaLoad* port_load__ = (AreaLoad*)(loads)[port_area__];                                           \
+              if (port_load__ != NULL && port_load__->steps != NULL) {                                           \
+                  Safety_DispatchStep(port_load__->steps[port_step__]);                                          \
               }                                                                                                  \
           }                                                                                                      \
       } while (0)
 
   #define SAFETY_GFX_QUEUE_LIMIT(count, cap)                              ((u8)MinU32((u32)(count), (u32)(cap)))
 
-SEAM_HELPER static inline void Safety_ExpandRGB555(const u32* pixels, u8* dest, s32 count) {
+PORT_HELPER static inline void Safety_ExpandRGB555(const u32* pixels, u8* dest, s32 count) {
     s32 remaining = count;
     s32 i;
     s32 n;
@@ -298,16 +298,16 @@ SEAM_HELPER static inline void Safety_ExpandRGB555(const u32* pixels, u8* dest, 
     #define SAFETY_LOGO_CD_RETRY_RESET(failures)     ((failures) = 0)
     #define SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures) (0)
   #else
-SEAM_HELPER static inline u32* Safety_LogoCDRetryCounter(void) {
+PORT_HELPER static inline u32* Safety_LogoCDRetryCounter(void) {
     static u32 s_retries = 0u;
     return &s_retries;
 }
 
-SEAM_HELPER static inline void Safety_LogoCDRetryBegin(void) {
+PORT_HELPER static inline void Safety_LogoCDRetryBegin(void) {
     *Safety_LogoCDRetryCounter() = 0u;
 }
 
-SEAM_HELPER static inline void Safety_LogoCDRetryReset(s32* failures) {
+PORT_HELPER static inline void Safety_LogoCDRetryReset(s32* failures) {
     if (failures == NULL) {
         return;
     }
@@ -315,7 +315,7 @@ SEAM_HELPER static inline void Safety_LogoCDRetryReset(s32* failures) {
     *Safety_LogoCDRetryCounter() += 1u;
 }
 
-SEAM_HELPER static inline int Safety_LogoCDRetryExhausted(s32 failures) {
+PORT_HELPER static inline int Safety_LogoCDRetryExhausted(s32 failures) {
     return failures != 0 && *Safety_LogoCDRetryCounter() >= (u32)SAFETY_LOGO_CD_MAX_RETRIES;
 }
 
@@ -329,7 +329,7 @@ SEAM_HELPER static inline int Safety_LogoCDRetryExhausted(s32 failures) {
           exec_body                                \
       }
 
-SEAM_HELPER static inline int Safety_ScriptRevPrep(u16* pc, u8 step_count, u8* result) {
+PORT_HELPER static inline int Safety_ScriptRevPrep(u16* pc, u8 step_count, u8* result) {
     if (pc == NULL || result == NULL || step_count == 0u) {
         return 0;
     }
@@ -347,7 +347,7 @@ SEAM_HELPER static inline int Safety_ScriptRevPrep(u16* pc, u8 step_count, u8* r
           }                                                            \
       } while (0)
 
-SEAM_HELPER static inline int Safety_SndSlotHasSep(const s8* voices, u32 count, u32 index) {
+PORT_HELPER static inline int Safety_SndSlotHasSep(const s8* voices, u32 count, u32 index) {
     return voices != NULL && InBounds(index, count) && voices[index] != (s8)-1;
 }
 
@@ -357,7 +357,7 @@ SEAM_HELPER static inline int Safety_SndSlotHasSep(const s8* voices, u32 count, 
               return;                                                    \
       } while (0)
 
-SEAM_HELPER static inline void Safety_EmiDispatchRingStep(Safety_VoidAction* steps, u32 count, u32 index) {
+PORT_HELPER static inline void Safety_EmiDispatchRingStep(Safety_VoidAction* steps, u32 count, u32 index) {
     if (steps != NULL && InBounds(index, count) && steps[index] != NULL) {
         steps[index]();
     }
@@ -379,7 +379,7 @@ SEAM_HELPER static inline void Safety_EmiDispatchRingStep(Safety_VoidAction* ste
 
   #define SAFETY_LEVEL_AT_MAX(current, limit) ((current) >= (limit))
 
-SEAM_HELPER static inline u16 Safety_SatAddU16(u16 base, s32 delta) {
+PORT_HELPER static inline u16 Safety_SatAddU16(u16 base, s32 delta) {
     return (u16)AddSatU32((u32)base, delta, 0xFFFFu);
 }
 
@@ -394,36 +394,36 @@ SEAM_HELPER static inline u16 Safety_SatAddU16(u16 base, s32 delta) {
 
   #define SAFETY_AREA_OT_ADD_PRIM(ot_heads, layer, layer_count, prim_expr)            \
       do {                                                                            \
-          u32 seam_layer__ = (u32)(layer);                                            \
-          if ((uptr)(ot_heads) != 0u && InBounds(seam_layer__, (u32)(layer_count))) { \
-              void* seam_prim__ = (prim_expr);                                        \
-              if (seam_prim__ != NULL) {                                              \
-                  CatPrim((ot_heads)[seam_layer__], seam_prim__);                     \
-                  (ot_heads)[seam_layer__] = (OT_TYPE*)seam_prim__;                   \
+          u32 port_layer__ = (u32)(layer);                                            \
+          if ((uptr)(ot_heads) != 0u && InBounds(port_layer__, (u32)(layer_count))) { \
+              void* port_prim__ = (prim_expr);                                        \
+              if (port_prim__ != NULL) {                                              \
+                  CatPrim((ot_heads)[port_layer__], port_prim__);                     \
+                  (ot_heads)[port_layer__] = (OT_TYPE*)port_prim__;                   \
               }                                                                       \
           }                                                                           \
       } while (0)
 
   #define SAFETY_AREA_DRAW_COUNT_LIMIT(count, cap) ((s32)MinU32((u32)(count), (u32)(cap)))
 
-SEAM_HELPER static inline int Safety_UiPanelSlotValid(Safety_VoidAction* funcs, u32 count, u32 index) {
+PORT_HELPER static inline int Safety_UiPanelSlotValid(Safety_VoidAction* funcs, u32 count, u32 index) {
     return funcs != NULL && InBounds(index, count) && funcs[index] != NULL;
 }
 
   #define SAFETY_UI_PANEL_DISPATCH(funcs, count, idx, dispatch_macro)            \
       do {                                                                       \
-          u32 seam_panel_slot__ = (u32)(idx);                                    \
-          if (Safety_UiPanelSlotValid((funcs), (u32)(count), seam_panel_slot__)) \
-              dispatch_macro((funcs)[seam_panel_slot__]);                        \
+          u32 port_panel_slot__ = (u32)(idx);                                    \
+          if (Safety_UiPanelSlotValid((funcs), (u32)(count), port_panel_slot__)) \
+              dispatch_macro((funcs)[port_panel_slot__]);                        \
       } while (0)
 
   #define SAFETY_RETURN_IF_AREA_LOAD_NULL(loads, area_id, area_count, out_entry)     \
       do {                                                                           \
-          u32 seam_area_id__ = (u32)(area_id);                                       \
-          if ((uptr)(loads) == 0u || !InBounds(seam_area_id__, (u32)(area_count))) { \
+          u32 port_area_id__ = (u32)(area_id);                                       \
+          if ((uptr)(loads) == 0u || !InBounds(port_area_id__, (u32)(area_count))) { \
               return;                                                                \
           }                                                                          \
-          (out_entry) = (AreaLoad*)(loads)[seam_area_id__];                          \
+          (out_entry) = (AreaLoad*)(loads)[port_area_id__];                          \
           if ((out_entry) == NULL) {                                                 \
               return;                                                                \
           }                                                                          \
@@ -431,10 +431,10 @@ SEAM_HELPER static inline int Safety_UiPanelSlotValid(Safety_VoidAction* funcs, 
 
   #define SAFETY_RETURN_IF_DISPATCH_ROW_NULL(table, row, row_count, col)                                         \
       do {                                                                                                       \
-          u32 seam_row__ = (u32)(row);                                                                           \
-          u32 seam_col__ = (u32)(col);                                                                           \
-          if ((uptr)(table) == 0u || !InBounds(seam_row__, (u32)(row_count)) || !InBounds(seam_col__, 0x100u) || \
-              (table)[seam_row__] == NULL || (table)[seam_row__][seam_col__] == NULL) {                          \
+          u32 port_row__ = (u32)(row);                                                                           \
+          u32 port_col__ = (u32)(col);                                                                           \
+          if ((uptr)(table) == 0u || !InBounds(port_row__, (u32)(row_count)) || !InBounds(port_col__, 0x100u) || \
+              (table)[port_row__] == NULL || (table)[port_row__][port_col__] == NULL) {                          \
               return;                                                                                            \
           }                                                                                                      \
       } while (0)

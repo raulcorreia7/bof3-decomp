@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
 #include "shared/etc.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The zenny reward and the personal action requests: rock kick and push. */
 
@@ -133,7 +133,7 @@ MATCH bool Game_RequestInteract(void) {
           (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
-    Seam_ReturnIfNullExamine(Actor_FindExamineRecord(), &SELF(Actor)->direction, saved);
+    Port_ReturnIfNullExamine(Actor_FindExamineRecord(), &SELF(Actor)->direction, saved);
     sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {

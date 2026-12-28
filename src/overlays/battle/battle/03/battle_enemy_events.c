@@ -1,7 +1,7 @@
 #include "battle_03.h"
 #include "hooks/gameplay.h"
 #include "hooks/mods.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 
@@ -22,19 +22,19 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          j;
 
     HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_ROLL_DROPS);
-    Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+    Port_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
     for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
         }
-        if (HOOK_VALUE(HOOK_DROP_CHANCE,
-                       SEAM_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
-                                 ReadU8(chances.chance, BATTLE_DROP_RATE_COUNT,
-                                        g_BattleCurrentEnemy->drops[i].rate, 0)),
-                       g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
+        if (HOOK_VALUE(
+                HOOK_DROP_CHANCE,
+                PORT_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
+                          ReadU8(chances.chance, BATTLE_DROP_RATE_COUNT, g_BattleCurrentEnemy->drops[i].rate, 0)),
+                g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
-        Seam_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
+        Port_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
         for (j = 0; j < g_Battle.outcome.drop_count; j++) {
             if (g_Battle.outcome.drops.items[j] == g_BattleCurrentEnemy->drops[i].item) {
                 g_Battle.outcome.drops.item_counts[j]++;
@@ -163,7 +163,7 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
             return index;
         }
     }
-    Seam_ReclaimBattleEffectSlot(g_BattleEffects, BATTLE_EFFECT_COUNT, BATTLE_EFFECT_MODE_BATTLER, mode, effect_type);
+    Port_ReclaimBattleEffectSlot(g_BattleEffects, BATTLE_EFFECT_COUNT, BATTLE_EFFECT_MODE_BATTLER, mode, effect_type);
     return 0xFFu;
 }
 

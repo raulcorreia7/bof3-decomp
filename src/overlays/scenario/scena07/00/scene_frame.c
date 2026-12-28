@@ -794,7 +794,7 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     s8       i;
 
     angle = 0;
-    setVector(&point, burst->pos.vx + Seam_ShlI32(rcos(0), 5), burst->pos.vy + Seam_ShlI32(rsin(0), 5), burst->pos.vz);
+    setVector(&point, burst->pos.vx + Port_ShlI32(rcos(0), 5), burst->pos.vy + Port_ShlI32(rsin(0), 5), burst->pos.vz);
     Camera_ProjectPoint(&point.vx, &low);
     point.vz = burst->pos.vz + TO_COORD(0x700);
     Camera_ProjectPoint(&point.vx, &high);
@@ -805,8 +805,8 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     }
     for (i = 0; i < 32; i++) {
         angle += 0x80;
-        setVector(&point, burst->pos.vx + Seam_ShlI32(rcos((u16)angle), 5),
-                  burst->pos.vy + Seam_ShlI32(rsin((u16)angle), 5), burst->pos.vz);
+        setVector(&point, burst->pos.vx + Port_ShlI32(rcos((u16)angle), 5),
+                  burst->pos.vy + Port_ShlI32(rsin((u16)angle), 5), burst->pos.vz);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
                     NULL);
         Area_CellAddPrim(point.vx, point.vy, 0, sizeof(DR_MODE));
@@ -885,8 +885,8 @@ MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
     Camera_ProjectPoint(pos, &center);
     angle  = 0;
     i      = 0;
-    pos[0] = effect->x + Seam_ShlI32(rcos(0), 2);
-    pos[1] = effect->y + Seam_ShlI32(rsin(0), 2);
+    pos[0] = effect->x + Port_ShlI32(rcos(0), 2);
+    pos[1] = effect->y + Port_ShlI32(rsin(0), 2);
     pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
     Camera_ProjectPoint(pos, &edge);
     do {
@@ -897,8 +897,8 @@ MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
         angle += 256;
         prim->x1 = edge.vx;
         prim->y1 = edge.vy;
-        pos[0]   = effect->x + Seam_ShlI32(rcos(angle), 2);
-        pos[1]   = effect->y + Seam_ShlI32(rsin(angle), 2);
+        pos[0]   = effect->x + Port_ShlI32(rcos(angle), 2);
+        pos[1]   = effect->y + Port_ShlI32(rsin(angle), 2);
         i++;
         pos[2] = TO_COORD(Area_HeightSample(effect->x, effect->y));
         Camera_ProjectPoint(pos, &edge);

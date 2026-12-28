@@ -18,7 +18,7 @@ MATCH s32 Char_GetExpForLevel(s32 character, s32 level) {
     if (temp == 0) {
         goto done;
     }
-    base = (character & BYTE_MASK) * SEAM_EXPR(0x318, LEVEL_GROWTH_LEVEL_COUNT * sizeof(LevelGrowth));
+    base = (character & BYTE_MASK) * PORT_EXPR(0x318, LEVEL_GROWTH_LEVEL_COUNT * sizeof(LevelGrowth));
 again:
     total += ((LevelGrowth*)((u8*)g_LevelGrowth + base))[count & BYTE_MASK].exp;
     count += 1;

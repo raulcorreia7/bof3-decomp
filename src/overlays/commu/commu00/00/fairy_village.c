@@ -362,7 +362,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                         queue_record_index = 0;
                         queue_group_number = group_number;
                         queue_offset       = g_FairyVillageUpdateCount * 2;
-                        Seam_WriteLE32((u8*)&g_FairyRoomTimers + group_byte_offset, save_window->battle_count);
+                        Port_WriteLE32((u8*)&g_FairyRoomTimers + group_byte_offset, save_window->battle_count);
                         g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = 0;
                         while (queue_record_index < FAIRY_VILLAGE_COUNT) {
                             if (g_SaveData.fairy_jobs[queue_record_index].active != 0 &&
@@ -602,7 +602,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                         queue_group_number      = group_number;
                         progress_or_queue_count = g_FairyVillageUpdateCount;
                         queue_scan_offset       = 0;
-                        Seam_WriteLE32((u8*)&g_FairyRoomTimers + group_byte_offset, save_window->battle_count);
+                        Port_WriteLE32((u8*)&g_FairyRoomTimers + group_byte_offset, save_window->battle_count);
                         queue_offset                                        = progress_or_queue_count * 2;
                         g_FairyVillageUpdates[progress_or_queue_count].type = 1;
                     scan_queue:

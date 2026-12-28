@@ -612,7 +612,7 @@ MATCH static u16 Scene_ShowMemberReply(u8* tags, u16* messages) {
         actor->type         = (actor_type);                                                            \
         actor->pos.y.fixed  = TO_COORD_HALF(38);                                                       \
         actor->pos.z.fixed =                                                                           \
-            Seam_ShlI32(Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(38)), 16) + TO_COORD(128); \
+            Port_ShlI32(Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(38)), 16) + TO_COORD(128); \
     }
 
 /* The scena14 Eden scenes: the party setups that end each one, the Teepo fight's approach and the

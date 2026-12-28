@@ -1,7 +1,7 @@
 /* The member join and removal. */
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_801C187C */
 MATCH s32 Party_MemberJoin(s32 char_id) {
@@ -45,7 +45,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
     s32 slot;
 
     Char_ClearBattleAbilityCursors();
-    Seam_GuardPartyRemove(g_PartySize, PARTY_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD],
+    Port_GuardPartyRemove(g_PartySize, PARTY_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD],
                           character_id & BYTE_MASK);
     slot = 0;
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] != (u8)character_id) {

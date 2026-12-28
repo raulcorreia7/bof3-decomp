@@ -297,7 +297,7 @@ MATCH static u8 Area_UpdateEffectSlots(void) {
                 ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.x.fixed +=
                     rcos(g_AreaJunkBoatEffectSlotCursor[0x17] << 8);
                 ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.z.fixed +=
-                    Seam_ShlI32(rsin(g_AreaJunkBoatEffectSlotCursor[0x17] << 8), 8);
+                    Port_ShlI32(rsin(g_AreaJunkBoatEffectSlotCursor[0x17] << 8), 8);
                 g_AreaJunkBoatEffectSlotCursor[3] -= 2;
             }
             if (--g_AreaJunkBoatEffectSlotCursor[2] == 0) {
@@ -330,7 +330,7 @@ MATCH void Area_SpawnType73(void) {
         COORD_SET_INT(actor->pos.x, 42);
         actor->header.mode = 0;
         COORD_SET_INT(actor->pos.y, 29);
-        actor->pos.z.fixed = Seam_ShlI32(Area_HeightSample(actor->pos.x.fixed, TO_COORD(29)), 0x10);
+        actor->pos.z.fixed = Port_ShlI32(Area_HeightSample(actor->pos.x.fixed, TO_COORD(29)), 0x10);
     }
 }
 

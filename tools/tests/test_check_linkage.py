@@ -54,7 +54,7 @@ def test_a_seam_helper_defined_in_a_hook_macro_satisfies_its_prototype() -> None
         "include/hooks/v.h": (
             "extern void Helper(void);\n"
             "#define DEFINE_HELPERS() \\\n"
-            "    SEAM_HELPER void Helper(void) { \\\n"
+            "    PORT_HELPER void Helper(void) { \\\n"
             "    }\n"
         ),
     }

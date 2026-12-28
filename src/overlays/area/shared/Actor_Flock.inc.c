@@ -68,8 +68,8 @@ MATCH void Area_ActorStartFlying(void) {
     actor->pos.y.fixed = g_Game.members[0].pos.y.fixed;
 
     if (actor->vars[3] != 0) {
-        COORD_INT(actor->pos.x) -= Seam_ShlI32(g_FlockVelocity[actor->direction].x, 16) >> 29;
-        value = COORD_INT(actor->pos.y) - (Seam_ShlI32(g_FlockVelocity[actor->direction].y, 16) >> 29);
+        COORD_INT(actor->pos.x) -= Port_ShlI32(g_FlockVelocity[actor->direction].x, 16) >> 29;
+        value = COORD_INT(actor->pos.y) - (Port_ShlI32(g_FlockVelocity[actor->direction].y, 16) >> 29);
         COORD_INT(actor->pos.y) = value;
         if (actor->vars[3] == 1) {
             if (actor->vel.x == 0) {
@@ -87,8 +87,8 @@ MATCH void Area_ActorStartFlying(void) {
     }
 
     actor = SELF(Actor);
-    COORD_INT(actor->pos.x) -= Seam_ShlI32(g_FlockVelocity[actor->direction].x, 16) >> 25;
-    y                       = COORD_INT(actor->pos.y) - (Seam_ShlI32(g_FlockVelocity[actor->direction].y, 16) >> 25);
+    COORD_INT(actor->pos.x) -= Port_ShlI32(g_FlockVelocity[actor->direction].x, 16) >> 25;
+    y                       = COORD_INT(actor->pos.y) - (Port_ShlI32(g_FlockVelocity[actor->direction].y, 16) >> 25);
     actor->param.value      = 0;
     COORD_INT(actor->pos.y) = y;
     SELF(Actor)->header.mode++;

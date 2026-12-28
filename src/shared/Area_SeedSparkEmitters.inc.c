@@ -12,13 +12,13 @@
             emitter->unk_01      = 0;                                                                 \
             emitter->spawn_delay = rand() | 0xF0;                                                     \
             emitter->timer       = RANDOM_MASK(0x1F);                                                 \
-            emitter->pos.vx      = Seam_ShlI32((cells)[i].x, 16);                                     \
-            emitter->pos.vy      = Seam_ShlI32((cells)[i].y, 16);                                     \
+            emitter->pos.vx      = Port_ShlI32((cells)[i].x, 16);                                     \
+            emitter->pos.vy      = Port_ShlI32((cells)[i].y, 16);                                     \
             {                                                                                         \
                 Coord sample_x = {emitter->pos.vx};                                                   \
                 Coord sample_y = {emitter->pos.vy};                                                   \
                                                                                                       \
-                emitter->pos.vz = Seam_ShlI32(Area_HeightSample(sample_x.fixed, sample_y.fixed), 16); \
+                emitter->pos.vz = Port_ShlI32(Area_HeightSample(sample_x.fixed, sample_y.fixed), 16); \
             }                                                                                         \
             emitter++;                                                                                \
         }                                                                                             \

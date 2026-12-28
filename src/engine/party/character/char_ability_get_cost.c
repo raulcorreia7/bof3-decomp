@@ -11,7 +11,7 @@ MATCH s32 Char_AbilityGetCost(u8 character_index, u8 ability_type, u8 mode) {
     if (mode == 0) {
         record = &g_SaveData.characters[character_index];
     } else {
-        Seam_OnOutOfBounds(
+        Port_OnOutOfBounds(
             character_index, ARRAY_COUNT(g_Game.members),
             return HOOK_VALUE(HOOK_AP_COST, ((Ability*)g_Abilities)[ability_type].cost, character_index, ability_type));
         record = &g_Game.members[character_index].chr;

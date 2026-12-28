@@ -17,7 +17,7 @@ MATCH u8 Item_Remove(s32 category, u8 item_id, s32 count, s32 unused) {
     ReturnValueIfOob(category & BYTE_MASK, ITEM_CATEGORY_COUNT, false);
     ids  = g_ItemCategoryIds[category & BYTE_MASK];
     qtys = g_ItemCategoryCounts[category & BYTE_MASK];
-    Seam_GuardVitalItemRemove((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalRemove);
+    Port_GuardVitalItemRemove((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalRemove);
     ReturnValueIfNull(ids, false);
     ReturnValueIfNull(qtys, false);
     index = 0;

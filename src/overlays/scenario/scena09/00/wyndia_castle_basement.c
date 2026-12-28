@@ -137,7 +137,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             }
             SCENARIO_MESSAGE_WAIT(0x87, 71);
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0x45);
-            SYS_SetFlag(SEAM_EXPR(g_SaveData.scene_event_flags - 0x70, g_SaveData.scene_flag_rows[6]), 0x3E);
+            SYS_SetFlag(PORT_EXPR(g_SaveData.scene_event_flags - 0x70, g_SaveData.scene_flag_rows[6]), 0x3E);
             break;
         case 71:
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {

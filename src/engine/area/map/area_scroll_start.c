@@ -1,6 +1,6 @@
 /* The facing offset and the scroll start of a route. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_801C5DFC */
 MATCH void Area_SetFacingOffsetX(u8 route_index) {

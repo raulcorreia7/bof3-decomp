@@ -1,7 +1,7 @@
 #include "battle_15.h"
 #include "hooks/mods.h"
 #include "hooks/viewport.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* The attack command: choosing the attack, its target and its confirmation. */
 
@@ -1843,18 +1843,18 @@ MATCH static void Battle_TryEscape(void) {
         for (slot = 3; slot < COMBATANT_COUNT; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
                 enemy_sum +=
-                    g_BattleEnemyBattlers[Seam_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
+                    g_BattleEnemyBattlers[Port_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
             }
         }
         divisor = g_Battle.living_enemy_count;
-        Seam_SafeDivAssign(enemy_sum, divisor);
+        Port_SafeDivAssign(enemy_sum, divisor);
 
         for (slot = 0; slot < g_Battle.party_count; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
                 player_sum += g_Game.members[slot].chr.stats.agility;
             }
         }
-        Seam_SafeDivAssign(player_sum, g_Battle.living_party_count);
+        Port_SafeDivAssign(player_sum, g_Battle.living_party_count);
 
         roll = Battle_CalcEscapeChance(player_sum - enemy_sum) & BYTE_MASK;
         if (HOOK_VALUE(HOOK_ESCAPE_CHANCE, roll, g_Battle.outcome.attempts) >= RANDOM_MASK(0x3F)) {

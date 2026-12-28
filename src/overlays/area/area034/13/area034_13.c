@@ -79,7 +79,7 @@ MATCH static void Area_MineSpawnEffectActor(void) {
         slot->header.mode  = 6;
         COORD_SET_INT(slot->pos.x, 54);
         COORD_SET_INT(slot->pos.y, 66);
-        slot->pos.z.fixed = Seam_ShlI32(Area_HeightSample(slot->pos.x.fixed, TO_COORD(66)), 0x10);
+        slot->pos.z.fixed = Port_ShlI32(Area_HeightSample(slot->pos.x.fixed, TO_COORD(66)), 0x10);
     }
 }
 

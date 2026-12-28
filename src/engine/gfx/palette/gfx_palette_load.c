@@ -12,14 +12,14 @@ MATCH void GFX_PaletteLoad(u8* dest, s32 field) {
 
     section = (CharacterSpritesSection*)SELF(Actor)->sprite_section;
     table   = (u8*)section + section->palette_offset;
-    src     = table + Seam_ReadLE32(table + (field & BYTE_MASK) * 4);
+    src     = table + Port_ReadLE32(table + (field & BYTE_MASK) * 4);
     second  = dest + 0x4000;
     for (index = 0; index < 32; index++) {
-        color = Seam_ReadLE16(src);
-        Seam_WriteLE16(dest, color);
+        color = Port_ReadLE16(src);
+        Port_WriteLE16(dest, color);
         src += 2;
         dest += 2;
-        Seam_WriteLE16(second, color);
+        Port_WriteLE16(second, color);
         second += 2;
     }
     g_GfxPalettePending = 1;

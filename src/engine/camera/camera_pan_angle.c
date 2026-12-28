@@ -1,6 +1,6 @@
 /* The camera pan to an angle: run, start, step and end. */
 #include "engine/game/00/game_00.h"
-#include "platform/seams.h"
+#include "platform/port.h"
 
 /* func_8019A8B4 */
 MATCH void Camera_PanAngleUpdate(void) {
