@@ -1,4 +1,5 @@
 /* scena13: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena13_00.h"
 #include "menu/save_data.h"
 
@@ -190,7 +191,7 @@ MATCH void Scene_RunElderFight(void) {
             break;
         case 28:
             g_ScriptVars[0]++;
-            Scene_SetupParty(7);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 0);
             g_SceneActorSlot = Actor_FindFreeSpawned();
             if (g_SceneActorSlot != GAME_NONE) {
                 g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
@@ -269,7 +270,7 @@ MATCH void Scene_RunDragnierExit(void) {
             if (g_Game.members[2].u.field.mode.unsigned_value != 0) {
                 break;
             }
-            Scene_SetupParty(0xA);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0xA);
             SYS_SetFlag(g_SceneFlags, 0x1D);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -398,23 +399,23 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
                     Game_SetScriptActive();
                     if (SYS_TestFlag(g_SceneFlags, 0x18) == 0) {
                         if (g_Game.members[0].chr.character_id == 2) {
-                            Scene_SetupParty(1);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
                         }
                     } else if (SYS_TestFlag(g_SceneFlags, 0x19) == 0) {
                         if (g_Game.members[0].chr.character_id == 8) {
-                            Scene_SetupParty(4);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(4);
                         } else if (g_Game.members[0].chr.character_id == 5) {
-                            Scene_SetupParty(3);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3);
                         } else {
-                            Scene_SetupParty(2);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
                         }
                     } else if (SYS_TestFlag(g_SceneFlags, 0x1A) == 0) {
                         if (g_Game.members[0].chr.character_id != 7) {
-                            Scene_SetupParty(5);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(5);
                         }
                     } else {
                         if (g_Game.members[0].chr.character_id == 7) {
-                            Scene_SetupParty(8);
+                            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(8);
                         }
                     }
                     g_ScriptVars[0] = 1;
@@ -427,7 +428,7 @@ MATCH s8 Scene_Scenario13TestStepTrigger(s32 x, s32 y) {
         SYS_TestFlag(g_SceneFlags, 11) == 0 && (u32)(FIX_INT(x) - 10) < 2U && (u32)(FIX_INT(y) - 98) < 3U &&
         (g_Game.members[0].facing == FACING_UP_LEFT || (u32)(g_Game.members[0].facing - 6) < 2U)) {
         g_ScriptVars[0] = 0;
-        Scene_SetupParty(9);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(9);
         g_ScenarioState.step     = 3;
         g_ScenarioState.sub_step = 20;
         return 1;

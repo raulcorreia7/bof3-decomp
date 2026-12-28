@@ -346,10 +346,10 @@ MATCH void Area_AnswerSetupParty(void) {
     sel = g_UIMessageChoice;
     MESSAGE_REQUEST_CLEAR();
     if (sel == 0) {
-        Scene_SetupParty(1);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
         step = 0xA;
     } else {
-        Scene_SetupParty(2);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
         step = 0x14;
     }
     g_ScriptVars[1] = step;
@@ -359,10 +359,10 @@ MATCH void Area_AnswerSetupParty(void) {
 MATCH void Area_AnswerPartyAlt(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
-        Scene_SetupParty(3U);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3U);
         g_ScriptVars[1] = 0x1E;
     } else {
-        Scene_SetupParty(4U);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(4U);
         g_ScriptActor->header.flags = 0;
         g_ScriptVars[1]             = 0x28;
     }

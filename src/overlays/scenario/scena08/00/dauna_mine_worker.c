@@ -7,7 +7,7 @@ MATCH void Scene_RunMineWages(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             g_ScriptVars[0] = 0x0A;
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 0);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -20,7 +20,7 @@ MATCH void Scene_RunMineWages(void) {
             break;
         case 2:
             if (g_Actors[g_ScriptVars[3]].header.flags & ACTOR_FLAG_OFFSCREEN) {
-                Scene_SetupParty(2);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }

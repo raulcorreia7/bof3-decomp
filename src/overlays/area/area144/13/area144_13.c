@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "area144_13.h"
 
 /* area144: one source file; the bytes show no boundary inside this image. */
@@ -465,11 +466,11 @@ MATCH void Area_AnswerDropIn(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 5;
-        Scene_SetupParty(6);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(6);
         g_ScenarioState.step     = 7;
         g_ScenarioState.sub_step = 0x14;
     } else {
-        Scene_SetupParty(5);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(5);
     }
 }
 

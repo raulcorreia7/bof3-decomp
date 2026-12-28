@@ -57,7 +57,8 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if (g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK) {
+    if (SAFETY_AREA_SCRIPT_TEST_OR_FALSE(g_AreaScriptTests, AREA_SCRIPT_TEST_COUNT, *cursor++ & SCRIPT_TEST_MASK,
+                                         &cursor)) {
         count++;
         cursor++;
         if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
@@ -105,7 +106,8 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
 
     count = 0;
     flag  = 0;
-    if (!(g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK)) {
+    if (!SAFETY_AREA_SCRIPT_TEST_OR_FALSE(g_AreaScriptTests, AREA_SCRIPT_TEST_COUNT, *cursor++ & SCRIPT_TEST_MASK,
+                                          &cursor)) {
         count++;
         cursor++;
         if ((count & BYTE_MASK) != 0 || cursor[0] != AREA_SETUP_CONTROL_BLOCK_END) {
@@ -223,6 +225,7 @@ MATCH u8* Area_RunSetupBranch(u8* script) {
             script += 1;
             (LOH(g_ScriptScenarioId)) = (s8)scenario_id;
             break;
+            SAFETY_DEFAULT_STMT(script += 1)
     }
     return script;
 }

@@ -2,6 +2,7 @@
 /* FAKE: retail re-reads each scroll target right after storing it. */
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+#include "hooks/mods.h"
 #include "scena08_00.h"
 #include "menu/save_data.h"
 
@@ -13,7 +14,7 @@ MATCH void Scene_RunMcNeilRest(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_ScenarioState.timer-- == 0) {
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 0);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -160,7 +161,7 @@ MATCH void Scene_RunHouseMemory(void) {
         case 10:
             if (g_ScenarioState.timer-- == 0) {
                 Game_ClearScriptActive();
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 2);
                 g_ScenarioState.sub_step = 11;
             }
             break;
@@ -218,7 +219,7 @@ MATCH void Scene_RunHouseMemory(void) {
             }
             break;
         case 20:
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 10);
             g_ScenarioState.sub_step = 21;
             break;
         case 21:
@@ -288,7 +289,7 @@ MATCH void Scene_RunHouseMemory(void) {
                 g_SceneSavedFacing = g_ScriptActor - g_Actors;
                 g_SceneSavedPosX   = g_ScriptActor->pos.x.fixed;
                 g_SceneSavedPosY   = g_ScriptActor->pos.y.fixed;
-                Scene_SetupParty(2);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 0);
                 g_ScenarioState.sub_step = 27;
             }
             break;
@@ -388,7 +389,7 @@ MATCH void Scene_RunManorVisit(void) {
         case 4:
             break;
         case 5:
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 5);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -432,7 +433,7 @@ MATCH void Scene_RunSynCity(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_ClearScriptActive();
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -484,7 +485,7 @@ MATCH void Scene_RunMikbaFight(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 1);
             EMI_PartyLoadCode(7, 8, 4);
             g_ScenarioState.sub_step = 1;
             break;
@@ -534,7 +535,7 @@ MATCH void Scene_RunMikbaFight(void) {
                 break;
             }
             Scene_RunScenario(5);
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 8);
             g_ScenarioState.sub_step = 4;
             g_ScriptVars[0]++;
             break;
@@ -601,7 +602,7 @@ MATCH void Scene_RunMikbaFight(void) {
             if (g_GameRequest != GAME_REQUEST_IDLE) {
                 break;
             }
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 0x1A);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             Game_BattleStartEncounter(TO_COORD(21), TO_COORD(25), 0x22);
@@ -616,7 +617,7 @@ MATCH void Scene_RunMikbaFight(void) {
             break;
         case 12:
             g_ScriptVars[0]++;
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 0x1E);
             g_ScenarioState.sub_step = 13;
             SYS_SetFlag(g_SceneFlags, 0x15);
             break;

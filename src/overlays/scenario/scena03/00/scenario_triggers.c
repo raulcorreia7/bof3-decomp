@@ -1,4 +1,5 @@
 /* scena03: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena03_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -41,7 +42,7 @@ MATCH void Scene_RunBoumoreBurst(void) {
                 break;
             }
             g_ScriptVars[0] = 0;
-            Scene_SetupParty(4);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 2);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -190,7 +191,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             break;
         case 3:
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 0x10);
             g_ScenarioState.sub_step = 4;
             break;
         case 4:

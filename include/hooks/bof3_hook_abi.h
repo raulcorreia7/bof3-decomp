@@ -29,7 +29,7 @@ extern "C" {
   #define BOF3_HOOK_MAX_ARGS         8u
 
     /* Generated descriptor count by tools/checks/mod_hooks.py --write. */
-  #define BOF3_HOOK_DESCRIPTOR_COUNT 249u
+  #define BOF3_HOOK_DESCRIPTOR_COUNT 250u
 /* End of generated descriptor count. */
 
 /* The three minimal Inversion-of-Control hook primitives. */

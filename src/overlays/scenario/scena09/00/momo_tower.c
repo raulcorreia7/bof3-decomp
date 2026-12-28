@@ -1,4 +1,5 @@
 /* scena09: momo tower. */
+#include "hooks/mods.h"
 #include "scena09_00.h"
 
 /* func_801FA8B8 */
@@ -11,7 +12,7 @@ MATCH void Scene_RunFactoryBoss(void) {
                 break;
             }
             g_GameFlags |= 8;
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 2);
             Area_ScrollStartRoute(1);
             g_ScenarioState.sub_step = 1;
             break;
@@ -19,7 +20,7 @@ MATCH void Scene_RunFactoryBoss(void) {
             if (*g_ScriptVars != 2) {
                 break;
             }
-            Scene_SetupParty(6);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 0x25);
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -47,7 +48,7 @@ MATCH void Scene_RunFactoryBoss(void) {
                 break;
             }
             *g_ScriptVars = 0;
-            Scene_SetupParty(9);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(9);
             UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
             g_ScenarioState.sub_step = 5;
             break;
@@ -94,7 +95,7 @@ MATCH void Scene_RunFactoryBoss(void) {
             if (*g_ScriptVars != 0x0A) {
                 goto clear_script_state;
             }
-            Scene_SetupParty(8);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0x19);
             g_ScenarioState.sub_step = 0x16;
             break;
         case 22:

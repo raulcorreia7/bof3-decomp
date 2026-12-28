@@ -1,4 +1,5 @@
 /* area171: one source file; the bytes show no boundary inside this image. */
+#include "hooks/mods.h"
 #include "area171_13.h"
 #include "overlays/area/shared/Area_FindTriggerBox.h"
 #include "common.h"
@@ -293,7 +294,7 @@ MATCH void Area_PlantHealPartyEvent(void) {
         case 10:
             if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
                 Game_ClearScriptActive();
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }

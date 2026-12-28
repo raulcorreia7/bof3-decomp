@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "area075_13.h"
 
 /* area075: one source file; the bytes show no boundary inside this image. */
@@ -614,8 +615,7 @@ MATCH void Area_ContestPhaseReached(void) {
         g_SaveData.scene_event.step                              = 0;
         g_ScenarioState.step                                     = 5;
         g_ScenarioState.sub_step                                 = 0;
-        Scene_SetupParty(5);
-        g_ScriptVars[0] = 30;
+        HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(5, 30);
     }
 }
 
@@ -867,19 +867,22 @@ u8* g_SteelShoreSetupLists[AREA075_SETUP_LIST_COUNT] = {
 /* D_801F5730 */
 PORT(const)
 Callback g_SteelShoreSteps[AREA075_STEP_COUNT] ALIGNED(4) = {
-    (Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
-    (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
-    (Callback)Area_MarkActorSlot,          (Callback)Area_MarkPartnerActor,
-    (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
-    (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
-/* D_801F5758 */
-PORT(const)
-Callback g_SteelShorePartAreaScripts[AREA075_PART_SCRIPT_COUNT] ALIGNED(4) = {(Callback)Scene_SelectPickupScript,
-                                                                              (Callback)Scene_SpawnPartsWindows};
-/* D_801F5760 */
-PORT(const)
-Callback g_SteelShoreContestAreaScripts[AREA075_CONTEST_SCRIPT_COUNT] ALIGNED(4) = {
-    (Callback)Area_ScrollBothRopes, (Callback)Area_RunContestPhase, (Callback)Area_TrackScrollYUntilAreaChange};
+    (Callback)Area_AnswerForemanStartTest,
+    (Callback)Area_AnswerForemanReady,
+    (Callback)Area_SetupPartyLeader,
+    (Callback)Area_StartEvent30,
+    (Callback)Area_MarkActorSlot,
+    (Callback)Area_MarkPartnerActor,
+    (Callback)Area_ShowSlotEffects,
+    (Callback)Area_StartForemanCutscene,
+    (Callback)Area_SpawnFiveActors,
+    (Callback)Area_RunSubStep,
+    (Callback)Scene_SelectPickupScript,
+    (Callback)Scene_SpawnPartsWindows,
+    (Callback)Area_ScrollBothRopes,
+    (Callback)Area_RunContestPhase,
+    (Callback)Area_TrackScrollYUntilAreaChange,
+};
 /* D_801F576C */
 AreaLoad g_AreaLoad = {
     s_SteelShoreSetupStream,

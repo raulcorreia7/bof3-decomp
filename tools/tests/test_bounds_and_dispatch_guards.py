@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -355,6 +356,253 @@ int main(void) {
 }
 """
 
+ENHANCED_SOFTLOCK_PROBE = r"""
+#include <assert.h>
+#include <stdint.h>
+#include <string.h>
+
+typedef int32_t  s32;
+typedef uint32_t u32;
+typedef int16_t  s16;
+typedef uint16_t u16;
+typedef int8_t   s8;
+typedef uint8_t  u8;
+typedef uintptr_t uptr;
+
+#define MATCHING   0
+#define TARGET_PSX 0
+#define MATCH
+#define PORT(x) x
+#define PORT_EXPR(matching_expr, port_expr) (port_expr)
+#define PARTY_SLOT_COUNT   3
+#define CHAR_ID_RYU_YOUNG  0
+#define CHAR_ID_NINA_YOUNG 1
+#define CHAR_ID_GARR       2
+#define CHAR_ID_RYU_ADULT  5
+#define CHAR_ID_NINA_ADULT 6
+#define CHAR_ID_MOMO       7
+#define CHAR_ID_BLANK      0xFF
+#define EMI_FAMILY_PL      0
+#define FACING_UP_LEFT     0
+#define BYTE_MASK          0xFFu
+
+#include "platform/port.h"
+#include "sys/dispatch.h"
+#include "hooks/safety.h"
+#include "hooks/mods/party.h"
+
+typedef struct {
+    struct { u8 mode; } header;
+    u8 move_mode;
+    u8 script_index;
+    u8 script_cursor;
+    u8 callback_index;
+} FakeActor;
+
+typedef struct {
+    struct { u8 character_id; } chr;
+    struct { struct { s32 fixed; } x; struct { s32 fixed; } y; } pos;
+} FakeMember;
+
+typedef void (*FakeSceneActorCb)(FakeActor*, void*);
+
+static struct {
+    u8 state;
+    u8 step;
+} g_UIMessageState;
+
+static struct {
+    u8 step;
+    u8 sub_step;
+} g_ScenarioState;
+
+static struct {
+    u8         party_size;
+    FakeMember members[PARTY_SLOT_COUNT];
+} g_Game;
+
+static u8 g_ScriptVars[4];
+static u8 g_PartySize;
+static u8 g_StashedPartyIds[PARTY_SLOT_COUNT];
+static struct { s32 fixed; } g_AreaScrollTargetCoordX = {0x120000};
+static struct { s32 fixed; } g_AreaScrollTargetCoordY = {0x340000};
+static void* g_SceneFlags = NULL;
+
+static s32 s_setup_rc;
+static s32 s_clear_calls;
+static s32 s_spawn_calls;
+static s32 s_remove_calls;
+static s32 s_removed_ids[8];
+static s32 s_join_calls;
+static s32 s_joined_ids[8];
+static s32 s_archive_third;
+static s32 s_actor_cb_calls;
+
+static s32 Scene_SetupParty(s32 scene_id) { (void)scene_id; return s_setup_rc; }
+static void Game_ClearScriptActive(void) { s_clear_calls++; }
+static void Game_SpawnParty(s32 x, s32 y, s32 facing) { (void)x; (void)y; (void)facing; s_spawn_calls++; }
+static void Party_MemberRemove(s32 id) { s_removed_ids[s_remove_calls++] = id; }
+static void Party_LoadPalettes(void) {}
+static void Party_MemberJoin(s32 id) {
+    s_joined_ids[s_join_calls++] = id;
+    if (g_Game.party_size < PARTY_SLOT_COUNT) {
+        g_Game.members[g_Game.party_size++].chr.character_id = (u8)id;
+    }
+}
+static void EMI_PartyLoadArchives(u8 a, u8 b, u8 c, u8 fam) { (void)a; (void)b; (void)fam; s_archive_third = c; }
+static void test_actor_cb(FakeActor* a, void* f) { (void)a; (void)f; s_actor_cb_calls++; }
+static void msg_neg_helper(s32 idx) { SAFETY_MSG_RETURN_IF_NEG_INDEX(idx); g_UIMessageState.state = 9; }
+
+static s32 s_dispatch_calls;
+static void dispatch_ok(void) { s_dispatch_calls++; }
+typedef void (*VoidFn)(void);
+
+#define Actor FakeActor
+#define SceneActorCallback FakeSceneActorCb
+#define SCENE_ACTOR_DISPATCH_COUNT 2
+static FakeSceneActorCb g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] = {test_actor_cb, NULL};
+#include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
+#include "overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.inc.c"
+#include "overlays/scenario/shared/Scene_RebuildRyuGarrParty.inc.c"
+
+int main(void) {
+    /* Scene_DispatchActor safety */
+    FakeActor act = {{0}, 0, 0, 0, 0};
+    Scene_DispatchActor(NULL);
+    act.callback_index = 1;
+    Scene_DispatchActor(&act);
+    act.callback_index = 2;
+    Scene_DispatchActor(&act);
+    act.callback_index = 0xFF;
+    Scene_DispatchActor(&act);
+    assert(s_actor_cb_calls == 0);
+    act.callback_index = 0;
+    Scene_DispatchActor(&act);
+    assert(s_actor_cb_calls == 1);
+
+    /* SYS_DISPATCH_BYTE bounds + NULL + negative s8 safety */
+    {
+        const VoidFn tbl[2] = {dispatch_ok, NULL};
+        s8 neg = -1;
+        SYS_DISPATCH_BYTE(tbl, neg);
+        SYS_DISPATCH_BYTE(tbl, 1);
+        SYS_DISPATCH_BYTE(tbl, 2);
+        SYS_DISPATCH_BYTE(tbl, 255);
+        assert(s_dispatch_calls == 0);
+        SYS_DISPATCH_BYTE(tbl, 0);
+        assert(s_dispatch_calls == 1);
+    }
+
+    /* SAFETY_MSG_RETURN_IF_NEG_INDEX exits cleanly */
+    g_UIMessageState.state = 1;
+    g_UIMessageState.step = 7;
+    msg_neg_helper(-1);
+    assert(g_UIMessageState.state == 2 && g_UIMessageState.step == 1);
+
+    /* HOOK_SCENE_SETUP_PARTY_OR_CLEAR */
+    s_clear_calls = 0;
+    s_setup_rc = 0;
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
+    assert(s_clear_calls == 0);
+    s_setup_rc = -1;
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
+    assert(s_clear_calls == 1);
+
+    /* HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0 */
+    s_clear_calls = 0;
+    g_ScriptVars[0] = 0x55;
+    s_setup_rc = 0;
+    HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(4, 0x20);
+    assert(g_ScriptVars[0] == 0x20 && s_clear_calls == 0);
+    s_setup_rc = 1;
+    HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(4, 0x20);
+    assert(g_ScriptVars[0] == 0 && s_clear_calls == 1);
+
+    /* HOOK_SCENE_START_ACTOR */
+    memset(&act, 0, sizeof(act));
+    s_clear_calls = 0;
+    s_setup_rc = 1;
+    HOOK_SCENE_START_ACTOR(&act, 3, 5);
+    assert(act.header.mode == 0 && act.move_mode == 0 && s_clear_calls == 1);
+    s_setup_rc = 0;
+    HOOK_SCENE_START_ACTOR(&act, 3, 5);
+    assert(act.header.mode == 4 && act.move_mode == 2 && act.script_index == 5 && act.script_cursor == 0);
+
+    /* HOOK_GAME_ENTER_AREA_SETUP_PARTY */
+    s_clear_calls = 0;
+    s_spawn_calls = 0;
+    s_setup_rc = 1;
+    g_Game.members[0].pos.x.fixed = 0;
+    g_Game.members[0].pos.y.fixed = 0;
+    g_ScenarioState.step = 0;
+    HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
+    assert(s_spawn_calls == 1 && s_clear_calls == 1);
+    g_ScenarioState.step = 6;
+    HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
+    assert(s_spawn_calls == 2 && s_clear_calls == 1);
+
+    /* Scene_StashPartyExceptRyuAdult & Scene_RebuildRyuGarrParty with 1-member and 2-member party */
+    memset(&g_Game, 0, sizeof(g_Game));
+    g_PartySize = 1;
+    g_Game.members[0].chr.character_id = CHAR_ID_RYU_ADULT;
+    g_StashedPartyIds[0] = 99;
+    g_StashedPartyIds[1] = 99;
+    g_StashedPartyIds[2] = 99;
+    s_remove_calls = 0;
+    Scene_StashPartyExceptRyuAdult();
+    assert(s_remove_calls == 0);
+    assert(g_StashedPartyIds[0] == CHAR_ID_RYU_ADULT);
+    assert(g_StashedPartyIds[1] == CHAR_ID_BLANK);
+    assert(g_StashedPartyIds[2] == CHAR_ID_BLANK);
+
+    s_join_calls = 0;
+    g_StashedPartyIds[1] = CHAR_ID_RYU_YOUNG;
+    g_StashedPartyIds[2] = CHAR_ID_BLANK;
+    Scene_RebuildRyuGarrParty();
+    assert(s_archive_third == CHAR_ID_NINA_ADULT);
+    assert(s_join_calls == 3 && s_joined_ids[0] == CHAR_ID_RYU_ADULT && s_joined_ids[1] == CHAR_ID_GARR &&
+           s_joined_ids[2] == CHAR_ID_NINA_ADULT);
+
+    g_PartySize = 2;
+    g_Game.members[0].chr.character_id = CHAR_ID_RYU_ADULT;
+    g_Game.members[1].chr.character_id = CHAR_ID_MOMO;
+    s_remove_calls = 0;
+    Scene_StashPartyExceptRyuAdult();
+    assert(s_remove_calls == 1 && s_removed_ids[0] == CHAR_ID_MOMO);
+    assert(g_StashedPartyIds[2] == CHAR_ID_BLANK);
+    s_join_calls = 0;
+    Scene_RebuildRyuGarrParty();
+    assert(s_archive_third == CHAR_ID_MOMO && s_joined_ids[2] == CHAR_ID_MOMO);
+    return 0;
+}
+"""
+
+
+def test_enhanced_softlock_and_dispatch_guards(tmp_path: Path) -> None:
+    cc = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
+    if cc is None:
+        pytest.skip("no host C compiler available")
+    src = tmp_path / "softlock_probe.c"
+    exe = tmp_path / "softlock_probe"
+    src.write_text(ENHANCED_SOFTLOCK_PROBE, encoding="utf-8")
+    subprocess.run(
+        [
+            cc,
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-fsanitize=undefined,address",
+            f"-I{ROOT / 'include'}",
+            f"-I{ROOT / 'src'}",
+            str(src),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
+
 
 def test_bounds_dispatch_and_proportional_widescreen_seams(tmp_path: Path) -> None:
     cc = shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
@@ -424,3 +672,71 @@ def test_area_sources_use_composable_seams() -> None:
         encoding="utf-8"
     )
     assert "LerpRatioU32(exp, level_exp, next_exp, 57)" in master_w
+
+
+def _parse_dispatch_entries(source: str, table_name: str) -> list[str]:
+    match = re.search(
+        rf"\b(?:SceneActorCallback|Callback)\s+{re.escape(table_name)}\s*\[[^\]]+\][^=]*=\s*\{{(.*?)\}};",
+        source,
+        re.S,
+    )
+    assert match is not None, f"{table_name} definition not found"
+    body = re.sub(r"/\*.*?\*/", "", match.group(1), flags=re.S)
+    return [entry.strip() for entry in body.split(",") if entry.strip()]
+
+
+def test_merged_dispatch_tables_and_no_split_overlay_tables() -> None:
+    scena10_h = (ROOT / "src/overlays/scenario/scena10/00/scena10_00.h").read_text(
+        encoding="utf-8"
+    )
+    scena10_c = (ROOT / "src/overlays/scenario/scena10/00/scena10_00.c").read_text(
+        encoding="utf-8"
+    )
+    count_match = re.search(
+        r"^#define\s+SCENE_ACTOR_DISPATCH_COUNT\s+(\d+)\b", scena10_h, re.M
+    )
+    assert count_match is not None and int(count_match.group(1)) >= 13
+    scena10_entries = _parse_dispatch_entries(scena10_c, "g_SceneActorDispatch")
+    assert len(scena10_entries) == int(count_match.group(1))
+    assert scena10_entries[10] == "NULL"
+    assert "Scene_BeginCaveTrigger" in scena10_entries[11]
+    assert "Scene_BeginGaistTalk" in scena10_entries[12]
+
+    area075_h = (ROOT / "src/overlays/area/area075/13/area075_13.h").read_text(
+        encoding="utf-8"
+    )
+    area075_c = (ROOT / "src/overlays/area/area075/13/area075_13.c").read_text(
+        encoding="utf-8"
+    )
+    step_match = re.search(r"^#define\s+AREA075_STEP_COUNT\s+(\d+)\b", area075_h, re.M)
+    assert step_match is not None and int(step_match.group(1)) >= 15
+    area075_entries = _parse_dispatch_entries(area075_c, "g_SteelShoreSteps")
+    assert len(area075_entries) == int(step_match.group(1))
+    assert "&g_SteelShoreSteps[2]" in area075_c
+    # area_scripts starts at &g_SteelShoreSteps[2] and must cover indices 0..12.
+    assert "Scene_SelectPickupScript" in area075_entries[10]
+    assert "Scene_SpawnPartsWindows" in area075_entries[11]
+    assert "Area_ScrollBothRopes" in area075_entries[12]
+    assert "Area_RunContestPhase" in area075_entries[13]
+    assert "Area_TrackScrollYUntilAreaChange" in area075_entries[14]
+
+    # Ensure no unreferenced Callback or SceneActorCallback tables remain split
+    # out past the end of another overlay dispatch table.
+    table_decl = re.compile(r"\b(?:SceneActorCallback|Callback)\s+(\w+)\s*\[")
+    for sub in ("area", "scenario"):
+        base = ROOT / "src/overlays" / sub
+        sources = {
+            p: p.read_text(encoding="utf-8")
+            for p in sorted(base.rglob("*"))
+            if p.suffix in {".c", ".h"}
+        }
+        combined = "\n".join(sources.values())
+        unreferenced = []
+        for path, text in sources.items():
+            if path.suffix != ".c":
+                continue
+            for m in table_decl.finditer(text):
+                name = m.group(1)
+                if len(re.findall(rf"\b{re.escape(name)}\b", combined)) <= 1:
+                    unreferenced.append(f"{path.relative_to(ROOT)}:{name}")
+        assert not unreferenced, f"unreferenced split callback tables: {unreferenced}"

@@ -1,4 +1,5 @@
 /* scena11: zig boat. */
+#include "hooks/mods.h"
 #include "scena11_00.h"
 
 /* func_801F778C */
@@ -9,14 +10,15 @@ MATCH void Scene_RunBoatVoyage(void) {
             g_ScenarioState.sub_step = 1;
             switch (g_Game.members[0].facing) {
                 case FACING_DOWN_LEFT:
-                    Scene_SetupParty(3);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 1);
                     break;
                 case FACING_LEFT:
-                    Scene_SetupParty(1);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 1);
                     break;
                 case FACING_UP_LEFT:
-                    Scene_SetupParty(4);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 1);
                     break;
+                    SAFETY_DEFAULT_STMT(g_ScriptVars[0] = 1)
             }
             break;
         case 1:
@@ -185,7 +187,7 @@ MATCH void Scene_RunBoatArrival(void) {
             }
             next            = 1;
             g_ScriptVars[0] = next;
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 3);
             *state = next;
             break;
         case 1:

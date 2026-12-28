@@ -73,7 +73,7 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     state->cursor = Script_FindLabel(state, (u8)state->cursor, base);
                     break;
                 case ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT:
-                    area = g_AreaLoads[g_GameArea.area_id];
+                    area = SAFETY_AREA_LOAD(g_AreaLoads, g_GameArea.area_id);
                     PORT(if (area != NULL && area->area_scripts != NULL &&
                              ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)] != NULL))(
                         (AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)](area);
@@ -132,6 +132,7 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     }
                     state->cursor += 4;
                     break;
+                    SAFETY_DEFAULT_STMT(state->cursor += 1)
             }
         } else if (group == ACTOR_SCRIPT_GROUP_VAR) {
             operand_length = g_ScriptFlowOperandHandlers[base[state->cursor] & 3](base + state->cursor);

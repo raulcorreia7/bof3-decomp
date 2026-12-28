@@ -1,4 +1,5 @@
 /* scena07: battle 30. */
+#include "hooks/mods.h"
 #include "scena07_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -37,7 +38,7 @@ MATCH void Scene_RunGisshanBattle(void) {
                 break;
             }
             Game_BattleStartEncounter(TO_COORD(74), TO_COORD(34), 0x1E);
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 9);
             g_ScenarioState.sub_step = 3;
             break;
         case 3:

@@ -1,4 +1,5 @@
 /* scena15: character swap. */
+#include "hooks/mods.h"
 #include "scena15_00.h"
 #include "menu/save_data.h"
 
@@ -14,7 +15,7 @@ MATCH void Scene_CharacterSwapRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             EMI_ArchiveLoad(0x292);
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(0, g_ScriptVars[3], 0x10);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -44,7 +45,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 3:
             if (g_ScriptVars[3] == 0) {
-                Scene_SetupParty(7);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 0xF);
                 g_ScenarioState.sub_step = 4;
             }
             break;
@@ -127,7 +128,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                 } else {
                     Scene_RunScenario(0);
                 }
-                Scene_SetupParty(8);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(8);
                 Scene_SpawnRoomActors();
                 g_ScriptVars[0]++;
                 SND_BGMPlay(0xA2, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);

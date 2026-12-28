@@ -1,4 +1,5 @@
 /* scena03: genmel. */
+#include "hooks/mods.h"
 #include "scena03_00.h"
 #include "menu/save_data.h"
 
@@ -121,7 +122,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
             Scene_RunScenario(1);
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 5);
             g_ScriptVars[0]          = 1;
             g_ScenarioState.sub_step = 12;
             break;
@@ -310,7 +311,7 @@ MATCH void Scene_RunBoumoreClimb(void) {
             }
             break;
         case 15:
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 1);
             g_ScenarioState.sub_step = 16;
             break;
         case 16:

@@ -1,4 +1,5 @@
 /* scena07: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena07_00.h"
 #include "menu/save_data.h"
 
@@ -50,7 +51,7 @@ MATCH void Scene_RunAngelTower(void) {
         case 11:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ScenarioDispatch(1);
-                Scene_SetupParty(1);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 3);
                 g_ScenarioState.sub_step = 12;
             }
             break;
@@ -595,9 +596,5 @@ MATCH void Party_RemoveThirdMember(void) {
 
 /* func_801FDBF4 */
 MATCH void Party_RemoveCompanions(void) {
-    Party_MemberRemove(CHAR_ID_GARR);
-    g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_SaveData.characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_SaveData.characters[g_CharSlot[CHAR_ID_PECO]].party_flags &= ~PARTY_FLAG_JOINED;
-    g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~PARTY_FLAG_JOINED;
+    HOOK_PARTY_REMOVE_COMPANIONS_BODY();
 }

@@ -372,7 +372,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if ((g_GameAreaId == AREA_ID_DEIS_ROOM) && (g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 4) != 0) &&
         (SYS_TestFlag(g_SceneFlags, 8) == 0)) {
         Scene_RunScenario(0);
-        Scene_SetupParty(1);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(1);
     }
     if (g_GameAreaId == AREA_ID_TIDAL_CAVES_OUTSIDE) {
         if ((g_GameCellType == 0) && (SYS_TestFlag(g_SceneFlags, 0x35) == 0)) {
@@ -385,10 +385,10 @@ MATCH void Scene_ModeEnterArea(void) {
     if ((g_GameAreaId == AREA_ID_CLIFF_GAIST) && (SYS_TestFlag(g_SceneFlags, 0x3D) == 0)) {
         if (SYS_TestFlag(g_SceneFlags, 0x39) != 0) {
             if (SYS_TestFlag(g_SceneFlags, 0x3A) == 0) {
-                Scene_SetupParty(2);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
             } else if (SYS_TestFlag(g_SceneFlags, 0x3B) == 0) {
                 if (g_GameCellType == 5) {
-                    Scene_SetupParty(7);
+                    HOOK_GAME_ENTER_AREA_SETUP_PARTY(7);
                     updated_flags = g_GameFlags | 0x10;
                 } else {
                     updated_flags = g_GameFlags & 0xFFEF;
@@ -398,7 +398,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (SYS_TestFlag(g_SceneFlags, 0x3C) != 0) {
             Scene_RunScenario(5);
-            Scene_SetupParty(6);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(6);
             g_GameFlags &= 0xFFEF;
         }
     }
@@ -454,8 +454,10 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801F8550 */
 MATCH static void Scene_SetupGarrFlashback(void) {
+    PORT(s32 setup_rc;)
+
     Game_SetScriptActive();
-    Scene_SetupParty(0);
+    PORT(setup_rc =) Scene_SetupParty(0);
     g_AreaScrollTargetX = 0x490000;
     g_AreaScrollTargetY = 0x560000;
     Area_InitMapRenderer();
@@ -471,7 +473,8 @@ MATCH static void Scene_SetupGarrFlashback(void) {
     }
     SND_BGMRequest(0x7A);
     g_ScenarioState.step     = 1;
-    g_ScenarioState.sub_step = 0;
+    g_ScenarioState.sub_step = PORT_EXPR(0, setup_rc != 0 ? 5 : 0);
+    PORT(if (setup_rc != 0) g_ScriptVars[0] = 0x19;)
 }
 
 /* func_801F8694 */
@@ -637,7 +640,7 @@ MATCH void Scene_RunGarrFlashback(void) {
 MATCH void Scene_RunDeisMeeting(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
             EMI_ArchiveLoad(0x290);
             g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 1;
@@ -925,7 +928,7 @@ MATCH void Scene_RunGuildDock(void) {
                 g_SpawnedActors[g_SceneCameraActorSlot].camera_angle.z = 0x160;
                 g_SpawnedActors[g_SceneCameraActorSlot].layer          = 0x28;
             }
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 0xB);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -974,7 +977,7 @@ MATCH void Scene_RunGuildDock(void) {
             }
             break;
         case 10:
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 0xE);
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
@@ -1153,7 +1156,7 @@ MATCH void Scene_RunShipParts(void) {
                     for (i = 0; i < 8; i++) {
                         SCENE_PART_STOCK(i) = 0;
                     }
-                    Scene_SetupParty(4);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0);
                     SYS_SetFlag(g_SceneFlags, 17);
                     g_ScenarioState.sub_step = 6;
                 } else {
@@ -1187,7 +1190,7 @@ MATCH void Scene_RunShipParts(void) {
             }
             break;
         case 10:
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3);
             SYS_SetFlag(g_SceneFlags, 13);
         clear_script:
             g_ScenarioState.step     = 0;
@@ -1235,9 +1238,9 @@ MATCH void Scene_RunShipParts(void) {
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
-                Scene_SetupParty(7);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(7);
             } else {
-                Scene_SetupParty(8);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 14);
                 g_ScenarioState.sub_step = 31;
             }
             break;
@@ -1970,7 +1973,7 @@ MATCH void Scene_RunZigVoyage(void) {
             }
             if (i == g_Game.party_size) {
                 g_SceneCameraShaking = 0;
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 2);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -2006,7 +2009,7 @@ MATCH void Scene_RunZigVoyage(void) {
                 g_AreaCameraAngle.vx = -0x3B2;
                 g_AreaCameraAngle.vz = ANGLE_45;
                 g_AreaCameraOffsetZ  = 0x55C;
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 2);
                 Area_ScrollStartRoute(1);
                 g_ScenarioState.sub_step = 5;
             }
@@ -2040,7 +2043,7 @@ MATCH void Scene_RunZigVoyage(void) {
             }
             break;
         case 10:
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 2);
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
@@ -2100,7 +2103,7 @@ MATCH void Scene_RunZigVoyage(void) {
 MATCH void Scene_RunCaveTrigger(void) {
     if (g_ScenarioState.sub_step == 1) {
         if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
             SYS_SetFlag(g_SceneFlags, 52);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -2112,8 +2115,7 @@ MATCH void Scene_RunCaveTrigger(void) {
 MATCH void Scene_RunTowerEntry(void) {
     if (g_ScenarioState.sub_step == 0x23) {
         Game_ClearScriptActive();
-        Scene_SetupParty(4);
-        *g_ScriptVars            = 0x20;
+        HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(4, 0x20);
         g_ScenarioState.step     = 0;
         g_ScenarioState.sub_step = 0;
     }
@@ -2211,7 +2213,7 @@ MATCH void Scene_RunGaistDuel(void) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x3A);
                 g_GameFlags &= ~0x10;
-                Scene_SetupParty(3);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3);
                 g_ScriptVars[0]          = 0;
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
@@ -2223,7 +2225,7 @@ MATCH void Scene_RunGaistDuel(void) {
                 SYS_SetFlag(g_SceneFlags, 0x3B);
                 g_GameFlags &= ~0x10;
                 Game_ScenarioDispatch(3);
-                Scene_SetupParty(4);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(4);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
             }
@@ -2240,7 +2242,7 @@ MATCH void Scene_RunGaistDuel(void) {
             break;
         case 15:
             g_ScriptVars[0] = 10;
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 0xE);
             g_ScenarioState.sub_step = 16;
             break;
         case 16:
@@ -2341,13 +2343,13 @@ MATCH static u16 Scene_GetDockMessage(void) {
 /* func_801FD4A4 */
 MATCH void Scene_SetupDockParty(void) {
     Game_SetScriptActive();
-    Scene_SetupParty(1);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
 }
 
 /* func_801FD4CC */
 MATCH void Scene_SetupPartsParty(void) {
     Game_SetScriptActive();
-    Scene_SetupParty(4);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(4);
 }
 
 /* func_801FD4F4 */
@@ -2453,7 +2455,7 @@ MATCH void Scene_AdvanceVoyageStep(Actor* actor) {
     u8* state;
 
     Game_SetScriptActive();
-    Scene_SetupParty(1);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
     SYS_SetFlag(g_SceneFlags, 21);
     state = &g_ScenarioState.sub_step;
     *state += 1;
@@ -2466,12 +2468,16 @@ MATCH void Scene_MarkVoyageFlag(void) {
 }
 
 /* func_801FDA9C */
-MATCH void Scene_BeginCaveTrigger(void) {
+MATCH void Scene_BeginCaveTrigger(void* entity, void* scene_flags) {
+    (void)entity;
+    (void)scene_flags;
     SCENE_START_STEP(0xA, 1);
 }
 
 /* func_801FDAD4 */
-MATCH void Scene_BeginGaistTalk(void) {
+MATCH void Scene_BeginGaistTalk(void* entity, void* scene_flags) {
+    (void)entity;
+    (void)scene_flags;
     SCENE_CLEAR_ACTOR_START_STEP(0xD, 5);
 }
 
@@ -2808,12 +2814,10 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
     (SceneActorCallback)(void (*)(void))Scene_BeginShipLaunch,
     (SceneActorCallback)(void (*)(void))Scene_BeginShipReturn,
     (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
-    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
-u8       D_801FE9A4[SCENE_RODATA_FILL_BYTES] ALIGNED(4)                           = {0x00, 0x00, 0x00, 0x00};
-/* D_801FE9A8 */
-Callback g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT] ALIGNED(4) = {
-    (Callback)Scene_BeginCaveTrigger,
-    (Callback)Scene_BeginGaistTalk,
+    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag,
+    NULL,
+    Scene_BeginCaveTrigger,
+    Scene_BeginGaistTalk,
 };
 
 /* D_801FE9B0 */

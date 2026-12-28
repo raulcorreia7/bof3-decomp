@@ -172,6 +172,7 @@ hook = [
   { id = 26, name = "BATTLE_CAN_PARTY_REPRISAL", kind = "func", value = "u8", context = "", api = "battle.can_party_reprisal", tier = "experimental", since = 1, args = [] },
   { id = 27, name = "FAIRY_SUM_BUILD_POWER", kind = "func", value = "void", context = "", api = "minigame.fairy_sum_build_power", tier = "experimental", since = 1, args = [] },
   { id = 28, name = "SHOP_OPEN_BUY", kind = "func", value = "void", context = "", api = "shop.open_buy", tier = "experimental", since = 1, args = [] },
+  { id = 29, name = "BATTLE_CHOOSE_ENEMY_ACTION_POST", kind = "func", value = "void", context = "enemy_slot", api = "battle.choose_enemy_action_post", tier = "experimental", since = 1, args = [{ name = "enemy_slot", type = "int" }] },
   { name = "DECOMP_RESTORE_DISPLACED_ITEM", kind = "named", header = "hooks/gameplay.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_SCRIPT_OPCODE", kind = "named", header = "hooks/gameplay.h", tier = "internal", internal_reason = "host_only", context = "bytecode stream (Script_Run, with g_ScriptState active) or &g_UIMessageState (UI_MessageRunScript), opcode byte; nonzero handles a custom opcode and skips the retail switch" },
   { name = "HOOK_EMI_ARCHIVE_LOAD", kind = "named", header = "hooks/overlay.h", tier = "internal", internal_reason = "host_only", context = "emi_id; nonzero bypasses the retail CD ring buffer at the top of EMI_ArchiveLoad" },

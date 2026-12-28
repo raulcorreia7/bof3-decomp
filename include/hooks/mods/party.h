@@ -14,9 +14,37 @@
   #define HOOK_PARTY_COMPOSE_FALLBACK(a, b, c, result_out, missing_call) missing_call
   #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                              ((void)0)
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)       Scene_SetupParty((scene_id))
-  #define HOOK_SCENE_WYNDIA_CASE20_PREPARE()                             ((void)0)
-  #define HOOK_SCENE_WYNDIA_CASE40_PREPARE()                             ((void)0)
-  #define HOOK_SCENE_WYNDIA_CASE50_PREPARE()                             ((void)0)
+  #define HOOK_SCENE_SETUP_PARTY_OR_CLEAR(scene_id)                      Scene_SetupParty((scene_id))
+  #define HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(scene_id, var0_val) \
+      Scene_SetupParty((scene_id));                               \
+      g_ScriptVars[0] = (var0_val)
+  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, target, val)              Scene_SetupParty((scene_id))
+  #define HOOK_SCENE_SETUP_PARTY_OR_JUMP(scene_id, var0_val, step_val, sub_val) Scene_SetupParty((scene_id))
+  #define HOOK_SCENE_SETUP_PARTY_FALLBACK_VAR0(res, val)                        ((void)0)
+  #define HOOK_SCENE_STASH_PARTY_EXCEPT_RYU_ADULT()                                    \
+      for (slot = 0; slot < g_PartySize; slot++) {                                     \
+          ids[slot] = g_StashedPartyIds[slot] = g_Game.members[slot].chr.character_id; \
+      }                                                                                \
+      for (slot = 0; slot < 3; slot++) {                                               \
+          if (ids[slot] != CHAR_ID_RYU_ADULT) {                                        \
+              Party_MemberRemove(ids[slot]);                                           \
+          }                                                                            \
+      }
+  #define HOOK_PARTY_REMOVE_COMPANIONS_BODY()                                                  \
+      Party_MemberRemove(CHAR_ID_GARR);                                                        \
+      g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED; \
+      g_SaveData.characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;       \
+      g_SaveData.characters[g_CharSlot[CHAR_ID_PECO]].party_flags &= ~PARTY_FLAG_JOINED;       \
+      g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~PARTY_FLAG_JOINED
+  #define HOOK_SCENE_START_ACTOR(actor, scene, step) \
+      Scene_SetupParty(scene);                       \
+      (actor)->header.mode   = 4;                    \
+      (actor)->move_mode     = 2;                    \
+      (actor)->script_index  = (step);               \
+      (actor)->script_cursor = 0
+  #define HOOK_SCENE_WYNDIA_CASE20_PREPARE()                    ((void)0)
+  #define HOOK_SCENE_WYNDIA_CASE40_PREPARE()                    ((void)0)
+  #define HOOK_SCENE_WYNDIA_CASE50_PREPARE()                    ((void)0)
   #define HOOK_SCENE_WYNDIA_CASTLE_ENTRY(area_id, x, y, facing) Game_RequestAreaChange((area_id), (x), (y), (facing))
   #define HOOK_SCENE_WYNDIA_CASE22_RECOVER()                    ((void)0)
   #define HOOK_SCENE_ANGEL_TOWER_SETUP(next_stmt) \
@@ -289,6 +317,100 @@ PORT_HELPER static inline void Hook_PartyFinalizeMemberLoad(u8* var2, s32 slot, 
   #define HOOK_SCENE_SETUP_PARTY_OR_RECOVER(scene_id, target_step)                                    \
       Hook_ApplySceneSetupRecovery(Scene_SetupParty((scene_id)), &g_ScriptVars[0], (u8)(target_step))
 
+  #define HOOK_SCENE_SETUP_PARTY_OR_CLEAR(scene_id) \
+      do {                                          \
+          if (Scene_SetupParty((scene_id)) != 0) {  \
+              Game_ClearScriptActive();             \
+          }                                         \
+      } while (0)
+
+  #define HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(scene_id, var0_val) \
+      do {                                                        \
+          if (Scene_SetupParty((scene_id)) == 0) {                \
+              g_ScriptVars[0] = (var0_val);                       \
+          } else {                                                \
+              g_ScriptVars[0] = 0;                                \
+              Game_ClearScriptActive();                           \
+          }                                                       \
+      } while (0)
+
+  #define HOOK_SCENE_SETUP_PARTY_OR_SET_VAR(scene_id, target, val) \
+      do {                                                         \
+          if (Scene_SetupParty((scene_id)) != 0) {                 \
+              (target) = (val);                                    \
+          }                                                        \
+      } while (0)
+
+  #define HOOK_SCENE_SETUP_PARTY_OR_JUMP(scene_id, var0_val, step_val, sub_val) \
+      do {                                                                      \
+          if (Scene_SetupParty((scene_id)) != 0) {                              \
+              g_ScriptVars[0]          = (var0_val);                            \
+              g_ScenarioState.step     = (step_val);                            \
+              g_ScenarioState.sub_step = (sub_val);                             \
+          } else {                                                              \
+              g_ScenarioState.step     = (step_val);                            \
+              g_ScenarioState.sub_step = 0;                                     \
+          }                                                                     \
+      } while (0)
+
+  #define HOOK_SCENE_SETUP_PARTY_FALLBACK_VAR0(res, val) \
+      do {                                               \
+          if ((u8)(res) != 0) {                          \
+              g_ScriptVars[0] = (val);                   \
+          }                                              \
+      } while (0)
+
+  #define HOOK_SCENE_STASH_PARTY_EXCEPT_RYU_ADULT()                                        \
+      do {                                                                                 \
+          for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {                                \
+              ids[slot] = CHAR_ID_BLANK;                                                   \
+          }                                                                                \
+          for (slot = 0; slot < g_PartySize; slot++) {                                     \
+              ids[slot] = g_StashedPartyIds[slot] = g_Game.members[slot].chr.character_id; \
+          }                                                                                \
+          for (; slot < 3; slot++) {                                                       \
+              g_StashedPartyIds[slot] = CHAR_ID_BLANK;                                     \
+          }                                                                                \
+          for (slot = 0; slot < 3; slot++) {                                               \
+              if (ids[slot] != CHAR_ID_BLANK && ids[slot] != CHAR_ID_RYU_ADULT) {          \
+                  Party_MemberRemove(ids[slot]);                                           \
+              }                                                                            \
+          }                                                                                \
+      } while (0)
+
+  #define HOOK_PARTY_REMOVE_COMPANIONS_BODY()                                                               \
+      do {                                                                                                  \
+          u8 port_order__[PARTY_SLOT_COUNT];                                                                \
+          u8 port_i__;                                                                                      \
+          for (port_i__ = 0; port_i__ < PARTY_SLOT_COUNT; port_i__++) {                                     \
+              port_order__[port_i__] = g_PartyFieldOrder[port_i__];                                         \
+          }                                                                                                 \
+          for (port_i__ = 0; port_i__ < PARTY_SLOT_COUNT; port_i__++) {                                     \
+              if (port_order__[port_i__] != CHAR_ID_BLANK && port_order__[port_i__] != CHAR_ID_RYU_YOUNG) { \
+                  Party_MemberRemove(port_order__[port_i__]);                                               \
+              }                                                                                             \
+          }                                                                                                 \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_YOUNG]].party_flags &= ~PARTY_FLAG_JOINED;          \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_MOMO]].party_flags &= ~PARTY_FLAG_JOINED;                \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_PECO]].party_flags &= ~PARTY_FLAG_JOINED;                \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~PARTY_FLAG_JOINED;                \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_REI]].party_flags &= ~PARTY_FLAG_JOINED;                 \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_NINA_ADULT]].party_flags &= ~PARTY_FLAG_JOINED;          \
+          g_SaveData.characters[g_CharSlot[CHAR_ID_RYU_ADULT]].party_flags &= ~PARTY_FLAG_JOINED;           \
+      } while (0)
+
+  #define HOOK_SCENE_START_ACTOR(actor, scene, step) \
+      do {                                           \
+          if (Scene_SetupParty((scene)) == 0) {      \
+              (actor)->header.mode   = 4;            \
+              (actor)->move_mode     = 2;            \
+              (actor)->script_index  = (step);       \
+              (actor)->script_cursor = 0;            \
+          } else {                                   \
+              Game_ClearScriptActive();              \
+          }                                          \
+      } while (0)
+
 PORT_HELPER static inline void Hook_CheckWyndiaDuoMembers(const u8* order, u32 slot_count, u8 nina_id, u8 rei_id,
                                                           int* has_nina, int* has_rei) {
     u32 i;
@@ -437,10 +559,17 @@ PORT_HELPER static inline int Hook_ShouldRespawnAfterSetupFail(s32 setup_result,
     return setup_result != 0 && pos_x == 0 && pos_y == 0;
 }
 
-  #define HOOK_GAME_ENTER_AREA_SETUP_PARTY(scene_id)                                                    \
-      if (Hook_ShouldRespawnAfterSetupFail(Scene_SetupParty((scene_id)), g_Game.members[0].pos.x.fixed, \
-                                           g_Game.members[0].pos.y.fixed))                              \
-      Game_SpawnParty(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed, FACING_UP_LEFT)
+  #define HOOK_GAME_ENTER_AREA_SETUP_PARTY(scene_id)                                                           \
+      do {                                                                                                     \
+          s32 hook_setup_rc__ = Scene_SetupParty((scene_id));                                                  \
+          if (Hook_ShouldRespawnAfterSetupFail(hook_setup_rc__, g_Game.members[0].pos.x.fixed,                 \
+                                               g_Game.members[0].pos.y.fixed)) {                               \
+              Game_SpawnParty(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed, FACING_UP_LEFT); \
+          }                                                                                                    \
+          if (hook_setup_rc__ != 0 && g_ScenarioState.step == 0) {                                             \
+              Game_ClearScriptActive();                                                                        \
+          }                                                                                                    \
+      } while (0)
 
   #define HOOK_SCENE_WYNDIA_CASTLE_ENTRY(area_id, x, y, facing)            \
       do {                                                                 \

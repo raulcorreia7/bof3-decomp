@@ -235,6 +235,7 @@ MOD_HELPER const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_t* out_count) 
     {26u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_CAN_PARTY_REPRISAL", "battle.can_party_reprisal", NULL},
     {27u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "FAIRY_SUM_BUILD_POWER", "minigame.fairy_sum_build_power", NULL},
     {28u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FUNC, 0, 0, "SHOP_OPEN_BUY", "shop.open_buy", NULL},
+    {29u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 1u, HOOK_FLAG_FUNC, 0, 0, "BATTLE_CHOOSE_ENEMY_ACTION_POST", "battle.choose_enemy_action_post", NULL},
     {0u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "HP", "cap.hp", "hp"},
     {1u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "AP", "cap.ap", "ap"},
     {2u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_CAP, 0, 0, "STAT", "cap.stat", "stat"},
@@ -257,7 +258,7 @@ MOD_HELPER const Bof3HookDescriptor* Bof3Hook_GetDescriptors(size_t* out_count) 
     {10u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "NOTING_TARGET_SLOT", "fixes.noting_target_slot", NULL},
     {11u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "LIGHTEST_ARMOR_BEST", "fixes.lightest_armor_best", NULL},
     {12u, HOOK_PRIMITIVE_INTERCEPTOR, HOOK_TIER_EXPERIMENTAL, 1u, 0u, HOOK_FLAG_FIX, 0, 0, "SKILL_INK_KEEP_ON_FULL", "fixes.skill_ink_keep_on_full", NULL},
-    /* Total: 249 descriptors. */
+    /* Total: 250 descriptors. */
     /* End of the generated hook descriptors. */
     };
     /* clang-format on */

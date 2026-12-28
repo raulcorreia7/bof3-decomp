@@ -137,6 +137,7 @@ MATCH void Scene_ModeEnterArea(void) {
                         Game_ScenarioDispatch(2);
                         Scene_RunScenario(2);
                         break;
+                        SAFETY_DEFAULT_STMT(Game_ScenarioDispatch(1); Game_ScenarioDispatch(0); Scene_RunScenario(0))
                 }
                 break;
             case 1:

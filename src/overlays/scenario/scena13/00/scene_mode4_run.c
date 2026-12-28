@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "scena13_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -190,7 +191,7 @@ MATCH void Scene_RunRadioTuning(void) {
                 break;
             }
             Game_ClearScriptActive();
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -206,7 +207,7 @@ MATCH void Scene_RunRadioTuning(void) {
             if (*countdown != 0) {
                 break;
             }
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 1);
             Area_CellSetPalette(0xA, 8);
             g_ScenarioState.sub_step = 0xC;
             break;

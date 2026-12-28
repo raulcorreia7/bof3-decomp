@@ -16,6 +16,7 @@ MATCH void Scene_SwapArenaPartner(void) {
                     case 2:
                         g_ScenarioState.sub_step = 1;
                         break;
+                        SAFETY_DEFAULT_STMT(g_ScenarioState.sub_step = 0xF)
                 }
             }
             break;

@@ -1,4 +1,5 @@
 /* scena07: scene modes. */
+#include "hooks/mods.h"
 #include "hooks/viewport.h"
 #include "scena07_00.h"
 #include "menu/save_data.h"
@@ -1147,7 +1148,7 @@ MATCH void Scene_ModeEnterArea(void) {
 
     if (g_GameAreaId == AREA_ID_CAMP_BEFORE_ANGEL_TOWER && !SYS_TestFlag(g_SceneFlags, 7)) {
         Scene_RunScenario(1);
-        Scene_SetupParty(2);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
         COORD_INT(g_PartyPos.z) = 0xD80;
         Area_ScrollAdvance(0xD80);
     }
@@ -1157,7 +1158,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaScrollTargetX = 0x5B8000;
             g_AreaScrollTargetY = 0x98000;
             Area_InitMapRenderer();
-            Scene_SetupParty(0);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
             bgm = &g_SaveData.snd_bgm_id;
             SND_StartDecrescendo(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
             *bgm = 1;
@@ -1170,9 +1171,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (!SYS_TestFlag(g_SceneFlags, 8)) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
-            Scene_SetupParty(0);
-            g_ScenarioState.step     = 6;
-            g_ScenarioState.sub_step = 0;
+            HOOK_SCENE_SETUP_PARTY_OR_JUMP(0, 7, 6, 1);
         }
         if (!SYS_TestFlag(g_SceneFlags, 9)) {
             Area_CellSetCode(0x25, 0x3D, 0x51);
@@ -1194,7 +1193,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Game_SetScriptActive();
             g_ScriptVars[0] = 0;
             Scene_RunScenario(0);
-            Scene_SetupParty(0);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
             g_AreaDrawFlags          = 0;
             g_ScenarioState.step     = 1;
             g_ScenarioState.sub_step = 0;
@@ -1203,7 +1202,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaScrollTargetX = 0x2D8000;
             g_AreaScrollTargetY = 0x5D0000;
             Area_InitMapRenderer();
-            Scene_SetupParty(2);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
             g_ScenarioState.step     = 3;
             g_ScenarioState.sub_step = 0;
             g_GameFlags |= 8;

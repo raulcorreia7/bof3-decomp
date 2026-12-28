@@ -1,4 +1,5 @@
 /* scena05: garr fight. */
+#include "hooks/mods.h"
 #include "scena05_00.h"
 #include "menu/save_data.h"
 
@@ -116,7 +117,7 @@ MATCH void Scene_RunGarrMatch(void) {
             if (g_ScriptVars[0] != 0xC) {
                 break;
             }
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 0x14);
             SND_BGMPlay(0x6A, BGM_CUE_LEVEL_DEFAULT, 0x10);
             g_ScenarioState.sub_step = 12;
             break;
@@ -151,6 +152,9 @@ MATCH void Scene_RunGarrMatch(void) {
                     Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11),
                                            AREA_ENTRY_MAP_LOADING);
                     break;
+                    SAFETY_DEFAULT_STMT(g_ScenarioState.sub_step = 15; Scene_RunScenario(1); Scene_RunScenario(2);
+                                        Game_RequestAreaChange(AREA_ID_CONTEST_GARR_FIGHT, TO_COORD(129), TO_COORD(11),
+                                                               AREA_ENTRY_MAP_LOADING | FACING_UP))
             }
             break;
         case 15:

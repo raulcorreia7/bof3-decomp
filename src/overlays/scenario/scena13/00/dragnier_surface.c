@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "scena13_00.h"
 #include "overlays/scenario/scenario.h"
 
@@ -157,7 +158,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
         case 25:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Scene_RunScenario(7);
-                Scene_SetupParty(7);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 2);
                 g_Game.members[2].pos.x.fixed = g_ScriptActor->pos.x.fixed;
                 g_Game.members[2].pos.y.fixed = g_ScriptActor->pos.y.fixed;
                 COORD_INT(g_Game.members[2].pos.z) =
