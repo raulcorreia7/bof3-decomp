@@ -149,20 +149,26 @@ SEAM_HELPER static inline int Hook_HitChanceMode(s32 pct) {
                                BATTLER_ACTION_HOLY_RESIST_ZERO, BATTLER_ACTION_FIRE_RESIST_ZERO,                       \
                                &(enemy).stats.resistances[RES_INDEX_HOLY], &(enemy).stats.resistances[RES_INDEX_FIRE])
 
-  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item) \
-      do {                                                                          \
-          if (HOOK_FIX(HOOK_FIX_STOP_TURNS_ITEM_RESTORE)) {                         \
-              while ((slot) < (turn_count)) {                                       \
-                  if ((turn_order)[slot] != GAME_NONE) {                            \
-                      (restore_item)((turn_order)[slot]);                           \
-                      (turn_order)[slot] = GAME_NONE;                               \
-                  }                                                                 \
-                  (base) += 1;                                                      \
-                  (slot) = (base) & BYTE_MASK;                                      \
-              }                                                                     \
-              return;                                                               \
-          }                                                                         \
-      } while (0)
+SEAM_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_order, u32 turn_count, u32* base,
+                                                    u32* slot, u8 none_val, void (*restore_item)(u32)) {
+    if (!fix_enabled) {
+        return 0;
+    }
+    while (*slot < turn_count) {
+        if (turn_order[*slot] != none_val) {
+            restore_item(turn_order[*slot]);
+            turn_order[*slot] = none_val;
+        }
+        *base += 1u;
+        *slot = *base & 0xFFu;
+    }
+    return 1;
+}
+
+  #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)                                   \
+      if (Hook_StopTurnsRestore(HOOK_FIX(HOOK_FIX_STOP_TURNS_ITEM_RESTORE), (turn_order), (u32)(turn_count), &(base), \
+                                &(slot), GAME_NONE, (restore_item)))                                                  \
+      return
 
   #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out, retail_body)                  \
       do {                                                                                                           \
@@ -222,29 +228,36 @@ SEAM_HELPER static inline s32 Hook_ClampDamageNonNeg(s32 val, s32 limit) {
 
   #define HOOK_CALC_HEAL_RETURN(damage) ClampS16(-(damage), -32767, 32767)
 
-  #define HOOK_GIVE_PARTY_EXP_SLOT(index, exp_gain)                                                 \
-      do {                                                                                          \
-          if (HOOK_VALUE(HOOK_EXP_RECIPIENT, (bool)Battle_IsExpRecipient((index)), (index))) {      \
-              u32 hook_limit__ = (u32)HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U));          \
-              u8  hook_slot__  = Battle_GetCharacterSlot(g_Game.members[(index)].chr.character_id); \
-              g_SaveData.characters[hook_slot__].exp =                                              \
-                  AddSatU32(g_SaveData.characters[hook_slot__].exp, (exp_gain), hook_limit__);      \
-          }                                                                                         \
-      } while (0)
+SEAM_HELPER static inline void Hook_ApplyPartyExpValue(u32* exp_out, s32 exp_gain, u32 limit) {
+    *exp_out = AddSatU32(*exp_out, exp_gain, limit);
+}
 
-  #define HOOK_ROUND_END_FAST_HP_WAIT(actor, step_expr)                                   \
-      (((g_Battle.phase.mode == BATTLE_MODE_ROUND_END) && ((actor)->header.mode == 6u) && \
-        ((actor)->header.step == 5u))                                                     \
-           ? 1u                                                                           \
+  #define HOOK_GIVE_PARTY_EXP_SLOT(index, exp_gain)                                                      \
+      if (HOOK_VALUE(HOOK_EXP_RECIPIENT, (bool)Battle_IsExpRecipient((index)), (index)))                 \
+      Hook_ApplyPartyExpValue(                                                                           \
+          &g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[(index)].chr.character_id)].exp, \
+          (s32)(exp_gain), (u32)HOOK_VALUE(HOOK_LIMIT_EXP, HOOK_CAP(exp, 9999999U)))
+
+SEAM_HELPER static inline int Hook_RoundEndIsFastHPWait(u32 phase_mode, u32 round_end_mode, u8 actor_mode,
+                                                        u8 actor_step) {
+    return phase_mode == round_end_mode && actor_mode == 6u && actor_step == 5u;
+}
+
+  #define HOOK_ROUND_END_FAST_HP_WAIT(actor, step_expr)                                            \
+      (Hook_RoundEndIsFastHPWait(g_Battle.phase.mode, BATTLE_MODE_ROUND_END, (actor)->header.mode, \
+                                 (actor)->header.step)                                             \
+           ? 1u                                                                                    \
            : (step_expr))
 
-  #define HOOK_ROUND_END_HEAL_SE(slot, play_stmt)                                       \
-      do {                                                                              \
-          if (g_Battle.phase.mode != BATTLE_MODE_ROUND_END ||                           \
-              (g_BattlePendingSlotFlags & ((1u << ((u32)(slot) & 0xFu)) - 1u)) == 0u) { \
-              play_stmt;                                                                \
-          }                                                                             \
-      } while (0)
+SEAM_HELPER static inline int Hook_RoundEndShouldPlayHealSe(u32 phase_mode, u32 round_end_mode, u32 pending_flags,
+                                                            u32 slot) {
+    return phase_mode != round_end_mode || (pending_flags & ((1u << (slot & 0xFu)) - 1u)) == 0u;
+}
+
+  #define HOOK_ROUND_END_HEAL_SE(slot, play_stmt)                                                             \
+      if (Hook_RoundEndShouldPlayHealSe(g_Battle.phase.mode, BATTLE_MODE_ROUND_END, g_BattlePendingSlotFlags, \
+                                        (u32)(slot)))                                                         \
+      play_stmt
 
     /* Track whether reserved voices 16..23 were already silent when Battle_ApplyTurnDamage ran
  * in battle_round_end.c. If so, any active voices during Battle_WaitVoiceSlots (outcome == 0)
@@ -288,13 +301,17 @@ SEAM_HELPER static inline int Hook_RoundEndShouldSkipVoiceWait(s32 outcome_resul
         } while (0)
   #endif
 
-  #define HOOK_VALIDATE_DRAGON_FORM_SLOT(slot)                                                        \
-      do {                                                                                            \
-          if ((slot) != GAME_NONE && ((u32)(slot) + 4u >= (u32)ARRAY_COUNT(g_BattleDragonArchives) || \
-                                      g_BattleDragonArchives[(u32)(slot) + 4u][0] == NULL)) {         \
-              (slot) = GAME_NONE;                                                                     \
-          }                                                                                           \
-      } while (0)
+SEAM_HELPER static inline u8 Hook_ValidateDragonFormSlotValue(u8 slot, u8 none_val, u32 archive_count, int has_entry) {
+    if (slot != none_val && ((u32)slot + 4u >= archive_count || !has_entry)) {
+        return none_val;
+    }
+    return slot;
+}
+
+  #define HOOK_VALIDATE_DRAGON_FORM_SLOT(slot)                                                                    \
+      ((slot) = Hook_ValidateDragonFormSlotValue((u8)(slot), GAME_NONE, (u32)ARRAY_COUNT(g_BattleDragonArchives), \
+                                                 ((u32)(slot) + 4u < (u32)ARRAY_COUNT(g_BattleDragonArchives)) && \
+                                                     (g_BattleDragonArchives[(u32)(slot) + 4u][0] != NULL)))
 
 #endif
 

@@ -39,22 +39,23 @@ SEAM_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
     return result != 2u && result != 4u && result != 5u;
 }
 
-  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                                                             \
-      do {                                                                                                           \
-          s32 hook_sx__ = (s32)(step_x);                                                                             \
-          s32 hook_sy__ = (s32)(step_y);                                                                             \
-          if (Hook_NoClipAllowsResult((u8)((result) & BYTE_MASK)) && HOOK_NOCLIP_ALLOW_STEP(hook_sx__, hook_sy__)) { \
-              Area_HeightRead(hook_sx__, hook_sy__);                                                                 \
-              return 0;                                                                                              \
-          }                                                                                                          \
-      } while (0)
+SEAM_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 step_x, s32 step_y,
+                                                      s16 (*height_read)(s32, s32)) {
+    if (Hook_NoClipAllowsResult(result) && allow != 0) {
+        (void)height_read(step_x, step_y);
+        return 1;
+    }
+    return 0;
+}
 
-  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)            \
-      do {                                                  \
-          if (HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) { \
-              return 0;                                     \
-          }                                                 \
-      } while (0)
+  #define HOOK_NOCLIP_ACTOR_STEP(step_x, step_y, result)                                                  \
+      if (Hook_NoClipTryActorStep(HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y)), (u8)((result) & BYTE_MASK), \
+                                  (s32)(step_x), (s32)(step_y), Area_HeightRead))                         \
+      return 0
+
+  #define HOOK_NOCLIP_PROBE_STEP(step_x, step_y)      \
+      if (HOOK_NOCLIP_ALLOW_STEP((step_x), (step_y))) \
+      return 0
 
   #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
   #define HOOK_ROCK_CELL_BLOCKED_Y(y, stale_a3) ((s32)((u32)(u16)(y) << 16))
@@ -78,29 +79,42 @@ SEAM_HELPER static inline u8* Hook_BGMStartResolvedFlag(void) {
     return &s_bgm_resolved;
 }
 
-    #define HOOK_BGM_START_RESOLVE(bgm_id, body)                        \
-        do {                                                            \
-            s32 hook_bgm__ = (s32)HOOK_VALUE(HOOK_BGM_TRACK, (bgm_id)); \
-            if (hook_bgm__ < 0 || hook_bgm__ >= BGM_TRACK_COUNT) {      \
-                return;                                                 \
-            }                                                           \
-            (bgm_id)                     = (u8)hook_bgm__;              \
-            *Hook_BGMStartResolvedFlag() = 1u;                          \
-            body;                                                       \
-            *Hook_BGMStartResolvedFlag() = 0u;                          \
-        } while (0)
+SEAM_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_count, u8* out_id, u8* resolved_flag) {
+    if (filtered_id < 0 || filtered_id >= track_count) {
+        return 0;
+    }
+    *out_id        = (u8)filtered_id;
+    *resolved_flag = 1u;
+    return 1;
+}
 
-    #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt)                     \
-        do {                                                              \
-            s32 hook_bgm__ = (s32)(id);                                   \
-            if (*Hook_BGMStartResolvedFlag() == 0u) {                     \
-                hook_bgm__ = (s32)HOOK_VALUE(HOOK_BGM_TRACK, hook_bgm__); \
-            }                                                             \
-            if (hook_bgm__ < 0 || hook_bgm__ >= BGM_TRACK_COUNT) {        \
-                ret_stmt;                                                 \
-            }                                                             \
-            (id) = hook_bgm__;                                            \
-        } while (0)
+SEAM_HELPER static inline void Hook_BGMStartEnd(u8* resolved_flag) {
+    *resolved_flag = 0u;
+}
+
+SEAM_HELPER static inline int Hook_BGMValidateId(s32 id, s32 track_count, s32* out_id) {
+    if (id < 0 || id >= track_count) {
+        return 0;
+    }
+    *out_id = id;
+    return 1;
+}
+
+    #define HOOK_BGM_START_RESOLVE(bgm_id, body)                                                      \
+        if (Hook_BGMStartBegin((s32)HOOK_VALUE(HOOK_BGM_TRACK, (bgm_id)), BGM_TRACK_COUNT, &(bgm_id), \
+                               Hook_BGMStartResolvedFlag())) {                                        \
+            body;                                                                                     \
+            Hook_BGMStartEnd(Hook_BGMStartResolvedFlag());                                            \
+        } else {                                                                                      \
+            return;                                                                                   \
+        }
+
+    #define HOOK_BGM_VALIDATE_OR_RETURN(id, ret_stmt)                                                           \
+        if (!Hook_BGMValidateId(*Hook_BGMStartResolvedFlag() == 0u ? (s32)HOOK_VALUE(HOOK_BGM_TRACK, (s32)(id)) \
+                                                                   : (s32)(id),                                 \
+                                BGM_TRACK_COUNT, &(id))) {                                                      \
+            ret_stmt;                                                                                           \
+        }
   #endif
 
 #endif
