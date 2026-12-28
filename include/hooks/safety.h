@@ -108,9 +108,9 @@ enum {
 };
 
 typedef void (*Safety_VoidAction)(void);
-typedef u8 (*Safety_ScriptTestFn)(u8** cursor);
+typedef u8 (*Safety_ScriptTestAction)(u8** cursor);
 
-PORT_HELPER static inline u32 Safety_AreaScriptTest(const Safety_ScriptTestFn* table, u32 count, s32 idx,
+PORT_HELPER static inline u32 Safety_AreaScriptTest(const Safety_ScriptTestAction* table, u32 count, s32 idx,
                                                     u8** cursor_ptr, u32 fallback) {
     if (table == NULL || !InBounds((u32)idx, count) || table[(u32)idx] == NULL) {
         return fallback;
