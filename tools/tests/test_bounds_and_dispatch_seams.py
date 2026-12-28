@@ -38,6 +38,8 @@ static s32 s_ws_right = 320;
 #include "platform/seams.h"
 #include "hooks/safety.h"
 #include "hooks/viewport.h"
+#include "hooks/mods/battle.h"
+#include "hooks/mods/party.h"
 
 static s32 s_calls;
 static void* s_last_arg;
@@ -324,6 +326,31 @@ int main(void) {
     assert(SAFETY_LEVEL_AT_MAX(120u, 99u) == 1);
     assert(SAFETY_SAT_ADD_U16(65530u, 100) == 65535u);
     assert(SAFETY_SAT_ADD_U16(100u, 50) == 150u);
+    {
+        /* Nina kneeling (Wyndia case 22): active leader (mode 2) must NOT restart when scroll finishes. */
+        assert(Hook_ShouldRestartWyndiaCase22Scene(0, 0u, 0u, 2u) == 0);
+        assert(Hook_ShouldRestartWyndiaCase22Scene(0, 1u, 0u, 1u) == 0);
+        assert(Hook_ShouldRestartWyndiaCase22Scene(0, 0u, 0u, 1u) == 1);
+        assert(Hook_ShouldRestartWyndiaCase22Scene(1, 0u, 0u, 1u) == 0);
+        assert(Hook_ShouldRestartWyndiaCase22Scene(0, 0u, 1u, 1u) == 0);
+    }
+    {
+        /* Battle round-end voice mask: newly keyed regen voice (18) must not stall outcome==0
+         * once pre-existing voice (17) clears; outcome!=0 still waits on all voices. */
+        s32 voices[24] = {0};
+        u8  pre_mask   = 0u;
+        voices[17]     = 1;
+        pre_mask       = Hook_RoundEndActiveVoiceMask(voices, 16u, 24u);
+        assert(pre_mask == 0x02u);
+        voices[18] = 1;
+        assert(Hook_RoundEndHasBlockingVoice(voices, 16u, 24u, 0, &pre_mask) == 1);
+        voices[17] = 0;
+        assert(Hook_RoundEndHasBlockingVoice(voices, 16u, 24u, 0, &pre_mask) == 0);
+        assert(pre_mask == 0u);
+        assert(Hook_RoundEndHasBlockingVoice(voices, 16u, 24u, 1, &pre_mask) == 1);
+        voices[18] = 0;
+        assert(Hook_RoundEndHasBlockingVoice(voices, 16u, 24u, 1, &pre_mask) == 0);
+    }
     return 0;
 }
 """

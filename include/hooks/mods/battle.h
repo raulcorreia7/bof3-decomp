@@ -259,45 +259,55 @@ SEAM_HELPER static inline int Hook_RoundEndShouldPlayHealSe(u32 phase_mode, u32 
                                         (u32)(slot)))                                                         \
       play_stmt
 
-    /* Track whether reserved voices 16..23 were already silent when Battle_ApplyTurnDamage ran
- * in battle_round_end.c. If so, any active voices during Battle_WaitVoiceSlots (outcome == 0)
- * are solely bank-2 BATL_SE regen chimes (SPU 0x000520F0), disjoint from COMN_SE bank-1
- * (SPU 0x0003E0A0), so we avoid stalling 18-25 frames before returning to BATTLE_MODE_COMMANDS. */
+    /* Track per-voice mask of reserved voices 16..23 that were already active when
+ * Battle_ApplyTurnDamage ran in battle_round_end.c. During Battle_WaitVoiceSlots
+ * with outcome == 0 (continuing to next round's commands), only wait on those
+ * pre-existing voices rather than newly keyed bank-2 BATL_SE regen chimes,
+ * avoiding 18-25 frame stalls before returning to BATTLE_MODE_COMMANDS. */
   #if PSX_ABI
     #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()   ((void)0)
     #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt) voice_loop_stmt
   #else
-SEAM_HELPER static inline u8* Hook_RoundEndVoicesClearFlag(void) {
-    static u8 s_clear_before_regen = 0u;
-    return &s_clear_before_regen;
+SEAM_HELPER static inline u8* Hook_RoundEndPreRegenVoiceMask(void) {
+    static u8 s_pre_regen_mask = 0u;
+    return &s_pre_regen_mask;
 }
 
-SEAM_HELPER static inline u8 Hook_RoundEndVoicesAllClear(const s32* voice_status, u32 first_voice, u32 voice_count) {
+SEAM_HELPER static inline u8 Hook_RoundEndActiveVoiceMask(const s32* voice_status, u32 first_voice, u32 voice_count) {
+    u8  mask = 0u;
     u32 voice;
 
-    for (voice = first_voice; voice < voice_count; voice++) {
+    for (voice = first_voice; voice < voice_count && (voice - first_voice) < 8u; voice++) {
         if (voice_status[voice] != 0) {
-            return 0u;
+            mask |= (u8)(1u << (voice - first_voice));
         }
     }
-    return 1u;
+    return mask;
 }
 
-SEAM_HELPER static inline int Hook_RoundEndShouldSkipVoiceWait(s32 outcome_result, u8* clear_flag) {
-    int skip    = (outcome_result == 0 && *clear_flag != 0u);
-    *clear_flag = 0u;
-    return skip;
+SEAM_HELPER static inline int Hook_RoundEndHasBlockingVoice(const s32* voice_status, u32 first_voice, u32 voice_count,
+                                                            s32 outcome_result, u8* pre_mask) {
+    u8 active    = Hook_RoundEndActiveVoiceMask(voice_status, first_voice, voice_count);
+    u8 wait_mask = (outcome_result != 0) ? 0xFFu : *pre_mask;
+
+    if ((active & wait_mask) != 0u) {
+        return 1;
+    }
+    *pre_mask = 0u;
+    return 0;
 }
 
-    #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()                                                  \
-        (*Hook_RoundEndVoicesClearFlag() =                                                             \
-             Hook_RoundEndVoicesAllClear(g_SndVoiceStatus, SND_RESERVED_VOICE_FIRST, SND_VOICE_COUNT))
+    #define HOOK_ROUND_END_NOTE_VOICES_BEFORE_REGEN()                                                   \
+        (*Hook_RoundEndPreRegenVoiceMask() =                                                            \
+             Hook_RoundEndActiveVoiceMask(g_SndVoiceStatus, SND_RESERVED_VOICE_FIRST, SND_VOICE_COUNT))
 
-    #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt)                                                       \
-        do {                                                                                                  \
-            if (!Hook_RoundEndShouldSkipVoiceWait(g_Battle.outcome.result, Hook_RoundEndVoicesClearFlag())) { \
-                voice_loop_stmt;                                                                              \
-            }                                                                                                 \
+    #define HOOK_ROUND_END_WAIT_VOICES(voice_loop_stmt)                                                     \
+        do {                                                                                                \
+            (void)sizeof(i);                                                                                \
+            if (Hook_RoundEndHasBlockingVoice(g_SndVoiceStatus, SND_RESERVED_VOICE_FIRST, SND_VOICE_COUNT,  \
+                                              g_Battle.outcome.result, Hook_RoundEndPreRegenVoiceMask())) { \
+                return;                                                                                     \
+            }                                                                                               \
         } while (0)
   #endif
 

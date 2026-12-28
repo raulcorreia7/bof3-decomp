@@ -47,7 +47,15 @@
   #define Seam_SafeRem(val, den)                         RemSafe(val, den)
   #define Seam_SafeModU32(val, den)                      ((val) % (den))
   #define Seam_ShlI32(value, shift)                      Shl32(value, shift)
+  #define Seam_ReadLE16(ptr)                             (*(const u16*)(ptr))
+  #define Seam_ReadLE32(ptr)                             (*(const u32*)(ptr))
+  #define Seam_WriteLE32(ptr, value)                     (*(s32*)(ptr) = (s32)(value))
+  #define Seam_ReadVolatileLow16(ptr)                    (*(volatile u16*)(ptr))
+  #define Seam_WriteVolatileLow16(ptr, value)            (*(u16*)(ptr) = (u16)(value))
+  #define Seam_WriteVolatileS32(ptr, value)              (*(s32*)(void*)(ptr) = (s32)(value))
+  #define Seam_S32Lvalue(var)                            (*(s32*)&(var))
   #define Seam_PackedS8(bytes, byte_index)               ((*(s32*)(bytes) << ((3 - (byte_index)) * 8)) >> 24)
+  #define Seam_PackedS8Top(bytes)                        (*(s32*)(bytes) >> 0x18)
   #define Seam_CompareEquipByte(idx, gear, expected)     0
   #define Seam_AddPaletteFadeOffset(fade, slot, count, red, green, blue) \
       do {                                                               \
@@ -167,12 +175,49 @@ SEAM_HELPER static inline u32 Seam_PackBytesLE32(u8 b0, u8 b1, u8 b2, u8 b3) {
     return (u32)b0 | ((u32)b1 << 8) | ((u32)b2 << 16) | ((u32)b3 << 24);
 }
 
+SEAM_HELPER static inline u16 Seam_ReadLE16(const void* ptr) {
+    const u8* bytes = (const u8*)ptr;
+
+    return (u16)((u16)bytes[0] | ((u16)bytes[1] << 8));
+}
+
+SEAM_HELPER static inline u32 Seam_ReadLE32(const void* ptr) {
+    const u8* bytes = (const u8*)ptr;
+
+    return Seam_PackBytesLE32(bytes[0], bytes[1], bytes[2], bytes[3]);
+}
+
+SEAM_HELPER static inline void Seam_WriteLE32(void* ptr, s32 value) {
+    u8* bytes = (u8*)ptr;
+    u32 bits  = (u32)value;
+
+    bytes[0] = (u8)(bits & 0xFFu);
+    bytes[1] = (u8)((bits >> 8) & 0xFFu);
+    bytes[2] = (u8)((bits >> 16) & 0xFFu);
+    bytes[3] = (u8)((bits >> 24) & 0xFFu);
+}
+
+SEAM_HELPER static inline u16 Seam_ReadVolatileLow16(const volatile s32* ptr) {
+    return (u16)((u32)(*ptr) & 0xFFFFu);
+}
+
+SEAM_HELPER static inline void Seam_WriteVolatileLow16(volatile s32* ptr, u16 value) {
+    *ptr = (s32)(((u32)(*ptr) & ~0xFFFFu) | (u32)value);
+}
+
+SEAM_HELPER static inline void Seam_WriteVolatileS32(volatile s32* ptr, s32 value) {
+    *ptr = value;
+}
+
+  #define Seam_S32Lvalue(var)                 (var)
+  #define Seam_PackedS8Top(bytes)             ((s32)(s8)(bytes)[3])
+
 SEAM_HELPER static inline u32 Seam_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
     return price <= 0 ? stack_max : zenny / (u32)price;
 }
 
 SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
-    return GridInBounds(x, y, width, height) ? grid[(size_t)y * (size_t)width + (size_t)x] : 0u;
+    return grid != NULL && GridInBounds(x, y, width, height) ? grid[(size_t)y * (size_t)width + (size_t)x] : 0u;
 }
 
 SEAM_HELPER static inline s16 Seam_UnsignedToS16(u32 value) {
