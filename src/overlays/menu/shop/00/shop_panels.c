@@ -217,9 +217,9 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
         entry = names + index * 2;
         group = entry[1];
         item  = entry[2];
-        price =
+        price = HOOK_SHOP_CLAMP_PRICE(
             HOOK_VALUE(HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(group, item), panel->source.items.price_percent),
-                       group, item);
+                       group, item));
         icon     = Item_GetIcon(group, item);
         resource = Item_GetRecord(group, item);
         if (panel->source.items.dimmed != 0 || g_SaveData.zenny < price) {
@@ -314,8 +314,8 @@ MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     group = entry[1];
     key   = entry[2];
 
-    price = HOOK_VALUE(HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.buy.percent),
-                       group, key);
+    price = HOOK_SHOP_CLAMP_PRICE(HOOK_VALUE(
+        HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.buy.percent), group, key));
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK,

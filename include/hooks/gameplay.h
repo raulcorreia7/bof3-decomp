@@ -30,6 +30,9 @@ SEAM_HELPER static inline int Hook_ApplyEnemyTurnRegen(s16 hp_change, s16 ap_cha
     if (hp_change == 0 && ap_change == 0) {
         return 0;
     }
+    if (mode == NULL || step == NULL || pick == NULL || sub_step == NULL || target_flags == NULL) {
+        return 0;
+    }
     *mode         = 6;
     *step         = 5;
     *pick         = 0;

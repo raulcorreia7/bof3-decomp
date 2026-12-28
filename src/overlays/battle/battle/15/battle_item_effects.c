@@ -152,11 +152,11 @@ MATCH void Battle_ApplyQueuedHit(void) {
         }
     }
 
-    if (Seam_DeferDrainApply() && (g_Battle.action->drain_flags == 1 || g_Battle.action->drain_flags == 2)) {
+    if (Seam_DeferDrainApply() && (*Hook_DeferredDrainKind() == 1 || *Hook_DeferredDrainKind() == 2)) {
         s16 drain_value = 0;
         s16 gained      = 0;
 
-        if (g_Battle.action->drain_flags == 1) {
+        if (*Hook_DeferredDrainKind() == 1) {
             if (BATTLER_IS_PLAYER(g_Battle.target) || ENEMY_COMBATANT(g_Battle.target).hp != HALF_MASK) {
                 drain_value = g_Battle.target_record->hp_change > 0 ? g_Battle.target_record->hp_change : 0;
             }
@@ -198,6 +198,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
             Battle_QueueActionEffect(-gained, g_BattleActiveBattler_nv);
         }
         g_Battle.action->drain_flags = 0;
+        *Hook_DeferredDrainKind()    = 0;
     }
 }
 
@@ -469,6 +470,7 @@ MATCH static void Battle_DrainHP(void) {
         }
         g_Battle.action->drain_flags = 1;
         if (Seam_DeferDrainApply()) {
+            PORT(*Hook_DeferredDrainKind() = 1;)
             return;
         }
         if (g_Battle.active_battler < 3) {
@@ -515,6 +517,7 @@ MATCH void Battle_DrainAP(void) {
         g_Battle.action->drain_flags         = 2;
         g_Battle.target_record->target_flags = 2;
         if (Seam_DeferDrainApply()) {
+            PORT(*Hook_DeferredDrainKind() = 2;)
             return;
         }
         if (g_Battle.active_battler < 3) {
@@ -2777,14 +2780,12 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
 
 /* func_800A3688 */
 MATCH static s32 Battle_LacksArmor(s32 battler_index, s32 compare_value) {
-    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x85),
-                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value));
+    return Battle_CompareStatusByte(battler_index, compare_value, 0x85);
 }
 
 /* func_800A36BC */
 MATCH static u8 Battle_LacksHelmet(s32 battler_index, s32 compare_value) {
-    return SEAM_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x84),
-                     Seam_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value));
+    return Battle_CompareStatusByte(battler_index, compare_value, 0x84);
 }
 
 /* Non-volatile scratchpad work cell (0x1F800044), read/saved/restored around
@@ -2920,7 +2921,7 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
     } else {
         HOOK_STATUS_HIT_CHECK(ret, (threshold * rate * temp) / 10000, battler_index, selection_type);
     }
-    return ret;
+    return HOOK_VALUE(HOOK_STATUS_HIT, ret, battler_index, selection_type);
 }
 
 /* func_800A3C9C */

@@ -216,7 +216,7 @@ MATCH static void Master_Enroll(void) {
         g_MenuMasterSubStep = 0;
     } else {
         Seam_ReturnIfOutOfBounds(g_MenuMasterCursor, BATTLE_PARTY_CHARACTERS_COUNT);
-        Seam_ReturnIfOutOfBounds(g_SceneEventState.selection, ARRAY_COUNT(s_MenuMasterStats));
+        Seam_ReturnIfOutOfBounds(g_SceneEventState.selection, MASTER_COUNT);
         i = 0;
         do {
             /* FAKE: shift form avoids the phantom stack slot * 0x140 allocates. */

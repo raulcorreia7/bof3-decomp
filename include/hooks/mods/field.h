@@ -42,7 +42,9 @@ SEAM_HELPER static inline int Hook_NoClipAllowsResult(u8 result) {
 SEAM_HELPER static inline int Hook_NoClipTryActorStep(int allow, u8 result, s32 step_x, s32 step_y,
                                                       s16 (*height_read)(s32, s32)) {
     if (Hook_NoClipAllowsResult(result) && allow != 0) {
-        (void)height_read(step_x, step_y);
+        if (height_read != NULL) {
+            (void)height_read(step_x, step_y);
+        }
         return 1;
     }
     return 0;
@@ -80,7 +82,7 @@ SEAM_HELPER static inline u8* Hook_BGMStartResolvedFlag(void) {
 }
 
 SEAM_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_count, u8* out_id, u8* resolved_flag) {
-    if (filtered_id < 0 || filtered_id >= track_count) {
+    if (filtered_id < 0 || filtered_id >= track_count || out_id == NULL || resolved_flag == NULL) {
         return 0;
     }
     *out_id        = (u8)filtered_id;
@@ -89,11 +91,13 @@ SEAM_HELPER static inline int Hook_BGMStartBegin(s32 filtered_id, s32 track_coun
 }
 
 SEAM_HELPER static inline void Hook_BGMStartEnd(u8* resolved_flag) {
-    *resolved_flag = 0u;
+    if (resolved_flag != NULL) {
+        *resolved_flag = 0u;
+    }
 }
 
 SEAM_HELPER static inline int Hook_BGMValidateId(s32 id, s32 track_count, s32* out_id) {
-    if (id < 0 || id >= track_count) {
+    if (id < 0 || id >= track_count || out_id == NULL) {
         return 0;
     }
     *out_id = id;

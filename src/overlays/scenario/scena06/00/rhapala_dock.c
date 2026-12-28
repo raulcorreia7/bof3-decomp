@@ -39,15 +39,15 @@ MATCH static void Scene_RunWyndiaCourt(void) {
                 g_ScriptVars[0] = 0xF;
                 switch (g_Game.members[0].facing) {
                     case FACING_UP_RIGHT:
-                        Scene_SetupParty(4);
+                        HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0x14);
                         g_ScenarioState.sub_step = 11;
                         break;
                     case FACING_RIGHT:
-                        Scene_SetupParty(5);
+                        HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 0x14);
                         g_ScenarioState.sub_step = 11;
                         break;
                     case FACING_DOWN_RIGHT:
-                        Scene_SetupParty(6);
+                        HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 0x14);
                         g_ScenarioState.sub_step = 11;
                         break;
                 }
@@ -65,7 +65,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
         case 15:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0x19;
-                Scene_SetupParty(8);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0x1A);
                 g_ScenarioState.sub_step = 16;
             }
             break;
@@ -539,7 +539,7 @@ MATCH static void Scene_RunShisuDock(void) {
             Scene_ClearScriptState(&g_ScenarioState.sub_step);
             break;
         case 20:
-            Scene_SetupParty(6);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 4);
             Area_ScrollStartRoute(1);
             g_ScenarioState.sub_step = 21;
             break;

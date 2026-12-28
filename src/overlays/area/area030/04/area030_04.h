@@ -760,7 +760,10 @@ extern FishingSpecies g_FishingSpecies;
 /* Retail indexes g_FishingPullPatterns by cue_index * sizeof(FishingSceneCue), walking into
  * g_FishingSpecies.rows[cue_index - 1].pull_odds for species 1..22. Resolve the row in bounds on hosts. */
 SEAM_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
-    return (cue_index == 0) ? g_FishingPullPatterns : g_FishingSpecies.rows[cue_index - 1].pull_odds;
+    if (cue_index == 0 || cue_index > FISHING_SPECIES_ROW_COUNT) {
+        return g_FishingPullPatterns;
+    }
+    return g_FishingSpecies.rows[cue_index - 1].pull_odds;
 }
 
 /* D_801E2ACC */

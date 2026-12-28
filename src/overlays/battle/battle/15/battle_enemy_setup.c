@@ -158,6 +158,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     g_BattleEnemyBattlers[enemy_slot].identified =
         Battle_IsEnemyDefeated(ENCOUNTER_ENEMY_AT(record_offset)->enemy_id.byte.type);
     g_Battle.enemy_count += 1;
+    (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, enemy_slot);
 }
 
 /* Merged from battle_enemy_roster.c */
@@ -218,6 +219,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
         g_BattleEnemyBattlers[(u8)enemy_slot].identified = 0;
         *source |= 0x40;
         g_Battle.enemy_count++;
+        (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, (u8)enemy_slot);
     }
 }
 
@@ -298,7 +300,6 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     for (i = 0; i < ENEMY_STAT_MULTIPLIER_COUNT; i++) {
         g_BattleEnemyBattlers[slot].stat_multipliers[i] = 0;
     }
-    (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, slot);
 }
 
 /* func_800AC704 */

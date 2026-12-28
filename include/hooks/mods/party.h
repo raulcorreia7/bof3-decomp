@@ -38,10 +38,14 @@
   #include "platform/safe_math.h"
 
 SEAM_HELPER static inline int Hook_AddCappedStatValue(u16* value, s32 delta, s64 stat_limit) {
-    s64 limit   = stat_limit < 0 ? 0 : (stat_limit > (s64)U16_MAX ? (s64)U16_MAX : stat_limit);
-    s64 current = (s64)*value;
+    s64 limit = stat_limit < 0 ? 0 : (stat_limit > (s64)U16_MAX ? (s64)U16_MAX : stat_limit);
+    s64 current;
     s64 next;
 
+    if (value == NULL) {
+        return 0;
+    }
+    current = (s64)*value;
     if (current >= limit) {
         return 0;
     }
@@ -56,10 +60,14 @@ SEAM_HELPER static inline int Hook_AddCappedStatValue(u16* value, s32 delta, s64
 }
 
 SEAM_HELPER static inline s16 Hook_AddStatValue(u16* value, s32 delta, s64 stat_limit) {
-    s64 limit   = stat_limit < 0 ? 0 : (stat_limit > (s64)U16_MAX ? (s64)U16_MAX : stat_limit);
-    s64 current = (s64)*value;
+    s64 limit = stat_limit < 0 ? 0 : (stat_limit > (s64)U16_MAX ? (s64)U16_MAX : stat_limit);
+    s64 current;
     s64 next;
 
+    if (value == NULL) {
+        return 0;
+    }
+    current = (s64)*value;
     if (current >= limit) {
         return 0;
     }
@@ -81,26 +89,20 @@ SEAM_HELPER static inline s32 Hook_ClampScaledStat(s32 scaled, s32 stat_limit) {
     return ClampS32(scaled, 0, limit);
 }
 
-  #define HOOK_CAP_STAT_ADD(value, delta)                                                                             \
-      do {                                                                                                            \
-          return Hook_AddCappedStatValue((value), (delta), (s64)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U))); \
-      } while (0)
+  #define HOOK_CAP_STAT_ADD(value, delta)                                                                        \
+      return Hook_AddCappedStatValue((value), (delta), (s64)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U)))
 
-  #define HOOK_ADD_STAT_CAPPED(value, delta)                                                                    \
-      do {                                                                                                      \
-          return Hook_AddStatValue((value), (delta), (s64)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U))); \
-      } while (0)
+  #define HOOK_ADD_STAT_CAPPED(value, delta)                                                               \
+      return Hook_AddStatValue((value), (delta), (s64)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 0x3E7U)))
 
-  #define HOOK_SCALE_STAT_CLAMP(scaled)                                                                      \
-      do {                                                                                                   \
-          return (s16)Hook_ClampScaledStat((scaled), (s32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999))); \
-      } while (0)
+  #define HOOK_SCALE_STAT_CLAMP(scaled)                                                                 \
+      return (s16)Hook_ClampScaledStat((scaled), (s32)HOOK_VALUE(HOOK_LIMIT_STAT, HOOK_CAP(stat, 999)))
 
   #define HOOK_CAN_CHANGE_PARTY_CHECK(retail_cond, area_id)            \
       HOOK_VALUE(HOOK_CAN_CHANGE_PARTY, (retail_cond) != 0, (area_id))
 
 SEAM_HELPER static inline int Hook_ApplyPartyComposeSlot(s32 slot, u8* result_out) {
-    if (slot >= 0 && slot < 0x80) {
+    if (result_out != NULL && slot >= 0 && slot < 0x80) {
         *result_out = (u8)slot;
         return 1;
     }
@@ -117,6 +119,9 @@ SEAM_HELPER static inline int Hook_ApplyPartyComposeSlot(s32 slot, u8* result_ou
 
 SEAM_HELPER static inline void Hook_PartyClearTrailingFields(u8* flags, u8* mode, u8* step, u8* char_index, u8* char_id,
                                                              u8 blank_id) {
+    if (flags == NULL || mode == NULL || step == NULL || char_index == NULL || char_id == NULL) {
+        return;
+    }
     *flags      = 0;
     *mode       = 0;
     *step       = 0;
@@ -126,7 +131,7 @@ SEAM_HELPER static inline void Hook_PartyClearTrailingFields(u8* flags, u8* mode
 
 /* Scene_SetupParty returns 0 on success and 1 on party mismatch failure. */
 SEAM_HELPER static inline void Hook_ApplySceneSetupRecovery(s32 setup_result, u8* script_state_out, u8 target_step) {
-    if (setup_result != 0) {
+    if (setup_result != 0 && script_state_out != NULL) {
         *script_state_out = target_step;
     }
 }
@@ -179,13 +184,16 @@ SEAM_HELPER static inline int Hook_IsSoloLeaderArea(u8 request_flags, u16 area_i
 }
 
 SEAM_HELPER static inline void Hook_ReleaseScriptedPartyMember(u8* header_mode) {
-    if (*header_mode == 2u) {
+    if (header_mode != NULL && *header_mode == 2u) {
         *header_mode = 1u;
     }
 }
 
 SEAM_HELPER static inline void Hook_PartyInitFieldHeader(u8* flags, u8 occupied_flag, u8* char_index, u8 roster_slot,
                                                          u8* char_id_out, u8 char_id, u8* field_flags) {
+    if (flags == NULL || char_index == NULL || char_id_out == NULL || field_flags == NULL) {
+        return;
+    }
     *flags       = occupied_flag;
     *char_index  = roster_slot;
     *char_id_out = char_id;
@@ -197,7 +205,9 @@ SEAM_HELPER static inline void Hook_PartyCopySlotIfEmpty(int was_empty, s32 slot
                                                          u8 leader_facing, u8* member_layer, u8 leader_layer,
                                                          u8* scale_flag, s32* scale_x, s32* scale_y, s32 scale_one,
                                                          u8* mode, u8* step) {
-    if (was_empty && slot > 0) {
+    if (was_empty && slot > 0 && member_pos != NULL && leader_pos != NULL && member_facing != NULL &&
+        member_layer != NULL && scale_flag != NULL && scale_x != NULL && scale_y != NULL && mode != NULL &&
+        step != NULL) {
         u32       i;
         u8*       dst = (u8*)member_pos;
         const u8* src = (const u8*)leader_pos;
@@ -217,10 +227,18 @@ SEAM_HELPER static inline void Hook_PartyCopySlotIfEmpty(int was_empty, s32 slot
 SEAM_HELPER static inline void Hook_PartyFinalizeMemberLoad(u8* var2, s32 slot, u8 char_id, u8 direction,
                                                             void (*load_sprite)(s32, s32), void (*set_flags)(void),
                                                             void (*select_script)(u8)) {
-    *var2 = (u8)slot;
-    load_sprite((s32)char_id, slot);
-    set_flags();
-    select_script(direction);
+    if (var2 != NULL) {
+        *var2 = (u8)slot;
+    }
+    if (load_sprite != NULL) {
+        load_sprite((s32)char_id, slot);
+    }
+    if (set_flags != NULL) {
+        set_flags();
+    }
+    if (select_script != NULL) {
+        select_script(direction);
+    }
 }
 
   #define HOOK_PARTY_REBUILD_FIELD_ACTORS()                                                                         \
@@ -300,22 +318,29 @@ Hook_EnsureWyndiaDuoMembers(u8* party_size, const u8* order, u32 slot_count, u8 
     int has_nina   = 0;
     int has_rei    = 0;
 
+    if (order == NULL || party_size == NULL) {
+        return;
+    }
     for (i = 0u; i < copy_count; i++) {
         snap[i] = order[i];
     }
     for (i = 0u; i < copy_count; i++) {
         u8 id = snap[i];
-        if (id != blank_id && id != nina_id && id != rei_id) {
+        if (id != blank_id && id != nina_id && id != rei_id && remove_member != NULL) {
             remove_member((s32)id);
         }
     }
-    load_archives(ryu_id, rei_id, nina_id, family_pl);
-    build_battlers(order_mode);
+    if (load_archives != NULL) {
+        load_archives(ryu_id, rei_id, nina_id, family_pl);
+    }
+    if (build_battlers != NULL) {
+        build_battlers(order_mode);
+    }
     Hook_CheckWyndiaDuoMembers(order, copy_count, nina_id, rei_id, &has_nina, &has_rei);
-    if (!has_nina) {
+    if (!has_nina && join_member != NULL) {
         (void)join_member((s32)nina_id);
     }
-    if (!has_rei) {
+    if (!has_rei && join_member != NULL) {
         (void)join_member((s32)rei_id);
     }
     (void)party_size;
@@ -361,6 +386,9 @@ Hook_EnsureWyndiaDuoMembers(u8* party_size, const u8* order, u32 slot_count, u8 
       } while (0)
 
 SEAM_HELPER static inline int Hook_RunAngelTowerSetup(u8* var0, u8* sub_step, s32 setup_result) {
+    if (var0 == NULL || sub_step == NULL) {
+        return 0;
+    }
     *var0 = 0x20u;
     if (setup_result != 0) {
         *var0     = 0u;
@@ -377,6 +405,9 @@ SEAM_HELPER static inline int Hook_RunAngelTowerSetup(u8* var0, u8* sub_step, s3
 SEAM_HELPER static inline int Hook_RunWyndiaCase120Setup(s32 setup_result, void* flags, u16* game_flags,
                                                          void (*set_flag)(void*, u32), void (*clear_script)(void)) {
     if (setup_result != 0) {
+        if (set_flag == NULL || game_flags == NULL || clear_script == NULL) {
+            return 0;
+        }
         set_flag(flags, 0x39u);
         set_flag(flags, 0x40u);
         *game_flags ^= 0x80u;
@@ -425,6 +456,10 @@ SEAM_HELPER static inline int Hook_ShouldRespawnAfterSetupFail(s32 setup_result,
 
 SEAM_HELPER static inline void Hook_ReleasePartyActorFields(u8* mode, u8* step, u8* var0, u8* var1, u8* var3,
                                                             u8* option_flags, u8* field_flags) {
+    if (step == NULL || var0 == NULL || var1 == NULL || var3 == NULL || option_flags == NULL || field_flags == NULL) {
+        Hook_ReleaseScriptedPartyMember(mode);
+        return;
+    }
     Hook_ReleaseScriptedPartyMember(mode);
     *step         = 0u;
     *var0         = 0u;
@@ -434,29 +469,47 @@ SEAM_HELPER static inline void Hook_ReleasePartyActorFields(u8* mode, u8* step, 
     *field_flags &= (u8)~0x04u;
 }
 
-  #define HOOK_SCENE_WYNDIA_CASE22_RELEASE()                                                                       \
-      do {                                                                                                         \
-          void* hook_saved_self__ = SELF(void);                                                                    \
-          s32   hook_slot__;                                                                                       \
-          if (g_Game.members[0].pos.x.fixed == 0 && g_Game.members[0].pos.y.fixed == 0) {                          \
-              g_Game.members[0].pos.x.fixed = g_AreaScrollTargetCoordX.fixed;                                      \
-              g_Game.members[0].pos.y.fixed = g_AreaScrollTargetCoordY.fixed;                                      \
-              g_Game.members[0].facing      = FACING_UP_LEFT;                                                      \
-          }                                                                                                        \
-          for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                                   \
-              PartyMember* hook_member__ = &g_Game.members[hook_slot__];                                           \
-              if (hook_member__->header.mode == 2u) {                                                              \
-                  Hook_ReleasePartyActorFields(                                                                    \
-                      &hook_member__->header.mode, &hook_member__->header.step, &((Actor*)hook_member__)->vars[0], \
-                      &((Actor*)hook_member__)->vars[1], &((Actor*)hook_member__)->vars[3],                        \
-                      &((Actor*)hook_member__)->option_flags, &hook_member__->status.field.flags.unsigned_value);  \
-                  SELF_SET(hook_member__);                                                                         \
-                  (void)Script_Request(((Actor*)hook_member__)->direction);                                        \
-              }                                                                                                    \
-          }                                                                                                        \
-          SELF_SET(hook_saved_self__);                                                                             \
-          g_AreaScrollMode = 0u;                                                                                   \
-          g_ScriptVars[0]  = 0xFu;                                                                                 \
+SEAM_HELPER static inline int Hook_ReleaseScriptedPartyMemberFields(u8* mode, u8* step, u8* var0, u8* var1, u8* var3,
+                                                                    u8* option_flags, u8* field_flags) {
+    if (mode == NULL || *mode != 2u) {
+        return 0;
+    }
+    Hook_ReleasePartyActorFields(mode, step, var0, var1, var3, option_flags, field_flags);
+    return 1;
+}
+
+SEAM_HELPER static inline void Hook_FixWyndiaCase22EntryPosition(s32* x, s32* y, u8* facing, s32 target_x, s32 target_y,
+                                                                 u8 target_facing) {
+    if (x == NULL || y == NULL || facing == NULL) {
+        return;
+    }
+    if (*x == 0 && *y == 0) {
+        *x      = target_x;
+        *y      = target_y;
+        *facing = target_facing;
+    }
+}
+
+  #define HOOK_SCENE_WYNDIA_CASE22_RELEASE()                                                                        \
+      do {                                                                                                          \
+          void* hook_saved_self__ = SELF(void);                                                                     \
+          s32   hook_slot__;                                                                                        \
+          Hook_FixWyndiaCase22EntryPosition(&g_Game.members[0].pos.x.fixed, &g_Game.members[0].pos.y.fixed,         \
+                                            &g_Game.members[0].facing, g_AreaScrollTargetCoordX.fixed,              \
+                                            g_AreaScrollTargetCoordY.fixed, FACING_UP_LEFT);                        \
+          for (hook_slot__ = 0; hook_slot__ < PARTY_SLOT_COUNT; hook_slot__++) {                                    \
+              PartyMember* hook_member__ = &g_Game.members[hook_slot__];                                            \
+              if (Hook_ReleaseScriptedPartyMemberFields(                                                            \
+                      &hook_member__->header.mode, &hook_member__->header.step, &((Actor*)hook_member__)->vars[0],  \
+                      &((Actor*)hook_member__)->vars[1], &((Actor*)hook_member__)->vars[3],                         \
+                      &((Actor*)hook_member__)->option_flags, &hook_member__->status.field.flags.unsigned_value)) { \
+                  SELF_SET(hook_member__);                                                                          \
+                  (void)Script_Request(((Actor*)hook_member__)->direction);                                         \
+              }                                                                                                     \
+          }                                                                                                         \
+          SELF_SET(hook_saved_self__);                                                                              \
+          g_AreaScrollMode = 0u;                                                                                    \
+          g_ScriptVars[0]  = 0xFu;                                                                                  \
       } while (0)
 
   #define HOOK_SCENE_WYNDIA_CASE22_RECOVER()                                                                   \
@@ -493,15 +546,20 @@ SEAM_HELPER static inline void Hook_ReleasePartyActorFields(u8* mode, u8* step, 
            : g_SaveData.party.order[PARTY_ORDER_FIELD][SafeIndex((u32)(slot), PARTY_SLOT_COUNT, 0u)])
 
 SEAM_HELPER static inline int Hook_IsDragonArchiveValid(u32 form, u32 dir, u32 idx, u32 form_count, int row_non_null,
-                                                        u32 archive_count) {
-    return form < form_count && dir < 2u && row_non_null != 0 && idx < archive_count;
+                                                        u32 row_length) {
+    return form < form_count && dir < 2u && row_non_null != 0 && idx < row_length;
 }
+
+  #define HOOK_DRAGON_ARCHIVE_ROW_LENGTH(form)                                                                   \
+      ((((u32)(form) == 3u || (u32)(form) == (u32)DRAGON_FORM_TIAMAT || (u32)(form) == (u32)DRAGON_FORM_MAMMOTH) \
+            ? (u32)DRAGON_ARCHIVE_SOLO_COUNT                                                                     \
+            : (u32)ARRAY_COUNT(g_PartyArchiveMembers)))
 
   #define HOOK_EMI_LOAD_DRAGON_ARCHIVE(form, dir, idx, retail_expr)                                                \
       if (Hook_IsDragonArchiveValid((u32)(form), (u32)(dir), (u32)(idx), (u32)ARRAY_COUNT(g_BattleDragonArchives), \
                                     ((u32)(form) < (u32)ARRAY_COUNT(g_BattleDragonArchives) && (u32)(dir) < 2u &&  \
                                      g_BattleDragonArchives[(u32)(form)][(u32)(dir)] != NULL),                     \
-                                    (u32)ARRAY_COUNT(g_PartyArchiveMembers)))                                      \
+                                    HOOK_DRAGON_ARCHIVE_ROW_LENGTH(form)))                                         \
       EMI_ArchiveLoad(g_BattleDragonArchives[(u32)(form)][(u32)(dir)][(u32)(idx)])
 
 SEAM_HELPER static inline void Hook_PersonalActionCall(const void* actions, u32 count, u32 idx, u8* mode_out) {
@@ -510,7 +568,7 @@ SEAM_HELPER static inline void Hook_PersonalActionCall(const void* actions, u32 
 
     if (idx < count && table != NULL && table[idx] != NULL) {
         table[idx]();
-    } else {
+    } else if (mode_out != NULL) {
         *mode_out = 0u;
     }
 }

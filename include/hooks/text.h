@@ -47,11 +47,16 @@ typedef struct HOOK_TextPen {
   #define HOOK_TEXT_Y(pen, y0) ((pen)->y)
 
 SEAM_HELPER static inline void HOOK_TextNewline(HOOK_TextPen* pen) {
-    pen->dx = 0;
+    if (pen != NULL) {
+        pen->dx = 0;
+    }
 }
 
 SEAM_HELPER static inline int HOOK_TextPlace(HOOK_TextPen* pen, int x, int y, int glyph, int style, int palette,
                                              const u8* source) {
+    if (pen == NULL) {
+        return 0;
+    }
     pen->x = x + pen->dx;
     pen->y = y + pen->dy;
     if (HOOK_VALUE(HOOK_TEXT_WRAP, 0, pen->x, pen->y, pen->left, style, source)) {

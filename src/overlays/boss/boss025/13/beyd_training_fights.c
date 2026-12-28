@@ -1,5 +1,6 @@
 /* boss025: one source file; the bytes show no boundary inside this image. */
 #include "boss025_13.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 static void Boss_EnemyScriptMode(s32 index);
@@ -48,6 +49,7 @@ MATCH static void Boss_InitEnemyScript(void) {
         v                    = g_SaveData.characters[CHAR_ID_RYU_ADULT].stats.defense;
         enemy->base.defense  = v;
         enemy->stats.defense = v;
+        (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, 0u);
     }
 }
 

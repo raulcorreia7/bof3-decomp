@@ -422,10 +422,8 @@ MATCH void Battle_TurnNextPick(void) {
             continue;
         }
         id = g_Battle.turn_order[g_Battle.turn_cursor];
-        Seam_OnOutOfBounds(id, COMBATANT_COUNT, {
-            g_Battle.turn_cursor++;
-            continue;
-        });
+        PORT(if (!InBounds((u32)id, (u32)COMBATANT_COUNT)) g_Battle.turn_cursor++;)
+        PORT(if (!InBounds((u32)id, (u32)COMBATANT_COUNT)) continue;)
 
         if (id < 3) {
             Battle_CommitCommand(id);

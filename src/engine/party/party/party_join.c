@@ -31,7 +31,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
         do {
             g_PartySize += 1;
         } while (0);
-        (void)HOOK_EVENT(HOOK_PARTY_JOIN, g_CharSlot[id]);
+        (void)HOOK_EVENT(HOOK_PARTY_JOIN, ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, id, 0u));
         return 0;
     }
     g_GameRequest = GAME_REQUEST_SHOP;
@@ -96,5 +96,5 @@ MATCH void Party_MemberRemove(s32 character_id) {
     }
 done:
     g_PartySize = g_PartySize - 1;
-    (void)HOOK_EVENT(HOOK_PARTY_LEAVE, g_CharSlot[character_id & BYTE_MASK]);
+    (void)HOOK_EVENT(HOOK_PARTY_LEAVE, ReadU8(g_CharSlot, CHAR_ID_SLOT_COUNT, character_id & BYTE_MASK, 0u));
 }

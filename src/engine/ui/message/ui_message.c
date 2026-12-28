@@ -163,7 +163,7 @@ MATCH void UI_MessageDrawScript(void) {
                         p = saved++;
                         flags &= ~TEXT_STREAM_IN_SUB;
                     }
-                    SAFETY_MSG_BREAK_IF_OUTER_END(flags, TEXT_STREAM_IN_SUB);
+                    PORT(else return;)
                     break;
                 case STRING_NEWLINE:
                     HOOK_TextNewline(pen);
@@ -729,7 +729,7 @@ MATCH void UI_MessageEndAfterChoice(void) {
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 
-    SAFETY_MSG_RETURN_IF_NEG_INDEX(g_UIMessageState.request);
+    PORT(if (g_UIMessageState.request == MESSAGE_NONE) return;)
     entry                  = *MEM_PTR(u16, SLUS_LOAD_ADDRESS + g_UIMessageState.request * 2);
     g_UIMessageState.count = 8;
     g_UIMessageState.state = 1;
