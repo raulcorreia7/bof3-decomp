@@ -244,24 +244,28 @@ SEAM_HELPER static inline void Safety_ExpandRGB555(const u32* pixels, u8* dest, 
     s32 i;
     s32 n;
     u32 color;
-    u8  rgb[SAFETY_RGB555_PAIR_BYTES];
+    u8  unpacked[SAFETY_RGB555_PAIR_BYTES];
+
+    if (pixels == NULL || dest == NULL || remaining <= 0) {
+        return;
+    }
 
     while (remaining > 0) {
-        color  = *pixels++;
-        rgb[0] = (u8)((color & 0x1Fu) << 3);
+        color       = *pixels++;
+        unpacked[0] = (u8)(color & 0x1Fu);
         color >>= 5;
-        rgb[1] = (u8)((color & 0x1Fu) << 3);
+        unpacked[1] = (u8)(color & 0x1Fu);
         color >>= 5;
-        rgb[2] = (u8)((color & 0x1Fu) << 3);
+        unpacked[2] = (u8)(color & 0x1Fu);
         color >>= 6;
-        rgb[3] = (u8)((color & 0x1Fu) << 3);
+        unpacked[3] = (u8)(color & 0x1Fu);
         color >>= 5;
-        rgb[4] = (u8)((color & 0x1Fu) << 3);
+        unpacked[4] = (u8)(color & 0x1Fu);
         color >>= 5;
-        rgb[5] = (u8)((color & 0x1Fu) << 3);
-        n      = (remaining < (s32)SAFETY_RGB555_PAIR_BYTES) ? remaining : (s32)SAFETY_RGB555_PAIR_BYTES;
+        unpacked[5] = (u8)(color & 0x1Fu);
+        n           = (remaining < (s32)SAFETY_RGB555_PAIR_BYTES) ? remaining : (s32)SAFETY_RGB555_PAIR_BYTES;
         for (i = 0; i < n; i++) {
-            dest[i] = rgb[i];
+            dest[i] = unpacked[i];
         }
         dest += n;
         remaining -= n;

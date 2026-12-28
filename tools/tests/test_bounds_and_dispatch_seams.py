@@ -262,14 +262,38 @@ int main(void) {
     assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0x20u, 0x20u, 4u, 0u) == 0);
     assert(SAFETY_MSG_NO_WAIT_SHOULD_LOOP(0u, 0x20u, 0u, 0u) == 0);
     {
-        u32 pixels[2] = {0x7FFF7FFFu, 0x00000000u};
+        const u32 distinct = (1u) | (7u << 5) | (23u << 10) | (31u << 16) | (15u << 21) | (2u << 26);
+        const u8 expected[6] = {1u, 7u, 23u, 31u, 15u, 2u};
+        u32 pixels[2] = {distinct, 0x7FFF7FFFu};
         u8 out[16];
-        memset(out, 0xAA, sizeof(out));
-        Safety_ExpandRGB555(pixels, out, 2);
-        assert(out[0] == 0xF8 && out[1] == 0xF8 && out[2] == 0xAA);
+        s32 tail;
+        s32 idx;
+
+        for (tail = 1; tail <= 6; tail++) {
+            memset(out, 0xAA, sizeof(out));
+            Safety_ExpandRGB555(pixels, out, tail);
+            for (idx = 0; idx < tail; idx++) {
+                assert(out[idx] == expected[idx]);
+            }
+            assert(out[tail] == 0xAA);
+        }
         memset(out, 0xAA, sizeof(out));
         Safety_ExpandRGB555(pixels, out, 7);
-        assert(out[0] == 0xF8 && out[6] == 0x00 && out[7] == 0xAA);
+        for (idx = 0; idx < 6; idx++) {
+            assert(out[idx] == expected[idx]);
+        }
+        assert(out[6] == 31u && out[7] == 0xAA);
+        memset(out, 0xAA, sizeof(out));
+        Safety_ExpandRGB555(&pixels[1], out, 6);
+        for (idx = 0; idx < 6; idx++) {
+            assert(out[idx] == 31u);
+        }
+        assert(out[6] == 0xAA);
+        memset(out, 0xAA, sizeof(out));
+        Safety_ExpandRGB555(pixels, out, 0);
+        Safety_ExpandRGB555(pixels, out, -3);
+        Safety_ExpandRGB555(NULL, out, 4);
+        assert(out[0] == 0xAA);
     }
     {
         s32 failures = 0;
