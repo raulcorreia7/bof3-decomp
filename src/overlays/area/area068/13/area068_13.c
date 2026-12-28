@@ -523,7 +523,7 @@ MATCH s32 Area_StartWellMasterEvent(void) {
     record2                          = g_ScriptActor;
     record2->script_index            = 5;
     g_ScriptActor->script_cursor     = 0;
-    g_ScriptVars[3]                  = (s8)(g_ScriptActor - g_Actors);
+    g_ScriptVars[3]                  = g_ScriptActor - g_Actors;
     g_SaveData.scene_event.mode      = request;
     g_SaveData.scene_event.selection = 3;
     return 0;

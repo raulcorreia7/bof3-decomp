@@ -91,7 +91,7 @@ MATCH s32 Area_StartDurandalMasterEvent(void) {
     record2                          = g_ScriptActor;
     record2->script_index            = 0;
     g_ScriptActor->script_cursor     = 0;
-    g_ScriptVars[3]                  = (s8)(g_ScriptActor - g_Actors);
+    g_ScriptVars[3]                  = g_ScriptActor - g_Actors;
     g_SaveData.scene_event.mode      = request;
     g_SaveData.scene_event.selection = 5;
     return 0;
