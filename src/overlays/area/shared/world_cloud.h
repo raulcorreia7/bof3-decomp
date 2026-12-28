@@ -3,6 +3,7 @@
 
 #define WORLD_CLOUD_CORNER_COUNT 4
 #define WORLD_CLOUD_LAYER_COUNT  2
+#define WORLD_CLOUD_DRIFT(width) (0x800 + ((width) << 10))
 
 /* The texture window of an image's cloud layer, indexed by layer width (0 or 1). */
 typedef struct WorldCloudTexture {
