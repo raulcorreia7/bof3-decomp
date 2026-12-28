@@ -30,9 +30,9 @@ MATCH void Area_WorldMapUpdateCellType(void) {
     x      = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);
     y      = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count);
 
-    scratch                 = SELF(u8);
-    *(s32*)(scratch + 0x0C) = x;
-    *(s32*)(scratch + 0x10) = y;
+    scratch = SELF(u8);
+    Seam_WriteLE32(scratch + 0x0C, x);
+    Seam_WriteLE32(scratch + 0x10, y);
 
     /* The step stores re-read the work cell: the compiler must assume a call
      * may have changed it. */

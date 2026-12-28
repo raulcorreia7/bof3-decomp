@@ -229,12 +229,12 @@ MATCH static void Menu_SaveRetryClearCard(void) {
 MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
     s32 result;
 
-    if (_card_clear((*(s32*)&g_SaveCardPort) << 4) != 0) {
+    if (_card_clear(Seam_S32Lvalue(g_SaveCardPort) << 4) != 0) {
         result = Menu_SaveWaitSoftwareEvent();
     } else {
         result = CARD_EVENT_ERROR;
     }
-    (*(s32*)&g_SaveCardStatus) = result;
+    Seam_S32Lvalue(g_SaveCardStatus) = result;
 }
 
 /* Formats the save-module name for the selected card port. */

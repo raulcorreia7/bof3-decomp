@@ -157,6 +157,6 @@ extern u8              g_FairySelectedStyle;
 
 /* The battle counter that follows the scene event's selection byte; retail loads
  * it off the selection pointer the commu request walks. */
-#define COMMU_REQUEST_ANCHOR(rec) (*(u32*)((rec) + 0x73F))
+#define COMMU_REQUEST_ANCHOR(rec) Seam_ReadLE32((rec) + 0x73F)
 
 #endif
