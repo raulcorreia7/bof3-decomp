@@ -9,8 +9,8 @@
     x       = FIX_INT(g_Game.members[0].pos.x.fixed + scaled);                                                  \
     y       = FIX_INT(g_Game.members[0].pos.y.fixed + g_Game.members[0].vars[1] * g_Game.members[0].arg.count); \
     scratch = SELF(u8);                                                                                         \
-    *(s32*)(scratch + 0x0C) = x;                                                                                \
-    *(s32*)(scratch + 0x10) = y;                                                                                \
+    Seam_WriteLE32(scratch + 0x0C, x);                                                                          \
+    Seam_WriteLE32(scratch + 0x10, y);                                                                          \
     if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA1) {                                                         \
         SELF(Actor)->param.value = 1;                                                                           \
     } else if ((Area_CellGetCode(x, y) & BYTE_MASK) == 0xA0) {                                                  \

@@ -136,8 +136,8 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
     SELF(PartyMember)->tint.rgb.r -= 6;
     SELF(PartyMember)->tint.rgb.g -= 6;
     SELF(PartyMember)->tint.rgb.b -= 6;
-    SELF(PartyMember)->pos.x.fixed += (rsin(SELF(PartyMember)->vars[0]) << 13) >> 12;
-    angle = (rcos(SELF(PartyMember)->vars[0]) << 13) >> 12;
+    SELF(PartyMember)->pos.x.fixed += Seam_ShlI32(rsin(SELF(PartyMember)->vars[0]), 13) >> 12;
+    angle = Seam_ShlI32(rcos(SELF(PartyMember)->vars[0]), 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
     count           = task->arg.count - 1;

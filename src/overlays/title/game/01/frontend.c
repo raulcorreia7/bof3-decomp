@@ -395,7 +395,7 @@ MATCH static void Title_DrawIconPair(s16 x, s16 y, u8 selected, u8 alpha) { /* f
 
 /* The table has five u16 fields per 10-byte row. Keep each symbol-relative
  * base separate so the loads retain the retail code shape. */
-#define TITLE_GLYPH_FIELD(field, offset) (*(u16*)((u8*)&s_TitleGlyphs[0].field + (offset)))
+#define TITLE_GLYPH_FIELD(field, offset) Seam_ReadLE16((u8*)&s_TitleGlyphs[0].field + (offset))
 
 /* func_801D17D8 */
 MATCH static u8* Title_BuildGlyphPrim(s32 x, s32 y, s32 glyph, s32 palette, u8 flags) { /* func_801D17D8 */

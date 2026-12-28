@@ -127,7 +127,7 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
             });
             g_CameraAngleStepValue  = TO_COORD(g_AreaCamera.angle.vz);
             g_CameraAngleStepFrames = frames;
-            g_CameraAngleStepDelta  = (((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF)) << 16) / frames;
+            g_CameraAngleStepDelta  = Seam_ShlI32((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF), 16) / frames;
         } else {
             g_AreaCamera.angle.vz = DEG(degrees);
         }

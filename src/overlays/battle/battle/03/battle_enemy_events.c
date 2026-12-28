@@ -27,7 +27,10 @@ MATCH static void Battle_RollEnemyDrops(void) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
         }
-        if (HOOK_VALUE(HOOK_DROP_CHANCE, chances.chance[g_BattleCurrentEnemy->drops[i].rate],
+        if (HOOK_VALUE(HOOK_DROP_CHANCE,
+                       SEAM_EXPR(chances.chance[g_BattleCurrentEnemy->drops[i].rate],
+                                 ReadU8(chances.chance, BATTLE_DROP_RATE_COUNT,
+                                        g_BattleCurrentEnemy->drops[i].rate, 0)),
                        g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }

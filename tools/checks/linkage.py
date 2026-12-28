@@ -25,7 +25,7 @@ ROW = re.compile(r"^(\w+)\s*=\s*\{([^\n]*)", re.M)
 ADDRESS = re.compile(r"(?:func|D|jtbl|jpt)_[0-9A-F]{8}")
 INCLUDE_ASM = re.compile(r"\bINCLUDE_ASM\s*\(\s*(\w+)\s*\)")
 MACRO_SEAM_DEF = re.compile(
-    r"\b(?:SEAM_HELPER|PORT_HELPER|FIX_HELPER|MOD_HELPER)\b[^{;\n]*?\b([A-Za-z_]\w*)\s*\([^)]*\)\s*\{"
+    r"\b(?:PORT_HELPER|FIX_HELPER|MOD_HELPER)\b[^{;\n]*?\b([A-Za-z_]\w*)\s*\([^)]*\)\s*\{"
 )
 BODIES: set[str] = set()
 

@@ -196,7 +196,7 @@ MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
     corner[3] = fourth = AREA_CELL_CORNER(*cell_below, 1) + *heights_below * g_AreaHeightOffsetEnabled;
     if ((first == second) & (first == third) & (first == fourth)) {
         g_ScratchPad.cells.bytes[0] = 0;
-        return (s16)(first << 5);
+        return (s16)Seam_ShlI32(first, 5);
     }
     g_ScratchPad.cells.bytes[0] = 1;
     /* FAKE: plain C differs by three rows; weight the mode test to keep the direction in its retail register. */

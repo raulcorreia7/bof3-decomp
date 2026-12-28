@@ -33,7 +33,7 @@ MATCH void Area_StartEntryCell(void) {
     cell                   = SELF(Actor);
     COORD_INT(cell->pos.z) = z - *point;
     cell->sort_key         = *point;
-    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(g_AreaPlantRoomDoorSpawns, u8, 0x8, entry) << 24);
+    cell->vel.x            = (s32)Seam_ShlI32(AREA_PAYLOAD_FIELD(g_AreaPlantRoomDoorSpawns, u8, 0x8, entry), 24);
     cell->header.step += 1;
     cell->screen_y = 0;
 
@@ -128,7 +128,7 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
     s32       tpage;
     s32       row_offset;
 
-    x                         = ((COORD_INT(SELF(Actor)->pos.x) - 0x80) << 7) + 0x40;
+    x                         = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.x) - 0x80, 7) + 0x40;
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = x;
 
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -140,32 +140,32 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
         SetShadeTex(prim, 0);
         /* FAKE: keeps the step load unsigned until the multiply (26 rows with plain C). */
         row_offset = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, g_AreaPlantRoomDoorSigns[i]) + 0x40;
-        y          = ((COORD_INT(SELF(Actor)->pos.y) - 0x7F) << 7) + row_offset;
+        y          = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x7F, 7) + row_offset;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = y;
 
         /* FAKE: keeps the second step load unsigned until the multiply (26 rows with plain C). */
         row_offset = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, g_AreaPlantRoomDoorSigns[i]) - 0x40;
-        far_y      = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + row_offset;
+        far_y      = Seam_ShlI32(COORD_INT(SELF(Actor)->pos.y) - 0x80, 7) + row_offset;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = far_y;
 
         if (sample_ground != 0) {
             x = g_ScratchPadVectors[0].vx;
             x += 0x4000;
-            x <<= 9;
-            y <<= 16;
+            x = Seam_ShlI32(x, 9);
+            y = Seam_ShlI32(y, 16);
             y >>= 16;
             y += 0x4000;
-            y <<= 9;
+            y                         = Seam_ShlI32(y, 9);
             g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
             g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - COORD_INT(SELF(Actor)->pos.z);
             y                         = g_ScratchPadVectors[1].vx;
             y += 0x4000;
-            y <<= 9;
+            y       = Seam_ShlI32(y, 9);
             far_row = g_ScratchPadVectors[1].vy;
             g_ScratchPadVectors[1].vz =
-                -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
+                -Area_HeightSample(y, Seam_ShlI32(far_row + 0x4000, 9)) / 2 - COORD_INT(SELF(Actor)->pos.z) - 0x180;
             g_ScratchPadVectors[3].vz =
-                -Area_HeightSample(y, (far_row + 0x4000) << 9) / 2 - COORD_INT(SELF(Actor)->pos.z);
+                -Area_HeightSample(y, Seam_ShlI32(far_row + 0x4000, 9)) / 2 - COORD_INT(SELF(Actor)->pos.z);
         } else {
             g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = SELF(Actor)->sort_key - 0x180;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = SELF(Actor)->sort_key;

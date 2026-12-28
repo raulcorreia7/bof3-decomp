@@ -110,7 +110,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
                 do {
                     acc = *accum;
                 } while (0);
-                delta  = (value << 0x18);
+                delta  = Seam_ShlI32(value, 0x18);
                 *accum = (acc + (delta >> 0x16));
                 return;
             }

@@ -351,7 +351,7 @@ MATCH static void Area_BlackShipPanelMessage(void) {
     message = (u8*)&g_UIMessageState.request;
     /* FAKE: opaque base keeps one register for the state bytes across the layout call. */
     FAKE_OPAQUE(message);
-    if (*(u16*)message != MESSAGE_NONE) {
+    if (Seam_ReadLE16(message) != MESSAGE_NONE) {
         UI_MessageUpdateLayout();
         if (message[-8] == 2) {
             message[-8] = 7;
@@ -706,7 +706,7 @@ MATCH void Area_BlackShipFallToFloor(void) {
         row++;
         hi = FIX_INT(y);
         y &= 65535;
-        y |= (hi + 1) << 16;
+        y |= TO_COORD(hi + 1);
     } while (row < 2);
     selection = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_SaveData.scene_event.selection = selection;
@@ -750,7 +750,7 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
 
     for (i = 0; i < 4; i++) {
         x = TO_COORD(g_BlackShipEarlyOccupiedCells[i].x) | COORD_HALF;
-        y = (g_BlackShipEarlyOccupiedCells[i].y << 16) | COORD_HALF;
+        y = TO_COORD(g_BlackShipEarlyOccupiedCells[i].y) | COORD_HALF;
         if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y &&
             Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
             break;
@@ -780,7 +780,7 @@ MATCH void Area_BlackShipQueueMoveY(void) {
     FAKE_ORDER_FENCE();
     SELF(Actor)->direction = FACING_DOWN;
     delta                  = SELF(Actor)->pos.y.fixed + y_offset;
-    g_ScriptState->steps   = ((s32)((count << 17) - delta) >> 0xF);
+    g_ScriptState->steps   = ((s32)(Seam_ShlI32(count, 17) - delta) >> 0xF);
     if ((s8)g_ScriptState->steps < 0) {
         magnitude            = (u8)g_ScriptState->steps;
         g_ScriptState->steps = -magnitude;
@@ -1229,10 +1229,10 @@ MATCH static void Area_BlackShipBlockCells(void) {
     do {
         cell = (s16)(i + row);
         Area_HeightSet((s16)column, cell, 0x10);
-        SELF(Actor)->gravity |= (u8)Area_CellGetCode((s16)column, cell) << (i * 8);
+        SELF(Actor)->gravity |= Seam_ShlI32((u8)Area_CellGetCode((s16)column, cell), i * 8);
         Area_CellSetCode((s16)column, (s16)row + i, 0x11);
         Area_HeightSet((s16)((s16)column + 1), cell, 0x10);
-        SELF(Actor)->gravity |= (u8)Area_CellGetCode((s16)((s16)column + 1), cell) << ((i + 2) * 8);
+        SELF(Actor)->gravity |= Seam_ShlI32((u8)Area_CellGetCode((s16)((s16)column + 1), cell), (i + 2) * 8);
         Area_CellSetCode((s16)column + 1, (s16)row + i, 0x11);
         i++;
     } while (i < 2);

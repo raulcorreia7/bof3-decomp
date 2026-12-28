@@ -226,9 +226,9 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SetTransMatrix(&matrix);
     world = g_GameArea.area_id;
     PORT(selector = Area_SafeRoutePointSelector(world, selector);)
-    setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
-              *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
-              *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
+    setVector(&rot, Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
+              Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
+              Seam_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
     out[0] = Seam_ShlI32(trans.vx, 9);
     out[1] = Seam_ShlI32(trans.vy, 9);
@@ -265,10 +265,10 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
         g_CurrentActor->walk_dest_x =
             SELF(Actor)->pos.x.fixed +
-            (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x << 1) * (distance & BYTE_MASK);
+            Seam_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
         g_CurrentActor->walk_dest_y =
             SELF(Actor)->pos.y.fixed +
-            (g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y << 1) * (distance & BYTE_MASK);
+            Seam_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->args[0] = step_x >> ShiftMask(distance & BYTE_MASK);
             SELF(Actor)->args[1] = step_y >> ShiftMask(distance & BYTE_MASK);

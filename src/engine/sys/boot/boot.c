@@ -426,12 +426,12 @@ MATCH static void SYS_ThreadInit(void) {
 
     kernel = KERNEL_RAM(0u);
     for (i = 0; i < SYS_THREAD_COUNT; i++) {
-        g_SysThreads[i].state                = SYS_THREAD_EMPTY;
+        g_SysThreads[i].state = SYS_THREAD_EMPTY;
         /* Product-then-bias keeps the multiply on the pre-increment counter, as retail does; a (i + 1) * 0xC0 spelling moves it onto the incremented counter. */
-        block_offset                         = i * 0xC0 + 0xC0;
-        g_SysThreads[i].work                 = MEM_PTR(u8, *(u32*)(kernel + 0x10) + block_offset);
-        g_SysThreads[i].stack                = SYS_THREAD_STACK_BASE + (i + 1) * SYS_THREAD_STACK_SIZE;
-        *(s32*)(g_SysThreads[i].work + 0x94) = 0x40000404;
+        block_offset          = i * 0xC0 + 0xC0;
+        g_SysThreads[i].work  = MEM_PTR(u8, Seam_ReadLE32(kernel + 0x10) + block_offset);
+        g_SysThreads[i].stack = SYS_THREAD_STACK_BASE + (i + 1) * SYS_THREAD_STACK_SIZE;
+        Seam_WriteLE32(g_SysThreads[i].work + 0x94, 0x40000404);
     }
 }
 

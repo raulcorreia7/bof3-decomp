@@ -603,15 +603,16 @@ MATCH static u16 Scene_ShowMemberReply(u8* tags, u16* messages) {
 }
 
 /* Spawns the actor of `actor_type` on the ground at (TO_COORD_HALF(28), TO_COORD_HALF(38)). */
-#define SCENE_SPAWN_ON_GROUND(actor_type)                                                                       \
-    slot = Actor_FindFreeSpawned();                                                                             \
-    if (slot != GAME_NONE) {                                                                                    \
-        SpawnedActor* actor = &g_SpawnedActors[slot];                                                           \
-        actor->pos.x.fixed  = TO_COORD_HALF(28);                                                                \
-        actor->header.flags = 1;                                                                                \
-        actor->type         = (actor_type);                                                                     \
-        actor->pos.y.fixed  = TO_COORD_HALF(38);                                                                \
-        actor->pos.z.fixed  = (Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(38)) << 16) + TO_COORD(128); \
+#define SCENE_SPAWN_ON_GROUND(actor_type)                                                              \
+    slot = Actor_FindFreeSpawned();                                                                    \
+    if (slot != GAME_NONE) {                                                                           \
+        SpawnedActor* actor = &g_SpawnedActors[slot];                                                  \
+        actor->pos.x.fixed  = TO_COORD_HALF(28);                                                       \
+        actor->header.flags = 1;                                                                       \
+        actor->type         = (actor_type);                                                            \
+        actor->pos.y.fixed  = TO_COORD_HALF(38);                                                       \
+        actor->pos.z.fixed =                                                                           \
+            Seam_ShlI32(Area_HeightSample(actor->pos.x.fixed, TO_COORD_HALF(38)), 16) + TO_COORD(128); \
     }
 
 /* The scena14 Eden scenes: the party setups that end each one, the Teepo fight's approach and the
