@@ -334,8 +334,7 @@
     [2149569160,"D_801FD288"],
     [2149573864,"D_801FE4E8"],
     [2149573871,"D_801FE4EF"],
-    [2149573872,"D_801FE4F0"],
-    [2149575076,"D_801FE9A4"]
+    [2149573872,"D_801FE4F0"]
   ],
   "aliases":{
     "0x1F800000":{"addr":528482304,"field":"g_ScratchPad.cells.halves[0]","parent":"g_ScratchPad","symbol":"g_ScratchPadHalves"},
@@ -19970,8 +19969,8 @@
         [2149575012,"g_SceneDeisMessages",10],
         [2149575024,"g_SceneDockCharIds",3],
         [2149575028,"g_SceneDockMessages",6],
-        [2149575036,"g_SceneActorDispatch",40],
-        [2149575080,"g_Scenario10TriggerHandlers",8],
+        [2149575036,"g_SceneActorDispatch",52],
+        [2149575080,"g_Scenario10TriggerHandlers",0],
         [2149575088,"g_Scenario10RunHandlers",24],
         [2149575112,"g_Scenario10DispatchHandlers",16],
         [2149575128,"g_SceneCameraActorSlot",1],
@@ -24478,9 +24477,9 @@
         [2149537404,"g_SteelShoreCameraScripts",4],
         [2149537408,"g_SteelShoreSetupChains",152],
         [2149537560,"g_SteelShoreSetupLists",24],
-        [2149537584,"g_SteelShoreSteps",40],
-        [2149537624,"g_SteelShorePartAreaScripts",8],
-        [2149537632,"g_SteelShoreContestAreaScripts",12],
+        [2149537584,"g_SteelShoreSteps",60],
+        [2149537624,"g_SteelShorePartAreaScripts",0],
+        [2149537632,"g_SteelShoreContestAreaScripts",0],
         [2149537644,"g_AreaLoad",68],
         [2149537712,"g_SteelShoreScrapActorSpawns",85],
         [2149537800,"g_AreaSubStepHandlers",8],

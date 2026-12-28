@@ -3,7 +3,7 @@
 
 /* The scenario/scena10/00 overlay's local declarations. */
 
-#define SCENE_ACTOR_DISPATCH_COUNT     10
+#define SCENE_ACTOR_DISPATCH_COUNT     13
 #define SCENE_ACTOR_MODE_HANDLER_COUNT 4
 #define SCENE_ENTITY_DISPATCH_COUNT    5
 #define SCENE_FRAME_HANDLER_COUNT      3
@@ -45,10 +45,9 @@ extern const char g_ScenePartCountFormat[SCENA10_PART_COUNT_FORMAT_BYTES];
 extern RectU16 g_ItemWindowBoxes[SCENA10_ITEM_WINDOW_BOXES_COUNT];
 /* D_801FE804 */
 extern u8      g_ScenePartSpriteOffset[SCENA10_PART_SPRITE_OFFSET_COUNT];
-#define SCENE_PART_SLOT_COUNT            8
-#define SCENE_PART_STOCK_MAX             3
-#define SCENE_PART_GLYPH_EMPTY           10
-#define SCENARIO10_TRIGGER_HANDLER_COUNT 2
+#define SCENE_PART_SLOT_COUNT  8
+#define SCENE_PART_STOCK_MAX   3
+#define SCENE_PART_GLYPH_EMPTY 10
 
 /* D_801FE808 */
 extern u8   g_ScenePartCursorPos[SCENA10_PART_CURSOR_POS_COUNT];
@@ -183,8 +182,8 @@ void Scene_BeginShipLaunch(Actor* actor);
 void Scene_BeginShipReturn(Actor* actor);
 void Scene_AdvanceVoyageStep(Actor* actor);
 void Scene_MarkVoyageFlag(void);
-void Scene_BeginCaveTrigger(void);
-void Scene_BeginGaistTalk(void);
+void Scene_BeginCaveTrigger(void* entity, void* scene_flags);
+void Scene_BeginGaistTalk(void* entity, void* scene_flags);
 void Scene_JoinPartyRyuAdultGarrNinaAdult(void);
 void Party_LoadRyuMomo(void);
 void Party_JoinNinaAdult(void);
