@@ -48,9 +48,9 @@ g_SteelShoreCameraScript0 = { addr = 0x801F5668, type = "u8", size = 0x14, sourc
 g_SteelShoreCameraScripts = { addr = 0x801F567C, type = "u8*", size = 0x4, source = "AreaLoad.camera_scripts for Steel Beach." }
 g_SteelShoreSetupChains = { addr = 0x801F5680, type = "u8", size = 0x98, source = "Setup chains referenced by g_SteelShoreSetupLists." }
 g_SteelShoreSetupLists = { addr = 0x801F5718, type = "u8*", size = 0x18, source = "AreaLoad.setup_lists for Steel Beach." }
-g_SteelShoreSteps = { addr = 0x801F5730, type = "Callback", size = 0x28, source = "AreaLoad.steps and area_scripts for Steel Beach." }
-g_SteelShorePartAreaScripts = { addr = 0x801F5758, type = "Callback", size = 0x8, source = "Continuation of area_scripts for ship-part pickup handlers." }
-g_SteelShoreContestAreaScripts = { addr = 0x801F5760, type = "Callback", size = 0xC, source = "Continuation of area_scripts for rope-pull contest handlers." }
+g_SteelShoreSteps = { addr = 0x801F5730, type = "Callback", size = 0x3C, source = "AreaLoad.steps and area_scripts for Steel Beach (15 entries covering area_scripts[0..12])." }
+g_SteelShorePartAreaScripts = { addr = 0x801F5758, type = "Callback", alias = true, source = "Folded into g_SteelShoreSteps[10..11] (area_scripts[8..9]: ship-part pickup handlers)." }
+g_SteelShoreContestAreaScripts = { addr = 0x801F5760, type = "Callback", alias = true, source = "Folded into g_SteelShoreSteps[12..14] (area_scripts[10..12]: rope-pull contest handlers)." }
 g_AreaLoad = { addr = 0x801F576C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_SteelShoreScrapActorSpawns = { addr = 0x801F57B0, type = "u8", size = 0x55, source = "Actor spawn records passed to Actor_SpawnFromRecord in Area_SpawnFiveActors." }
 g_AreaSubStepHandlers = { addr = 0x801F5808, type = "Callback", size = 0x8, source = "same reads as g_AreaSubStepHandlers in emi/world01/area041/13" }
