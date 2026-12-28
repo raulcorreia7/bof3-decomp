@@ -246,13 +246,13 @@ MATCH void Area_CellDrawRing(void) {
                         east_edge_heights = g_ScratchPadCellCursor;
                         prim              = g_AreaCellPrims[prim_slot];
                         if (((east_edge_heights[4] < Seam_PackedS8(east_edge_heights, 1)) |
-                             (east_edge_heights[6] < (*(s32*)east_edge_heights >> 0x18))) != 0) {
+                             (east_edge_heights[6] < Seam_PackedS8Top(east_edge_heights))) != 0) {
                             prim[1].pad1 = Area_CellAllocPrimSlot();
                         }
                         south_edge_heights = g_ScratchPadCellCursor;
                         next_row_heights   = (s8*)(*map_width_ptr * 4 + (sptr)south_edge_heights);
                         if (((next_row_heights[0] < Seam_PackedS8(south_edge_heights, 2)) |
-                             (Seam_PackedS8(next_row_heights, 1) < (*(s32*)south_edge_heights >> 0x18))) != 0) {
+                             (Seam_PackedS8(next_row_heights, 1) < Seam_PackedS8Top(south_edge_heights))) != 0) {
                             prim[1].pad2 = Area_CellAllocPrimSlot();
                         }
                         VIEWPORT_CELL_UPLOAD(cell, prim, value);
@@ -282,15 +282,15 @@ MATCH void Area_CellDrawRing(void) {
                                 /* FAKE: retail keeps the first height byte in v0 and the reload in v1; pure C swaps them (10 rows). */
                                 FAKE_REG(u32, first_height, "v0");
 
-                                first_height       = *(u32*)corner_heights ^ 0x80;
+                                first_height       = Seam_ReadLE32(corner_heights) ^ 0x80;
                                 *min_corner_height = first_height;
-                                shifted_heights    = *(u32*)corner_heights >> 8;
+                                shifted_heights    = Seam_ReadLE32(corner_heights) >> 8;
                                 if (((shifted_heights & BYTE_MASK) ^ 0x80) < (first_height & BYTE_MASK)) {
                                     *min_corner_height = shifted_heights ^ 0x80;
                                 }
                             }
                             sort_heights  = g_ScratchPadCellCursor;
-                            height_sample = *(u16*)(sort_heights + 2);
+                            height_sample = Seam_ReadLE16(sort_heights + 2);
                             if (((height_sample & BYTE_MASK) ^ 0x80) < *min_corner_height) {
                                 *min_corner_height = height_sample ^ 0x80;
                             }
@@ -371,7 +371,7 @@ MATCH void Area_CellDrawRing(void) {
                             wall_x += AREA_CELL_HALF;
                             g_ScratchPadVectors[1].vx = wall_x;
                             SPAD(0u)->vectors[1].vy   = south_y;
-                            SPAD(0u)->vectors[1].vz   = -(((*(s32*)g_ScratchPadCellCursor << 0x10) >> 0x18) * 0x10);
+                            SPAD(0u)->vectors[1].vz   = -(Seam_PackedS8(g_ScratchPadCellCursor, 1) * 0x10);
                             gte_ldv3c(&g_ScratchPadVectors[0]);
                             setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)]
                                         .tail,

@@ -200,13 +200,13 @@ MATCH static void Area_WallTrailSpin(void) {
     do {
         inner = 0;
         do {
-            x                       = fld[-3];
+            x       = fld[-3];
             /* FAKE: volatile halfword load keeps the original load and store order. */
-            y                       = *(volatile u16*)fld;
-            fld[-3]                 = x - 0x400;
-            z                       = fld[-1];
-            *(u16*)(fld)            = (y + 0x40);
-            *(s32*)(void*)(fld - 1) = z - 0x200;
+            y       = Seam_ReadVolatileLow16(fld);
+            fld[-3] = x - 0x400;
+            z       = fld[-1];
+            Seam_WriteVolatileLow16(fld, y + 0x40);
+            Seam_WriteVolatileS32(fld - 1, z - 0x200);
             Area_WallTrailPush((AreaTrail*)arg);
             inner++;
         } while ((inner & BYTE_MASK) < 4u);
