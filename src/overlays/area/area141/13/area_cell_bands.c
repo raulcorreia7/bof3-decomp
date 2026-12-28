@@ -1,4 +1,5 @@
 /* area141: a second object, set off by its own .rodata. */
+#include "hooks/mods.h"
 #include "area141_13.h"
 
 /* Runs the area 141 cell-band scene: the two messages, the timed beat and the three bands the script retires. */
@@ -11,7 +12,7 @@ MATCH void Area_RyuDreamEvent(void) {
             /* Wait for an open message to close, then unwind the event. */
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                Scene_SetupParty(5);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(5);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }

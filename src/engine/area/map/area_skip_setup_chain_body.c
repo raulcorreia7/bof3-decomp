@@ -30,6 +30,7 @@ MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
                 case AREA_SETUP_CONTROL_CHAIN_ELSE:
                     cursor += 1;
                     break;
+                    SAFETY_DEFAULT_STMT(cursor += 1)
             }
         } else {
             cursor += s_ScriptOpcodeLengths[opcode >> 4];

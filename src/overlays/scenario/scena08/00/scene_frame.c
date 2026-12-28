@@ -1,6 +1,7 @@
 /* scena08: scene modes. */
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+#include "hooks/mods.h"
 #include "scena08_00.h"
 #include "hooks/viewport.h"
 #include "menu/save_data.h"
@@ -1147,12 +1148,12 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_MCNEIL && g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 10)) {
         SYS_SetFlag(g_SceneFlags, 10);
         Scene_RunScenario(3);
-        Scene_SetupParty(5);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(5);
     }
     if (g_GameAreaId == AREA_ID_DAUNA_MINE_ADULT) {
         if (g_GameCellType == 2 && !SYS_TestFlag(g_SceneFlags, 6)) {
             Game_SetScriptActive();
-            Scene_SetupParty(3);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(3);
             Area_ScrollAdvance(
                 Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(81), g_AreaScrollTargetY = TO_COORD_HALF(30)));
             Area_InitMapRenderer();
@@ -1201,7 +1202,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.step     = 9;
             g_ScenarioState.sub_step = 0;
             Scene_RunScenario(4);
-            Scene_SetupParty(10);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(10);
         }
     }
     if (g_GameAreaId == AREA_ID_YRAAL_ROAD && !SYS_TestFlag(g_SceneFlags, 23)) {
@@ -1219,7 +1220,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 while (!EMI_IsReady()) {
                     SYS_ThreadWait(1);
                 }
-                Scene_SetupParty(0);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
                 Area_ScrollAdvance(
                     Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(41), g_AreaScrollTargetY = TO_COORD(13)));
                 Area_InitMapRenderer();
@@ -1227,7 +1228,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
             if (SYS_TestFlag(g_SceneFlags, 19) && !SYS_TestFlag(g_SceneFlags, 20)) {
                 Game_SetScriptActive();
-                Scene_SetupParty(2);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
                 Area_ScrollAdvance(
                     Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(10), g_AreaScrollTargetY = TO_COORD(20)));
                 Area_InitMapRenderer();
@@ -1243,7 +1244,7 @@ MATCH void Scene_ModeEnterArea(void) {
             if (!SYS_TestFlag(g_SceneFlags, 0)) {
                 Game_SetScriptActive();
                 g_AreaDrawFlags = 0;
-                Scene_SetupParty(0);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
                 g_ScenarioState.step     = 1;
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.timer    = 150;
@@ -1251,17 +1252,17 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (g_GameCellType == 1) {
             if (!SYS_TestFlag(g_SceneFlags, 0)) {
-                Scene_SetupParty(1);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(1);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             } else if (!SYS_TestFlag(g_SceneFlags, 1)) {
                 Scene_RunScenario(1);
-                Scene_SetupParty(2);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
                 g_AreaDrawFlags = 0;
             }
         }
         if (g_GameCellType == 0 && !SYS_TestFlag(g_SceneFlags, 2)) {
             Scene_RunScenario(2);
-            Scene_SetupParty(3);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(3);
             SYS_SetFlag(g_SceneFlags, 2);
             g_GameFlags &= 0xFFDF;
         }

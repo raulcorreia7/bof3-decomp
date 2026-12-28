@@ -1,4 +1,5 @@
 /* scena09: hidden factory. */
+#include "hooks/mods.h"
 #include "scena09_00.h"
 #include "menu/save_data.h"
 
@@ -71,7 +72,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             g_ScenarioState.step     = 0;
             break;
         case 20:
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 1);
             g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
@@ -119,7 +120,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             }
             break;
         case 30:
-            Scene_SetupParty(8);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 1);
             g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
@@ -184,7 +185,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             }
             break;
         case 40:
-            Scene_SetupParty(0xA);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0xA, 1);
             g_ScenarioState.sub_step = 0x29;
             break;
         case 41:
@@ -255,7 +256,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
         case 51:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xA) {
-                    Scene_SetupParty(0xC);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0xC, 1);
                     g_ScenarioState.sub_step = 0x34;
                 } else if (g_ScriptVars[0] == 0x14) {
                     g_ScenarioState.sub_step = 0x35;
@@ -370,7 +371,7 @@ MATCH void Scene_RunFactoryRooms(void) {
     switch (*step) {
         case 0:
             if (g_Game.members[2].u.field.mode.unsigned_value != 2) {
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
                 *step = 1;
             }
             break;
@@ -438,7 +439,7 @@ MATCH void Scene_RunFactorySlug(void) {
             SCENARIO_RETURN_TO_START();
             break;
         case 15:
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 1);
             g_ScenarioState.sub_step = 0x10;
             break;
         case 16:
@@ -455,7 +456,7 @@ MATCH void Scene_RunFactorySlug(void) {
         case 20:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
             g_AreaSceneMode = 3;
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 1);
             g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
@@ -570,7 +571,7 @@ MATCH void Scene_RunFactorySlug(void) {
             if (g_AreaCameraMoving) {
                 break;
             }
-            Scene_SetupParty(4);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 1);
             g_ScenarioState.sub_step = 0x28;
             break;
         case 40:

@@ -8,6 +8,7 @@ MATCH void Scene_DispatchActor(Actor* entity) {
     SceneActorCallback handler;
     u8                 index;
 
+    SAFETY_RETURN_IF_SCENE_ACTOR_INVALID(g_SceneActorDispatch, SCENE_ACTOR_DISPATCH_COUNT, entity);
     index   = entity->callback_index;
     handler = g_SceneActorDispatch[index];
     handler(entity, g_SceneFlags);

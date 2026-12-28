@@ -1,4 +1,5 @@
 /* scena14: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena14_00.h"
 #include "engine/game/00/game_00.h"
 
@@ -121,7 +122,7 @@ MATCH void Scene_RunMyriaStation(void) {
             goto clear_script;
         case 30:
             g_ScriptVars[0] = 0;
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 1);
             g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
@@ -188,7 +189,7 @@ MATCH void Scene_RunEdenFlashback(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_SetScriptActive();
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -251,7 +252,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             break;
         case 10:
             g_ScriptVars[0] = 0xF;
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 0x12);
             g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
@@ -262,11 +263,11 @@ MATCH void Scene_RunEdenFlashback(void) {
             for (g_ScratchPad.cells.bytes[0] = 0; g_ScratchPad.cells.bytes[0] < g_PartySize;
                  g_ScratchPad.cells.bytes[0]++) {
                 if (g_Game.members[g_ScratchPad.cells.bytes[0]].chr.character_id == CHAR_ID_REI) {
-                    Scene_SetupParty(6);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 0x23);
                     return;
                 }
             }
-            Scene_SetupParty(7);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 0x23);
             break;
         case 12:
             if (g_ScriptVars[0] != 0x23) {
@@ -626,14 +627,14 @@ MATCH void Scene_RunTeepoFight(void) {
         case 0:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x15);
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(1);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
         case 1:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x16);
-            Scene_SetupParty(2);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
             Area_SpawnPairAnimated();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -641,7 +642,7 @@ MATCH void Scene_RunTeepoFight(void) {
         case 2:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x17);
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3);
             Area_SpawnOneAnimated();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -649,7 +650,7 @@ MATCH void Scene_RunTeepoFight(void) {
         case 3:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x19);
-            Scene_SetupParty(6);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(6);
             Area_SpawnPairFromRecord();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -657,7 +658,7 @@ MATCH void Scene_RunTeepoFight(void) {
         case 4:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x1A);
-            Scene_SetupParty(7);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(7);
             Area_SpawnOne();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
@@ -665,7 +666,7 @@ MATCH void Scene_RunTeepoFight(void) {
         case 5:
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x1C);
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -691,7 +692,7 @@ MATCH void Scene_RunTeepoFight(void) {
             if (!EMI_IsReady()) {
                 break;
             }
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 0x19);
             SND_BGMPlay(0x9F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             g_ScenarioState.sub_step = 11;
             break;
@@ -782,7 +783,7 @@ MATCH void Scene_RunTeepoFight(void) {
             g_AreaDrawMode           = 4;
             g_AreaBattleSortX        = 0;
             g_AreaCameraRefreshCount = 2;
-            Scene_SetupParty(0xA);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0xA);
             Game_BattleStartEncounter(TO_COORD_HALF(37), TO_COORD_HALF(39), 0x22);
             for (g_ScratchPad.cells.bytes[0] = 1; g_ScratchPad.cells.bytes[0] < 8; g_ScratchPad.cells.bytes[0]++) {
                 if (g_SaveData.characters[g_ScratchPad.cells.bytes[0]].party_flags & 1) {

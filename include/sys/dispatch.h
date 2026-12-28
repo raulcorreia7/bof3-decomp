@@ -12,6 +12,8 @@
  * its own type: a signed scenario mode byte loads with lb, an unsigned step
  * byte with lbu. Native builds skip a NULL handler instead of calling through
  * address 0 (retail leaves reserved steps empty). */
-#define SYS_DISPATCH_BYTE(handlers, byte) PORT(if ((handlers)[(byte)] != NULL))(handlers)[(byte)]()
+#define SYS_DISPATCH_BYTE(handlers, byte)                                                                   \
+    PORT(if ((u32)(byte) < (u32)(sizeof(handlers) / sizeof((handlers)[0])) && (handlers)[(byte)] != NULL))( \
+        handlers)[(byte)]()
 
 #endif

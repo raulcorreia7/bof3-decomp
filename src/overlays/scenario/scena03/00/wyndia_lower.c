@@ -1,4 +1,5 @@
 /* scena03: wyndia lower. */
+#include "hooks/mods.h"
 #include "scena03_00.h"
 
 /* func_801FA0A4 */
@@ -7,7 +8,7 @@ MATCH void Scene_WyndiaLowerRun(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            Scene_SetupParty(0);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 4);
             g_ScenarioState.sub_step = 1;
             break;
 

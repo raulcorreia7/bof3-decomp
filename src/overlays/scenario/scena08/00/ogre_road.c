@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "scena08_00.h"
 #include "menu/save_data.h"
 #include "overlays/scenario/scenario.h"
@@ -21,7 +22,7 @@ MATCH void Scene_OgreRoadRun(void) {
             if (g_ScenarioState.timer-- == 0) {
                 SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_ScriptVars[0] = 0;
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 1);
                 g_ScenarioState.sub_step = 2;
             }
             break;
@@ -78,7 +79,7 @@ MATCH void Scene_OgreRoadRun(void) {
                 }
                 g_ScriptVars[0]++;
                 Game_BattleStartEncounter(TO_COORD(0x43), TO_COORD(0x38), 0x21);
-                Scene_SetupParty(1);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 5);
                 g_ScenarioState.sub_step = 5;
             }
             break;

@@ -1,4 +1,5 @@
 /* scena14: caer xhan lift. */
+#include "hooks/mods.h"
 #include "scena14_00.h"
 #include "menu/save_data.h"
 
@@ -35,7 +36,7 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             }
             break;
         case 10:
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(3);
             g_ScenarioState.sub_step = 0xB;
             break;
         case 11:

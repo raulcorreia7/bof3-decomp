@@ -26,18 +26,25 @@
   #define SAFETY_ENCOUNTER_NUDGE_COMMIT(i, count, out_x, out_y, x_val, y_val) \
       (out_x) = (x_val);                                                      \
       (out_y) = (y_val)
-  #define SAFETY_ENCOUNTER_PARTY_LIMIT(count, max_count)                (count)
+  #define SAFETY_ENCOUNTER_PARTY_LIMIT(count, max_count)                  (count)
 
-  #define SAFETY_TEXT_RETURN_IF_EMPTY_RUN(count, str)                   ((void)0)
-  #define SAFETY_TEXT_RETURN_IF_EMPTY_CSTR(str)                         ((void)0)
-  #define SAFETY_TEXT_GLYPH_OFFSET(ch, first_char)                      ((ch) - (first_char))
-  #define SAFETY_TEXT_IF_IN_BOUNDS(idx, limit, body)                    body
-  #define SAFETY_IF_NOT_NULL(ptr, body)                                 body
-  #define SAFETY_TEXT_IF_HAS_NEXT_BYTE(count, body)                     body
+  #define SAFETY_TEXT_RETURN_IF_EMPTY_RUN(count, str)                     ((void)0)
+  #define SAFETY_TEXT_RETURN_IF_EMPTY_CSTR(str)                           ((void)0)
+  #define SAFETY_TEXT_GLYPH_OFFSET(ch, first_char)                        ((ch) - (first_char))
+  #define SAFETY_TEXT_IF_IN_BOUNDS(idx, limit, body)                      body
+  #define SAFETY_IF_NOT_NULL(ptr, body)                                   body
+  #define SAFETY_TEXT_IF_HAS_NEXT_BYTE(count, body)                       body
 
-  #define SAFETY_MSG_NO_WAIT_SHOULD_LOOP(flags, mask, state, run_state) ((flags) & (mask))
-  #define SAFETY_MSG_RETURN_AFTER_CONFIRM()                             ((void)0)
-  #define SAFETY_MSG_RETURN_IF_NEG_INDEX(idx)                           ((void)0)
+  #define SAFETY_MSG_NO_WAIT_SHOULD_LOOP(flags, mask, state, run_state)   ((flags) & (mask))
+  #define SAFETY_MSG_RETURN_AFTER_CONFIRM()                               ((void)0)
+  #define SAFETY_MSG_RETURN_IF_NEG_INDEX(idx)                             ((void)0)
+  #define SAFETY_MSG_RETURN_IF_NONE(req, none_val)                        ((void)0)
+  #define SAFETY_AREA_LOAD(loads, area_id)                                ((loads)[(area_id)])
+  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr) ((table)[(idx)](cursor_ptr))
+  #define SAFETY_AREA_SCRIPT_TEST_OR_TRUE(table, count, idx, cursor_ptr)  ((table)[(idx)](cursor_ptr))
+  #define SAFETY_DEFAULT_STMT(stmt)
+  #define SAFETY_SETUP_PLACE_INDEX(member, area_id, idx)                                                         \
+      (member).u.field.index = PSX_PACK_ADDR(((uptr*)((AreaLoad*)g_AreaLoads[(area_id)])->actor_indices)[(idx)])
   #define SAFETY_MSG_DISPATCH_AREA_STEP(loads, area_id, area_count, step_id) \
       ((AreaLoad*)(loads)[(area_id)])->steps[(step_id)]()
 
@@ -222,8 +229,44 @@ PORT_HELPER static inline int Safety_MsgNoWaitShouldLoop(u32 flags, u32 mask, u3
   #define SAFETY_MSG_RETURN_IF_NEG_INDEX(idx) \
       do {                                    \
           if ((s32)(idx) < 0) {               \
+              g_UIMessageState.state = 2;     \
+              g_UIMessageState.step  = 1;     \
               return;                         \
           }                                   \
+      } while (0)
+
+  #define SAFETY_MSG_RETURN_IF_NONE(req, none_val) \
+      do {                                         \
+          if ((req) == (none_val)) {               \
+              g_UIMessageState.state = 2;          \
+              g_UIMessageState.step  = 0;          \
+              return;                              \
+          }                                        \
+      } while (0)
+
+  #define SAFETY_AREA_LOAD(loads, area_id) (((u32)(area_id) < (u32)AREA_COUNT) ? (loads)[(area_id)] : NULL)
+
+  #define SAFETY_AREA_SCRIPT_TEST_OR_FALSE(table, count, idx, cursor_ptr)   \
+      (((u32)(s32)(idx) < (u32)(count) && (table)[(u32)(s32)(idx)] != NULL) \
+           ? ((table)[(u32)(s32)(idx)](cursor_ptr) & BYTE_MASK)             \
+           : 0u)
+
+  #define SAFETY_AREA_SCRIPT_TEST_OR_TRUE(table, count, idx, cursor_ptr)    \
+      (((u32)(s32)(idx) < (u32)(count) && (table)[(u32)(s32)(idx)] != NULL) \
+           ? ((table)[(u32)(s32)(idx)](cursor_ptr) & BYTE_MASK)             \
+           : 1u)
+
+  #define SAFETY_DEFAULT_STMT(stmt) \
+      default:                      \
+          stmt;                     \
+          break;
+
+  #define SAFETY_SETUP_PLACE_INDEX(member, area_id, idx)                                    \
+      do {                                                                                  \
+          uptr* port_indices__ = (uptr*)((AreaLoad*)g_AreaLoads[(area_id)])->actor_indices; \
+          if (port_indices__ != NULL) {                                                     \
+              (member).u.field.index = PSX_PACK_ADDR(port_indices__[(idx)]);                \
+          }                                                                                 \
       } while (0)
 
 PORT_HELPER static inline void Safety_DispatchStep(void (*step)(void)) {

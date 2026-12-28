@@ -1,4 +1,5 @@
 /* scena15: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena15_00.h"
 #include "menu/save_data.h"
 
@@ -142,7 +143,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_ScriptVars[0] = 0;
             EMI_ArchiveLoad(0x294);
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 1);
             g_ScenarioState.sub_step = 0x10;
             break;
         case 16:
@@ -551,7 +552,7 @@ MATCH void Scene_TalkReiRoom(void* entity) {
     actor = entity;
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 13);
-    Scene_SetupParty(11);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(11);
     actor->script_cursor = actor->script_cursor + 1;
 }
 
@@ -562,7 +563,7 @@ MATCH void Scene_TalkGarrRoom(void* entity) {
     actor = entity;
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 14);
-    Scene_SetupParty(12);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(12);
     actor->script_cursor = actor->script_cursor + 1;
 }
 
@@ -583,7 +584,7 @@ MATCH void Scene_TalkMomoRoom(void* entity) {
     actor = entity;
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 16);
-    Scene_SetupParty(14);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(14);
     actor->script_cursor = actor->script_cursor + 1;
 }
 
@@ -594,7 +595,7 @@ MATCH void Scene_TalkPecoRoom(void* entity) {
     actor = entity;
     Game_SetScriptActive();
     SYS_SetFlag(g_SceneFlags, 15);
-    Scene_SetupParty(13);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(13);
     actor->script_cursor = actor->script_cursor + 1;
 }
 

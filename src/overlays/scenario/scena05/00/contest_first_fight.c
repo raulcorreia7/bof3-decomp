@@ -54,6 +54,7 @@ MATCH void Scene_ContestFirstFightRun(void) {
                 case 2:
                     g_ScenarioState.sub_step = 6;
                     break;
+                    SAFETY_DEFAULT_STMT(g_ScenarioState.sub_step = 5)
             }
             break;
 

@@ -1,4 +1,5 @@
 /* scena16: one source file; the bytes show no boundary inside this image. */
+#include "hooks/mods.h"
 #include "scena16_00.h"
 #include "scenario/effect.h"
 #include "menu/save_data.h"
@@ -144,7 +145,7 @@ MATCH static void Scene_EnterMineWorker(void) {
         SYS_SetFlag(g_SceneFlags, 2);
     } else if (SYS_TestFlag(g_SceneFlags, 10) == 0) {
         SYS_SetFlag(g_SceneFlags, 10);
-        Scene_SetupParty(0u);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(0u);
         g_AreaCamera.scroll_x.fixed = 0x260000;
         g_AreaCamera.scroll_y.fixed = 0x1B8000;
     }

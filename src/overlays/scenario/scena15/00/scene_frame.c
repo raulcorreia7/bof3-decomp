@@ -1,4 +1,5 @@
 /* scena15: scene modes. */
+#include "hooks/mods.h"
 #include "scena15_00.h"
 #include "area/effects.h"
 
@@ -1095,7 +1096,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_AFTER_SAMPLES && g_GameCellType == 2) {
         if (!SYS_TestFlag(g_SceneFlags, 0)) {
             SYS_SetFlag(g_SceneFlags, 0);
-            Scene_SetupParty(3);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(3);
         }
         if (SYS_TestFlag(g_SceneFlags, 0x15) && !SYS_TestFlag(g_SceneFlags, 0x16)) {
             slot = Actor_FindFreeSpawned();
@@ -1105,7 +1106,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
             Scene_BandSpawn(TO_COORD_HALF(46), TO_COORD(109), 2, 3, 3);
             Scene_RunScenario(3);
-            Scene_SetupParty(0xA);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0xA);
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         }
     }
@@ -1121,7 +1122,7 @@ MATCH void Scene_ModeEnterArea(void) {
             if (!SYS_TestFlag(g_SceneFlags, 0x14)) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Scene_RunScenario(2);
-                Scene_SetupParty(0x13);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(0x13);
             } else if (!SYS_TestFlag(g_SceneFlags, 0x15)) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             }
@@ -1178,7 +1179,7 @@ MATCH void Scene_BeginSampleFight(u8 point) {
     g_AreaScrollTargetY = LOH(g_SampleEncounters[row + 2]) << 8;
     Area_InitMapRenderer();
     g_Game.gather.active = 0;
-    Scene_SetupParty(0);
+    HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
     x = LOH(g_SampleEncounters[row + 4]) << 8;
     y = LOH(g_SampleEncounters[row + 6]) << 8;
     g_Game.walk_flags &= ~AREA_WALK_ACCEPT_LOCK;
@@ -1210,7 +1211,7 @@ MATCH void Scene_RunDesertGuide(void) {
         case 0:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 g_ScriptVars[0] = 0;
-                Scene_SetupParty(1);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 1);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -1362,7 +1363,7 @@ MATCH void Scene_RunStationVisions(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             EMI_ArchiveLoad(EMI_SLOT_SCE15EF0);
-            Scene_SetupParty(4);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0xB);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -1408,6 +1409,7 @@ MATCH void Scene_RunStationVisions(void) {
                         break;
                     }
                 } while ((u8)i < 9);
+                HOOK_SCENE_SETUP_PARTY_FALLBACK_VAR0(r, 0xE);
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -1441,7 +1443,7 @@ MATCH void Scene_RunStationVisions(void) {
             Game_ClearScriptActive();
             g_AreaSceneMode = 2;
             SYS_SetFlag(g_SceneFlags, 1);
-            Scene_SetupParty(9);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(9);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -1505,7 +1507,7 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 30:
             Scene_BandSpawn(0x520000, 0x2F0000, 5, 2, 0);
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 2);
             g_ScenarioState.sub_step = 0x1F;
             break;
         case 31:
@@ -1519,7 +1521,7 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 40:
             g_ScriptVars[0] = 0xA;
-            Scene_SetupParty(4);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0xC);
             g_ScenarioState.sub_step = 0x29;
             break;
         case 41:

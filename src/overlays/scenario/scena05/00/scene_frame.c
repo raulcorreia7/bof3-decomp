@@ -1,4 +1,5 @@
 /* scena05: scene modes. */
+#include "hooks/mods.h"
 #include "scena05_00.h"
 #include "menu/save_data.h"
 
@@ -192,16 +193,17 @@ MATCH void Scene_ModeEnterArea(void) {
                 case 2:
                     Game_ScenarioDispatch(3);
                     Scene_RunScenario(5);
-                    Scene_SetupParty(4);
+                    HOOK_GAME_ENTER_AREA_SETUP_PARTY(4);
                     break;
                 case 6:
                     Game_ScenarioDispatch(3);
                     Scene_RunScenario(6);
-                    Scene_SetupParty(4);
+                    HOOK_GAME_ENTER_AREA_SETUP_PARTY(4);
                     break;
                 case 1:
-                    Scene_SetupParty(4);
+                    HOOK_GAME_ENTER_AREA_SETUP_PARTY(4);
                     break;
+                    SAFETY_DEFAULT_STMT(HOOK_GAME_ENTER_AREA_SETUP_PARTY(4))
             }
         }
     }

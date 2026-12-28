@@ -1,4 +1,5 @@
 /* scena09: yggdrasil master. */
+#include "hooks/mods.h"
 #include "scena09_00.h"
 
 /* func_801F8504 */
@@ -10,7 +11,7 @@ MATCH void Scene_RunPlantArrival(void) {
             }
             g_GameFlags |= 8;
             Area_ScrollStartRoute(1);
-            Scene_SetupParty(5);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(5, 0x12);
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -81,7 +82,7 @@ MATCH void Scene_RunYggdrasilMeet(void) {
             if (!WINDOW_EFFECT_BUSY()) {
                 MESSAGE_START_WAIT(MSG_SCENA09_000);
                 Area_ScrollStartRoute(0);
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -234,7 +235,7 @@ MATCH void Scene_RunPlantSwitches(void) {
             }
             goto clear_script;
         case 10:
-            Scene_SetupParty(9);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(9, 7);
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
@@ -312,7 +313,7 @@ MATCH void Scene_RunPlantSwitches(void) {
             break;
         case 30:
             Area_CellSetPalette(0xB, 0x54);
-            Scene_SetupParty(0xD);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0xD, 7);
             g_ScenarioState.sub_step = 31;
             break;
         case 31:
@@ -358,7 +359,7 @@ MATCH void Scene_RunPlantTalk(void) {
         case 0:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 *g_ScriptVars = 1;
-                Scene_SetupParty(0xC);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0xC, 9);
                 *step = 1;
             }
             break;

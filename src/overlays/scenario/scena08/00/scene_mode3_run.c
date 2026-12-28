@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "scena08_00.h"
 #include "menu/save_data.h"
 
@@ -7,7 +8,7 @@ MATCH void Scene_RunMineDragon(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Port_WriteLE32(g_ScriptVars, 0);
-            Scene_SetupParty(6);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(6, 5);
             g_AreaScrollTargetX      = g_Game.members[0].pos.x.fixed;
             g_AreaScrollTargetY      = g_Game.members[0].pos.y.fixed;
             g_AreaCameraSpeed        = g_RouteSpeedScale[4] << 3;
@@ -128,7 +129,7 @@ MATCH void Scene_RunMineDragon(void) {
                 Area_RunLoadingFrame();
                 SYS_ThreadWait(1);
             }
-            Scene_SetupParty(7);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 0x23);
             g_ScriptVars[0]++;
             g_ScenarioState.sub_step = 15;
             break;

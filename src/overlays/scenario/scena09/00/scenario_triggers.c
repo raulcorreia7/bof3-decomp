@@ -1,4 +1,5 @@
 /* scena09: scenario triggers. */
+#include "hooks/mods.h"
 #include "scena09_00.h"
 
 /* func_801FBD6C */
@@ -152,16 +153,14 @@ MATCH void Scene_RunAngelTower(void) {
             break;
         case 30:
             Game_ClearScriptActive();
-            Scene_SetupParty(3);
-            g_ScriptVars[0] = 0x20;
+            HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(3, 0x20);
             Scene_RequestChapterAdvance();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
         case 35:
             Game_ClearScriptActive();
-            Scene_SetupParty(4);
-            g_ScriptVars[0]          = 0x20;
+            HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(4, 0x20);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;

@@ -9,7 +9,9 @@ MATCH void Scene_RebuildRyuGarrParty(void) {
     character = CHAR_ID_NINA_ADULT;
     for (; (u32)(slot & BYTE_MASK) < 3U; slot++) {
         id = g_StashedPartyIds[slot & BYTE_MASK];
-        if (id != CHAR_ID_RYU_ADULT && id != CHAR_ID_GARR) {
+        if (PORT_EXPR(id != CHAR_ID_RYU_ADULT && id != CHAR_ID_GARR, id != CHAR_ID_BLANK && id != CHAR_ID_RYU_YOUNG &&
+                                                                         id != CHAR_ID_RYU_ADULT &&
+                                                                         id != CHAR_ID_GARR)) {
             character = id;
         }
         g_StashedPartyIds[slot & BYTE_MASK] = 0;

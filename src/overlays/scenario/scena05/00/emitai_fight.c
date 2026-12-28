@@ -1,4 +1,5 @@
 /* scena05: emitai fight. */
+#include "hooks/mods.h"
 #include "scena05_00.h"
 #include "menu/save_data.h"
 
@@ -179,11 +180,12 @@ MATCH void Scene_EmitaiFightRun(void) {
             g_ScenarioState.sub_step = 26;
             switch (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) {
                 case 1:
-                    Scene_SetupParty(8);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0xE);
                     break;
                 case 2:
-                    Scene_SetupParty(7);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(7, 0xE);
                     break;
+                    SAFETY_DEFAULT_STMT(HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0xE))
             }
             break;
         case 26:
@@ -202,6 +204,9 @@ MATCH void Scene_EmitaiFightRun(void) {
                                            AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP);
                     g_GamePrevSelection = 0x4E;
                     break;
+                    SAFETY_DEFAULT_STMT(Game_RequestAreaChange(AREA_ID_CONTEST_EMITAI_FIGHT, TO_COORD(52), TO_COORD(9),
+                                                               AREA_ENTRY_MAP_LOADING | 0x08 | FACING_UP_RIGHT);
+                                        g_GamePrevSelection = 0x4E)
             }
             break;
         case 27:

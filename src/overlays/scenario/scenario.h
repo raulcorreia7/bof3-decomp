@@ -2,6 +2,7 @@
 #define SCENARIO_FAMILY_H
 
 #include "game.h"
+#include "hooks/safety.h"
 #include "scenario/runtime.h"
 
 /* The callers pass x and y as u16; the callee compares their low bytes. */
@@ -21,12 +22,9 @@ s8 Game_FindAreaTrigger(u8* entry, u8 count, u16 x, u16 y);
     } while (0)
 
 /* Hand a scene over to the actor routine of `scene`: enter mode 4 with the given state and clear the actor's word at +0x7E. */
-#define SCENE_START_ACTOR(actor, scene, step) \
-    Scene_SetupParty(scene);                  \
-    (actor)->header.mode   = 4;               \
-    (actor)->move_mode     = 2;               \
-    (actor)->script_index  = (step);          \
-    (actor)->script_cursor = 0
+#include "hooks/mods/party.h"
+PORT(void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing);)
+#define SCENE_START_ACTOR(actor, scene, step) HOOK_SCENE_START_ACTOR(actor, scene, step)
 
 void Scene_DrawRedGradient(s32 red);
 

@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "scena12_00.h"
 #include "menu/save_data.h"
 
@@ -873,7 +874,7 @@ MATCH void Scene_RunBoostGame(void) {
             break;
         case 5:
             g_GameFlags |= 0x20;
-            Scene_SetupParty(3);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 4);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -925,7 +926,7 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScriptVars[0] = 1;
             if ((g_SceneBoostCounter & BYTE_MASK) >= BOOST_TARGET - BOOST_TOLERANCE &&
                 (g_SceneBoostCounter & BYTE_MASK) <= BOOST_TARGET + BOOST_TOLERANCE) {
-                Scene_SetupParty(9);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(9, 0x14);
                 SYS_SetFlag(g_SceneFlags, 0x16);
                 g_ScenarioState.sub_step = 40;
             } else {
@@ -966,14 +967,15 @@ MATCH void Scene_RunBoostGame(void) {
             g_ScenarioState.sub_step = 26;
             switch (g_GameArea.area_id) {
                 case AREA_ID_BOAT_AFTER_BLACK_SHIP:
-                    Scene_SetupParty(4);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0x28);
                     break;
                 case AREA_ID_BLACK_SHIP_EARLY:
-                    Scene_SetupParty(2);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 0x28);
                     break;
                 case AREA_ID_BLACK_SHIP_BOOST_COUNTER:
-                    Scene_SetupParty(8);
+                    HOOK_SCENE_SETUP_PARTY_OR_RECOVER(8, 0x28);
                     break;
+                    SAFETY_DEFAULT_STMT(g_ScriptVars[0] = 0x28)
             }
             break;
         case 26:
@@ -1027,6 +1029,9 @@ MATCH void Scene_RunBoostGame(void) {
                     Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
                                            AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                     break;
+                    SAFETY_DEFAULT_STMT(g_ScriptVars[1] = 0;
+                                        Game_RequestAreaChange(AREA_ID_BOAT_AFTER_BLACK_SHIP, TO_COORD(6), TO_COORD(92),
+                                                               AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT))
             }
             break;
         case 41:
@@ -1421,7 +1426,7 @@ MATCH void Scene_RunShipDeck(void) {
         case 10:
             Game_SetScriptActive();
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
-            Scene_SetupParty(0x10);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0x10, 1);
             g_ScenarioState.sub_step = 0xB;
             return;
         case 11: {
@@ -1884,7 +1889,7 @@ MATCH void Scene_RunAmmonite(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             if (g_Game.members[2].u.field.mode.unsigned_value != 3) {
-                Scene_SetupParty(0);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0, 1);
                 g_ScenarioState.sub_step = 1;
             }
             break;
@@ -1903,7 +1908,7 @@ MATCH void Scene_RunAmmonite(void) {
         case 10:
             SND_SeqStop(0, 0);
             SND_BGMPlay(0xA4, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 2);
             Area_ScrollStartRoute(0);
             g_ScenarioState.sub_step = 0xB;
             break;
@@ -1924,7 +1929,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 12:
             if (g_ScriptVars[0] == 6) {
-                Scene_SetupParty(2);
+                HOOK_SCENE_SETUP_PARTY_OR_CLEAR(2);
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if ((slot & BYTE_MASK) != GAME_NONE) {
@@ -2010,7 +2015,7 @@ MATCH void Scene_RunAmmonite(void) {
                 if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) ||
                     g_PadStates[0].held == PADLright) {
                     if (g_AreaCameraMoving == 0) {
-                        Scene_SetupParty(7);
+                        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(7);
                         Area_ScrollStartRoute(3);
                         g_ScenarioState.sub_step = 0x12;
                     }
@@ -2024,7 +2029,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 20:
             if (g_AreaCameraMoving == 0) {
-                Scene_SetupParty(4);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 0x18);
                 Area_ScrollStartRoute(4);
                 g_ScenarioState.sub_step = 0x15;
             }
@@ -2044,7 +2049,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 30:
             if (g_AreaCameraMoving == 0) {
-                Scene_SetupParty(3);
+                HOOK_SCENE_SETUP_PARTY_OR_RECOVER(3, 1);
                 g_ScenarioState.sub_step = 0x1F;
             }
             break;

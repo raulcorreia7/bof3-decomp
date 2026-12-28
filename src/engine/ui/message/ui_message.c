@@ -729,7 +729,7 @@ MATCH void UI_MessageEndAfterChoice(void) {
 MATCH void UI_MessageStartRequest(void) {
     s32 entry;
 
-    PORT(if (g_UIMessageState.request == MESSAGE_NONE) return;)
+    SAFETY_MSG_RETURN_IF_NONE(g_UIMessageState.request, MESSAGE_NONE);
     entry                  = *MEM_PTR(u16, SLUS_LOAD_ADDRESS + g_UIMessageState.request * 2);
     g_UIMessageState.count = 8;
     g_UIMessageState.state = 1;

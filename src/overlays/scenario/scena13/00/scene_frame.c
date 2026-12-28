@@ -2,6 +2,7 @@
 /* FAKE: retail re-reads each scroll target right after storing it. */
 #define FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE
 #define FAKE_DECL_AREA_SCROLL_TARGET_Y_VOLATILE
+#include "hooks/mods.h"
 #include "scena13_00.h"
 #include "area/effects.h"
 #include "menu/save_data.h"
@@ -287,7 +288,7 @@ MATCH void Scene_ModeEnterArea(void) {
         }
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 0xD) != 0 && SYS_TestFlag(g_SceneFlags, 0xE) == 0) {
             Scene_RunScenario(4);
-            Scene_SetupParty(0);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
         }
     }
 
@@ -298,11 +299,11 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraOffsetZ  = 0x5DC;
     }
     if (g_GameAreaId == AREA_ID_RELAY_POINT_A_PORTAL && g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 0xC) == 0) {
-        Scene_SetupParty(2);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(2);
         SYS_SetFlag(g_SceneFlags, 0xC);
     }
     if (g_GameAreaId == AREA_ID_KOMBINAT_ARRIVAL && SYS_TestFlag(g_SceneFlags, 0) == 0) {
-        Scene_SetupParty(0);
+        HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
         g_AreaCameraAngle.vx     = -0x386;
         g_AreaCameraAngle.vz     = 0x150;
         g_ScenarioState.step     = 1;
@@ -329,14 +330,14 @@ MATCH void Scene_ModeEnterArea(void) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             } else if (SYS_TestFlag(g_SceneFlags, 0x13) == 0) {
                 Scene_RunScenario(6);
-                Scene_SetupParty(6);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(6);
                 SYS_SetFlag(g_SceneFlags, 0x13);
             }
         }
         if (g_GameCellType == 2) {
             if (SYS_TestFlag(g_SceneFlags, 0x11) == 0) {
                 Scene_RunScenario(5);
-                Scene_SetupParty(3);
+                HOOK_GAME_ENTER_AREA_SETUP_PARTY(3);
             } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
                 Area_DragnierDimPalettes(0);
             }
@@ -347,7 +348,7 @@ MATCH void Scene_ModeEnterArea(void) {
         SYS_SetFlag(g_SceneFlags, 0x1F);
         if (g_GameCellType == 2 && SYS_TestFlag(g_SceneFlags, 0x17) == 0) {
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
-            Scene_SetupParty(0);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
             g_ScenarioState.step     = 7;
             g_ScenarioState.sub_step = 0;
         }
@@ -355,12 +356,12 @@ MATCH void Scene_ModeEnterArea(void) {
 
     if (g_GameAreaId == AREA_ID_COLONY_OUTSIDE) {
         if (g_GameCellType == 0 && SYS_TestFlag(g_SceneFlags, 7) == 0) {
-            Scene_SetupParty(5);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(5);
             g_ScenarioState.step     = 3;
             g_ScenarioState.sub_step = 0;
         }
         if (g_GameCellType == 4 && SYS_TestFlag(g_SceneFlags, 8) == 0) {
-            Scene_SetupParty(6);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(6);
             SYS_SetFlag(g_SceneFlags, 8);
         }
     }
@@ -368,7 +369,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_KOMBINAT_CAMP) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
             Scene_RunScenario(1);
-            Scene_SetupParty(0);
+            HOOK_GAME_ENTER_AREA_SETUP_PARTY(0);
             Scene_SpawnCampPair();
             g_AreaCameraOffsetZ = -0xE00;
             g_SceneActorSlot    = Actor_FindFreeSpawned();
@@ -638,7 +639,7 @@ MATCH void Scene_RunColonyPortal(void) {
             break;
         case 5:
             Game_ClearScriptActive();
-            Scene_SetupParty(7);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(7);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;

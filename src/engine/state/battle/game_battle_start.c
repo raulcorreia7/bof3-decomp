@@ -482,7 +482,7 @@ MATCH void Game_BattlePlaceFieldMembers(void) {
             Script_Select(SELF(Actor)->direction);
         }
     } else {
-        Scene_SetupParty(g_Game.battle_order);
+        HOOK_SCENE_SETUP_PARTY_OR_CLEAR(g_Game.battle_order);
         Party_RunFrame();
     }
 }

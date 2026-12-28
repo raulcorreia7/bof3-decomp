@@ -181,6 +181,7 @@ MATCH void Battle_ChooseEnemyAction(u8 battler) {
         SELF_SET(enemy);
         enemy->script_handler(BOSS_SCRIPT_CHOOSE);
     }
+    HOOK_FUNC_VOID(HOOK_FUNC_BATTLE_CHOOSE_ENEMY_ACTION_POST, battler);
     if (g_Battle.target_selector == GAME_NONE) {
         g_Battle.action_type                             = BATTLE_ACTION_NONE;
         g_BattleEnemyBattlers[battler].turn.command.type = BATTLE_COMMAND_EXAMINE;

@@ -1,4 +1,5 @@
 /* scena15: teepo myria fights. */
+#include "hooks/mods.h"
 #include "scena15_00.h"
 
 /* func_801FCA3C */
@@ -14,12 +15,12 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
     switch (g_ScenarioState.sub_step) {
         case 0:
             Game_ClearScriptActive();
-            Scene_SetupParty(0xF);
+            HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0xF);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
         case 5:
-            Scene_SetupParty(0x10);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0x10, 1);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -41,7 +42,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             break;
         case 10:
             SND_BGMRequest(0x82);
-            Scene_SetupParty(0x11);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0x11, 0x15);
             g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
@@ -171,7 +172,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             SYS_ThreadReplace(SYS_StartFrontend);
             break;
         case 30:
-            Scene_SetupParty(0x12);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(0x12, 0x2A);
             SND_BGMRequest(0xA2);
             g_ScenarioState.sub_step = 0x1F;
             break;

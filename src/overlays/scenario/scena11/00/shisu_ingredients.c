@@ -1,4 +1,5 @@
 /* scena11: shisu ingredients. */
+#include "hooks/mods.h"
 #include "scena11_00.h"
 
 /* func_801F7CC8 */
@@ -9,7 +10,7 @@ MATCH void Scene_ShisuIngredientsRun(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(4);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(4, 6);
             g_ScenarioState.sub_step = 1;
             break;
         case 1:

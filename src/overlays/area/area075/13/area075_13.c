@@ -1,3 +1,4 @@
+#include "hooks/mods.h"
 #include "area075_13.h"
 
 /* area075: one source file; the bytes show no boundary inside this image. */
@@ -614,8 +615,7 @@ MATCH void Area_ContestPhaseReached(void) {
         g_SaveData.scene_event.step                              = 0;
         g_ScenarioState.step                                     = 5;
         g_ScenarioState.sub_step                                 = 0;
-        Scene_SetupParty(5);
-        g_ScriptVars[0] = 30;
+        HOOK_SCENE_SETUP_PARTY_AND_SET_VAR0(5, 30);
     }
 }
 

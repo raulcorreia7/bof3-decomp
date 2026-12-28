@@ -1,4 +1,5 @@
 /* scena11: parch. */
+#include "hooks/mods.h"
 #include "scena11_00.h"
 
 /* func_801F8B84 */
@@ -9,7 +10,7 @@ MATCH void Scene_RunParchShisu(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            Scene_SetupParty(1);
+            HOOK_SCENE_SETUP_PARTY_OR_RECOVER(1, 7);
             g_ScenarioState.sub_step = 1;
             break;
         case 1: {
