@@ -2,46 +2,56 @@
 #include "engine/game/00/game_00.h"
 #include "platform/seams.h"
 
-/* Per-area route-point counts; AreaLoad stores no count, so the native port bounds the selector. */
+/* AreaLoad omits the row count. Each point is three s16s, excluding final word padding. */
 SEAM_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
     u8 count;
 
     switch ((AreaId)area) {
-        case AREA_ID_DAUNA_MINE_WHELP:
-            count = 9;
+        case AREA_ID_WYNDIA_CASTLE:
+        case AREA_ID_PLANT:
+        case AREA_ID_EYGNOCK_ROAD:
+        case AREA_ID_TIDAL_CAVES_ENTRANCE:
+        case AREA_ID_COLONY_OUTSIDE:
+            count = 1;
             break;
         case AREA_ID_TITLE_INTRO:
+        case AREA_ID_TIDAL_CAVES_INNER:
+        case AREA_ID_BLACK_SHIP_BOOST_COUNTER:
+        case AREA_ID_MYRIA_STATION_HE_SHELLS:
+        case AREA_ID_EDEN_TEEPO_FIGHT:
+        case AREA_ID_MYRIA_STATION_MYRIA_ROOM:
+        case AREA_ID_LOOP_ELEVATOR:
+        case AREA_ID_BLACK_SHIP:
+        case AREA_ID_MYRIA_STATION_CHIMERA:
             count = 3;
             break;
+        case AREA_ID_MCNEIL_MANOR:
+        case AREA_ID_RELAY_POINT_A_PLATFORM:
+        case AREA_ID_MYRIA_STATION_AFTER_SAMPLES:
+            count = 4;
+            break;
+        case AREA_ID_DAUNA_MINE_ADULT:
+        case AREA_ID_DAUNA_MINE_WORKER:
+        case AREA_ID_DAUNA_MINE_BAIS:
         case AREA_ID_MOMO_TOWER_TOP:
+        case AREA_ID_CAER_XHAN_LIFT_AREA:
             count = 6;
             break;
-        case AREA_ID_PLANT:
-            count = 1;
+        case AREA_ID_NO_TEXT_25:
+        case AREA_ID_DAUNA_MINE_ZOMBIE_DRAGON:
+        case AREA_ID_BLACK_SHIP_EARLY:
+            count = 7;
+            break;
+        case AREA_ID_DAUNA_MINE_WHELP:
+        case AREA_ID_MYRIA_STATION_WORKERS:
+            count = 9;
             break;
         case AREA_ID_MOUNT_BOUMORE_FIRST:
             count = 10;
             break;
-        case AREA_ID_TIDAL_CAVES_INNER:
-            count = 3;
-            break;
-        case AREA_ID_RELAY_POINT_A_PLATFORM:
-            count = 4;
-            break;
-        case AREA_ID_BLACK_SHIP_EARLY:
-            count = 7;
-            break;
-        case AREA_ID_COLONY_OUTSIDE:
-            count = 1;
-            break;
-        case AREA_ID_CAER_XHAN_LIFT_AREA:
-            count = 6;
-            break;
+        case AREA_ID_DAUNA_MINE_INTRO:
         case AREA_ID_CAER_XHAN_LIFT_RIDE:
             count = 11;
-            break;
-        case AREA_ID_BLACK_SHIP:
-            count = 3;
             break;
         default:
             count = 0;
@@ -220,9 +230,9 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
-    out[0] = trans.vx << 9;
-    out[1] = trans.vy << 9;
-    out[2] = -(trans.vz << 1);
+    out[0] = Seam_ShlI32(trans.vx, 9);
+    out[1] = Seam_ShlI32(trans.vy, 9);
+    out[2] = -Seam_ShlI32(trans.vz, 1);
     PopMatrix();
 }
 
