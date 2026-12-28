@@ -71,7 +71,7 @@ SEAM_HELPER static inline void Hook_ShopClampBuyCount(s32 held, s32 stack_cap, u
           return 1;                                                                                             \
       } while (0)
 
-SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, u32 amount, u8 skip_earned, u32 zenny_limit,
+SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, s32 amount, u8 skip_earned, u32 zenny_limit,
                                                  u32* total_earned) {
     u32 sum = AddSatU32(zenny[0], amount, 0xFFFFFFFFU);
 
@@ -87,7 +87,7 @@ SEAM_HELPER static inline s32 Hook_PartyAddZenny(u32* zenny, u32 amount, u8 skip
 }
 
   #define HOOK_PARTY_ADD_ZENNY(zenny, amount, skip_earned)                                                          \
-      return Hook_PartyAddZenny((zenny), (u32)(amount), (u8)(skip_earned),                                          \
+      return Hook_PartyAddZenny((zenny), (s32)(amount), (u8)(skip_earned),                                          \
                                 (u32)HOOK_VALUE(HOOK_LIMIT_ZENNY, HOOK_CAP(zenny, 0x98967FU)), &g_TotalZennyEarned)
 
   #define HOOK_LIMIT_ITEM_CLAMPED()                                                               \
