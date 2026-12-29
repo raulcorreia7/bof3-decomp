@@ -434,32 +434,33 @@ extern PORT(const) Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 
 u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 
-#define AREA_TARGET_START()           \
-    do {                              \
-        SELF(Actor)->timer       = 0; \
-        SELF(Actor)->header.mode = 1; \
-    } while (0)
+static inline void Area_BeginTimedEffect(void) {
+    SELF(Actor)->timer       = 0;
+    SELF(Actor)->header.mode = 1;
+}
 
-#define AREA_SLIDE_BACK_STEP()                      \
-    do {                                            \
-        SELF(Actor)->counter = 0x40;                \
-        SELF(Actor)->vars[1] = 1;                   \
-        g_Game.current->u.field.slide_counter -= 2; \
-    } while (0)
+static inline void Area_StartSlideBack(void) {
+    SELF(Actor)->counter = 64;
+    SELF(Actor)->vars[1] = 1;
+    g_Game.current->u.field.slide_counter -= 2;
+}
 
-#define AREA_BURST_LAUNCH_START()             \
-    Actor*    work;                           \
-    WorldPos* pos;                            \
-    s32       z;                              \
-    work           = SELF(Actor);             \
-    pos            = &g_Game.members[0].pos;  \
-    work->angle.x  = pos->x.fixed;            \
-    work->angle.y  = pos->y.fixed;            \
-    z              = pos->z.fixed + 0x800000; \
-    work->timer    = 8;                       \
-    work->screen_x = 0;                       \
-    work->angle.z  = z;                       \
-    SELF(Actor)->header.mode++
+/* The burst starts 128 units above the party leader. */
+static inline void Area_StartBurstLaunch(void) {
+    Actor*    work;
+    WorldPos* pos;
+    s32       z;
+
+    work           = SELF(Actor);
+    pos            = &g_Game.members[0].pos;
+    work->angle.x  = pos->x.fixed;
+    work->angle.y  = pos->y.fixed;
+    z              = pos->z.fixed + TO_COORD(128);
+    work->timer    = 8;
+    work->screen_x = 0;
+    work->angle.z  = z;
+    SELF(Actor)->header.mode++;
+}
 
 #define AREA_TOGGLE_TRIGGER_SWITCH(x, y, t0, t1, t2, t3)                  \
     s32 i;                                                                \

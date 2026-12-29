@@ -67,11 +67,6 @@ MATCH void UI_PanelSlideOutOption(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
-/* func_8019973C */
-MATCH void UI_PanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
-}
-
 /* func_8019977C */
 /* Runs the action panel step of its state, then draws its item table. */
 /* func_8019977C */

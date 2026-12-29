@@ -13,7 +13,6 @@
  * macros below; the party, inventory and save headers own the data those
  * screens read. */
 
-/* retail addresses */
 #define MENU_PANEL_COUNT       22
 
 /* Shared panel-animation quantities. */
@@ -22,6 +21,7 @@
 #define MENU_PANEL_FLOOR_X     (-170)
 #define MENU_PANEL_HIDDEN_X    (-150)
 #define MENU_PANEL_HIDDEN_Y    (-20)
+#define MENU_PANEL_MASTER_X    152
 
 #define MENU_PANEL_TASK_SIZE   sizeof(MenuPanelTask)
 #define MENU_CHOICE_PANEL_SIZE MENU_PANEL_TASK_SIZE
@@ -31,10 +31,6 @@
  * above the limit after the overshooting step; a retreat tests below the bound,
  * so the two directions are two bodies. Kept as macros: as inlines 38 of 67
  * members diverge (the limit moves to $a0 and a label is added).
- *
- * Usage:
- *   MATCH void func_800B2218(void) { MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 320); }
- *   MATCH void UI_PanelSlideLeft(void) { MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_FLOOR_X); }
  */
 #define MENU_ADVANCE_PANEL(member, step, limit) \
     do {                                        \

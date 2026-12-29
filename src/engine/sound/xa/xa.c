@@ -5,11 +5,8 @@
 #define SND_XA_RESOLVE_PAD_BYTES 8
 
 static void SND_XASetSyncResult(CDSyncStatus intr, u8* result);
-
 static void SND_XAResolveStream(s32 stream_id);
-
 static bool SND_XAIsShellOpen(void);
-
 static void SND_FadeCDVolume(s32 level);
 
 /* Resets the loader request block for the given position. */
@@ -45,15 +42,12 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     s32  base;
     s32  bound;
     s32  second_offset;
-    /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
+    /* FAKE: retail reserves eight bytes for the cue lookup. */
     u8   buffer[SND_XA_RESOLVE_PAD_BYTES];
-    u8*  buffer_ptr;
-    /* FAKE: extra stays in a1. */
-    FAKE_REG(s32, extra, "a1");
+    u16  channel_offset;
     /* FAKE: filter_file base pointer stays in a2. */
     FAKE_REG(volatile u8*, filter_file, "a2");
 
-    buffer_ptr      = buffer;
     scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;
     filter_channel  = &g_SndXA.filter_channel;
     *filter_channel = 0;
@@ -78,12 +72,12 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     base = HOOK_EMI_SLOT_LBA(g_SndXAStreamSlots[stream_id >> 12], g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]]);
     g_SndXAEndSector                                                                      = base;
     ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
-    extra = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
-    bound = base + (((*entry & 0x7FFF) * scale) + extra);
+    channel_offset = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
+    bound          = base + (((*entry & 0x7FFF) * scale) + channel_offset);
     FAKE_USE(bound); /* FAKE: preserves the retail register allocation. */
     ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = bound;
-    second_offset = (((entry[1] & 0x7FFF) * scale) + extra);
-    base -= 0x96;
+    second_offset = (((entry[1] & 0x7FFF) * scale) + channel_offset);
+    base -= 150; /* CD lead-in sectors. */
     ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->current_sector = bound;
     g_SndXAEndSector                                                                        = base + second_offset;
 }

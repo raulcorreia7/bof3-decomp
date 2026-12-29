@@ -1,13 +1,14 @@
 #ifndef OVERLAY_WORLD01_AREA040_13_H
 #define OVERLAY_WORLD01_AREA040_13_H
 
-/* The world01/area040/13 overlay: one file per split function
- * and its data. Only this image includes the file. */
-
 #include "overlays/area/worlds/world01.h"
 
-#define AREA040_MOMO_TOWER_PUZZLE_GRID_ROWS         4
-#define AREA040_MOMO_TOWER_PUZZLE_GRID_BYTES        4
+/* The lit tile puzzle on the first floor of Momo's Tower. */
+#define AREA_PUZZLE_ORIGIN_X                        148
+#define AREA_PUZZLE_ORIGIN_Y                        32
+#define AREA_PUZZLE_MARKED_CELL                     0x50
+#define AREA_PUZZLE_ROWS                            4
+#define AREA_PUZZLE_COLUMNS                         4
 #define AREA040_MOMO_TOWER_PUZZLE_ACTOR_SPAWN_BYTES 20
 #define AREA040_MOMO_TOWER_PUZZLE_DPAD_REMAP_BYTES  16
 
@@ -21,7 +22,7 @@
 FAKE_ALIAS_DECL(u8 g_Scenario4FlagByte1);
 
 /* The 4x4 cell palette Area_IsPuzzleSolved tests each cell's value against. */
-extern u8 g_AreaMomoTowerPuzzleGrid[AREA040_MOMO_TOWER_PUZZLE_GRID_ROWS][AREA040_MOMO_TOWER_PUZZLE_GRID_BYTES];
+extern u8 g_AreaMomoTowerPuzzleGrid[AREA_PUZZLE_ROWS][AREA_PUZZLE_COLUMNS];
 extern u8 g_AreaMomoTowerPuzzleActorSpawn[AREA040_MOMO_TOWER_PUZZLE_ACTOR_SPAWN_BYTES];
 
 /* The event's lookup table of pad-direction overrides, indexed by the held pad's top nibble. */

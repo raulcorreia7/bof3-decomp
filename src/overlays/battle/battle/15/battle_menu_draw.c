@@ -806,11 +806,6 @@ MATCH static void Battle_EquipChoicePanelSlideOut(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
-/* func_800B254C */
-MATCH void UI_PanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
-}
-
 /* func_800B258C */
 MATCH static void Battle_RunUseEquipPanel(void) {
     MenuPanelTask* task = g_UIPanelCurrent;

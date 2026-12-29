@@ -49,7 +49,7 @@ MATCH static void Area_UpdateGlideStep(void) {
 
 /* func_801F2C48 */
 MATCH void Area_GlideStart(void) {
-    AREA_SLIDE_BACK_STEP();
+    Area_StartSlideBack();
 }
 
 /* Shared code, placed here for link order. */

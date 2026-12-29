@@ -180,7 +180,7 @@ MATCH static void Area_RunMode(void) {
 
 /* func_801F3288 */
 MATCH static void Area_TargetStart(void) {
-    AREA_TARGET_START();
+    Area_BeginTimedEffect();
 }
 
 /* func_801F32AC */

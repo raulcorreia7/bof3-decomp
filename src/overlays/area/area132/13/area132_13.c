@@ -32,7 +32,7 @@ static void Area_ClearEffectRows(void);
 
 /* func_801F2C48 */
 MATCH static void Area_EffectStart(void) {
-    AREA_TARGET_START();
+    Area_BeginTimedEffect();
 }
 
 /* func_801F2C6C */
