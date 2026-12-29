@@ -21,6 +21,15 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
   (forward-merged from `main` with minimal mod/port unblock seams) is continuously dogfooded by
   `bof3-enhanced`. Verify both `MATCHING=1` (428/428 PS1 retail SHA-1 byte-match) and `!MATCHING`
   (native 64-bit build and smoke tests) before landing.
+- **Gameplay preservation and 64-bit safety:** Frame changes around neutral PS1 gameplay
+  preservation and C89/64-bit portability. Guard 64-bit widened-scratchpad offsets with `SP_PTR`
+  helpers, keep `MATCHING=1` at 428/428 SHA-1 exact, and turn every escaped bug, UB, or portability
+  defect into a permanent regression test or check rule.
+- **Separation of concerns and zero sprawl:** `bof3-status` owns progress reporting only;
+  `bof3-previews` owns visual previews. Prefer standard toolchain, `Makefile`, `CMake`, `rg`, `fd`,
+  `ast-grep`, and existing check scripts over custom wrappers; actively delete dead wrappers,
+  duplicate tests, and bloat when touching an area. Verify claims empirically and report caveats
+  honestly.
 
 ## Code style and seam hygiene
 
