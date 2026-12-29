@@ -683,7 +683,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     SetGeomScreen(0x12C);
     g_AreaCameraAngle.vx     = -0x2EE;
     SELF(Actor)->direction   = g_SaveData.return_point.facing;
-    g_AreaCameraAngleZ       = ((0x12 - g_SaveData.return_point.facing) & 0xF) << 8;
+    g_AreaCameraAngleZ       = AREA189_HEADING(g_SaveData.return_point.facing);
     g_AreaScrollTargetX      = LOW(SELF(Actor)->pos.x.fixed);
     g_AreaScrollTargetY      = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraOffsetZ      = -0xD80;
@@ -835,11 +835,14 @@ MATCH void Area_DesertMapLeaderMove(void) {
 MATCH void Area_DesertMapLeaderTurn(void) {
     Actor* work;
     u16*   angle;
+    PORT(s32 delta;)
 
-    work   = SELF(Actor);
-    angle  = &g_AreaCameraAngle.vz;
-    *angle = (*angle + (s8)work->param.value) & ANGLE_MASK;
-    if ((((0x12 - work->direction) & 0xF) << 8) == *angle) {
+    work  = SELF(Actor);
+    angle = &g_AreaCameraAngle.vz;
+    /* The final step of a resumed turn can be shorter than 16 angle units. */
+    PORT(delta = ((AREA189_HEADING(work->direction) - *angle + ANGLE_180) & ANGLE_MASK) - ANGLE_180;)
+    *angle = (*angle + PORT_EXPR((s8)work->param.value, Port_ClampS32(delta, -16, 16))) & ANGLE_MASK;
+    if (AREA189_HEADING(work->direction) == *angle) {
         g_Game.current->u.field.mode.value = 0;
         SELF(Actor)->header.step           = 2;
     }

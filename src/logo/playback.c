@@ -16,12 +16,14 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     s32  next;
 
     y = (g_LogoDisplayBuffer != 0) ? 0xF0 : 0;
-    i = 0x100000;
+    i = LOGO_POLL_LIMIT;
     while (StGetNext(&vlc_data, &frame) != 0) {
         if (--i == 0) {
             return 1;
         }
     }
+    ReturnValueIfNull(frame, 1);
+    ReturnValueIfNull(vlc_data, 1);
     size               = frame[2];
     g_LogoSliceRect.w  = 24;
     g_LogoCurrentFrame = g_LogoNextFrame;
@@ -32,6 +34,7 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     g_LogoNextFrame    = size;
     DecDCTReset(1);
     DecDCTin(LOGO_VLC_BUFFER(g_LogoVlcBufferIndex), 1);
+    PORT(g_LogoSlicePending = 1;)
     DecDCTout(g_LogoSliceBuffer, 2880);
     next                 = (g_LogoVlcBufferIndex == 0);
     next_buf             = LOGO_VLC_BUFFER(next);
@@ -40,6 +43,7 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     StFreeRing(vlc_data);
     if (((u32)(g_LogoCurrentFrame - 0xAD)) >= 0x52) {
         Logo_WaitFrame();
+        PORT(if (g_LogoSlicePending) return 1;)
     }
     VSync(2);
     Logo_FlipDisplay();
@@ -50,21 +54,28 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
 
 /* func_801CEBFC */
 MATCH static void Logo_StopStream(void) { /* func_801CEBFC */
+    PORT(u32 attempts = 0;)
     Logo_FadeOutAudio();
     StUnSetRing();
-    CdReady(0, 0);
-    CdGetSector(MEM_PTR(void, g_LogoVlcBufferA), 0x200);
+    if (Fix_LogoSectorReady()) {
+        CdGetSector(MEM_PTR(void, g_LogoVlcBufferA), 0x200);
+    }
     g_LogoCDStopMode = 0x80;
     while (CdControlB(CdlSetmode, &g_LogoCDStopMode, 0) == 0) {
+        BreakIfOob(++attempts, LOGO_CD_ATTEMPTS);
     }
+    PORT(attempts = 0;)
     while (CdControlB(CdlPause, 0, 0) == 0) {
+        BreakIfOob(++attempts, LOGO_CD_ATTEMPTS);
     }
     DecDCToutCallback(0);
 }
 
 /* func_801CEC88 */
 MATCH static void Logo_WaitFrame(void) { /* func_801CEC88 */
+    PORT(u32 polls = 0;)
     while (g_LogoSlicePending != 0) {
+        BreakIfOob(++polls, LOGO_POLL_LIMIT);
     }
 }
 
@@ -77,8 +88,10 @@ MATCH void Logo_DecodeSlice(void) { /* func_801CECA4 */
     LoadImage(&g_LogoSliceRect, g_LogoSliceBuffer);
     g_LogoSliceRect.x += 0x18;
     if (g_LogoSliceRect.x < 0x1E0) {
+        /* A host decoder can finish the last slice before the request returns. */
+        PORT(g_LogoSlicePending = 1;)
         DecDCTout(g_LogoSliceBuffer, 2880);
-        g_LogoSlicePending = 1;
+        PORT_EXPR(g_LogoSlicePending = 1, (void)0);
     } else {
         g_LogoSlicePending = 0;
     }
@@ -123,9 +136,11 @@ MATCH void Logo_Main(void) { /* func_801CEDFC */
 
     (void)scratch;
     __main();
-    CdInit();
+    if (!Fix_LogoDriveReady())
+        return;
     Logo_Init(LOGO_WORK_BASE, g_LogoMovieLba);
     do {
+        PORT(if (g_LogoNextFrame < 0) break;)
         pad_state = PadRead(0);
         if ((pad_state & PADstart) != 0) {
             break;

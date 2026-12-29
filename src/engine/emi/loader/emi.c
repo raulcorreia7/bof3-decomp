@@ -19,7 +19,9 @@ MATCH void EMI_Init(void) {
     u8            empty_state;
     volatile u32* loader_state;
 
+    PORT(u32 attempts = 0;)
     while (CdInit() == 0) {
+        Fix_RequireEmi(++attempts < EMI_STREAM_TIMEOUT_FRAMES, 1);
     }
 
     VSync(3);
@@ -39,7 +41,7 @@ MATCH void EMI_Init(void) {
     do {
         *slot_state = empty_state;
         i -= 1;
-        slot_state -= 1;
+        slot_state -= PORT_EXPR(1, i >= 0);
     } while (i >= 0);
 }
 
@@ -172,6 +174,7 @@ MATCH void EMI_ReadToc(void) {
     sector_offsets[1] = next_offset;
     entry_count       = (s32*)g_EmiHeaderEntryCount;
     tag_index         = 2;
+    Fix_RequireEmi(InBounds(*entry_count, EMI_ARCHIVE_SLOT_COUNT), 1);
     if (*entry_count < 2) {
         return;
     }
@@ -276,7 +279,9 @@ MATCH void EMI_VABLoadHeader(void) {
         word         = *table_word;
         g_EmiVABSlot = slot;
 
-        word           = g_EmiBankLinks[word].index;
+        Fix_RequireEmi(word < ARRAY_COUNT(g_EmiBanks), 2);
+        word = g_EmiBankLinks[word].index;
+        Fix_RequireEmi(word < ARRAY_COUNT(g_EmiBanks), 2);
         index          = word;
         g_EmiEntryBank = index;
         /* FAKE: barrier pins index store before entry lookup. */
@@ -310,6 +315,7 @@ MATCH void EMI_VABLoadBody(void) {
     u8  source_index;
 
     if (g_EmiStream.step == 0) {
+        Fix_RequireEmi(g_EmiStream.entry_bank < ARRAY_COUNT(g_EmiBanks), 2);
         SpuSetTransferMode(SPU_TRANSFER_BY_DMA);
         SsVabClose(g_EmiBanks[g_EmiStream.entry_bank].vab_id);
         entry_index = g_EmiStream.entry_bank;
@@ -335,6 +341,8 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
+    Fix_RequireEmi(g_EmiStream.entry_bank < ARRAY_COUNT(g_EmiBanks), 2);
+    Fix_RequireEmi(g_EmiBanks[g_EmiStream.entry_bank].se_records != 0, 2);
     Port_GuardEmiLoadSE(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
                         &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (Shl32(g_EmiStream.ring_slot, 11))),
                         CdGetSector);
@@ -349,6 +357,7 @@ MATCH void EMI_LoadSE(void) {
 /* Selects the current EMI entry's alternate destination, marks the entry with flag 2, advances the loader state machine, and advances the loader step. */
 /* func_80162A6C */
 MATCH void EMI_LoadSequence(void) {
+    Fix_RequireEmi(g_EmiStream.entry_bank < ARRAY_COUNT(g_EmiBanks), 2);
     if (g_EmiStream.step == 0) {
         g_EmiStream.load_arg = g_EmiBanks[g_EmiStream.entry_bank].sequence_buffer;
         g_EmiBanks[g_EmiStream.entry_bank].flags |= 2;
@@ -365,17 +374,14 @@ MATCH s32 EMI_NextEntry(u8 slot) {
     s32                   result;
     u32                   first_sector;
 
-#ifdef AVOID_UB
-    /* Retail reads the entry count before EMI_ReadToc has set the pointer; the unsigned compare against slot 0 makes the result "continue". */
-    if (g_EmiHeaderEntryCount != NULL && *g_EmiHeaderEntryCount < slot) {
+    ReturnValueIfOob(slot, EMI_ARCHIVE_SLOT_COUNT, 0);
+    /* Slot zero loads the header that supplies the entry count. */
+    if (PORT_EXPR(1, g_EmiHeaderEntryCount != NULL) && *g_EmiHeaderEntryCount < slot) {
         return 0;
     }
-#else
-    if (*g_EmiHeaderEntryCount < slot) {
-        return 0;
-    }
-#endif
-    if (((g_EmiStreamFlags & 0x20u) != 0) && (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
+    PORT(if (slot != 0 && g_EmiTocCursor.slots == NULL) return 0;)
+    if (((g_EmiStreamFlags & 0x20u) != 0) && PORT_EXPR(1, slot != 0) &&
+        (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
         return 0;
     }
 
@@ -485,18 +491,23 @@ MATCH static void EMI_UpdateStream(void) {
         count = 0;
     } while (0);
     CD_Update();
+    Fix_RequireEmi(InBounds(g_EmiRingIndex, EMI_CALLBACK_SLOT_COUNT), 1);
     if ((g_EmiRingStates[g_EmiRingIndex] & 0x80) == 0) {
-        slot = (s8*)(head + 8);
+        slot = PORT_EXPR((s8*)(head + 8), &g_EmiStream.ring_index);
         do {
-            ((Callback)callbacks.steps[g_EmiRingStates[*slot] & 0x7F])();
+            PORT(u8 step = g_EmiRingStates[*slot];)
+            Fix_RequireEmi(step < ARRAY_COUNT(callbacks.steps), 1);
+            ((Callback)callbacks.steps[PORT_EXPR(g_EmiRingStates[*slot] & 0x7F, step)])();
             g_EmiRingStates[*slot] = 0xFF;
             next                   = *slot + 1;
             *slot                  = next;
             if (next == EMI_CALLBACK_SLOT_COUNT) {
                 *slot = 1;
             }
-            Port_WriteLE16(slot + 8, 0);
+            Port_WriteLE16(PORT_EXPR(slot + 8, &g_EmiStream.idle_frames), 0);
             count++;
+            PORT(if (g_EmiReadStatus != 0) break;)
+            BreakIfOob(count, EMI_CALLBACK_SLOT_COUNT);
         } while ((g_EmiRingStates[*slot] & 0x80) == 0);
     }
     if (count == 0) {
@@ -614,15 +625,16 @@ MATCH void EMI_VABUploadBody(void) {
 
     slot  = &g_EmiStream.ring_index;
     index = *slot;
+    Fix_RequireEmi(InBounds(index, EMI_CALLBACK_SLOT_COUNT), 2);
     state = (s32*)&g_EmiStream.ring_handlers[index];
     if (*state != -1) {
-        while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {
-        }
+        Fix_WaitVAB();
     } else {
         g_EmiStream.upload_bank       = g_EmiStream.entry_bank;
         g_EmiStream.upload_bytes_left = g_EmiUploadCursor;
         *state                        = 0;
     }
+    Fix_RequireEmi(g_EmiStream.upload_bank < ARRAY_COUNT(g_EmiBanks), 2);
     ring   = &g_EmiStream.ring_base;
     sizes  = (s32*)g_EmiStream.ring_sizes;
     result = SsVabTransBodyPartly(MEM_PTR(u8, *ring + (Shl32(g_EmiStream.ring_index, 11))),
@@ -630,13 +642,13 @@ MATCH void EMI_VABUploadBody(void) {
     g_EmiStream.upload_bytes_left -= sizes[g_EmiStream.ring_index];
     if ((g_EmiStream.upload_bytes_left == 0) && (result == g_EmiBanks[g_EmiStream.upload_bank].vab_id)) {
         g_EmiVABUploadBusy = 0;
-        while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {
-        }
+        Fix_WaitVAB();
     }
     if (result == -1) {
         g_EmiReadStatus = 2;
     }
     if (result < 0) {
+        PORT(if (result == -1) g_EmiVABUploadBusy = 0;)
         return;
     }
     bank = &g_EmiStream.upload_bank;

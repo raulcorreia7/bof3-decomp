@@ -8,8 +8,11 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
     u8        group;
     AreaLoad* area;
 
+    /* One full cursor range per tick lets a cyclic flow yield to the other actors. */
+    PORT(u32 remaining = HALF_MASK + 1;)
     sel = seed;
     for (;;) {
+        PORT(if (remaining-- == 0) break;)
         group = base[state->cursor] & ACTOR_SCRIPT_GROUP_MASK;
         if (!(group < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 || group == ACTOR_SCRIPT_GROUP_VAR ||
               group == ACTOR_SCRIPT_GROUP_SOUND))

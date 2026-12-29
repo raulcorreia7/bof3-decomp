@@ -329,7 +329,9 @@ MATCH static void Fishing_ShopConfirmAllInput(void) {
                 s_ShopMode   = prev_mode;
             }
         }
-        if ((*keys & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
+        /* Cancel already returned to the trade list this frame. */
+        if (PORT_EXPR(1, (*keys & g_InputMasks[FISHING_INPUT_CANCEL]) == 0) &&
+            (*keys & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
             if (s_ShopDeclined == 0) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 g_FishingShopStep += 1;

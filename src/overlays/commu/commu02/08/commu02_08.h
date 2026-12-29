@@ -144,19 +144,25 @@ extern u8       g_CasinoPotLabel[CASINO_LABEL_LENGTH];
 extern u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH];
 /* D_801DAD00 */
 extern u8       g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+
+/* The prize selection is a byte offset into rows of (item, category). */
+#define CASINO_PRIZE_FIELD(offset, field)                                        \
+    PORT_EXPR(g_CasinoNumbersPrizes[0][(offset) + (field)],                      \
+              g_CasinoNumbersPrizes[(offset) / CASINO_PRIZE_FIELD_COUNT][field])
+
 /* D_801DAD60 */
-extern u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
+extern u8 g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
 /* D_801DAD64 */
-extern u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH];
+extern u8 g_CasinoBlankScore[CASINO_LABEL_LENGTH];
 /* The eight board layouts: up to nine digit rows each, a 9 ends the layout. */
 /* D_801DAD90 */
-extern u8       g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT];
+extern u8 g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT];
 /* The word-phrase categories: a message-run base byte then the limit the round picks under. */
 /* D_801DADD8 */
-extern u8       g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS];
+extern u8 g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS];
 /* The four word-phrase patterns: weight, then the two category indices (0xFF means one word). */
 /* D_801DADE0 */
-extern u8       g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS];
+extern u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS];
 
 /* D_801DAE74 */
 extern Callback  g_Commu02Event3Step2Sub7StepHandlers[COMMU02_EVENT3_STEP2_SUB7_COUNT];

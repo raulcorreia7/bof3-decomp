@@ -354,16 +354,17 @@ MATCH static void Battle_DrawGeneList(void) {
                          (g_UIPanelCurrent->pos.vx + 128), (g_UIPanelCurrent->pos.vy + 24), 3,
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
-        line   = i & BYTE_MASK;
-        entry  = g_UIPanelCurrent->u.battle.row_base + line;
+        line  = i & BYTE_MASK;
+        entry = g_UIPanelCurrent->u.battle.row_base + line;
+        PORT(if (!InBounds(entry, BATTLE_TARGET_SLOT_COUNT)) continue;)
         slot_b = g_BattleTargetRows[entry].slot_01;
-        sum    = g_GeneAPCosts[g_BattleTargetRows[entry].slot_00];
+        sum    = ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, g_BattleTargetRows[entry].slot_00, 0);
         if (slot_b != GAME_NONE) {
-            sum += g_GeneAPCosts[slot_b];
+            sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_b, 0);
         }
         slot_c = g_BattleTargetRows[entry].slot_02;
         if (slot_c != GAME_NONE) {
-            sum += g_GeneAPCosts[slot_c];
+            sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_c, 0);
         }
         clut = 0;
         if (g_Game.members[g_BattleMessageSlot->slot].chr.ap < (sum & BYTE_MASK)) {
@@ -509,18 +510,19 @@ MATCH static void Battle_DrawCommandList(void) {
                          (g_UIPanelCurrent->pos.vx + 128), (g_UIPanelCurrent->pos.vy + 24), 3,
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
-        line   = i & BYTE_MASK;
-        entry  = g_UIPanelCurrent->u.battle.row_base + line;
+        line  = i & BYTE_MASK;
+        entry = g_UIPanelCurrent->u.battle.row_base + line;
+        PORT(if (!InBounds(entry, GENE_COMBO_SLOT_COUNT)) continue;)
         slot_a = g_GeneCombos[entry].gate_03;
         if (slot_a != GAME_NONE) {
             slot_b = g_GeneCombos[entry].slot_01;
-            sum    = g_GeneAPCosts[g_GeneCombos[entry].slot_00];
+            sum    = ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, g_GeneCombos[entry].slot_00, 0);
             if (slot_b != GAME_NONE) {
-                sum += g_GeneAPCosts[slot_b];
+                sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_b, 0);
             }
             slot_c = g_GeneCombos[entry].slot_02;
             if (slot_c != GAME_NONE) {
-                sum += g_GeneAPCosts[slot_c];
+                sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_c, 0);
             }
             line_y = line << 5;
             clut   = 0;

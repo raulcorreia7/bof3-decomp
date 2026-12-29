@@ -9,10 +9,14 @@ MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
     u8 value;
     u8 sel;
 
+    ReturnValueIfNull(sub, SELF(Actor)->direction);
+    ReturnValueIfNull(target, SELF(Actor)->direction);
     sel           = SELF(Actor)->direction;
     g_ScriptState = sub;
     sel           = Script_OpsUpdateFlow(sub, target, sel);
     script        = target[sub->cursor];
+    PORT(if (script < ACTOR_SCRIPT_GROUP_WALK_FACING_0_1 ||
+             (script & ACTOR_SCRIPT_GROUP_MASK) == ACTOR_SCRIPT_GROUP_SOUND) return sel;)
     switch (script & ACTOR_SCRIPT_GROUP_MASK) {
         case ACTOR_SCRIPT_GROUP_WALK_FACING_0_1:
         case ACTOR_SCRIPT_GROUP_WALK_FACING_2_3:

@@ -390,6 +390,8 @@ MATCH void Battle_PlaceEnemyPanels(void) {
     s16              y;
     s16              saved_y;
 
+    ReturnIfOob(g_Battle.enemy_count, BATTLE_ENEMY_SLOT_COUNT + 1);
+    ReturnIfOob(g_Battle.scroll_dir, BATTLE_SCROLL_DIR_COUNT);
     total = 0;
     for (i = 0; i < ARRAY_COUNT(groups); i++) {
         groups[i].id = -1;
@@ -411,6 +413,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             }
         }
     }
+    ReturnIfZero(total);
     if (g_Battle.enemy_count >= 2) {
         for (j = 1; j < total; j++) {
             for (i = j - 1; i < total - 1; i++) {
@@ -427,7 +430,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
     panels = 0;
     /* The enemy panels take the slots from 0xC down, one per enemy the side shows. */
     if (g_Battle.scroll_dir >= 2) {
-        for (i = 0; groups[i].id != -1; i++) {
+        for (i = 0; PORT_EXPR(groups[i].id != -1, i < total); i++) {
             k       = 0;
             j       = groups[i].count;
             y       = y - 0x15;
@@ -437,6 +440,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                 if (j == 0) {
                     break;
                 }
+                PORT(if (!ACTOR_IN_USE(g_BattleEnemyBattlers[k])) continue;)
                 if (groups[i].id == g_BattleEnemyBattlers[k].enemy_id.byte.type) {
                     groups[i].count = groups[i].count - 1;
                     UI_PanelOpenTask(0xC - panels, 3);
@@ -465,12 +469,12 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             y = y + (groups[i].count - 1) * 8;
             i++;
             /* The last group ends the list. */
-            if (groups[i].id == -1) {
+            if (PORT_EXPR(groups[i].id == -1, i >= total)) {
                 break;
             }
             y = y + 2;
         }
-        for (i = 0; groups[i].id != -1; i++) {
+        for (i = 0; PORT_EXPR(groups[i].id != -1, i < total); i++) {
             k       = 0;
             j       = groups[i].count;
             y       = y - 0x15;
@@ -480,6 +484,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                 if (j == 0) {
                     break;
                 }
+                PORT(if (!ACTOR_IN_USE(g_BattleEnemyBattlers[k])) continue;)
                 if (groups[i].id == g_BattleEnemyBattlers[k].enemy_id.byte.type) {
                     groups[i].count = groups[i].count - 1;
                     UI_PanelOpenTask(0xC - panels, 3);

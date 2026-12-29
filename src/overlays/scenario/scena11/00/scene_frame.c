@@ -4,13 +4,9 @@
 
 /* func_801F70BC */
 MATCH static void Scene_BoatSwayUpdate(void) {
-    u8* entity;
-#ifdef AVOID_UB
-    /* Retail reads entity uninitialized ($v0 holds g_Self from the caller). */
-    entity = SELF(u8);
-#endif
+    Actor* entity PORT(= SELF(Actor));
 
-    g_SceneEntityTypeHandlers[entity[1]]();
+    g_SceneEntityTypeHandlers[SafeIndex(entity->header.mode, SCENA11_ENTITY_TYPE_HANDLERS_COUNT, 0)]();
     g_AreaCameraRefreshCount = 2;
 }
 

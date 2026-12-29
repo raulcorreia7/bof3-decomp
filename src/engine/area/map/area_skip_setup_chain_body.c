@@ -11,6 +11,7 @@ MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
 
     keep_going = 1;
     while (keep_going) {
+        ReturnValueIfNull(cursor, NULL);
         opcode = *cursor;
         if (opcode >= AREA_SETUP_CONTROL_IF) {
             switch (opcode) {
@@ -30,6 +31,7 @@ MATCH u8* Area_SkipSetupChainBody(u8* cursor) {
                 case AREA_SETUP_CONTROL_CHAIN_ELSE:
                     cursor += 1;
                     break;
+                    PORT(default : return NULL;)
             }
         } else {
             cursor += s_ScriptOpcodeLengths[opcode >> 4];
@@ -52,10 +54,12 @@ MATCH u8* Area_SkipSetupIf(u8* script) {
     script += 3;
     opcode = *script;
     while (opcode != AREA_SETUP_CONTROL_BLOCK_END) {
+        PORT(if (opcode == AREA_SETUP_CONTROL_STREAM_END) return script;)
         if (opcode >= AREA_SETUP_CONTROL_IF) {
             if (opcode < AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 script = Area_SkipSetupBranch(script);
             }
+            ReturnValueIfNull(script, NULL);
             if (*script == AREA_SETUP_CONTROL_BLOCK_ELSE) {
                 script++;
             }

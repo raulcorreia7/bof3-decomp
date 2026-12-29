@@ -414,7 +414,9 @@ MATCH void Battle_TurnNextPick(void) {
     s8            dy;
 
     while (g_Battle.turn_cursor < g_Battle.turn_count) {
-        if (g_Battle.turn_order[g_Battle.turn_cursor] == 0xFF) {
+        BreakIfOob(g_Battle.turn_cursor, BATTLE_TURN_SLOT_COUNT);
+        if (PORT_EXPR(g_Battle.turn_order[g_Battle.turn_cursor] == GAME_NONE,
+                      !InBounds(g_Battle.turn_order[g_Battle.turn_cursor], COMBATANT_COUNT))) {
             g_Battle.turn_cursor++;
             continue;
         }
@@ -467,21 +469,16 @@ MATCH void Battle_TurnNextPick(void) {
             dy                       = g_BattlePanelOffsetsY[(u16)index];
             g_Battle.target_screen_y = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
-        } else
-#ifdef AVOID_UB
-            /* Retail indexes g_BattleEnemyBattlers[target - 3] even when target_selector carries a non-single-target flag (e.g. 0x40). */
-            if ((u32)(target - BATTLE_PARTY_CHARACTERS_COUNT) < 8U)
-#endif
-            {
-                g_Battle.selected_actor  = (PartyMember*)&ENEMY_COMBATANT(target);
-                g_Battle.active_turn     = (BattleTurn*)&ENEMY_COMBATANT(target).turn.command.target;
-                target_enemy             = target - 3;
-                actor                    = g_BattleSelectedActor;
-                g_Battle.target_screen_x = actor->screen_x.value + g_BattleEnemyBattlers[target_enemy].panel_offset_x;
-                dy                       = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
-                g_Battle.target_screen_y = actor->screen_y.value + dy;
-                g_Battle.target_screen_depth = actor->depth;
-            }
+        } else if (InBounds(target - BATTLE_PARTY_CHARACTERS_COUNT, BATTLE_ENEMY_SLOT_COUNT)) {
+            g_Battle.selected_actor      = (PartyMember*)&ENEMY_COMBATANT(target);
+            g_Battle.active_turn         = (BattleTurn*)&ENEMY_COMBATANT(target).turn.command.target;
+            target_enemy                 = target - 3;
+            actor                        = g_BattleSelectedActor;
+            g_Battle.target_screen_x     = actor->screen_x.value + g_BattleEnemyBattlers[target_enemy].panel_offset_x;
+            dy                           = g_BattleEnemyBattlers[target_enemy].panel_offset_y;
+            g_Battle.target_screen_y     = actor->screen_y.value + dy;
+            g_Battle.target_screen_depth = actor->depth;
+        }
         g_Battle.phase.sub_step++;
         g_Battle.turn_cursor++;
         return;
@@ -501,7 +498,9 @@ MATCH void Battle_TurnNextStart(void) {
 
 /* func_801D3014 */
 MATCH void Battle_RunTurnAction(void) {
-    g_BattleTurnActionSubStepHandlers[g_Battle.phase.sub_step]();
+    /* A cancelled scripted action takes the normal pass path. */
+    g_BattleTurnActionSubStepHandlers[SafeIndex(g_Battle.phase.sub_step, BATTLE_TURN_ACTION_SUBSTEP_COUNT,
+                                                BATTLE_ACTION_NONE)]();
 }
 
 /* func_801D3050 */
