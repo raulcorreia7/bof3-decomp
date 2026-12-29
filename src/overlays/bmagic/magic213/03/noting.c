@@ -139,7 +139,7 @@ MATCH static void BMagic_NotingSparkleUpdate(void) {
 
 /* func_801EF524 */
 MATCH static void BMagic_NotingSparkleDraw(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicNotingSparkleStepHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID_FROM(s_BMagicNotingSparkleStepHandlers, 1);
 }
 
 /* func_801EF5BC */

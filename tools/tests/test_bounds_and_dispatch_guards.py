@@ -497,6 +497,16 @@ int main(void) {
         assert(s_dispatch_calls == 0);
         SYS_DISPATCH_BYTE(tbl, 0);
         assert(s_dispatch_calls == 1);
+
+        /* Thunder Clap has one mode followed by four bolt steps. */
+        const VoidFn bolt[5] = {NULL, NULL, dispatch_ok, NULL, dispatch_ok};
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, neg);
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, 0);
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, 1);
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, 3);
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, 4);
+        SYS_DISPATCH_BYTE_FROM(bolt, 1, 255);
+        assert(s_dispatch_calls == 3);
     }
 
     /* SAFETY_MSG_RETURN_IF_NEG_INDEX exits cleanly */
