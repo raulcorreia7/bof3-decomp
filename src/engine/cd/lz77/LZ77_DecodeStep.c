@@ -29,8 +29,10 @@ s32 LZ77_DecodeStep(void) {
     ctx   = g_LZ77DecodeContext;
     dest  = PSX_UNPACK_ADDR(u8, ctx->dest);
     src   = PSX_UNPACK_ADDR(u8, ctx->src);
-    /* Only bytes inside the scratchpad have a guest mapping. */
-    limit = PSX_UNPACK_ADDR(u8, ctx->limit - 1) + 1;
+    /* EMI_SectorCopyToScratchpad fills SCRATCH_PAD_SIZE raw host bytes from
+     * SP_PTR(u8, 0); measure the window end from that base so widened pointer
+     * slots in 64-bit hosts do not extend the compressed byte stream. */
+    limit = SP_PTR(u8, 0) + (ctx->limit - PSX_PACK_ADDR(SP_PTR(u8, 0)));
 
     switch (ctx->state) {
         case LZ77_DECODER_MATCH_OFFSET:
