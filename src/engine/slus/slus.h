@@ -1056,30 +1056,30 @@ extern PORT(const) Callback g_SndSEReaders[SND_BANK_COUNT];
 void SYS_ShowFileNotFound(void);
 
 /* Map commands share a dispatch slot, but each decoder takes its own record
- * type. Preserve the retail addresses and expose exact callback types to C. */
-#define AREA_CELL_COMMAND(handler)                                              \
+ * type. Preserve the retail addresses and expose exact callback types to C and C++. */
+#define AREA_CELL_COMMAND(handler, type)                                        \
     PORT_HELPER static inline void handler##Command(u8* record, s32 x, s32 y) { \
-        handler((void*)record, x, y);                                           \
+        handler((type*)(void*)record, x, y);                                    \
     }
-#define AREA_BUNDLE_COMMAND(handler)                                \
+#define AREA_BUNDLE_COMMAND(handler, type)                          \
     PORT_HELPER static inline void handler##Command(void* record) { \
-        handler(record);                                            \
+        handler((type*)record);                                     \
     }
 
-AREA_CELL_COMMAND(Area_DrawCellQuad)
-AREA_CELL_COMMAND(Area_DrawGouraudQuads)
-AREA_CELL_COMMAND(Area_DrawPartAnimation)
-AREA_CELL_COMMAND(Area_DrawPartQuads)
-AREA_CELL_COMMAND(Area_DrawParts)
-AREA_CELL_COMMAND(Area_RetagBundle23AndRun)
-AREA_CELL_COMMAND(Area_RetagBundle25AndRun)
-AREA_CELL_COMMAND(BMagic_QuakeDrawTile)
-AREA_CELL_COMMAND(BMagic_QuakeMapCellDrawSpinQuads)
-AREA_CELL_COMMAND(Effect_DrawShadedQuads)
-AREA_BUNDLE_COMMAND(Area_AnimateClut)
-AREA_BUNDLE_COMMAND(Area_CellWriteRecord)
-AREA_BUNDLE_COMMAND(Area_DrawGouraudQuad)
-AREA_BUNDLE_COMMAND(Area_ReadTintRecord)
+AREA_CELL_COMMAND(Area_DrawCellQuad, u32)
+AREA_CELL_COMMAND(Area_DrawGouraudQuads, ScenePart)
+AREA_CELL_COMMAND(Area_DrawPartAnimation, ScenePart)
+AREA_CELL_COMMAND(Area_DrawPartQuads, ScenePart)
+AREA_CELL_COMMAND(Area_DrawParts, ScenePart)
+AREA_CELL_COMMAND(Area_RetagBundle23AndRun, u32)
+AREA_CELL_COMMAND(Area_RetagBundle25AndRun, u32)
+AREA_CELL_COMMAND(BMagic_QuakeDrawTile, ScenePart)
+AREA_CELL_COMMAND(BMagic_QuakeMapCellDrawSpinQuads, ScenePart)
+AREA_CELL_COMMAND(Effect_DrawShadedQuads, ScenePart)
+AREA_BUNDLE_COMMAND(Area_AnimateClut, u8)
+AREA_BUNDLE_COMMAND(Area_CellWriteRecord, u8)
+AREA_BUNDLE_COMMAND(Area_DrawGouraudQuad, u32)
+AREA_BUNDLE_COMMAND(Area_ReadTintRecord, u8)
 
 #undef AREA_CELL_COMMAND
 #undef AREA_BUNDLE_COMMAND
