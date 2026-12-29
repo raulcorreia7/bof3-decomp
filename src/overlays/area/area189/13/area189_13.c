@@ -312,13 +312,13 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     s16*      ty;
     s16*      tx;
 
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
     /* Open-coded: setRECT stores w before h, retail stores h first. */
-    window->x       = 32;
-    window->y       = 0;
-    window->h       = 32;
-    window->w       = 32;
+    window->x = 32;
+    window->y = 0;
+    window->h = 32;
+    window->w = 32;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
@@ -331,13 +331,13 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     prim->clut  = getClut(0, 0x1E4);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
     /* Open-coded for the same h-before-w order. */
-    window->x       = 0;
-    window->y       = 0;
-    window->h       = 256;
-    window->w       = 256;
+    window->x = 0;
+    window->y = 0;
+    window->h = 256;
+    window->w = 256;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 

@@ -54,13 +54,13 @@ MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     s32       origin;
     s32       height;
 
-    rect            = GFX_CURSOR(s16);
-    rect[0]         = 0xD0;
-    rect[1]         = 0x40;
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[2]         = 0x10;
-    rect[3]         = 0x10;
+    rect    = GFX_CURSOR(s16);
+    rect[0] = 0xD0;
+    rect[1] = 0x40;
+    next    = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[2] = 0x10;
+    rect[3] = 0x10;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 
@@ -99,13 +99,13 @@ MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     SetShadeTex(prim, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 
-    rect            = GFX_CURSOR(s16);
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[0]         = 0;
-    rect[1]         = 0;
-    rect[2]         = 0x100;
-    rect[3]         = 0x100;
+    rect = GFX_CURSOR(s16);
+    next = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[0] = 0;
+    rect[1] = 0;
+    rect[2] = 0x100;
+    rect[3] = 0x100;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 }

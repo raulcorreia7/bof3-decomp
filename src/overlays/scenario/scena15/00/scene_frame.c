@@ -290,8 +290,8 @@ MATCH static void Scene_GlowStart(void) {
         task->pos.z.fixed        = pz;
     }
 
-    cursor             = g_GfxPrimCursor;
-    g_GfxPrimCursor    = cursor + sizeof(RECT);
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + sizeof(RECT));
     ((RECT*)cursor)->x = 0x340;
     ((RECT*)cursor)->y = 0x100;
     ((RECT*)cursor)->w = 0xC0;
@@ -311,8 +311,8 @@ MATCH static void Scene_GlowStart(void) {
     setRGB0(tile, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(TILE));
 
-    cursor          = g_GfxPrimCursor;
-    g_GfxPrimCursor = cursor + sizeof(RECT);
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + sizeof(RECT));
     memcpy(cursor, &g_GfxCurrentBuffer->draw.clip, sizeof(RECT));
     SetDrawArea(GFX_CURSOR(DR_AREA), (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_AREA));

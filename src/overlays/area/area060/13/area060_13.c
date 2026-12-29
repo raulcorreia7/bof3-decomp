@@ -50,7 +50,7 @@ MATCH void Area_BridgeDrawBackdrop(void) {
     s32       y;
 
     rect = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += sizeof(RECT);
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
     rect->x = 0xE0;
     rect->y = 0;
     rect->w = rect->h = 0x20;
@@ -68,7 +68,7 @@ MATCH void Area_BridgeDrawBackdrop(void) {
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
     rect = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += sizeof(RECT);
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
     rect->x = 0;
     rect->y = 0;
     rect->w = rect->h = 0x100;

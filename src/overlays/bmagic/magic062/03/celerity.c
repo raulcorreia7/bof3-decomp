@@ -271,6 +271,7 @@ MATCH void BMagic_BuffSpikeDraw(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
+    GFX_REQUIRE_BATCH(8 * sizeof(POLY_G3));
     first = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[1] = 0x50;

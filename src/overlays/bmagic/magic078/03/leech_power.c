@@ -189,6 +189,7 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(DR_MODE));
 
+    GFX_REQUIRE_BATCH(16 * sizeof(POLY_F4) + 12 * sizeof(LINE_F4));
     base                        = g_GfxPrimCursor;
     line_base                   = base + 16 * sizeof(POLY_F4);
     line                        = (LINE_F4*)line_base;

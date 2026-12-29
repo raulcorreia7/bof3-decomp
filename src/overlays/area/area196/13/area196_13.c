@@ -271,12 +271,12 @@ MATCH void Area_DesertManmoDrawSweep(void) {
     size[1] = -((SELF(Actor)->timer << 1) & 0x3F);
 
     for (i = 0; i < 2; i++) {
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x40;
-        window->w       = 0x40;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x40;
+        window->w = 0x40;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
 
@@ -328,12 +328,12 @@ MATCH void Area_DesertManmoDrawSweep(void) {
         prim->clut  = getClut(0, 483);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
 
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x100;
-        window->w       = 0x100;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x100;
+        window->w = 0x100;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
     }

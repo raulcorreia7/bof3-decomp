@@ -132,6 +132,7 @@ MATCH static void BMagic_FireWhipDrawRing(void) {
     u32 i;
     u32 row;
 
+    GFX_REQUIRE_BATCH(8 * sizeof(POLY_G3));
     BMagic_FireWhipSetModelMatrix();
     prim = g_GfxPrimCursor;
     i    = 0;

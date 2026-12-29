@@ -691,6 +691,72 @@ int main(int argc, char** argv) {
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_native_graphics_capacity(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "graphics-capacity",
+        r"""
+#include <assert.h>
+#include "overlays/bmagic/magic008/00/magic008_00.h"
+
+GFX_DEFINE_NATIVE_PRIM_ARENA();
+u8 g_GfxBufferIndex = 1;
+u8* g_GfxPrimCursor;
+u8 g_GfxTransferCount;
+PsxAddress g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT];
+u16 g_GfxTransferDestParams[GFX_TRANSFER_PARAM_COUNT];
+static ScratchPad scratch;
+static PartyMember caster;
+static int upload;
+
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+void Script_Select(u8 script) {
+    assert(script == 12);
+    if (upload && g_GfxTransferCount < GFX_TRANSFER_QUEUE_COUNT) {
+        g_GfxTransferSources[g_GfxTransferCount++] = &caster.facing;
+    }
+}
+
+int main(void) {
+    u8* limit = GFX_PRIM_BUFFER_LIMIT(1);
+    size_t bytes = 16 * sizeof(POLY_F4) + 12 * sizeof(LINE_F4);
+    int i;
+    assert((uptr)GFX_PRIM_BUFFER_START(1) % sizeof(void*) == 0);
+    assert(Gfx_PacketsFit(limit - bytes, limit, bytes));
+    assert(!Gfx_PacketsFit(limit - bytes + 1, limit, bytes));
+    g_GfxPrimCursor = limit - sizeof(RECT);
+    for (i = 0; i < 128; i++) {
+        GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
+        GFX_CURSOR(POLY_GT4)->y3 = 42;
+    }
+    assert(g_GfxPrimCursor == limit);
+
+    SELF_SET(&caster);
+    BMagic_SelectHitScript();
+    assert(g_GfxTransferCount == 0);
+    upload = 1;
+    BMagic_SelectHitScript();
+    assert(g_GfxTransferCount == 0 && !g_GfxTransferSources[0]);
+    g_GfxTransferCount = GFX_TRANSFER_QUEUE_COUNT;
+    g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] = &caster.facing;
+    BMagic_SelectHitScript();
+    assert(g_GfxTransferCount == GFX_TRANSFER_QUEUE_COUNT);
+    assert(g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] == &caster.facing);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
 def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
     failures = []
     for case in ("white", "black", "menu"):

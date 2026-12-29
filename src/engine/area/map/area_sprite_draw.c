@@ -36,7 +36,7 @@ MATCH void Area_DrawObjectSprite(void) {
     VIEWPORT_SPRITE_CULL(SELF(Actor), SELF(Actor)->screen_x, SELF(Actor)->screen_y);
     if (SELF(Actor)->active_flags & 0x8) {
         RECT* rect = GFX_CURSOR(RECT);
-        g_GfxPrimCursor += sizeof(RECT);
+        GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
         rect->x = 832;
         rect->y = 256;
         setWH(rect, 192, 256);
@@ -152,7 +152,7 @@ MATCH void Area_DrawObjectSprite(void) {
     }
     if (SELF(Actor)->active_flags & 0x8) {
         RECT* rect = GFX_CURSOR(RECT);
-        g_GfxPrimCursor += sizeof(RECT);
+        GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
         *rect = g_GfxCurrentBuffer->draw.clip;
         SetDrawArea(GFX_CURSOR(DR_AREA), rect);
         GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(DR_AREA));

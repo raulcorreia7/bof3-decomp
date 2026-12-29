@@ -128,13 +128,13 @@ MATCH static void Area_BlackShipSetTexWindow(s32 x, s32 y, s32 width, s32 height
     s16*   next;
     Actor* work;
 
-    rect            = GFX_CURSOR(s16);
-    rect[0]         = x;
-    rect[1]         = y;
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[2]         = width;
-    rect[3]         = height;
+    rect    = GFX_CURSOR(s16);
+    rect[0] = x;
+    rect[1] = y;
+    next    = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[2] = width;
+    rect[3] = height;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     work = SELF(Actor);
     Area_CellAddPrim(work->pos.x.fixed, work->pos.y.fixed, 0, sizeof(DR_TWIN));
