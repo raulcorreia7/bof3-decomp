@@ -1086,8 +1086,6 @@ void func_801EF644(void);
 void func_801EF72C(void);
 void func_801EFD30(void);
 /* func_801AF494 */
-/* func_801AF930 */
-void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 
 FAKE_ALIAS_DECL(u8 g_BattleUIStep_nv);
 

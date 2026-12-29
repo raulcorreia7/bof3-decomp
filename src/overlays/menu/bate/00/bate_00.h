@@ -4,7 +4,6 @@
 /* The etc/bate/00 overlay's local declarations. */
 
 #include "shared/etc.h"
-#include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
 #define BATE_EQUIP_PREVIEW_PAIR_COUNT 2
@@ -122,8 +121,6 @@ void Menu_DrawIcon(u16 sprite_x, u16 sprite_y, u8 icon_column, u8 shade_mode);
 
 void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 
-/* func_801AF930 */
-void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 /* func_801AF494 */
 
 /* func_801D78A8 */
@@ -136,8 +133,6 @@ extern char g_BateUnequipped[BATE_UNEQUIPPED_LABEL_SIZE];
 extern char g_BateTrainingTallyFormat[BATE_TRAINING_FORMAT_SIZE];
 extern char g_BateTrainingGainFormat[BATE_TRAINING_FORMAT_SIZE];
 
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801D0DD8 */
 void Menu_BateStep0(void);
 /* func_801D0E04 */

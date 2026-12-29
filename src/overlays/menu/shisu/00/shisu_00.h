@@ -4,7 +4,6 @@
 /* The etc/shisu/00 overlay's local declarations. */
 
 #include "shared/etc.h"
-#include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
@@ -79,8 +78,6 @@ extern s32*               g_ShisuModels;
 extern const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
-/* func_801AF930 */
-void        UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 extern void Shisu_UpdateBaseScale(void);
 /* func_801D2C0C */
 extern void Shisu_UpdateBase(void);
@@ -169,11 +166,6 @@ void Shisu_FadeColorsUp(void);
 void Shisu_Task3PanelSetPosX(void);
 /* func_801D32A0 */
 void Shisu_Task3PanelSlideOut(void);
-
-/* func_8015B2AC */
-void SYS_TransformLightVector(s16* out, s32* in);
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 s32  Char_GetExpForLevel(s32 character, s32 level);

@@ -6,10 +6,6 @@
 #include "game.h"
 #include "area/effects.h"
 #include "scenario/runtime.h"
-#include "menu/save_data.h"
-
-/* func_801576FC */
-void Area_ApplyCellPatches(u8* record);
 
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
@@ -204,6 +200,9 @@ typedef struct TorchGaugeCell {
     u8 u;    /* 0x01 */
 } TorchGaugeCell;
 
+ASSERT_OFFSET(TorchGaugeCell, u, 0x01);
+ASSERT_SIZE(TorchGaugeCell, 0x02);
+
 /* State count of a torch gauge cell table (two gauge states). */
 #define TORCH_GAUGE_STATE_COUNT 2
 
@@ -212,10 +211,8 @@ typedef struct TorchGaugeCells {
     TorchGaugeCell rows[TORCH_GAUGE_STATE_COUNT]; /* 0x00 */
 } TorchGaugeCells;
 
-ASSERT_SIZE(TorchGaugeCell, 0x02);
-ASSERT_OFFSET(TorchGaugeCell, u, 0x01);
-ASSERT_SIZE(TorchGaugeCells, 0x04);
 ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
+ASSERT_SIZE(TorchGaugeCells, 0x04);
 
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
@@ -223,7 +220,6 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType);
 extern u8 g_MenuMasterStep;
 /* func_801F3360 */
 void      Area_ActorZoomOut(void);
-s32       Actor_StartMessage(ScriptState* entry_record);
 void      Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void      Area_DrawHUDBanner(s16 x, s16 y);
 
@@ -436,13 +432,7 @@ void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
 extern PORT(const) Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 
-void Area_EncounterRollThreshold(u32 keep_armed);
-s8   Area_FindOverlappingActor(void);
-u8   Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
-
-bool Game_RequestInteract(void);
-
-bool Game_WorldMapRequest(void);
+u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 
 #define AREA_TARGET_START()           \
     do {                              \
