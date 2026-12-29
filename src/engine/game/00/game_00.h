@@ -1158,6 +1158,59 @@ extern PORT(const) Callback g_Scenario19RunHandlers[SCENARIO_19_RUN_HANDLER_COUN
 /* D_801F6DE8 */
 extern PORT(const) Callback g_Scenario19DispatchHandlers[SCENARIO_19_DISPATCH_HANDLER_COUNT];
 
+/* The run and dispatch tables have different lengths in each chapter. Chapter zero has no dispatch row. */
+#define SCENARIO_ROW_SIZE(id)                                                                             \
+    (dispatch ? ARRAY_COUNT(g_Scenario##id##DispatchHandlers) : ARRAY_COUNT(g_Scenario##id##RunHandlers))
+
+PORT_HELPER static inline u32 Game_ScenarioRowSize(u32 chapter, int dispatch) {
+    switch (chapter) {
+        case SCENARIO_NEW_GAME:
+            return dispatch ? 0 : ARRAY_COUNT(g_Scenario00RunHandlers);
+        case SCENARIO_CEDAR_WOODS:
+            return SCENARIO_ROW_SIZE(01);
+        case SCENARIO_MCNEIL_MANOR:
+            return SCENARIO_ROW_SIZE(02);
+        case SCENARIO_WYNDIA:
+            return SCENARIO_ROW_SIZE(03);
+        case SCENARIO_MOMO_TOWER:
+            return SCENARIO_ROW_SIZE(04);
+        case SCENARIO_CONTEST:
+            return SCENARIO_ROW_SIZE(05);
+        case SCENARIO_RHAPALA:
+            return SCENARIO_ROW_SIZE(06);
+        case SCENARIO_ANGEL_TOWER:
+            return SCENARIO_ROW_SIZE(07);
+        case SCENARIO_ADULT_DAUNA:
+            return SCENARIO_ROW_SIZE(08);
+        case SCENARIO_HIDDEN_FACTORY:
+            return SCENARIO_ROW_SIZE(09);
+        case SCENARIO_JUNK_TOWN:
+            return SCENARIO_ROW_SIZE(10);
+        case SCENARIO_SHISU:
+            return SCENARIO_ROW_SIZE(11);
+        case SCENARIO_BLACK_SHIP:
+            return SCENARIO_ROW_SIZE(12);
+        case SCENARIO_DRAGNIER:
+            return SCENARIO_ROW_SIZE(13);
+        case SCENARIO_DESERT_OF_DEATH:
+            return SCENARIO_ROW_SIZE(14);
+        case SCENARIO_MYRIA_STATION:
+            return SCENARIO_ROW_SIZE(15);
+        case SCENARIO_TITLE:
+            return SCENARIO_ROW_SIZE(16);
+        case SCENARIO_ENDING:
+            return SCENARIO_ROW_SIZE(17);
+        case SCENARIO_UNUSED_18:
+            return SCENARIO_ROW_SIZE(18);
+        case SCENARIO_UNUSED_19:
+            return SCENARIO_ROW_SIZE(19);
+        default:
+            return 0;
+    }
+}
+
+#undef SCENARIO_ROW_SIZE
+
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \
         (on_tidal_caves)();                                         \

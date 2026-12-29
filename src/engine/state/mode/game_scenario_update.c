@@ -14,6 +14,7 @@ MATCH void Game_ScenarioUpdate(void) {
 MATCH void Game_ScenarioDispatchRecord(Actor* record) {
     Actor* actor;
 
+    ReturnIfNull(record);
     actor = record;
     if (actor->message_id & 0x4000) {
         Scene_DispatchObject(actor);

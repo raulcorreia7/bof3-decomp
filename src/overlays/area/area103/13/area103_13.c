@@ -362,12 +362,14 @@ MATCH static void Area_ZubloSceneWaitCue(void) {
 
     if (*g_ScriptVars == 0xC) {
         SELF(Actor)->header.step++;
-        g_AreaSceneMode                    = 0x23;
-        slot                               = Actor_FindFreeSpawned() & BYTE_MASK;
-        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[slot].type         = 0x18;
-        g_SpawnedActors[slot].header.mode  = 0x17;
-        g_SpawnedActors[slot].header.step  = 0x0A;
+        g_AreaSceneMode = 0x23;
+        slot            = Actor_FindFreeSpawned() & BYTE_MASK;
+        PORT_WHEN(InBounds(slot, ACTOR_SLOT_COUNT)) {
+            g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[slot].type         = 0x18;
+            g_SpawnedActors[slot].header.mode  = 0x17;
+            g_SpawnedActors[slot].header.step  = 0x0A;
+        }
     }
     Area_StepSceneFrame();
 }

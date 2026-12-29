@@ -2508,6 +2508,7 @@ MATCH
 
 /* func_801FD084 */
 MATCH void Scene_DispatchManorActor(Actor* record) {
+    SAFETY_RETURN_IF_SCENE_ACTOR_INVALID(g_SceneManorActorHandlers, SCENA02_MANOR_ACTOR_HANDLERS_COUNT, record);
     g_SceneManorActorHandlers[record->callback_index](record, &g_Scenario2Flags);
 }
 

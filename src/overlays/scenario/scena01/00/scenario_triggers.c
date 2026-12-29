@@ -160,6 +160,7 @@ MATCH void Scene_SeedLeadActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_ScenePa
 
 /* func_801FD444 */
 MATCH void Scene_DispatchWoodsActor(Actor* record) {
+    SAFETY_RETURN_IF_SCENE_ACTOR_INVALID(g_SceneWoodsActorHandlers, SCENA01_WOODS_ACTOR_HANDLERS_COUNT, record);
     g_SceneWoodsActorHandlers[record->callback_index](record, &g_Scenario1Flags);
 }
 
