@@ -28,7 +28,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 2:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 g_ScenarioState.sub_step = 3;
                 g_ScriptVars[0]++;
             }
@@ -78,7 +78,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             }
             break;
         case 7:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 g_ScenarioState.sub_step = 8;
                 g_ScriptVars[0]++;
             }

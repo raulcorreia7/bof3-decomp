@@ -275,7 +275,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             }
             break;
         case 4:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA14_019, 5);
             }
             break;
@@ -288,7 +288,7 @@ MATCH static void Scene_RunDesertGuide(void) {
             }
             break;
         case 6:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA14_020, 7);
             }
             break;

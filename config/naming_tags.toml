@@ -11,7 +11,8 @@
 "src/engine/cd/drive" = ["CD"]
 "src/engine/cd/lz77" = ["LZ77"]
 "src/engine/emi/loader" = ["EMI"]
-"src/engine/game/00" = []
+# Game identifies the host scenario table bounds helper in src/engine/game/00/game_00.h.
+"src/engine/game/00" = ["Game"]
 "src/engine/gfx" = ["GFX"]
 "src/engine/input/pad" = ["INPUT"]
 "src/engine/party" = ["Char", "Item", "Party"]

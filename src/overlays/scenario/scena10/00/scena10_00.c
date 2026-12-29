@@ -502,7 +502,7 @@ MATCH void Scene_RunGarrFlashback(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_ScriptVars[0]          = 1;
@@ -969,7 +969,7 @@ MATCH void Scene_RunGuildDock(void) {
             }
             break;
         case 5:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) == 0) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0xA);
                 g_ScenarioState.step     = 0;
@@ -1074,7 +1074,7 @@ MATCH void Scene_RunGuildDock(void) {
             }
             break;
         case 19:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) == 0) {
                 g_ScenarioState.sub_step = 20;
             }
             break;
@@ -1151,7 +1151,7 @@ MATCH void Scene_RunShipParts(void) {
             }
             break;
         case 4:
-            if ((g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) == 0) {
+            if ((SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) == 0) {
                 if ((Scene_HasEnoughParts() & BYTE_MASK) != 0) {
                     for (i = 0; i < 8; i++) {
                         SCENE_PART_STOCK(i) = 0;
@@ -1185,7 +1185,7 @@ MATCH void Scene_RunShipParts(void) {
             }
             break;
         case 9:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) == 0) {
                 g_ScenarioState.sub_step = 2;
             }
             break;
@@ -1458,7 +1458,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             if (g_ScriptVars[0] != 0xA) {
                 break;
             }
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
@@ -1543,7 +1543,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step = 0x11;
             break;
         case 17:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_SceneCameraShaking = 0;
@@ -1692,7 +1692,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step                               = 0x1E;
             break;
         case 30:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x1F;
@@ -1773,7 +1773,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step                               = 0x24;
             break;
         case 36:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x25;
@@ -1792,7 +1792,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step                               = 0x26;
             break;
         case 38:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x27;
@@ -1813,7 +1813,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_ScenarioState.sub_step                               = 0x28;
             break;
         case 40:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             if (--g_ScenarioState.timer != 0) {

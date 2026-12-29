@@ -1160,14 +1160,18 @@ MATCH void Scene_ModeEnterArea(void) {
 
 /* func_801FA6BC */
 MATCH void Scene_BeginSampleFight(u8 point) {
-    u8  slot;
+    u8 slot;
+    PORT(u8 preallocated_slot;)
     s32 row;
     s32 x;
     s32 y;
 
+    /* The sample actor carries the encounter and victory flag through the fight. */
+    PORT(preallocated_slot = Actor_FindFreeSpawned();)
+    ReturnIfOob(preallocated_slot, ACTOR_SLOT_COUNT);
     Game_SetScriptActive();
     g_ScriptVars[0]  = 1;
-    slot             = Actor_FindFreeSpawned();
+    slot             = PORT_EXPR(Actor_FindFreeSpawned(), preallocated_slot);
     g_SceneActorSlot = slot;
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags     = ACTOR_FLAG_IN_USE;
@@ -1244,7 +1248,7 @@ MATCH void Scene_RunDesertGuide(void) {
             }
             break;
         case 4:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA15_019, 5);
             }
             break;
@@ -1257,7 +1261,7 @@ MATCH void Scene_RunDesertGuide(void) {
             }
             break;
         case 6:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 SCENARIO_MESSAGE_WAIT(MSG_SCENA15_020, 7);
             }
             break;
@@ -1400,7 +1404,7 @@ MATCH void Scene_RunStationVisions(void) {
             }
             break;
         case 5:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 i = 5;
                 do {
                     r = Scene_SetupParty((u8)i);

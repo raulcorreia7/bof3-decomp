@@ -362,8 +362,10 @@ MATCH s32 Actor_StartMessage(ScriptState* entry_record) {
         return 0;
     }
     if (flags & 0x8000) {
-        entry = g_AreaLoads[g_GameArea.area_id];
-        list  = entry->setup_lists;
+        entry = SAFETY_AREA_LOAD(g_AreaLoads, g_GameArea.area_id);
+        ReturnValueIfNull(entry, 0);
+        list = entry->setup_lists;
+        ReturnValueIfNull(list, 0);
         Area_RunSetupRecords(list[flags & 0xFFF]);
         if ((u16)entry_record->message_id & 0x8000) {
             goto stored;
