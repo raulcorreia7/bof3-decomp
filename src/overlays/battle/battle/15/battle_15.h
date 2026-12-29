@@ -673,23 +673,6 @@ FAKE_ALIAS_DECL(volatile u16 g_BattleCalcAttackerPower);
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */
 void Battle_OpenChoicePanel(void);
-/* func_80099364 */
-void Battle_ChooseEquipAction(void);
-/* func_80099568 */
-void Battle_SelectEquipSlot(void);
-/* func_80099830 */
-void Battle_SelectEquipChoice(void);
-/* func_80099B74 */
-void Battle_SelectEquipItem(void);
-/* func_80099E80 */
-void Battle_RouteEquipItem(void);
-/* func_80099F90 */
-void Battle_UpdateEquipItemMode(void);
-void Battle_UpdateEquipCommandMode(void);
-/* func_8009AF84 */
-void Battle_InitItemPanel(void);
-/* func_8009B20C */
-void Battle_ClearMenuPanels(void);
 
 void        Battle_RunEnemyEvents(void);
 /* func_8009C994 */
@@ -1190,19 +1173,6 @@ static inline void Battle_StepEnemyTarget(s32 trigger) {
         }                                                                                                \
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                       \
     }
-
-/* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
- * the selection update. */
-static inline void Battle_ResetSelectionState(void) {
-    if (g_UIPanelTasks[16].state != 0u) {
-        return;
-    }
-
-    g_Battle.phase.step     = 1u;
-    g_Battle.phase.sub_step = 0u;
-    g_Battle.ui_step        = 0u;
-    Battle_ClearMenuPanels();
-}
 
 /* Roll a hit against the seeded threshold and the caller's rate table.
  *

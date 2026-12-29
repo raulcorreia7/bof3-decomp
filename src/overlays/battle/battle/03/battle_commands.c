@@ -292,7 +292,6 @@ MATCH void Battle_ArmCommands(void) {
     g_Battle.phase.sub_step = 0;
 }
 
-/* Merged from battle_turns.c */
 /* The turn setup: the turn order, the messages of a turn and the commit of a command. */
 
 /* func_801D2740 */
@@ -567,7 +566,6 @@ MATCH void Battle_RunTurnActionAbility(void) {
     g_BattleTurnAbilityStepHandlers[g_Battle.ui_step]();
 }
 
-/* Merged from battle_ability_select.c */
 /* The ability and target selection of the command phase. */
 
 static u8 Battle_PickTarget(void);

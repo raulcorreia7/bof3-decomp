@@ -723,7 +723,6 @@ s8       g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT] = {
     0x05, 0x05, 0x05, 0x04, 0x04, 0x04, 0x03, 0x03,
 };
 
-/* Merged from battle_spell_effects.c */
 /* The spell effects: the casts, the fixed damage and heal effects. */
 
 /* func_8009EA30 */
@@ -1456,7 +1455,6 @@ MATCH void Battle_Heal5HP(void) {
 MATCH void Battle_DoNothing(void) {
 }
 
-/* Merged from battle_ability_effects.c */
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 
 /* func_800A0000 */
@@ -2345,7 +2343,6 @@ MATCH void Battle_CastNoting(void) {
     ENEMY_COMBATANT(LOBU(g_Battle.target)).turn.action_flags.value |= BATTLER_ACTION_SELECTED;
 }
 
-/* Merged from battle_damage_rules.c */
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);

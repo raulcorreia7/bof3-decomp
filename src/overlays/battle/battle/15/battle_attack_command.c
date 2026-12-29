@@ -3,6 +3,20 @@
 
 /* The attack command: choosing the attack, its target and its confirmation. */
 
+static void Battle_ClearMenuPanels(void);
+
+/* Close the command panels once the selection panel is idle. */
+static inline void Battle_ResetSelectionState(void) {
+    if (g_UIPanelTasks[16].state != 0u) {
+        return;
+    }
+
+    g_Battle.phase.step     = 1u;
+    g_Battle.phase.sub_step = 0u;
+    g_Battle.ui_step        = 0u;
+    Battle_ClearMenuPanels();
+}
+
 static inline void Battle_InitTargetSide(u32 enemy_mask) {
     if (enemy_mask) {
         g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
@@ -117,7 +131,6 @@ Callback g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT] = {
                                                                                 Battle_ConfirmAttack,
                                                                                 Battle_CancelAttack};
 
-/* Merged from battle_ability_command.c */
 /* The ability command: choosing the ability and its target. */
 
 static void Battle_InitAbilityPanel(void);
@@ -581,7 +594,6 @@ Callback g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT] =
                                                                                   Battle_ResetSelectionLatch,
                                                                                   Battle_SetPhaseStep};
 
-/* Merged from battle_examine_command.c */
 /* The examine command: choosing the enemy to examine. */
 
 /* func_800980A8 */
@@ -648,8 +660,9 @@ PORT(const)
 Callback g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT] = {
     Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
 
-/* Merged from battle_item_command.c */
 /* The item command: choosing the item and its target. */
+
+static void Battle_InitItemPanel(void);
 
 /* func_8009834C */
 MATCH void Battle_UpdateItemCommand(void) {
@@ -1019,6 +1032,14 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }
 
+static void Battle_ChooseEquipAction(void);
+static void Battle_SelectEquipSlot(void);
+static void Battle_SelectEquipChoice(void);
+static void Battle_SelectEquipItem(void);
+static void Battle_RouteEquipItem(void);
+static void Battle_UpdateEquipItemMode(void);
+static void Battle_UpdateEquipCommandMode(void);
+
 /* D_800B4428 */
 PORT(const)
 Callback g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT] = {
@@ -1040,7 +1061,6 @@ PORT(const)
 Callback g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT] = {
     Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
 
-/* Merged from battle_equip_command.c */
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 
 static void Battle_InitEquipUsePanel(void);
@@ -1049,7 +1069,7 @@ static void Battle_PreviewEquipment(void);
 static void Battle_ApplyEquipment(void);
 
 /* func_80099364 */
-MATCH void Battle_ChooseEquipAction(void) {
+MATCH static void Battle_ChooseEquipAction(void) {
     u8* option;
     u8* choice;
     u8  mode;
@@ -1100,7 +1120,7 @@ MATCH void Battle_ChooseEquipAction(void) {
 static bool Battle_Unequip(void);
 
 /* func_80099568 */
-MATCH void Battle_SelectEquipSlot(void) {
+MATCH static void Battle_SelectEquipSlot(void) {
     /* FAKE: stack_scratch reserves the retail 0x28 frame; no instruction
      * references it — keep the slot so the frame layout matches. */
     u8            stack_scratch[BATTLE_EQUIP_STACK_SCRATCH_BYTES];
@@ -1184,7 +1204,7 @@ MATCH void Battle_SelectEquipSlot(void) {
 
 /* Runs the equipment choice list: moves the cursor by row or page, shows the item description and applies or cancels the choice. */
 /* func_80099830 */
-MATCH void Battle_SelectEquipChoice(void) {
+MATCH static void Battle_SelectEquipChoice(void) {
     u16*           pad_state;
     MenuPanelTask* panel;
     s32            buttons;
@@ -1278,7 +1298,7 @@ MATCH void Battle_SelectEquipChoice(void) {
 
 /* Runs the equipment slot list: steps the slot cursor with wrap, queues the chosen item for the active member or backs out to the command ring. */
 /* func_80099B74 */
-MATCH void Battle_SelectEquipItem(void) {
+MATCH static void Battle_SelectEquipItem(void) {
     s32  repeated;
     u16* pad_state;
     u16  pressed;
@@ -1346,7 +1366,7 @@ MATCH void Battle_SelectEquipItem(void) {
 }
 
 /* func_80099E80 */
-MATCH void Battle_RouteEquipItem(void) {
+MATCH static void Battle_RouteEquipItem(void) {
     u16 packed;
     s32 flags;
 
@@ -1378,7 +1398,7 @@ MATCH void Battle_RouteEquipItem(void) {
 }
 
 /* func_80099F90 */
-MATCH void Battle_UpdateEquipItemMode(void) {
+MATCH static void Battle_UpdateEquipItemMode(void) {
     g_BattleEquipItemModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -1500,7 +1520,7 @@ MATCH static void Battle_CancelEquipItem(void) {
 }
 
 /* func_8009A590 */
-MATCH void Battle_UpdateEquipCommandMode(void) {
+MATCH static void Battle_UpdateEquipCommandMode(void) {
     g_BattleEquipCommandModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -1693,7 +1713,7 @@ MATCH u8 Battle_ReturnTrue(void) {
 }
 
 /* func_8009AF84 */
-MATCH void Battle_InitItemPanel(void) {
+MATCH static void Battle_InitItemPanel(void) {
     MenuChoicePanel* panel;
 
     panel               = &g_BattleChoicePanel.items;
@@ -1793,7 +1813,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
 }
 
 /* func_8009B20C */
-MATCH void Battle_ClearMenuPanels(void) {
+MATCH static void Battle_ClearMenuPanels(void) {
     u8  i;
     u8* base;
     u8* panel;
@@ -1822,7 +1842,6 @@ u8 g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT]   = {0x01, 0x02
 /* D_800B44B8 */
 u8 g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
 
-/* Merged from battle_escape.c */
 /* The escape command: the chance, the scroll out and back, success and failure. */
 
 static u8 Battle_CalcEscapeChance(s32 diff);

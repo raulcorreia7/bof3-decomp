@@ -251,7 +251,6 @@ MATCH void Party_FadeInWait(void) {
     }
 }
 
-/* Merged from party_jump.c */
 /* The party jump: run, start, launch, travel, fall and land. */
 
 /* Runs the jump sub-step the actor's unk_03 selects. */
@@ -371,7 +370,6 @@ MATCH void Party_JumpLand(void) {
     }
 }
 
-/* Merged from party_ladder.c */
 /* The party ladder transit: up and down. */
 
 /* Runs the ladder transit for the actor's climb direction. */
@@ -612,7 +610,6 @@ MATCH void Party_LadderWaitFadeIn(void) {
     }
 }
 
-/* Merged from party_walk_transit.c */
 /* The party walk transit: exit and enter. */
 
 /* Runs the walk transit sub-step the actor's unk_03 selects. */
@@ -716,7 +713,6 @@ MATCH void Party_WalkEnter(void) {
     Script_AnimStepLoop();
 }
 
-/* Merged from party_cell_walk.c */
 /* The party cell walk and the fall through. */
 
 #define FALL_STEP_HEIGHT_SLOTS 2
