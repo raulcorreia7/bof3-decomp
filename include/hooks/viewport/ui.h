@@ -13,6 +13,62 @@
   #define HOOK_UI_PANEL_UPDATE_END() ((void)0)
 #endif
 
+/* Native one-, two- and three-member frames share the party's column spacing.
+ * A do/while fence around these calls costs an extra word on GCC 2.7.2. */
+#define VIEWPORT_PARTY_ROW(x, y, count)                                                                              \
+    {                                                                                                                \
+        Battle_DrawFrameBevel((x), (y), (((count) * 2) + BATTLE_BEVEL_PARTY_1_TOP - 2) & 0xFE, 1);                   \
+        Battle_DrawFrameBevel((x), (s16)((y) + 0x18), (((count) * 2) + BATTLE_BEVEL_PARTY_1_BOTTOM - 2) & BYTE_MASK, \
+                              1);                                                                                    \
+        Battle_DrawWindowTile((x), (s16)((y) + 2), ((count) + 0xD) & BYTE_MASK, 1);                                  \
+    }
+
+#if !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN && defined(HOOK_VIEWPORT_PARTY_WRAP)
+/* A second row moves the last gauge. Both frames and all labels use the same
+ * draw-local positions, independent of the menu task and its slide state. */
+typedef struct DecompWs_PartyRows {
+    s16 last_x;
+    s16 last_y;
+    int wrap;
+} DecompWs_PartyRows;
+
+  #define VIEWPORT_PARTY_LAYOUT(rows, x, y, count)                                       \
+      DecompWs_PartyRows rows;                                                           \
+      (rows).wrap = (count) == BATTLE_PARTY_CHARACTERS_COUNT &&                          \
+                    HOOK_VIEWPORT_PARTY_WRAP(&(x), &(y), &(rows).last_x, &(rows).last_y)
+  #define VIEWPORT_PARTY_FRAMES(rows, x, y, count)                 \
+      do {                                                         \
+          VIEWPORT_PARTY_ROW((x), (y), (count) - (rows).wrap);     \
+          if ((rows).wrap) {                                       \
+              VIEWPORT_PARTY_ROW((rows).last_x, (rows).last_y, 1); \
+          }                                                        \
+      } while (0)
+  #define VIEWPORT_PARTY_MEMBER(rows, x, y, slot)                           \
+      do {                                                                  \
+          if ((rows).wrap && (slot) == BATTLE_PARTY_CHARACTERS_COUNT - 1) { \
+              (x) = (rows).last_x;                                          \
+              (y) = (rows).last_y;                                          \
+          }                                                                 \
+      } while (0)
+#else
+  #define VIEWPORT_PARTY_LAYOUT(rows, x, y, count) ((void)0)
+  #define VIEWPORT_PARTY_FRAMES(rows, x, y, count) VIEWPORT_PARTY_ROW(x, y, count)
+  #define VIEWPORT_PARTY_MEMBER(rows, x, y, slot)  ((void)0)
+#endif
+
+/* Only the fixed name card belongs to the status group. The floating
+ * selection label follows the target via Battle_DrawEnemyPanel. */
+#if !TARGET_PSX && DECOMP_FEATURE_WIDESCREEN && defined(HOOK_VIEWPORT_ENEMY_CARD)
+  #define VIEWPORT_ENEMY_CARD(x, y, count)                \
+      do {                                                \
+          if ((count) == BATTLE_PARTY_CHARACTERS_COUNT) { \
+              HOOK_VIEWPORT_ENEMY_CARD(&(x), &(y));       \
+          }                                               \
+      } while (0)
+#else
+  #define VIEWPORT_ENEMY_CARD(x, y, count) ((void)0)
+#endif
+
 #if TARGET_PSX || !DECOMP_FEATURE_WIDESCREEN
 
   #define VIEWPORT_EXPAND_TILE(tile)                               ((void)0)

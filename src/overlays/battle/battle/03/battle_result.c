@@ -413,16 +413,16 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     u8  g;
     u8  b;
 
+    VIEWPORT_PARTY_LAYOUT(rows, x, y, g_Battle.party_count);
+
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    Battle_DrawFrameBevel(x, y, ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_TOP - 2) & 0xFE, 1);
-    Battle_DrawFrameBevel(x, (s16)(y + 0x18),
-                          ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_BOTTOM - 2) & BYTE_MASK, 1);
-    Battle_DrawWindowTile(x, (s16)(y + 2), (g_Battle.party_count + 0xD) & BYTE_MASK, 1);
+    VIEWPORT_PARTY_FRAMES(rows, x, y, g_Battle.party_count);
     color = BATTLE_PANEL_FRAME_COLOR;
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
     for (i = 0; i < g_Battle.party_count; i++) {
+        VIEWPORT_PARTY_MEMBER(rows, x, y, i);
         column_x = x + 0x14;
         Battle_DrawTile(column_x, (s16)(y + 0xE), 9, 0, 0);
         Battle_DrawGaugeBar(column_x, (s16)(y + 0xE), g_UIPanelTasks[i + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar,
@@ -647,6 +647,7 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     /* Inlining the tile coordinates changes the y base at +0x170 from s1 to s7. */
     s32 tile_y;
 
+    VIEWPORT_ENEMY_CARD(x, y, g_Battle.party_count);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     tile_y = (s16)(y + 2);
     index  = slot - BATTLE_PARTY_CHARACTERS_COUNT;
