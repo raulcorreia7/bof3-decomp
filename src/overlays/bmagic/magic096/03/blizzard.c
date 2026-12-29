@@ -202,8 +202,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
         g_ScratchPadVectors[2].vx = FIXED_MUL(rsin((j + 1) << 10), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy = FIXED_MUL(rcos((j + 1) << 10), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vz = -g_ScratchPad.cells.halves[3];
-        x                         = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y                         = (g_ScratchPadVectors[1].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x                         = (Shl32(g_ScratchPadVectors[1].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y                         = (Shl32(g_ScratchPadVectors[1].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
@@ -225,8 +225,8 @@ MATCH static void BMagic_BlizzardShardDrawCrystal(void) {
                   FIXED_MUL(rcos(j << 10), g_ScratchPad.cells.halves[1]), 0);
         setVector(&g_ScratchPadVectors[3], FIXED_MUL(rsin((j + 1) << 10), g_ScratchPad.cells.halves[1]),
                   FIXED_MUL(rcos((j + 1) << 10), g_ScratchPad.cells.halves[1]), 0);
-        x     = (g_ScratchPadVectors[2].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y     = (g_ScratchPadVectors[2].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x     = (Shl32(g_ScratchPadVectors[2].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y     = (Shl32(g_ScratchPadVectors[2].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
@@ -269,7 +269,7 @@ MATCH static void BMagic_BlizzardShardDrawFan(void) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        GFX_STEP_TRIANGLE_FAN(i << 9, g_ScratchPad.cells.halves[0]);
+        GFX_STEP_TRIANGLE_FAN(Shl32(i, 9), g_ScratchPad.cells.halves[0]);
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
                       (s32*)&prim->x1, (s32*)&prim->x2, &depth, &flag);
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[5]);
@@ -309,12 +309,12 @@ MATCH static void BMagic_DrawGlowRing(void) {
         prim                      = GFX_BeginPolyG4(1);
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy;
-        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_OUTER);
-        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_OUTER);
+        g_ScratchPadVectors[1].vx = FIXED_MUL(rsin(Shl32(i, 9)), GLOW_RING_OUTER);
+        g_ScratchPadVectors[1].vy = FIXED_MUL(rcos(Shl32(i, 9)), GLOW_RING_OUTER);
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
-        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 9), GLOW_RING_INNER);
-        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 9), GLOW_RING_INNER);
+        g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(Shl32(i, 9)), GLOW_RING_INNER);
+        g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(Shl32(i, 9)), GLOW_RING_INNER);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
@@ -350,8 +350,8 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
             }
         }
     }
-    SELF(PartyMember)->pos.x.fixed      = (DivSafe(MAGIC096_SUM_X, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN) << 9;
-    SELF(PartyMember)->pos.y.fixed      = (DivSafe(MAGIC096_SUM_Y, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN) << 9;
+    SELF(PartyMember)->pos.x.fixed      = Shl32((DivSafe(MAGIC096_SUM_X, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN), 9);
+    SELF(PartyMember)->pos.y.fixed      = Shl32((DivSafe(MAGIC096_SUM_Y, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN), 9);
     COORD_INT(SELF(PartyMember)->pos.z) = DivSafe(MAGIC096_SUM_Z, MAGIC096_SUM_COUNT);
 }
 

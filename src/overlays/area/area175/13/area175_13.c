@@ -280,8 +280,8 @@ MATCH void Area_PinActorToScrollX(void) {
 /* func_801F400C */
 MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     if (g_GameRequest == GAME_REQUEST_MESSAGE) {
-        SELF(Actor)->pos.x.fixed += g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF] << 11;
+        SELF(Actor)->pos.x.fixed += Shl32(g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF], 11);
+        SELF(Actor)->pos.y.fixed -= Shl32(g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF], 11);
         g_CurrentActor->script_cursor -= 2;
     } else {
         COORD_SET_INT(SELF(Actor)->pos.x, 44);
@@ -331,8 +331,8 @@ MATCH static void Area_FairyVillageDolphinShakeStep(void) {
     work->counter--;
     if (work->counter != 0) {
         check = SELF(Actor);
-        check->pos.x.fixed += g_AreaFairyDolphinShakeOffsets[check->counter & 0xF] << 11;
-        check->pos.y.fixed -= g_AreaFairyDolphinShakeOffsets[check->counter & 0xF] << 11;
+        check->pos.x.fixed += Shl32(g_AreaFairyDolphinShakeOffsets[check->counter & 0xF], 11);
+        check->pos.y.fixed -= Shl32(g_AreaFairyDolphinShakeOffsets[check->counter & 0xF], 11);
         g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->vars[1] = 0;

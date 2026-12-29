@@ -147,8 +147,8 @@ MATCH void BMagic_WallOfFireDrawShadow(void) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
         copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
@@ -236,10 +236,10 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7] / 5, g_ScratchPad.cells.halves[7] / 5);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

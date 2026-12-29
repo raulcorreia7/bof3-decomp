@@ -264,7 +264,7 @@ MATCH void Area_WyndiaHideSeekEvent(void) {
     switch (*state) {
         case 0:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-                SYS_SetFlag(state + 0x63C, 114);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 114);
                 Game_RequestAreaChange(AREA_ID_WYNDIA_LOWER, TO_COORD_HALF(44), TO_COORD(39), FACING_UP);
                 g_GameRequestType = 0xFE;
                 *state            = *state + 1;

@@ -1,6 +1,7 @@
 #ifndef SYS_MATH_H
 #define SYS_MATH_H
 
+#include "platform/safe_math.h"
 #include "types.h"
 
 /* 4096 is 1.0 and one turn; angles use the same unit. PsyQ <libgte.h> also
@@ -10,7 +11,7 @@
 #endif
 
 /* Fixed-point multiply by 1.0 (ONE): two ONE-scaled values, result ONE-scaled. */
-#define FIXED_MUL(a, b) (((a) * (b)) >> 12)
+#define FIXED_MUL(a, b) (MulWrap32(a, b) >> 12)
 
 /* One turn of the fixed-point angle unit. */
 #define ANGLE_MASK      (ONE - 1)

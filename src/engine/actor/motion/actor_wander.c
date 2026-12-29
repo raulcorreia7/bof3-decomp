@@ -25,7 +25,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->move_mode;
-        param = g_RouteSpeedScale[mode];
+        param = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0);
         if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
@@ -86,7 +86,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         return;
     }
     mode  = entity->move_mode;
-    param = g_RouteSpeedScale[mode];
+    param = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0);
     if (entity->move_timer == 0) {
         if (mode == 0) {
             return;
@@ -145,7 +145,7 @@ MATCH void Actor_UpdateChase(Actor* record) {
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->move_mode;
-        param = g_RouteSpeedScale[mode];
+        param = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0);
         if (record->move_timer == 0) {
             if (mode != 0) {
                 if (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK) {
@@ -212,7 +212,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
     spad_b = SELF(Actor);
     if (spad_b->timer == 0) {
         mode  = record->move_mode;
-        param = g_RouteSpeedScale[mode];
+        param = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0);
         if (record->move_timer == 0) {
             if ((mode != 0) && (g_ActorPaceStepHandlers[spad_b->header.step](record, param, 2) & BYTE_MASK)) {
                 Actor_TurnRandom(record);
@@ -278,7 +278,7 @@ MATCH void Actor_RunRoute(void* entity) {
         goto only_update;
     }
     mode = rec->move_mode;
-    rate = g_RouteSpeedScale[mode];
+    rate = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0);
     if (rec->move_timer == 0) {
         do {
             sub = (ScriptState*)&rec->interaction_flags;

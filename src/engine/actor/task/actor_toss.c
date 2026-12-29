@@ -641,7 +641,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
                 hi = FIX_INT(y);
                 y &= HALF_MASK;
                 hi -= 1;
-                y |= hi << 0x10;
+                y |= Shl32(hi, 0x10);
             }
             break;
         case FACING_RIGHT:
@@ -649,7 +649,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
                 hi = FIX_INT(x);
                 x &= HALF_MASK;
                 hi += 1;
-                x |= hi << 0x10;
+                x |= Shl32(hi, 0x10);
             }
             break;
         case FACING_DOWN:
@@ -657,7 +657,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
                 hi = FIX_INT(y);
                 y &= HALF_MASK;
                 hi += 1;
-                y |= hi << 0x10;
+                y |= Shl32(hi, 0x10);
             }
             break;
         case FACING_LEFT:
@@ -665,7 +665,7 @@ MATCH s32 Actor_RockIsBlockedAtEdge(void) {
                 hi = FIX_INT(x);
                 x &= HALF_MASK;
                 hi -= 1;
-                x |= hi << 0x10;
+                x |= Shl32(hi, 0x10);
             }
             break;
     }
@@ -1157,9 +1157,10 @@ MATCH static void Actor_BlockClaimCells(void) {
     if ((COORD_FRAC(SELF(Actor)->pos.x) != 0) && (COORD_FRAC(SELF(Actor)->pos.y) != 0)) {
         Area_HeightSet((s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
                        (s32)(s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1), 0x10U);
-        SELF(Actor)->vel.z = (s32)(SELF(Actor)->vel.z | (Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
-                                                                          (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1))
-                                                         << 0x18));
+        SELF(Actor)->vel.z =
+            (s32)(SELF(Actor)->vel.z | (Shl32(Area_CellGetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1),
+                                                               (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1)),
+                                              0x18)));
         Area_CellSetCode((s16)((u16)COORD_INT(SELF(Actor)->pos.x) + 1), (s16)((u16)COORD_INT(SELF(Actor)->pos.y) + 1),
                          0x11);
     }
@@ -1254,9 +1255,9 @@ MATCH void Actor_ShatterBuildShards(void) {
         aux[-2] = 0;
         aux[-1] = 0;
         aux[0]  = 0;
-        aux[-6] = ((aux[-6] << 0x10) >> 0x16);
-        aux[-5] = ((aux[-5] << 0x10) >> 0x16);
-        aux[-4] = ((aux[-4] << 0x10) >> 0x16);
+        aux[-6] = ((Shl32(aux[-6], 0x10)) >> 0x16);
+        aux[-5] = ((Shl32(aux[-5], 0x10)) >> 0x16);
+        aux[-4] = ((Shl32(aux[-4], 0x10)) >> 0x16);
         aux += 28;
     } while ((row & BYTE_MASK) < 24u);
 }
@@ -1360,7 +1361,7 @@ loop:
     *(dest2 - 1) = RANDOM_MASK(0xFF) - 0x80;
     *dest2       = RANDOM_MASK(0x7F);
     VectorNormal((VECTOR*)(dest + 4), (VECTOR*)(dest + 4));
-    *dest2 = *dest2 << 9;
+    *dest2 = Shl32(*dest2, 9);
     dest += 8;
     dest2 += 8;
     if (((count & BYTE_MASK)) < 8U) {
@@ -2193,7 +2194,7 @@ MATCH void Actor_ResumePartyFromLift(void) {
             i      = 0;
             offset = 0;
             do {
-                if ((SELF(Actor)->param.value >> i) & 0x1) {
+                if ((SELF(Actor)->param.value >> ShiftMask(i)) & 0x1) {
                     g_PartyLeaderMode[offset] = 1;
                     if (i != 0) {
                         g_PartyLeaderStep[offset] = 1;

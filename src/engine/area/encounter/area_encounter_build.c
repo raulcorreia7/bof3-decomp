@@ -408,8 +408,8 @@ MATCH static bool Area_EncounterPlaceEnemies(void) {
                 i    = (i + 1) & 0x3;
             }
             for (i = 0; i < ENTITY_SPAWN_SEARCH_COUNT; i++) {
-                entry->pos.x = g_EncounterOriginX + x + (s_EncounterSpawnOffsets[i].x << 15);
-                entry->pos.y = g_EncounterOriginY + y + (s_EncounterSpawnOffsets[i].y << 15);
+                entry->pos.x = g_EncounterOriginX + x + (Shl32(s_EncounterSpawnOffsets[i].x, 15));
+                entry->pos.y = g_EncounterOriginY + y + (Shl32(s_EncounterSpawnOffsets[i].y, 15));
                 if ((Area_CheckReach(entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK) &&
                     (Area_EncounterEnemySpotClear((u8)index, entry->pos.x, entry->pos.y, type->reach) & BYTE_MASK)) {
                     g_EncounterPlacedEnemyCount++;

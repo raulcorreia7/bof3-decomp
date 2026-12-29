@@ -304,18 +304,18 @@ MATCH void Area_DesertManmoDrawSweep(void) {
     if (abs(0x80 - SELF(Actor)->timer) >= 0x41) {
         shade[1] = 0x80 - abs(0x80 - SELF(Actor)->timer);
     } else {
-        shade[1] = ((rcos((SELF(Actor)->timer - 0x40) << 5) >> 7) + 0x60) >> 1;
+        shade[1] = ((rcos(Shl32((SELF(Actor)->timer - 0x40), 5)) >> 7) + 0x60) >> 1;
     }
     size[0] = -(SELF(Actor)->timer & 0x3F);
     size[1] = -((SELF(Actor)->timer << 1) & 0x3F);
 
     for (i = 0; i < 2; i++) {
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x40;
-        window->w       = 0x40;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x40;
+        window->w = 0x40;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
 
@@ -369,12 +369,12 @@ MATCH void Area_DesertManmoDrawSweep(void) {
 
         PORT(Area_DesertManmoDrawSweepColumns(size[i], shade[i]));
 
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x100;
-        window->w       = 0x100;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x100;
+        window->w = 0x100;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
     }

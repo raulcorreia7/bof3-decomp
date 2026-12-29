@@ -586,8 +586,8 @@ MATCH static void Area_MyriaRoomStepByScript(void) {
     record += g_ScriptState->cursor;
     if (g_ScriptVars[0] < record[2]) {
         work = SELF(Actor);
-        work->pos.x.fixed += g_AreaMyriaRoomShakeOffsets[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= g_AreaMyriaRoomShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.x.fixed += Shl32(g_AreaMyriaRoomShakeOffsets[work->counter & 0xF], 11);
+        work->pos.y.fixed -= Shl32(g_AreaMyriaRoomShakeOffsets[work->counter & 0xF], 11);
         work->counter--;
         g_GameState->u.field.slide_counter -= 2;
     } else {

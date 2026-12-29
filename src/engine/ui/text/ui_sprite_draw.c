@@ -55,8 +55,8 @@ MATCH void UI_SpriteDrawRun(s16 base_x, s16 base_y, const SpriteRunPart* run, u8
         return;
     }
     for (;;) {
-        x = base_x + (run->dx << 3);
-        y = base_y + (run->dy << 3);
+        x = base_x + (Shl32(run->dx, 3));
+        y = base_y + (Shl32(run->dy, 3));
         UI_SpriteDraw(x, y, id, flags);
         run++;
         id = run->sprite_id;

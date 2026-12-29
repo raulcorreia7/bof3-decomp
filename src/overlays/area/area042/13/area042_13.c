@@ -19,7 +19,7 @@ MATCH static void Area_BeamBarrierStart(void) {
     s32   beam_z;
 
     height                        = Area_HeightSample(x.fixed, y.fixed);
-    beam_z                        = (height << 0x10) + TO_COORD(0x100);
+    beam_z                        = (Shl32(height, 0x10)) + TO_COORD(0x100);
     SELF(Actor)->vel.z            = beam_z;
     SELF(Actor)->gravity          = beam_z;
     COORD_INT(SELF(Actor)->pos.z) = height;

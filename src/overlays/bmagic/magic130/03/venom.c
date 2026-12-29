@@ -190,9 +190,9 @@ MATCH static void BMagic_VenomRingDrawFan(void) {
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value, g_ScratchPadVectors[0].vx,
                g_ScratchPadVectors[0].vy,
                g_ScratchPadVectors[0].vx =
-                   SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
+                   SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
                g_ScratchPadVectors[0].vy =
-                   SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]));
+                   SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
         setRGB1(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);
@@ -219,13 +219,13 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
         prim->x2 = g_ScratchPadVectors[1].vx;
         prim->y2 = g_ScratchPadVectors[1].vy;
         prim->x1 = g_ScratchPadVectors[0].vx =
-            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[1]);
         prim->y1 = g_ScratchPadVectors[0].vy =
-            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[1]);
         prim->x3 = g_ScratchPadVectors[1].vx =
-            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
+            SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
         prim->y3 = g_ScratchPadVectors[1].vy =
-            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
+            SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5]);

@@ -321,7 +321,7 @@ MATCH static s16 Area_LighthouseTraceShift(s32 origin_x, s32 origin_y, s16 scrol
     } while (i >= 0);
 
     AREA_LIGHTHOUSE_TRACE[0].vx = origin_x + 4 + scroll_x;
-    angle                       = ((s16)scroll_y << 4) * (scroll_x - focus_x - 0x20);
+    angle                       = (Shl32((s16)scroll_y, 4)) * (scroll_x - focus_x - 0x20);
     if (angle < 0) {
         angle += 0x3F;
     }
@@ -886,8 +886,8 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
 
     base = (uptr)MEM_PTR(u8, AREA_PALETTE_WORK);
     i    = 0;
-    dest = (s32*)((dest_x << 9) + ((dest_y << 5) + base));
-    src  = (s32*)((src_x << 9) + ((src_y << 5) + base));
+    dest = (s32*)((Shl32(dest_x, 9)) + ((Shl32(dest_y, 5)) + base));
+    src  = (s32*)((Shl32(src_x, 9)) + ((Shl32(src_y, 5)) + base));
     do {
         word = *src;
         src += 1;

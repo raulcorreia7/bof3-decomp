@@ -330,8 +330,8 @@ MATCH static void Area_ContestStepShake(void) {
 
     work = SELF(Actor);
     if (work->counter != 0) {
-        work->pos.x.fixed += g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.x.fixed += Shl32(g_AreaContestShakeOffsets[work->counter & 0xF], 11);
+        work->pos.y.fixed -= Shl32(g_AreaContestShakeOffsets[work->counter & 0xF], 11);
         work->counter -= 1;
         g_GameState->u.field.slide_counter -= 2;
     } else {

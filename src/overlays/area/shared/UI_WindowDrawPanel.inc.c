@@ -16,8 +16,8 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     }
     abr = mode != 0;
 
-    texture_window    = (RECT*)g_GfxPrimCursor;
-    g_GfxPrimCursor   = (u8*)(texture_window + 1);
+    texture_window = (RECT*)g_GfxPrimCursor;
+    GFX_STAGE_WINDOW((u8*)(texture_window + 1));
     texture_window->y = 240;
     texture_window->x = 0;
     setWH(texture_window, 16, 16);
@@ -83,8 +83,8 @@ MATCH static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mod
     prim->tpage = getTPage(TPAGE_DEPTH_4BIT, abr, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 
-    texture_window    = (RECT*)g_GfxPrimCursor;
-    g_GfxPrimCursor   = (u8*)(texture_window + 1);
+    texture_window = (RECT*)g_GfxPrimCursor;
+    GFX_STAGE_WINDOW((u8*)(texture_window + 1));
     texture_window->x = 0;
     texture_window->y = 0;
     setWH(texture_window, 256, 256);

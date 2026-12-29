@@ -6,7 +6,7 @@
 #include "shared/etc.h"
 #include "platform/platform.h"
 
-#define MASTER_MESSAGE_AT(slot)         ((u8*)AREA_MESSAGE_TABLE + *(u16*)(slot))
+#define MASTER_MESSAGE_AT(slot)         ((u8*)AREA_MESSAGE_TABLE + Port_ReadLE16((const void*)(slot)))
 
 #define MASTER_MENU_OVERLAY_HEADER_SIZE 0x18
 #define MASTER_MENU_FMT_A_SIZE          4
@@ -68,11 +68,11 @@ enum MasterMessage {
 
 /* Data, in address order. */
 /* D_801D0C04 */
-extern const u8           g_MenuStatFormat[MASTER_MENU_FMT_A_SIZE];
+extern const char         g_MenuStatFormat[MASTER_MENU_FMT_A_SIZE];
 /* D_801D0C08 */
-extern const u8           g_MenuCurrentValueFormat[MASTER_MENU_FMT_BC_SIZE];
+extern const char         g_MenuCurrentValueFormat[MASTER_MENU_FMT_BC_SIZE];
 /* D_801D0C10 */
-extern const u8           g_MenuMaxValueFormat[MASTER_MENU_FMT_BC_SIZE];
+extern const char         g_MenuMaxValueFormat[MASTER_MENU_FMT_BC_SIZE];
 /* D_801D4058 */
 extern MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT];
 /* D_801D4088 */

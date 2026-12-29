@@ -325,7 +325,7 @@ MATCH static void Area_DimPalette(s32 scale) {
     i    = 0;
     dest = &g_AreaPaletteCopy[3][160];
     do {
-        color = dest[-0x2000];
+        color = PORT_EXPR(dest[-0x2000], g_AreaPaletteArena[3][160 + i]);
         red   = ((s32)(PSX_COLOR_R(color)) * scale) / 0x80;
         green = (color & HALF_MASK) >> 5 & 0x1F;
         blue  = ((s32)((color & HALF_MASK) >> 10 & 0x1F) * scale) / 0x80;

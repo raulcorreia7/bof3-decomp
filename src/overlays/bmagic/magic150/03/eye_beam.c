@@ -115,7 +115,7 @@ MATCH static void BMagic_EyeBeamDrawRing(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         pos[0] = g_BMagicEyeBeamState.origin.vx;
         pos[1] = g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.radius * rcos(angle)) >> 4);
-        pos[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.radius * rsin(angle)) << 4);
+        pos[2] = g_BMagicEyeBeamState.origin.vz + (Shl32((g_BMagicEyeBeamState.radius * rsin(angle)), 4));
         Camera_ProjectPoint(pos, &screen);
         setXY0(prim, screen.vx, screen.vy);
         pos[0] = g_BMagicEyeBeamState.origin.vx + TO_COORD(16);
@@ -125,7 +125,7 @@ MATCH static void BMagic_EyeBeamDrawRing(void) {
         angle += 0x100;
         pos[0] = g_BMagicEyeBeamState.origin.vx;
         pos[1] = g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.radius * rcos(angle)) >> 4);
-        pos[2] = g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.radius * rsin(angle)) << 4);
+        pos[2] = g_BMagicEyeBeamState.origin.vz + (Shl32((g_BMagicEyeBeamState.radius * rsin(angle)), 4));
         Camera_ProjectPoint(pos, &screen);
         prim->x2 = screen.vx;
         prim->y2 = screen.vy;
@@ -204,7 +204,7 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
     x     = g_BMagicEyeBeamState.origin.vx;
     setVector(&g_BMagicEyeBeamSpan.current.pos, x,
               g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4),
-              g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
+              g_BMagicEyeBeamState.origin.vz + (Shl32((g_BMagicEyeBeamState.offset * rsin(angle)), 4)));
     BMagic_ProjectSpan(&g_BMagicEyeBeamSpan.current);
     step = 0x1000;
     i    = 0;
@@ -214,7 +214,7 @@ MATCH static void BMagic_EyeBeamDrawPath(void) {
         x += step;
         setVector(&g_BMagicEyeBeamSpan.current.pos, x + RANDOM_MASK(0xFFF) * 16 - 0x8000,
                   g_BMagicEyeBeamState.origin.vy + ((g_BMagicEyeBeamState.offset * rcos(angle)) >> 4),
-                  g_BMagicEyeBeamState.origin.vz + ((g_BMagicEyeBeamState.offset * rsin(angle)) << 4));
+                  g_BMagicEyeBeamState.origin.vz + (Shl32((g_BMagicEyeBeamState.offset * rsin(angle)), 4)));
         step += 0x40;
         i++;
         BMagic_ProjectSpan(&g_BMagicEyeBeamSpan.current);
@@ -289,7 +289,7 @@ MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
             origin[1] = g_BMagicEyeBeamState.origin.vy +
                         ((g_BMagicEyeBeamSparkCursor->offset * rcos(g_BMagicEyeBeamSparkCursor->angle)) >> 4);
             origin[2] = g_BMagicEyeBeamState.origin.vz +
-                        ((g_BMagicEyeBeamSparkCursor->offset * rsin(g_BMagicEyeBeamSparkCursor->angle)) << 4);
+                        (Shl32((g_BMagicEyeBeamSparkCursor->offset * rsin(g_BMagicEyeBeamSparkCursor->angle)), 4));
             Camera_ProjectPoint(origin, &screen);
             BMagic_EyeBeamSparkDrawDisc(screen.vx, screen.vy, g_BMagicEyeBeamSparkCursor->life, GFX_COLOR_NEUTRAL, 0);
             drawn                              = 1;

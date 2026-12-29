@@ -190,6 +190,8 @@ enum {
     SPRITE_CELL_CORNER_COUNT       = 54,
     SPRITE_CELL_HEIGHT_COUNT       = 10,
     AREA_CELL_SIDE_PART_COUNT      = 4,
+    BUNDLE_OPCODE_MASK             = 0x3F,
+    BUNDLE_RECORD_OPCODE_MASK      = 0x7F,
     BUNDLE_OPCODE_COUNT            = 7,
     BUNDLE_RECORD_OPCODE_COUNT     = BUNDLE_OPCODE_COUNT - 3,
     UI_MESSAGE_PANEL_ORIGIN_HALVES = 10,
@@ -1064,6 +1066,54 @@ s32 SYS_LoadExe(const char* path);
 extern PORT(const) Callback g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
+
+/* Map commands share a dispatch slot, but each decoder takes its own record
+ * type. Preserve the retail addresses and expose exact callback types to C. */
+#define AREA_CELL_COMMAND(handler)                                              \
+    PORT_HELPER static inline void handler##Command(u8* record, s32 x, s32 y) { \
+        handler((void*)record, x, y);                                           \
+    }
+#define AREA_BUNDLE_COMMAND(handler)                                \
+    PORT_HELPER static inline void handler##Command(void* record) { \
+        handler(record);                                            \
+    }
+
+AREA_CELL_COMMAND(Area_DrawCellQuad)
+AREA_CELL_COMMAND(Area_DrawGouraudQuads)
+AREA_CELL_COMMAND(Area_DrawPartAnimation)
+AREA_CELL_COMMAND(Area_DrawPartQuads)
+AREA_CELL_COMMAND(Area_DrawParts)
+AREA_CELL_COMMAND(Area_RetagBundle23AndRun)
+AREA_CELL_COMMAND(Area_RetagBundle25AndRun)
+AREA_CELL_COMMAND(BMagic_QuakeDrawTile)
+AREA_CELL_COMMAND(BMagic_QuakeMapCellDrawSpinQuads)
+AREA_CELL_COMMAND(Effect_DrawShadedQuads)
+AREA_BUNDLE_COMMAND(Area_AnimateClut)
+AREA_BUNDLE_COMMAND(Area_CellWriteRecord)
+AREA_BUNDLE_COMMAND(Area_DrawGouraudQuad)
+AREA_BUNDLE_COMMAND(Area_ReadTintRecord)
+
+#undef AREA_CELL_COMMAND
+#undef AREA_BUNDLE_COMMAND
+
+PORT_HELPER static inline void Area_CellDrawNoneCommand(u8* record, s32 x, s32 y) {
+    (void)record;
+    (void)x;
+    (void)y;
+    Area_CellDrawNone();
+}
+
+/* The cell length includes its header. Each draw command occupies at least
+ * one word, and a corrupt length must never advance into the next cell. */
+FIX_HELPER static inline int Area_CellCommandFits(const u8* record, const u8* end) {
+    size_t remaining;
+    if (record >= end) {
+        return 0;
+    }
+    remaining = end - record;
+    return remaining >= AREA_MAP_CELL_RECORD_SIZE && record[2] && record[2] <= remaining / AREA_MAP_CELL_RECORD_SIZE &&
+           record[3] < AREA_CELL_DRAW_HANDLER_COUNT;
+}
 
 /* Set the background clear RGB channels on both draw buffers to the same brightness. */
 #define GFX_SET_DRAW_RGB0(value)           \

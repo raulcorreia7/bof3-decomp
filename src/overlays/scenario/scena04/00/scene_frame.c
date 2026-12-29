@@ -413,7 +413,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = (u32)particle->scale >> 6;
     pos       = particle->pos;
-    pos.vz <<= 8;
+    pos.vz    = Shl32(pos.vz, 8);
     Game_ProjectWorldPoint(&pos, &screen, &scale);
     Camera_ProjectPoint((s32*)&pos, &screen);
     prim->x0 = prim->x2 = screen.vx - scale.vx;
@@ -527,10 +527,12 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
         next   = cursor + size;
         if (next < limit) {
             offset = (g_GfxBufferIndex + 4) * sizeof(AreaCellPacketList) + count * sizeof(g_AreaCellPacketLists[0]);
-            packet = *(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset);
+            packet = PORT_EXPR(*(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset),
+                               (void*)Area_PacketListAt(offset)->tail);
             setaddr(packet, cursor);
-            g_GfxPrimCursor                                             = next;
-            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset) = (P_TAG*)(uptr)tag;
+            g_GfxPrimCursor = next;
+            PORT_EXPR(*(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].tail + offset), Area_PacketListAt(offset)->tail) =
+                PORT_EXPR((P_TAG*)(uptr)tag, MEM_PTR(P_TAG, tag));
         }
     }
 }

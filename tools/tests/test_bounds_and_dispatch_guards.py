@@ -38,6 +38,7 @@ static s32 s_ws_right = 320;
 
 #include "platform/port.h"
 #include "hooks/safety.h"
+#include "sys/math.h"
 #include "hooks/viewport.h"
 #include "hooks/mods/battle.h"
 #include "hooks/mods/party.h"
@@ -203,6 +204,11 @@ int main(void) {
     assert(Port_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
 
     /* Shared safe_math primitives and panel quad clamping. */
+    assert(Shl32(-682, 16) == -44695552);
+    assert(Shl32(-1, -1) == S32_MIN);
+    assert(FIXED_MUL(0x40000001, 4) == 0);
+    assert(FIXED_MUL(0x40000000, 2) == -524288);
+    assert(*Port_TextVarCursor(NULL, 0, 1, 32) == 0);
     assert(MinS32(-5, 10) == -5);
     assert(MaxS32(-5, 10) == 10);
     assert(ClampS32(-20, -10, 10) == -10);

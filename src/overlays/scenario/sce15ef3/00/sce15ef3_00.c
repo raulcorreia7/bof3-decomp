@@ -389,12 +389,12 @@ MATCH static void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 896, 256) & HALF_MASK);
 
     angle    = 65024;
-    point[0] = pos->x.fixed + ((((rcos((u16)angle) * 5) << 6) >> 4));
-    point[1] = pos->y.fixed + ((((rsin((u16)angle) * 5) << 6) >> 4));
+    point[0] = pos->x.fixed + (((Shl32((rcos((u16)angle) * 5), 6)) >> 4));
+    point[1] = pos->y.fixed + (((Shl32((rsin((u16)angle) * 5), 6)) >> 4));
     point[2] = pos->z.fixed;
     Camera_ProjectPoint(point, (DVECTOR*)&screen[0]);
-    point2[0] = step[0] + ((((rcos((u16)angle) * 5) << 6) >> 4));
-    point2[1] = step[1] + ((((rsin((u16)angle) * 5) << 6) >> 4));
+    point2[0] = step[0] + (((Shl32((rcos((u16)angle) * 5), 6)) >> 4));
+    point2[1] = step[1] + (((Shl32((rsin((u16)angle) * 5), 6)) >> 4));
     point2[2] = step[2];
     Camera_ProjectPoint(point2, (DVECTOR*)&screen[1]);
 
@@ -407,12 +407,12 @@ MATCH static void Scene_Scenario15PillarDraw(WorldPos* pos, s32* step, u8 red, u
 
         angle += 128;
         angle16  = (u16)angle;
-        point[0] = pos->x.fixed + ((((rcos(angle16) * 5) << 6) >> 4));
-        point[1] = pos->y.fixed + ((((rsin(angle16) * 5) << 6) >> 4));
+        point[0] = pos->x.fixed + (((Shl32((rcos(angle16) * 5), 6)) >> 4));
+        point[1] = pos->y.fixed + (((Shl32((rsin(angle16) * 5), 6)) >> 4));
         point[2] = pos->z.fixed;
         Camera_ProjectPoint(point, (DVECTOR*)&screen[0]);
-        point2[0] = step[0] + ((((rcos(angle16) * 5) << 6) >> 4));
-        point2[1] = step[1] + ((((rsin(angle16) * 5) << 6) >> 4));
+        point2[0] = step[0] + (((Shl32((rcos(angle16) * 5), 6)) >> 4));
+        point2[1] = step[1] + (((Shl32((rsin(angle16) * 5), 6)) >> 4));
         point2[2] = step[2];
         Camera_ProjectPoint(point2, (DVECTOR*)&screen[1]);
 

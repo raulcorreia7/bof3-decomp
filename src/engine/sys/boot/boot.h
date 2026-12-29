@@ -3,6 +3,25 @@
 
 #include "types.h"
 #include "common/callback.h"
+#include "platform/mem.h"
+#include "platform/port.h"
+
+/* The kernel points to the current process slot, which holds a guest TCB address. */
+PORT_HELPER static inline void* SYS_ExceptionFrame(void) {
+    const u8* kernel = KERNEL_RAM(0x08);
+    const u8* slot;
+    u32       address;
+    if (!kernel) {
+        return NULL;
+    }
+    address = Port_ReadLE32(kernel);
+    slot    = address ? MEM_PTR(const u8, address) : NULL;
+    if (!slot) {
+        return NULL;
+    }
+    address = Port_ReadLE32(slot);
+    return address ? MEM_PTR(void, address) : NULL;
+}
 
 struct GfxFrame;
 /* func_8014B854 */

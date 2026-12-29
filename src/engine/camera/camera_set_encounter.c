@@ -42,13 +42,13 @@ MATCH void Camera_SetEncounter(s32 mode) {
         index += 1;
     }
     rot                      = &g_AreaCamera.angle;
-    g_EncounterAverageHeight = (DivSafe(g_EncounterAverageHeight, count) >> 5) << 5;
+    g_EncounterAverageHeight = Shl32((DivSafe(g_EncounterAverageHeight, count) >> 5), 5);
     RotMatrix(rot, &matrix);
     offset_x = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vx;
     offset_y = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vy;
     angle.vz = (g_EncounterAverageHeight >> 1);
-    angle.vx = 16384 - ((g_AreaEncounterPlacement.origin.x.fixed + (offset_x << 0x10)) >> 9);
-    angle.vy = 16384 - ((g_AreaEncounterPlacement.origin.y.fixed + (offset_y << 0x10)) >> 9);
+    angle.vx = 16384 - ((g_AreaEncounterPlacement.origin.x.fixed + (Shl32(offset_x, 0x10))) >> 9);
+    angle.vy = 16384 - ((g_AreaEncounterPlacement.origin.y.fixed + (Shl32(offset_y, 0x10))) >> 9);
     ApplyMatrix(&matrix, &angle, &vec);
     matrix.t[0] = vec.vx + g_AreaCameraOffsetX;
     matrix.t[1] = vec.vy + g_AreaCameraOffsetY;

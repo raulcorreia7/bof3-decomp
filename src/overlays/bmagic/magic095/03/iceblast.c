@@ -166,21 +166,21 @@ MATCH static void BMagic_IceblastDrawSpires(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[0].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
-                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
             g_ScratchPad.cells.words[0] =
                 g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
-                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
                 g_ScratchPadVectors[1].vx = 0;
             }
-            x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-            y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+            x     = (Shl32(g_ScratchPadVectors[0].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+            y     = (Shl32(g_ScratchPadVectors[0].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
@@ -254,21 +254,21 @@ MATCH static void BMagic_IceblastDrawSpiresInner(void) {
             g_ScratchPadVectors[3].vz   = g_ScratchPadVectors[1].vz;
             g_ScratchPad.cells.words[1] = 0x100 - row * 41;
             g_ScratchPad.cells.words[0] = g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[row * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
-                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[0], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[row * 8 + (i & 7)] + row * 72));
             g_ScratchPad.cells.words[1] = 0x100 - (row + 1) * 41;
             g_ScratchPad.cells.words[0] =
                 g_ScratchPad.cells.words[1] + g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)];
-            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.words[0]),
-                      FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.words[0]),
+            setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
+                      FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.words[0]),
                       -(g_BMagicIceblastVertexJitter[(row + 1) * 8 + (i & 7)] + (row + 1) * 72));
             if (row == 5) {
                 g_ScratchPadVectors[1].vy = 0;
                 g_ScratchPadVectors[1].vx = 0;
             }
-            x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-            y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+            x     = (Shl32(g_ScratchPadVectors[0].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+            y     = (Shl32(g_ScratchPadVectors[0].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
             tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
             Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
@@ -403,8 +403,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
         center.vx += g_BMagicIceblastVertexJitter[i + row];
         center.vy += g_BMagicIceblastVertexJitter[i + row];
         center.vz += g_BMagicIceblastVertexJitter[i + row];
-        x     = (center.vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y     = (center.vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x     = (Shl32(center.vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y     = (Shl32(center.vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));

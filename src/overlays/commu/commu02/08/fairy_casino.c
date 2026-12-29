@@ -425,9 +425,9 @@ MATCH void FairyCasino_HighLowEditGuesses(void) {
     FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
     FairyCasino_DrawCardRow(9, 1, g_Commu02Selection);
     if ((s8)g_Commu02Selection < 8) {
-        FairyCasino_DrawCursorTriangle(((s8)g_Commu02Selection << 5) + 0x40, 0x6E);
+        FairyCasino_DrawCursorTriangle((Shl32((s8)g_Commu02Selection, 5)) + 0x40, 0x6E);
     }
-    UI_CursorDraw(((g_Commu02ChoiceCursor * 3) << 4) + 0x5E & 0xFFFE, 74, 0);
+    UI_CursorDraw((Shl32(g_Commu02ChoiceCursor * 3, 4)) + 0x5E & 0xFFFE, 74, 0);
 }
 
 /* Slides the casino card row up and flips the step after four frames. */
@@ -443,7 +443,7 @@ MATCH void FairyCasino_HighLowSlideCardRow(void) {
     i             = (s8)g_Commu02Selection + 1;
     g_Commu02Tick = cnt;
     for (; i < 9; i++) {
-        FairyCasino_DrawCard(((i * 2 + 1) << 20) >> 16, g_Commu02Tick * 40 + 0x6C, 0xFF);
+        FairyCasino_DrawCard((Shl32(i * 2 + 1, 20)) >> 16, g_Commu02Tick * 40 + 0x6C, 0xFF);
     }
     FairyCasino_DrawColumnPanels(0x58, 0x44 - g_Commu02Tick * 40, 2);
     if (g_Commu02Tick == 4) {

@@ -114,7 +114,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
         SetSemiTrans(poly, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     } else if (SELF(Actor)->screen_depth >= 0x1E1) {
-        shade = ((SELF(Actor)->screen_depth & BYTE_MASK) - 0x1E0) << 1;
+        shade = Shl32(((SELF(Actor)->screen_depth & BYTE_MASK) - 0x1E0), 1);
         setRGB0(poly, shade, shade, shade);
         PSX_SET_SEMI_TRANSPARENT(poly);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
@@ -128,13 +128,13 @@ MATCH static void Area_BlackShipSetTexWindow(s32 x, s32 y, s32 width, s32 height
     s16*   next;
     Actor* work;
 
-    rect            = GFX_CURSOR(s16);
-    rect[0]         = x;
-    rect[1]         = y;
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[2]         = width;
-    rect[3]         = height;
+    rect    = GFX_CURSOR(s16);
+    rect[0] = x;
+    rect[1] = y;
+    next    = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[2] = width;
+    rect[3] = height;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     work = SELF(Actor);
     Area_CellAddPrim(work->pos.x.fixed, work->pos.y.fixed, 0, sizeof(DR_TWIN));

@@ -56,7 +56,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            SYS_ClearFlag(g_Scenario2Flags + 0x20, 0x3E);
+            SYS_ClearFlag(PORT_EXPR(g_Scenario2Flags + 0x20, g_SaveData.scene_flag_rows[6]), 0x3E);
             g_ScriptVars[0] = 1;
             HOOK_SCENE_WYNDIA_CASE20_PREPARE();
             HOOK_SCENE_SETUP_PARTY_OR_RECOVER(2, 4);
@@ -293,7 +293,7 @@ MATCH void Scene_RunWyndiaEscape(void) {
             if (g_ScriptVars[0] != 5) {
                 break;
             }
-            SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
+            SYS_SetFlag(PORT_EXPR(g_Scenario2Flags + 0x20, g_SaveData.scene_flag_rows[6]), 0x3E);
             g_ScriptVars[2] = 1;
             SYS_SetFlag(g_SceneFlags, 0x38);
             Game_ClearScriptActive();

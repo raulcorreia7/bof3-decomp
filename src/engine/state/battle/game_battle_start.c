@@ -155,9 +155,9 @@ MATCH bool Game_BattleWalkMembersIn(void) {
     }
 
     g_AreaEncounterPlacement.origin.x.fixed =
-        g_AreaCamera.scroll_x.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].x << 16);
+        g_AreaCamera.scroll_x.fixed + (Shl32(s_CameraScrollDeltas[g_Battle.scroll_dir].x, 16));
     g_AreaEncounterPlacement.origin.y.fixed =
-        g_AreaCamera.scroll_y.fixed + (s_CameraScrollDeltas[g_Battle.scroll_dir].y << 16);
+        g_AreaCamera.scroll_y.fixed + (Shl32(s_CameraScrollDeltas[g_Battle.scroll_dir].y, 16));
 
     for (i = 0; i < g_Game.party_size; i++) {
         work           = &g_Game.members[i];
@@ -694,7 +694,7 @@ MATCH void Game_UpdatePartyMembers(void) {
         }
         for (i = 0; i < g_PartySize; i++) {
             member = &g_Game.members[i];
-            if (!((g_GameFlags >> i) & 0x1)) {
+            if (!((g_GameFlags >> ShiftMask(i)) & 0x1)) {
                 g_GameState = member;
                 SELF_SET(member);
                 if (g_Game.members[i].slot == 0) {
@@ -817,7 +817,7 @@ MATCH void Game_GatherStepFollow(void) {
                 do {
                     BreakIfOob(index, PARTY_SLOT_COUNT);
                     BreakIfOob(*count, 16u);
-                    if (((g_GameFlags >> *count) & 0x1) == 0) {
+                    if (((g_GameFlags >> ShiftMask(*count)) & 0x1) == 0) {
                         g_Game.members[index].header.flags &= 0xBF;
                         g_Game.members[index].header.mode  = 2;
                         g_Game.members[index].header.step  = 2;
@@ -978,7 +978,7 @@ scan_slot:
     {
         u8* cursor = &g_Game.gather.member_index;
 
-        if (((g_Game.flags >> *cursor) & 0x1) == 0) {
+        if (((g_Game.flags >> ShiftMask(*cursor)) & 0x1) == 0) {
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
             g_Game.members[*cursor].header.mode  = g_GameGatherMemberStates[source_row].mode;
             g_Game.members[*cursor].header.step  = g_GameGatherMemberStates[source_row].step;

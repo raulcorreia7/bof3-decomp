@@ -307,8 +307,8 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
         copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,

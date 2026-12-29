@@ -126,12 +126,12 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) == 0) {
         return;
     }
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
-    window->x       = 0x10;
-    window->y       = 0;
-    window->h       = 0x10;
-    window->w       = 0x10;
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
+    window->x = 0x10;
+    window->y = 0;
+    window->h = 0x10;
+    window->w = 0x10;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
@@ -155,12 +155,12 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
     prim->clut  = getClut(0, 487);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
 
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
-    window->x       = 0;
-    window->y       = 0;
-    window->h       = 0x100;
-    window->w       = 0x100;
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
+    window->x = 0;
+    window->y = 0;
+    window->h = 0x100;
+    window->w = 0x100;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
@@ -388,18 +388,18 @@ MATCH static void Area_DrawLightPillar(void) {
     if (abs(0x80 - SELF(Actor)->header.step) > 0x40) {
         shade[1] = 0x80 - abs(0x80 - SELF(Actor)->header.step);
     } else {
-        shade[1] = ((rcos((SELF(Actor)->header.step - 0x40) << 5) >> 7) + 0x60) >> 1;
+        shade[1] = ((rcos(Shl32((SELF(Actor)->header.step - 0x40), 5)) >> 7) + 0x60) >> 1;
     }
     size[0] = SELF(Actor)->header.step & 0x3F;
     size[1] = (SELF(Actor)->header.step * 2) & 0x3F;
 
     for (i = 0; i < 2; i++) {
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x40;
-        window->w       = 0x40;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x40;
+        window->w = 0x40;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
 
@@ -429,12 +429,12 @@ MATCH static void Area_DrawLightPillar(void) {
 
         PORT(Area_DrawLightPillarExtraColumns(size[i], shade[i]));
 
-        window          = GFX_CURSOR(RECT);
-        g_GfxPrimCursor = (u8*)(window + 1);
-        window->x       = 0;
-        window->y       = 0;
-        window->h       = 0x100;
-        window->w       = 0x100;
+        window = GFX_CURSOR(RECT);
+        GFX_STAGE_WINDOW((u8*)(window + 1));
+        window->x = 0;
+        window->y = 0;
+        window->h = 0x100;
+        window->w = 0x100;
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 448, 256), window);
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(DR_MODE));
     }

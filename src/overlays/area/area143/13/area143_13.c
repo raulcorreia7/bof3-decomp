@@ -488,9 +488,9 @@ MATCH void Area_DragnierDimPalettes(s32 shift) {
 
         do {
             color  = *in++;
-            red    = (s32)(PSX_COLOR_R(color)) >> shift;
-            green  = (s32)((color & 0xFFFFu) >> 5 & 0x1F) >> shift;
-            blue   = (s32)((color & 0xFFFFu) >> 10 & 0x1F) >> shift;
+            red    = (s32)(PSX_COLOR_R(color)) >> ShiftMask(shift);
+            green  = (s32)((color & 0xFFFFu) >> 5 & 0x1F) >> ShiftMask(shift);
+            blue   = (s32)((color & 0xFFFFu) >> 10 & 0x1F) >> ShiftMask(shift);
             *out++ = (u16)((color & PSX_COLOR_STP_BIT) | (blue << 10) | (green << 5) | red);
             i++;
         } while (i < 0x100);

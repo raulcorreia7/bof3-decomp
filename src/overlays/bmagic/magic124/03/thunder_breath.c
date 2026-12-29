@@ -100,8 +100,8 @@ MATCH static void BMagic_ThunderBreathDrawOrb(void) {
         setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), radius));
         setRGB0(poly, red, green, blue);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, 1, 1, 1);
@@ -407,8 +407,8 @@ MATCH static void BMagic_ThunderBreathSparkDrawFan(void) {
         setXY3(poly, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), radius),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), radius),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), radius));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), radius));
         setRGB0(poly, centre, centre, centre);
         setRGB1(poly, red, green, blue);
         setRGB2(poly, red, green, blue);
@@ -439,12 +439,12 @@ MATCH static void BMagic_ThunderBreathSparkDrawRing(void) {
         PSX_SET_SEMI_TRANSPARENT(poly);
         setXY4(poly, SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), outer),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), outer),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), outer),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), outer),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), outer),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), outer),
                SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), inner),
                SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), inner),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), inner),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), inner));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), inner),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), inner));
         setRGB0(poly, 1, 1, 1);
         setRGB1(poly, 1, 1, 1);
         setRGB2(poly, red, green, blue);

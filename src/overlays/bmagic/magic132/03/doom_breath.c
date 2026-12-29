@@ -214,7 +214,7 @@ MATCH static void BMagic_DoomBreathOrbDrawStream(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->vars[5];
     g_ScratchPad.cells.halves[1] = (SELF(PartyMember)->param.timer & 0x3F) << 7;
     if (SELF(PartyMember)->header.step == 4) {
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[4] / 2) << 3;
+        g_ScratchPad.cells.halves[2] = Shl32((SELF(PartyMember)->vars[4] / 2), 3);
     } else {
         g_ScratchPad.cells.halves[2] = 0x80;
     }
@@ -260,7 +260,7 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
     tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_FOREGROUND, tpage);
     if (SELF(PartyMember)->header.step == 4) {
-        g_ScratchPad.cells.halves[2] = (SELF(PartyMember)->vars[4] / 2) << 3;
+        g_ScratchPad.cells.halves[2] = Shl32((SELF(PartyMember)->vars[4] / 2), 3);
     } else {
         g_ScratchPad.cells.halves[2] = 0x80;
     }

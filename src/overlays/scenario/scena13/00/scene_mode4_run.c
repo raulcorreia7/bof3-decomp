@@ -274,12 +274,12 @@ MATCH static void Scene_PulseVoiceVolume(u16 phase) {
     s32 wave;
 
     wave   = rsin((phase - 0x4C0) >> 1);
-    volume = ABS(wave) << 1;
+    volume = Shl32(ABS(wave), 1);
     SpuSetVoiceVolume(0x11, volume, volume);
     SpuSetVoiceVolume(0x12, volume, volume);
     SpuSetVoiceVolume(0x13, volume, volume);
     wave   = rsin((phase - 0xCC0) >> 1);
-    volume = ABS(wave) << 1;
+    volume = Shl32(ABS(wave), 1);
     SpuSetVoiceVolume(0x10, volume, volume);
 }
 

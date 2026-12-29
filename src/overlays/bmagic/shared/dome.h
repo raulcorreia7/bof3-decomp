@@ -107,8 +107,8 @@
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;                                                     \
             g_ScratchPadVectors[3].vx = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[2]);                         \
             g_ScratchPadVectors[3].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[2]);                         \
-            x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;             \
-            y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;             \
+            x                         = (Shl32(g_ScratchPadVectors[3].vx, 9)) + SELF(PartyMember)->pos.x.fixed;        \
+            y                         = (Shl32(g_ScratchPadVectors[3].vy, 9)) + SELF(PartyMember)->pos.y.fixed;        \
             tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);                           \
             SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);                                                       \
             Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));                                                                \

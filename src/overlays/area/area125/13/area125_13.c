@@ -168,14 +168,14 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
         sprite->stage     = 0;
         sprite->count     = 0;
         sprite->half_size = 0x80;
-        x                 = g_AreaDesertBattlefieldQuadSpriteOrigins[index].vx << 8;
+        x                 = Shl32(g_AreaDesertBattlefieldQuadSpriteOrigins[index].vx, 8);
         sprite->origin.x  = x;
-        y                 = g_AreaDesertBattlefieldQuadSpriteOrigins[index].vy << 8;
+        y                 = Shl32(g_AreaDesertBattlefieldQuadSpriteOrigins[index].vy, 8);
         sprite->origin_z  = 0;
         sprite->origin.y  = y;
-        z                 = g_AreaDesertBattlefieldQuadSpriteVelocities[index].vx << 5;
+        z                 = Shl32(g_AreaDesertBattlefieldQuadSpriteVelocities[index].vx, 5);
         sprite->vx        = z;
-        w                 = g_AreaDesertBattlefieldQuadSpriteVelocities[index].vy << 5;
+        w                 = Shl32(g_AreaDesertBattlefieldQuadSpriteVelocities[index].vy, 5);
         sprite->vz        = 0;
         sprite->vy        = w;
     }

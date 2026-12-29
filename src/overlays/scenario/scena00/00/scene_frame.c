@@ -167,7 +167,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     work_cell->pos.x       = adopted->pos.x.fixed;
     work_cell->pos.y       = adopted->pos.y.fixed;
     work_cell->pos.z.fixed = adopted->pos.z.fixed;
-    g_GfxPrimCursor        = prim + 8;
+    GFX_STAGE_WINDOW(prim + 8);
     SELF_SET(adopted);
     ((RECT*)prim)->x = 0;
     ((RECT*)prim)->y = 240;
@@ -210,8 +210,8 @@ MATCH static void Scene_DrawHoistCable(void) {
 
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(POLY_FT4));
 
-    prim             = g_GfxPrimCursor;
-    g_GfxPrimCursor  = prim + 8;
+    prim = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(prim + 8);
     ((RECT*)prim)->x = 0;
     ((RECT*)prim)->y = 0;
     setWH(((RECT*)prim), 256, 256);
@@ -709,14 +709,14 @@ MATCH static void Scene_BladesDraw(void) {
     v2y = (u32)(size * rsin(angle)) >> 8;
 
     setVector(&v[0], 0, 0, 0);
-    setVector(&v[1], size << 4, 0, 0);
+    setVector(&v[1], Shl32(size, 4), 0, 0);
     setVector(&v[2], v2x, v2y, 0);
 
     v2x = (u32)(size * rcos(172)) >> 8;
     v2y = (u32)(size * rsin(172)) >> 8;
 
     setVector(&v[3], 0, 0, 0);
-    setVector(&v[4], size << 4, 0, 0);
+    setVector(&v[4], Shl32(size, 4), 0, 0);
     setVector(&v[5], v2x, v2y, 0);
 
     i = 0;
@@ -778,7 +778,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
     prim = GFX_CURSOR(POLY_G3);
 
     setVector(&v[0], 0, 0, 0);
-    setVector(&v[1], size << 4, 0, 0);
+    setVector(&v[1], Shl32(size, 4), 0, 0);
     setVector(&v[2], v2x, v2y, 0);
 
     SetPolyG3(prim);
@@ -990,7 +990,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     work_cell->pos.x       = first->pos.x.fixed;
     work_cell->pos.y       = first->pos.y.fixed;
     work_cell->pos.z.fixed = first->pos.z.fixed;
-    g_GfxPrimCursor        = prim + 8;
+    GFX_STAGE_WINDOW(prim + 8);
     SELF_SET(first);
     ((RECT*)prim)->x = 0;
     ((RECT*)prim)->y = 240;
@@ -1041,8 +1041,8 @@ MATCH static void Scene_DrawTetherCable(void) {
 
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(POLY_FT4));
 
-    prim             = g_GfxPrimCursor;
-    g_GfxPrimCursor  = prim + 8;
+    prim = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(prim + 8);
     ((RECT*)prim)->x = 0;
     ((RECT*)prim)->y = 0;
     setWH(((RECT*)prim), 256, 256);

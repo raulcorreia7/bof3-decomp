@@ -669,7 +669,7 @@ MATCH void Fishing_LureCast(void) {
     if (SELF(FishingState)->cue_index >= 4) {
         SELF(FishingState)->cue_index = 3;
     }
-    cursor_y                      = SELF(FishingState)->y_38.pos_y - (SELF(FishingState)->cursor_10 << 15);
+    cursor_y                      = SELF(FishingState)->y_38.pos_y - (Shl32(SELF(FishingState)->cursor_10, 15));
     SELF(FishingState)->cursor_10 = cursor_y;
     if (cursor_y >= FISHING_CAMERA_Y_MAX) {
         g_AreaScrollTargetCoordY.fixed = FISHING_CAMERA_Y_MAX;
@@ -1710,7 +1710,7 @@ MATCH void Fishing_StepPanelBack(void) {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
         mask = 0;
         if (g_PartyLeaderSubStep[0] >= 3) {
-            mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+            mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
         }
         Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     }
@@ -1767,7 +1767,7 @@ MATCH void Fishing_ShopPageSlideIn(void) {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
         flags = 0;
         if (g_PartyLeaderSubStep[0] >= 3) {
-            flags = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+            flags = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
         }
         x = FISHING_SHOP_COLUMNS_X;
         y = FISHING_SHOP_COLUMNS_Y;
@@ -1831,7 +1831,7 @@ loop:
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     SELF(FishingState)->timer = 4;
@@ -1947,7 +1947,7 @@ MATCH void Fishing_CatchPageIconOut(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     if (SELF(FishingState)->timer == 4) {
@@ -2004,7 +2004,7 @@ MATCH void Fishing_CatchPageIconIn(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     if (SELF(FishingState)->timer == 0) {
@@ -2030,7 +2030,7 @@ MATCH void Fishing_CatchPageSlideOut(void) {
     }
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, height, 0);
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
     } else {
         mask = 0;
     }
@@ -2074,7 +2074,7 @@ MATCH void Fishing_RecordInit(void) {
 
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1u << SELF(Actor)->vars[3]) & BYTE_MASK;
+        mask = (1u << ShiftMask(SELF(Actor)->vars[3])) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
 
@@ -2103,7 +2103,7 @@ MATCH void Fishing_RecordSlideIn(void) {
 
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3) {
-        mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
 
@@ -2168,7 +2168,7 @@ MATCH void Fishing_RecordSlideOut(void) {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
         mask = 0;
         if (g_PartyLeaderSubStep[0] >= 3) {
-            mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
+            mask = (Shl32(1, SELF(FishingState)->cue_index)) & BYTE_MASK;
         }
         offset = FISHING_SHOP_COLUMNS_X;
         y      = FISHING_SHOP_COLUMNS_Y;
@@ -3598,7 +3598,7 @@ MATCH static void Fishing_DrawWindowBody(u16 x, u16 y, u16 width, u16 height) {
     u8       blue;
 
     style          = (s8)g_SaveData.window_style;
-    palette_offset = (style << 6) | 0x20;
+    palette_offset = (Shl32(style, 6)) | 0x20;
     color          = g_AreaPaletteArena[1][4 + (palette_offset >> 1)];
     red            = PSX_COLOR_R(color) << 3;
     green          = PSX_COLOR_G(color) << 3;
@@ -3664,7 +3664,7 @@ MATCH static void Fishing_DrawWindowOutline(u16 x, u16 y, u16 w, u16 h, u8 shade
     u8       blue;
 
     style          = (s8)g_SaveData.window_style;
-    palette_offset = (style << 6) | 0x20;
+    palette_offset = (Shl32(style, 6)) | 0x20;
     color          = g_AreaPaletteArena[1][4 + (palette_offset >> 1)];
     red            = PSX_COLOR_R(color) << 3;
     green          = PSX_COLOR_G(color) << 3;
@@ -6317,9 +6317,9 @@ MATCH void Fishing_FishChase(void) {
             if (size == 3 && (rand() & 0x3) == 0) {
                 FishingState* work = SELF(FishingState);
                 work->timer        = 8;
-                work->pos_x        = work->pos_x << 1;
-                work->cursor_10    = work->cursor_10 << 1;
-                work->bounce_speed = work->bounce_speed << 1;
+                work->pos_x        = Shl32(work->pos_x, 1);
+                work->cursor_10    = Shl32(work->cursor_10, 1);
+                work->bounce_speed = Shl32(work->bounce_speed, 1);
             }
         }
     }

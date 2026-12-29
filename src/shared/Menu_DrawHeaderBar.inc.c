@@ -21,8 +21,8 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
     s32       odd;
     s32       right;
 
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
     setRECT(window, 0, 240, 16, 16);
     left = x;
     top  = y;
@@ -105,8 +105,8 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
     prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 
-    window          = GFX_CURSOR(RECT);
-    g_GfxPrimCursor = (u8*)(window + 1);
+    window = GFX_CURSOR(RECT);
+    GFX_STAGE_WINDOW((u8*)(window + 1));
     setRECT(window, 0, 0, 256, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
                 window);
