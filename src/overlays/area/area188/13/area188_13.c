@@ -70,7 +70,7 @@ MATCH static void Area_BlackShipLaunchUpdate(void) {
 
 /* func_801F3304 */
 MATCH void Area_BlackShipLaunchStart(void) {
-    AREA_BURST_LAUNCH_START();
+    Area_StartBurstLaunch();
 }
 
 /* func_801F3368 */

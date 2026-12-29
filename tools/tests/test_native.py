@@ -1400,12 +1400,16 @@ def test_area_trigger_hooks_forward_coordinates() -> None:
     areas = root / "src/overlays/area"
     for map_id, address in rows:
         area = f"area{int(maps[map_id]):03d}"
-        symbols = next((root / "config/symbols").glob(f"*+{area}+*.toml"))
-        target = re.search(
-            rf'^(\w+) = .*?0x{address}, type = "func"', symbols.read_text(), re.M
+        symbols = "\n".join(
+            p.read_text(encoding="utf-8")
+            for p in sorted((root / "config/symbols").glob(f"*+{area}+*.toml"))
         )
+        target = re.search(rf'^(\w+) = .*?0x{address}, type = "func"', symbols, re.M)
         assert target, map_id
-        source = "\n".join(p.read_text() for p in (areas / area).rglob("*.[hc]"))
+        source = "\n".join(
+            p.read_text(encoding="utf-8")
+            for p in sorted((areas / area).rglob("*.[hc]"))
+        )
         if "Area_FairyVillageCells.inc.c" in source:
             source += (areas / "shared/Area_FairyVillageCells.inc.c").read_text()
         declaration = re.search(rf"\b(u8|s32)\s+{target[1]}\(([^)]*)\)", source)

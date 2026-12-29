@@ -36,7 +36,7 @@ segments:
       - [0xB3C3C, .rodata, engine/emi/loader/emi]
       - [0xB3C78, .rodata, engine/ui/text/ui_icon_draw_cell]
       - [0xB3C90, .rodata, engine/party/character/char_apply_master]
-      - [0xB3CE0, .rodata, engine/party/character/char_apply_weapon]
+      - [0xB3CE0, .rodata, engine/party/character/char_modifiers]
       # Keep split: 4-byte alignment fill follows Char_ApplyWeapon's bounded table; next table is 8-aligned.
       - {start: 0xB3DE4, type: data, name: D_80149DE4, linker_section_order: .rodata}
       - [0xB3DE8, .rodata, engine/party/character/char_apply_armor]
@@ -160,10 +160,8 @@ segments:
       - [0xCE4D8, c, engine/ui/text/ui_icon_draw_cell]
       - [0xCE7C4, c, engine/ui/menu/ui_cursor_draw]
       - [0xCE8A0, c, engine/party/character/char_apply_master]
-      - [0xCEEF8, c, engine/party/character/char_preview_equip_stats]
       - [0xCF0B4, c, engine/party/item/item_add]
-      - [0xCF1DC, c, engine/party/character/char_ability_add]
-      - [0xCF760, c, engine/party/character/char_apply_weapon]
+      - [0xCF1DC, c, engine/party/character/char_modifiers]
       - [0xCF8DC, c, engine/party/character/char_apply_armor]
       - [0xCFB3C, c, engine/party/character/char_apply_accessories]
       - [0xCFD48, c, engine/party/item/item_record]
@@ -189,7 +187,6 @@ segments:
       - [0xD0DF4, c, engine/sys/boot/sys_show_file_not_found]
       - [0xD0E88, c, engine/emi/loader/emi_party_load]
       - [0xD1344, c, engine/area/map/area_scene_dispatch]
-      - [0xD188C, c, engine/area/map/area_scene_reset]
       - [0xD1FDC, c, engine/party/character/char_hp_ap]
       - [0xD22E0, c, engine/sdk/SpuGetKeyStatus]
       - [0xD2374, asm, _spu_init]

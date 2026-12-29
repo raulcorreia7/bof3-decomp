@@ -172,8 +172,6 @@ extern SceneCagePadDir   g_SceneCagePadPairs[SCENE_CAGE_PAD_COUNT];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 
-/* func_80164020 */
-void SND_XAStreamNoop(s32 stream_id, s32 mode);
 /* func_801F8D70 */
 void Scene_UpdateTetherCable(void);
 /* func_801FA7D8 */

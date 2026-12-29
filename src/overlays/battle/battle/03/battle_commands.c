@@ -293,7 +293,6 @@ MATCH void Battle_ArmCommands(void) {
     g_Battle.phase.sub_step = 0;
 }
 
-/* Merged from battle_turns.c */
 /* The turn setup: the turn order, the messages of a turn and the commit of a command. */
 
 /* func_801D2740 */
@@ -581,7 +580,6 @@ MATCH void Battle_RunTurnActionAbility(void) {
     g_BattleTurnAbilityStepHandlers[g_Battle.ui_step]();
 }
 
-/* Merged from battle_ability_select.c */
 /* The ability and target selection of the command phase. */
 
 static u8 Battle_PickTarget(void);
@@ -602,7 +600,7 @@ MATCH void Battle_SelectAbility(void) {
         *battle_half = g_Battle.action->ability_id;
         if (Battle_CanUseAbilityOnTarget() & BYTE_MASK) {
             Battle_CancelTurn(g_Battle.active_battler);
-            PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+            PORT_WHEN(BATTLER_IS_PLAYER(g_Battle.active_battler)) {
                 BATTLE_ACTIVE_PARTY.header.mode = 2;
                 BATTLE_ACTIVE_PARTY.header.step = 0;
             }
@@ -812,7 +810,7 @@ MATCH void Battle_TurnItemName(void) {
     if ((Battle_CanUseItemOnTarget() & BYTE_MASK) != 0) {
         Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
-        PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+        PORT_WHEN(BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             BATTLE_ACTIVE_PARTY.header.mode = 2;
             BATTLE_ACTIVE_PARTY.header.step = 0;
         }

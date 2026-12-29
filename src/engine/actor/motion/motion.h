@@ -21,6 +21,8 @@ void Actor_UpdateChase(Actor* record);
 void Actor_UpdateWanderHome(Actor* record);
 /* func_801A1384 */
 void Actor_RunRoute(void* entity);
+/* func_801A17A0 */
+s32  Actor_StartMessage(ScriptState* entry_record);
 /* func_801A1A24 */
 void Actor_RunRequestScript(u8* record);
 /* func_801A1A58 */

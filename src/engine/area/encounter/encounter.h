@@ -5,6 +5,7 @@
 
 /* func_801A0490 */
 u8*  Area_EncounterFindZoneOf(s32 map_x, s32 map_y, s32 table_index);
+/* func_801B3CCC */
 void Area_EncounterRollThreshold(u32 keep_armed);
 s32  Area_EncounterCanStart(void);
 s32  Area_EncounterBuild(u8 work_mode, s32 work_index);

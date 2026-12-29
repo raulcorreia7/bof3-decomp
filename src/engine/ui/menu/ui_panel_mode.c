@@ -46,7 +46,6 @@ MATCH void UI_CursorDrawPanel(void) {
     UI_CursorDraw(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, 0);
 }
 
-/* Merged from ui_panel_slide.c */
 /* The option, action and task panels: run, slide and position. */
 
 /* func_801996A8 */
@@ -66,11 +65,6 @@ MATCH void UI_PanelSlideOutOption(void) {
 
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
-
-/* func_8019973C */
-MATCH void UI_PanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
-}
 
 /* func_8019977C */
 /* Runs the action panel step of its state, then draws its item table. */

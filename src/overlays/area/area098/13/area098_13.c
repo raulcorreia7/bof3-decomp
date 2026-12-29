@@ -262,7 +262,7 @@ MATCH static void Area_DeisBurstUpdate(void) {
 
 /* func_801F3814 */
 MATCH static void Area_DeisBurstStart(void) {
-    AREA_BURST_LAUNCH_START();
+    Area_StartBurstLaunch();
 }
 
 /* func_801F3878 */

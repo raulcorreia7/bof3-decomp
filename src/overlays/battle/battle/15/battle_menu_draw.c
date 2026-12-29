@@ -806,11 +806,6 @@ MATCH static void Battle_EquipChoicePanelSlideOut(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
-/* func_800B254C */
-MATCH void UI_PanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
-}
-
 /* func_800B258C */
 MATCH static void Battle_RunUseEquipPanel(void) {
     MenuPanelTask* task = g_UIPanelCurrent;
@@ -1055,9 +1050,6 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
     UI_DrawPanelIcon(x, y, u, v, clut, color);
 }
 
-/* Char_PreviewEquipStats and Menu_DrawPanelIcon are not declared by the shared headers. */
-
-/* Battle_DrawEquipCompareWindow */
 /* The equipped-item compare window: the member's name and four stats, the four stats the
  * equipped items would give (Char_PreviewEquipStats), and the six equipment rows with their icons.
  * The labels, slot icons and slot categories come from the panel tables object. */

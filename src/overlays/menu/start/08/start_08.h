@@ -3,7 +3,6 @@
 
 #include "shared/etc.h"
 #include "hooks/viewport.h"
-#include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
 /* The commands of the skills screen. */
@@ -1030,9 +1029,6 @@ extern u8              g_StartFoundGenes[START_FOUND_GENE_BYTES];
 
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
-/* func_801AF930 */
-void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
-
 /* No prototype: the retail callers pass a byte the callee ignores. */
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 /* func_801E2D84 */
@@ -1209,9 +1205,6 @@ s32  Menu_Item_CannotUse(s32 unused_character, s32 unused_record);
 s32  Menu_Item_RestoreHP20(s32 character_index, s32 record_index);
 /* func_801E8BA0 */
 s32  Menu_Item_UseFaerieTiara(s32 unused_character, s32 unused_record);
-
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 /* step values of g_MenuCampStepHandlers: one per handler. */
 typedef enum MenuCampStep {

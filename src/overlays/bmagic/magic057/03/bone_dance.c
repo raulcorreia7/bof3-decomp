@@ -253,7 +253,7 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
         stage           = work->arg.count + 1;
         work->arg.count = stage;
         /* The third shake ends the task. There is no fourth duration to load. */
-        PORT(if (stage < BMAGIC_BONE_DANCE_SHAKE_COUNT)) {
+        PORT_WHEN(stage < BMAGIC_BONE_DANCE_SHAKE_COUNT) {
             work->timer = g_BMagicBoneDanceShakeFrames[stage];
         }
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
