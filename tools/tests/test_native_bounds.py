@@ -691,6 +691,70 @@ int main(int argc, char** argv) {
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_logo_stream_recovers_after_failed_read(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "logo-retry",
+        r"""
+#include <assert.h>
+#include "logo/logo_start_stream.c"
+
+s32 g_LogoRingBuffer = 1, g_LogoVlcBufferA = 2, g_LogoVlcBufferB = 3;
+s32 g_LogoVlcBufferIndex, g_LogoCurrentFrame, g_LogoNextFrame;
+volatile s32 g_LogoSlicePending;
+s8 g_LogoCDFilterFile, g_LogoCDFilterChannel, g_LogoStreamLoc;
+static u32 ram[4], frame[] = {0, 0, 17};
+static int attempts;
+
+uptr TestAddress(unsigned long address) {
+    assert(address > 0 && address < 4);
+    return (uptr)&ram[address];
+}
+void Logo_DecodeSlice(void) {}
+void DecDCTReset(int mode) {}
+int DecDCToutCallback(void (*callback)()) { return 0; }
+void StSetRing(u32* base, u32 size) { assert(base == &ram[1]); }
+void StSetStream(u32 mode, u32 start, u32 end, void (*a)(), void (*b)()) {}
+CdlLOC* CdIntToPos(int lba, CdlLOC* loc) {
+    loc->sector = lba;
+    return loc;
+}
+int CdControl(u8 command, u8* param, u8* result) {
+    if (command == CdlSetfilter) { assert(param[0] == 1 && param[1] == 1); }
+    else assert(command == CdlSetloc && param[2] == 9);
+    return 1;
+}
+int CdRead2(s32 mode) {
+    attempts++;
+    assert(attempts <= 2);
+    return attempts == 2;
+}
+u32 StGetNext(u32** data, u32** header) {
+    *data = &ram[1];
+    *header = frame;
+    return 0;
+}
+int DecDCTvlc(u32* data, u32* out) {
+    assert(data == &ram[1] && out == &ram[2]);
+    return 0;
+}
+u32 StFreeRing(u32* data) { return 0; }
+int main(void) {
+    assert(Logo_StartStream(9) == 0);
+    assert(attempts == 2 && g_LogoNextFrame == 17);
+    assert(LOGO_VLC_BUFFER(1) == &ram[3]);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
 def test_native_graphics_capacity(tmp_path: Path, host_psyq_headers: Path) -> None:
     run = _build_and_run_bounds(
         tmp_path,

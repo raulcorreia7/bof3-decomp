@@ -528,7 +528,7 @@ MATCH void Area_MyriaWorkersRunSceneEvent(void) {
                 *mode                       = 0;
                 g_SaveData.scene_event.step = 0;
                 /* FAKE: retail reaches g_SceneEventFlags as the mode byte plus 0x63D. */
-                SYS_SetFlag(mode + 0x63D, 0x46);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(mode + 0x63D), 0x46);
                 Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(8), TO_COORD(12),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
@@ -628,7 +628,7 @@ MATCH void Area_MyriaWorkersRunSceneEvent(void) {
             if (--*countdown == 0) {
                 Game_ClearScriptActive();
                 /* FAKE: retail reaches g_SceneEventFlags as the countdown halfword plus 0x31D. */
-                SYS_SetFlag(countdown + 0x31D, 0x90);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(countdown + 0x31D), 0x90);
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MAIN_HALL, TO_COORD(21), TO_COORD(4), FACING_LEFT);
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_SaveData.scene_event.mode = 0;

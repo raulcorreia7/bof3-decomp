@@ -47,7 +47,7 @@ MATCH void Area_RunAdultCampLeaveEvent(void) {
             if (g_GameRequest != *state) {
                 Scene_ClearEventState();
                 g_SaveData.return_point.pending = 0;
-                SYS_ClearFlag(state + 0x63C, 119);
+                SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 119);
                 Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x,
                                        g_SaveData.return_point.y, FACING_DOWN_RIGHT);
             }

@@ -25,10 +25,10 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     do {
         /* A transient CD error belongs only to the failed attempt. */
         PORT(failures = 0;)
-        if (CdControl(CdlSetfilter, PORT_EXPR(&g_LogoCDFilterFile, &filter.file), 0) == 0) {
+        if (CdControl(CdlSetfilter, PORT_EXPR(&g_LogoCDFilterFile, (void*)&filter), 0) == 0) {
             failures++;
         }
-        if (CdControl(CdlSetloc, PORT_EXPR(&g_LogoStreamLoc, &loc.minute), 0) == 0) {
+        if (CdControl(CdlSetloc, PORT_EXPR(&g_LogoStreamLoc, (void*)&loc), 0) == 0) {
             failures++;
         }
         if (CdRead2(mode) == 0) {

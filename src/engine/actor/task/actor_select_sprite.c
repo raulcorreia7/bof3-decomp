@@ -17,7 +17,7 @@ MATCH void Actor_SelectSprite(u32 record_index) {
     base0  = header + Port_ReadS32(header);
     base8  = header + Port_ReadS32(header + 8);
     entry  = header + Port_ReadS32(header + 12) + (record_index & BYTE_MASK) * 3;
-    if (!(work->header.flags & ACTOR_FLAG_SKIP_PALETTE_STAGE) PORT(&&g_GfxTransferCount < 20)) {
+    if (!(work->header.flags & ACTOR_FLAG_SKIP_PALETTE_STAGE) PORT(&&g_GfxTransferCount < GFX_TRANSFER_QUEUE_COUNT)) {
         level = work->sheet_page;
         if (level > 16) {
             g_GfxTransferDestParams[g_GfxTransferCount] = (level - 0x10) << 6;

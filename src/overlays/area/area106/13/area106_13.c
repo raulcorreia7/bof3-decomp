@@ -342,46 +342,46 @@ MATCH void Area_TidalCavesInnerSwitchEvent(void) {
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x51);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x51);
             break;
         case 2:
             Scene_SetupParty(1);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x51);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x51);
             break;
         case 10:
             Scene_SetupParty(2);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x52);
-            SYS_ClearFlag(step + 0x63D, 0x53);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 12:
             Scene_SetupParty(3);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x52);
-            SYS_SetFlag(step + 0x63D, 0x53);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 14:
             Scene_SetupParty(4);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x52);
-            SYS_SetFlag(step + 0x63D, 0x53);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 16:
             Scene_SetupParty(5);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x52);
-            SYS_ClearFlag(step + 0x63D, 0x53);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
     }
 }

@@ -786,7 +786,7 @@ MATCH void Area_TeepoFightEvent(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x14) {
-                SYS_SetFlag(state + 0x63C, 0x4E);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(10), TO_COORD(5),
                                        AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -799,7 +799,7 @@ MATCH void Area_TeepoFightEvent(void) {
             break;
         case 6:
             if (g_ScriptVars[3] == 0x14) {
-                SYS_SetFlag(state + 0x63C, 0x4E);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(38), TO_COORD(54),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
