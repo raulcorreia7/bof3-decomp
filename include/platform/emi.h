@@ -4,6 +4,7 @@
 #include "platform/attributes.h"
 #include "platform/config.h"
 #include "platform/types.h"
+#include "platform/psx/hw.h"
 
 /*
  * Native 64-bit SE bank loading seam for EMI_LoadSE.
@@ -23,7 +24,7 @@
   #define Fix_LogoWait()               CdReadSync(0, 0)
   #define Fix_LogoSectorReady()        (CdReady(0, 0), 1)
   #define Fix_RequireEmi(valid, error) ((void)0)
-  #define Fix_WaitVab()                                     \
+  #define Fix_WaitVAB()                                     \
       while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) { \
       }
   #define Fix_StartDiscRead(count, buffer, mode)                                CdRead(count, buffer, mode)
@@ -47,7 +48,7 @@
       } while (0)
 
 /* SS_IMMEDIATE polls a DMA fence. Only a positive reply permits bank reuse. */
-FIX_HELPER static inline int Fix_VabReady(s16 (*poll)(s16), s16 mode) {
+FIX_HELPER static inline int Fix_VABReady(s16 (*poll)(s16), s16 mode) {
     u32 remaining = 0x100000;
     s16 result;
     do {
@@ -56,7 +57,7 @@ FIX_HELPER static inline int Fix_VabReady(s16 (*poll)(s16), s16 mode) {
     return result > 0;
 }
 
-  #define Fix_WaitVab() Fix_RequireEmi(Fix_VabReady(SsVabTransCompleted, SS_IMMEDIATE), 2)
+  #define Fix_WaitVAB() Fix_RequireEmi(Fix_VABReady(SsVabTransCompleted, SS_IMMEDIATE), 2)
   #define Fix_StartDiscRead(count, buffer, mode) \
       do {                                       \
           if (!CdRead(count, buffer, mode))      \
@@ -67,12 +68,13 @@ FIX_HELPER static inline int Fix_VabReady(s16 (*poll)(s16), s16 mode) {
 
 /* A PS-X EXE loads whole sectors into cached main RAM. */
 FIX_HELPER static inline int Fix_ExeFits(const char* key, u32 addr, u32 size, u32 entry, u32 file_size) {
-    u32 i;
+    const u32 ram_end = BIOS_KERNEL_BASE + 0x200000u;
+    u32       i;
     for (i = 0; i < 8; ++i) {
         if (key[i] != "PS-X EXE"[i])
             return 0;
     }
-    return addr >= 0x80000000u && addr < 0x80200000u && !(addr & 3) && size != 0 && size <= 0x80200000u - addr &&
+    return addr > BIOS_KERNEL_END && addr < ram_end && !(addr & 3) && size != 0 && size <= ram_end - addr &&
            !(size & 0x7FF) && size + 0x800u <= file_size && entry >= addr && entry - addr < size && !(entry & 3);
 }
 

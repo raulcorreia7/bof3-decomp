@@ -634,7 +634,7 @@ MATCH void EMI_VABUploadBody(void) {
     Fix_RequireEmi(InBounds(index, EMI_CALLBACK_SLOT_COUNT), 2);
     state = (s32*)&g_EmiStream.ring_handlers[index];
     if (*state != -1) {
-        Fix_WaitVab();
+        Fix_WaitVAB();
     } else {
         g_EmiStream.upload_bank       = g_EmiStream.entry_bank;
         g_EmiStream.upload_bytes_left = g_EmiUploadCursor;
@@ -648,7 +648,7 @@ MATCH void EMI_VABUploadBody(void) {
     g_EmiStream.upload_bytes_left -= sizes[g_EmiStream.ring_index];
     if ((g_EmiStream.upload_bytes_left == 0) && (result == g_EmiBanks[g_EmiStream.upload_bank].vab_id)) {
         g_EmiVABUploadBusy = 0;
-        Fix_WaitVab();
+        Fix_WaitVAB();
     }
     if (result == -1) {
         g_EmiReadStatus = 2;

@@ -1496,12 +1496,17 @@ u8 g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS] = {{0, 22
 u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS] = {{0, 0, 255}};
 u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
 u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+SaveData g_SaveData;
+u8* g_FairyActiveActor;
+u8 g_UITextFormatBuffer[UI_TEXT_FORMAT_BUFFER_SIZE];
 static u16 messages[700];
+static int draws;
+void UI_TextDraw(s16 x, s16 y, s32 palette, u32 count, u8* text) { draws++; }
 static int calls;
 int rand(void) { assert(++calls < 1000000); return 0; }
 uptr TestAddress(unsigned long address) {
-    assert(address == PSX_ARENA_TEXT);
-    return (uptr)messages;
+    assert(address >= PSX_ARENA_TEXT && address - PSX_ARENA_TEXT < sizeof(messages));
+    return (uptr)messages + (address - PSX_ARENA_TEXT);
 }
 
 int main(void) {
@@ -1511,6 +1516,18 @@ int main(void) {
     Fairy_RollWordPhrase();
     for (i = 0; i < 3; i++) {
         assert(g_Commu02Scratch.words.picked[i] == i);
+    }
+    {
+        u8 actor[6] = {0};
+        g_FairyActiveActor = actor;
+        g_WordPhraseFirst = 0;
+        g_WordPhraseSecond = 255;
+        memset((u8*)&messages[500], 'A', 300);
+        Fairy_DrawWordPhrase();
+        assert(!draws);
+        messages[501] = 0;
+        Fairy_DrawWordPhrase();
+        assert(draws == 2);
     }
     FairyCasino_ShuffleCards();
     for (i = 0; i < 9; i++) {
@@ -1606,12 +1623,12 @@ int main(void) {
     CD_OnSync(CdlDiskError, NULL);
     assert(g_EmiStream.cd_sync_status == -1 && g_EmiStream.sync_result[7] == 0);
     mode = 0;
-    assert(!Fix_VabReady(ready, 0));
+    assert(!Fix_VABReady(ready, 0));
     mode = 1;
-    assert(!Fix_VabReady(ready, 0));
+    assert(!Fix_VABReady(ready, 0));
     mode = 2;
     polls = 0;
-    assert(Fix_VabReady(ready, 0) && polls == 3);
+    assert(Fix_VABReady(ready, 0) && polls == 3);
     return 0;
 }
 """,

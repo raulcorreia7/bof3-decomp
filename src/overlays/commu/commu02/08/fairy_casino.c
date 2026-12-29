@@ -1747,14 +1747,19 @@ MATCH static void Fairy_DrawWordPhrase(void) {
     u8  i;
     s32 j;
 
+    /* The closing quote, space, five name bytes and terminator follow the phrase. */
+    ReturnIfNull(g_FairyActiveActor);
+    ReturnIfOob(g_FairyActiveActor[5], FAIRY_JOB_COUNT);
     g_UITextFormatBuffer[0] = 0x2A;
     i                       = 1;
     src                     = FAIRY_WORD_PHRASE_TEXT(g_WordPhraseFirst);
     while (*src != STRING_END) {
+        ReturnIfOob(i, UI_TEXT_FORMAT_BUFFER_SIZE - FAIRY_NAME_LENGTH - 3);
         g_UITextFormatBuffer[i] = *src;
         i++;
         if ((u8)(*src - STRING_SKIP) < 2) {
             src++;
+            ReturnIfOob(i, UI_TEXT_FORMAT_BUFFER_SIZE - FAIRY_NAME_LENGTH - 3);
             g_UITextFormatBuffer[i] = *src;
             i++;
         }
@@ -1763,10 +1768,12 @@ MATCH static void Fairy_DrawWordPhrase(void) {
     if (g_WordPhraseSecond != 0xFF) {
         src = FAIRY_WORD_PHRASE_TEXT(g_WordPhraseSecond);
         while (*src != STRING_END) {
+            ReturnIfOob(i, UI_TEXT_FORMAT_BUFFER_SIZE - FAIRY_NAME_LENGTH - 3);
             g_UITextFormatBuffer[i] = *src;
             i++;
             if ((u8)(*src - STRING_SKIP) < 2) {
                 src++;
+                ReturnIfOob(i, UI_TEXT_FORMAT_BUFFER_SIZE - FAIRY_NAME_LENGTH - 3);
                 g_UITextFormatBuffer[i] = *src;
                 i++;
             }

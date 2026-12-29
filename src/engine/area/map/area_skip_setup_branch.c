@@ -20,7 +20,7 @@ MATCH u8* Area_SkipSetupBranch(u8* script) {
         case AREA_SETUP_CONTROL_SET_SCENARIO_ID:
             script++;
             break;
-            PORT(default : return Fix_SetupEnd();)
+            PORT(default : return NULL;)
     }
     return script;
 }
@@ -38,14 +38,15 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
 
     flag = 1;
     lead = (u8)*script++;
-    ReturnValueIfOob(lead, AREA_SCRIPT_TEST_COUNT, Fix_SetupEnd());
+    ReturnValueIfOob(lead, AREA_SCRIPT_TEST_COUNT, NULL);
     handler = &g_AreaScriptTests[(s8)lead];
     for (;;) {
+        ReturnValueIfNull(script, NULL);
         op = *script;
         if (op == AREA_SETUP_CONTROL_CHAIN_END) {
             goto done;
         }
-        PORT(if (op != AREA_SETUP_CONTROL_CHAIN_ELSE_IF && op != AREA_SETUP_CONTROL_CHAIN_ELSE) return Fix_SetupEnd();)
+        PORT(if (op != AREA_SETUP_CONTROL_CHAIN_ELSE_IF && op != AREA_SETUP_CONTROL_CHAIN_ELSE) return NULL;)
         if (op == AREA_SETUP_CONTROL_CHAIN_ELSE_IF) {
             script += 1;
             if (flag != 0) {
@@ -62,6 +63,7 @@ MATCH u8* Area_RunSetupIfChain(u8* script) {
                 script = Area_SkipSetupChainBody(script);
             }
         }
+        ReturnValueIfNull(script, NULL);
         if (*script != AREA_SETUP_CONTROL_CHAIN_ELSE) {
             continue;
         }

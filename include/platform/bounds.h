@@ -34,12 +34,6 @@
 
 #else
 
-/* Malformed setup branches unwind to the same terminator as a complete stream. */
-FIX_HELPER static inline u8* Fix_SetupEnd(void) {
-    static u8 end = 0xFF;
-    return &end;
-}
-
 /* Only full actor rows in the selected pool have a script slot. */
 PORT_HELPER static inline s32 Port_ActorSlot(const void* actor, const void* pool, size_t stride, u32 count,
                                              s32 fallback) {
