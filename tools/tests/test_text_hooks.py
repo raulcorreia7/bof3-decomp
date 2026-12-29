@@ -14,6 +14,7 @@ from checks.names import tag_mismatches
 PROBE = r"""
 #include <assert.h>
 static unsigned int table[16];
+#define RESOURCE_TABLE_BASE 0x8001A000u
 #define PSX_ADDR(addr) ((uptr)table + ((addr) - RESOURCE_TABLE_BASE))
 #define HOOK_VALUE(id, ...) test_##id(__VA_ARGS__)
 #define HOOK_EVENT(id, ...) test_##id(__VA_ARGS__)

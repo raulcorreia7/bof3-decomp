@@ -2398,19 +2398,18 @@ MATCH void Battle_CastNoting(void) {
 
     for (slot = BATTLE_PARTY_CHARACTERS_COUNT; slot < COMBATANT_COUNT; slot++) {
         if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) == 0u) {
-            PORT_WHEN(
-                HOOK_SELECT(g_Battle.target, HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? slot : g_Battle.target) >=
-                    BATTLE_PARTY_CHARACTERS_COUNT &&
-                HOOK_SELECT(g_Battle.target, HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? slot : g_Battle.target) <
-                    COMBATANT_COUNT)
+            PORT_WHEN(HOOK_SELECT(g_Battle.target, HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? slot : g_Battle.target) >=
+                          BATTLE_PARTY_CHARACTERS_COUNT &&
+                      HOOK_SELECT(g_Battle.target, HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? slot : g_Battle.target) <
+                          COMBATANT_COUNT)
             ENEMY_COMBATANT(
                 HOOK_SELECT(g_Battle.target, HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? slot : g_Battle.target))
                 .turn.action_flags.value &= ~BATTLER_ACTION_SELECTED;
         }
     }
 
-    if (HOOK_SELECT(LOBU(g_Battle.target), HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? LOBU(g_Battle.active_battler)
-                                                                                 : LOBU(g_Battle.target)) <
+    if (HOOK_SELECT(LOBU(g_Battle.target),
+                    HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT) ? LOBU(g_Battle.active_battler) : LOBU(g_Battle.target)) <
         BATTLE_PARTY_CHARACTERS_COUNT) {
         g_Game
             .members[HOOK_SELECT(LOBU(g_Battle.target), HOOK_FIX(HOOK_FIX_NOTING_TARGET_SLOT)

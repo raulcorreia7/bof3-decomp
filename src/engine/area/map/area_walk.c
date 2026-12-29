@@ -29,10 +29,10 @@ MATCH void Area_SetWalkVelocity(void) {
     s32 pos_y;
     s16 result;
 
-    rate = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT,
-                  HOOK_WALK_SPEED_INDEX(g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR,
-                                        (AREA_WALK_FREE) != 0),
-                  0);
+    rate = ReadU8(
+        g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT,
+        HOOK_WALK_SPEED_INDEX(g_Game.current->u.field.counter.unsigned_value, AREA_WALK_ACTOR, (AREA_WALK_FREE) != 0),
+        0);
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         step               = 0x20;
         SELF(Actor)->timer = step;
