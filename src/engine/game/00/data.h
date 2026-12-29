@@ -3,6 +3,7 @@
 
 /* The game overlay's data tables. */
 
+#include "area/map.h"
 #include "game/game.h"
 #include "scenario/state.h"
 
