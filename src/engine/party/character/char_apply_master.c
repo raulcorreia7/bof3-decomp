@@ -188,11 +188,49 @@ MATCH void Char_PreviewEquip(u8 character_id, u8 slot, u8 item_id, u8* flags, u1
     Char_RebuildStats(&preview);
     for (i = 0; i < EQUIP_PREVIEW_STAT_COUNT; i++) {
         j         = i & BYTE_MASK;
-        flags[j]  = 0;
+        flags[j]  = EQUIP_PREVIEW_SAME;
         values[j] = *after[j];
         if (*before[j] < *after[j])
             flags[j] = EQUIP_PREVIEW_HIGHER;
         if (*before[j] > *after[j])
             flags[j] = EQUIP_PREVIEW_LOWER;
+    }
+}
+
+/* Compare a complete equipment set without changing the saved character. */
+/* func_80164EF8 */
+MATCH void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values) {
+    Character  copy;
+    u16*       before[EQUIP_PREVIEW_STAT_COUNT];
+    u16*       after[EQUIP_PREVIEW_STAT_COUNT];
+    Character* record;
+    u8         i;
+
+    record                             = &g_SaveData.characters[index & BYTE_MASK];
+    before[EQUIP_PREVIEW_POWER]        = &record->stats.power;
+    before[EQUIP_PREVIEW_DEFENSE]      = &record->stats.defense;
+    before[EQUIP_PREVIEW_INTELLIGENCE] = &record->stats.intelligence;
+    before[EQUIP_PREVIEW_AGILITY]      = &record->stats.agility;
+    after[EQUIP_PREVIEW_POWER]         = &copy.stats.power;
+    after[EQUIP_PREVIEW_DEFENSE]       = &copy.stats.defense;
+    after[EQUIP_PREVIEW_INTELLIGENCE]  = &copy.stats.intelligence;
+    after[EQUIP_PREVIEW_AGILITY]       = &copy.stats.agility;
+    copy                               = *record;
+    copy.equip.weapon                  = patch[EQUIP_SLOT_WEAPON];
+    copy.equip.shield                  = patch[EQUIP_SLOT_SHIELD];
+    copy.equip.helmet                  = patch[EQUIP_SLOT_HELMET];
+    copy.equip.armor                   = patch[EQUIP_SLOT_ARMOR];
+    copy.equip.accessories[0]          = patch[EQUIP_SLOT_ACCESSORY_1];
+    copy.equip.accessories[1]          = patch[EQUIP_SLOT_ACCESSORY_2];
+    Char_RebuildStats(&copy);
+    for (i = 0; i < EQUIP_PREVIEW_STAT_COUNT; i++) {
+        flags[i]  = EQUIP_PREVIEW_SAME;
+        values[i] = *after[i];
+        if (*before[i] < *after[i]) {
+            flags[i] = EQUIP_PREVIEW_HIGHER;
+        }
+        if (*before[i] > *after[i]) {
+            flags[i] = EQUIP_PREVIEW_LOWER;
+        }
     }
 }
