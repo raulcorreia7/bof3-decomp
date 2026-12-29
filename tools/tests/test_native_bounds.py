@@ -700,6 +700,9 @@ def test_map_command_boundaries(tmp_path: Path, host_psyq_headers: Path) -> None
 #include "engine/area/map/area_cell_tiles.c"
 
 static u32 bundle[20];
+AreaMap g_AreaMap;
+u16 g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 static int calls;
 u8 g_AreaDrawFlags = AREA_DRAW_CELL_LAYERS;
 u8 g_GfxPalettePending;
@@ -745,6 +748,15 @@ int main(void) {
     bundle[16] = 0x00010000;
     Area_BundleRunRecords();
     assert(calls == 1);
+    g_AreaMapBundle.cell_record_offset = 16;
+    bundle[17] = 0x00010200;
+    Area_CellIndex();
+    assert(g_AreaCellGrid[1][1] == 1 && g_AreaCellGrid[3][2] == 2);
+    assert(ACTOR_TURN_SLOT(&g_Actors[0]) == ACTOR_TURN_RAMP_COUNT - 1);
+    assert(ACTOR_TURN_SLOT(&g_PartyActors[2]) == 2);
+    assert(ACTOR_POOL_SLOT(&g_PartyActors[2]) == ACTOR_COUNT + 2);
+    assert(ACTOR_POOL_SLOT(g_Actors + ARRAY_COUNT(g_Actors)) == -1);
+    assert(sizeof(SPU_KEYCH(23)) == sizeof(u32));
     return 0;
 }
 """,

@@ -1780,6 +1780,7 @@ MATCH void Area_CellIndex(void) {
     s32  dy;
     uptr base;
     u16  record_index;
+    PORT(s32 record_bytes;)
 
     table_base = (s16*)&g_AreaCellGrid;
     for (row = 0; row < AREA_CELL_GRID_ROWS; row++) {
@@ -1788,10 +1789,11 @@ MATCH void Area_CellIndex(void) {
         do {
             *value = 0;
             column--;
-            value--;
+            value -= PORT_EXPR(1, column >= 0);
         } while (column >= 0);
     }
 
+    PORT(record_bytes = g_AreaMapBundle.cell_record_offset * 4;)
     record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
     if (Port_ReadLE32(record) != 0) {
         table         = (u8*)&g_AreaCellGrid;
@@ -1801,7 +1803,7 @@ MATCH void Area_CellIndex(void) {
         column_offset = g_AreaMap.grid_column;
         do {
             /* FAKE: Reuse v1 for the x delta, difference and adjusted column. */
-            FAKE_REG(sptr, difference, "v1");
+            FAKE_REG(s32, difference, "v1");
             s32 raw_row;
             difference = ((AreaMapCellHeader*)record)->x_01 - origin_x;
             dy         = ((AreaMapCellHeader*)record)->y_00 - origin_y;
@@ -1835,19 +1837,23 @@ MATCH void Area_CellIndex(void) {
                     } else {
                         table_column = difference - AREA_CELL_GRID_COLS;
                     }
-                    difference = -(sptr)AREA_MAP_BYTES;
+                    ReturnIfOob(raw_row, AREA_CELL_GRID_ROWS);
+                    ReturnIfOob(table_column, AREA_CELL_GRID_COLS);
+                    difference = PORT_EXPR(-(sptr)AREA_MAP_BYTES, 0);
                     base       = raw_row * 0x38 + (uptr)table;
                     cell       = (s16*)((table_column * 2) + base);
                     /* FAKE: Preserve wrapped-index order. */
                     FAKE_BARRIER();
                     record_index = g_AreaMapBundle.cell_record_offset;
-                    difference += (sptr)record;
+                    difference += PORT_EXPR((sptr)record, record_bytes);
                     difference -= record_index * 4;
                     difference = (difference >> 2) + 1;
                     *cell      = difference;
                 }
             }
             ReturnIfZero(((AreaMapCellHeader*)record)->words_02);
+            PORT(record_bytes += ((AreaMapCellHeader*)record)->words_02 * 4;)
+            ReturnIfOob(record_bytes, (HALF_MASK + 1) * 4);
             record += ((AreaMapCellHeader*)record)->words_02 * 4;
         } while (Port_ReadLE32(record) != 0);
     }

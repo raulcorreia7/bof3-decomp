@@ -377,6 +377,13 @@ extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
+
+/* Field actors share the final ramp. Only party actors have private ramps. */
+#define ACTOR_TURN_SLOT(actor)                                                                                   \
+    PORT_EXPR((actor) - g_PartyActors,                                                                           \
+              Port_ActorSlot(actor, g_PartyActors, sizeof(Actor), PARTY_ACTOR_COUNT, ACTOR_TURN_RAMP_COUNT - 1))
+#define ACTOR_POOL_SLOT(actor)                                                                                         \
+    PORT_EXPR((actor) - g_Actors, Port_ActorSlot(actor, g_Actors, sizeof(Actor), ACTOR_COUNT + PARTY_ACTOR_COUNT, -1))
 FAKE_ALIAS_DECL(u8 g_ActorPosBytes[ACTOR_POOL_BYTES]);
 FAKE_ALIAS_DECL(u8 g_ActorTintFlags[ACTOR_POOL_BYTES]);
 FAKE_ALIAS_DECL(Actor g_ActorSlot1);

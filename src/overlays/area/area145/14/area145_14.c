@@ -312,8 +312,8 @@ MATCH void Area_MirrorStartTurn(void) {
     s32          delta;
     ScriptState* state;
 
-    index  = &g_ScratchPad.cells.bytes[1];
-    *index = SafeIndex(g_CurrentActor - g_PartyActors, ACTOR_TURN_RAMP_COUNT, ACTOR_TURN_RAMP_COUNT - 1u);
+    index                              = &g_ScratchPad.cells.bytes[1];
+    *index                             = ACTOR_TURN_SLOT(g_CurrentActor);
     g_ActorTurnRamps[*index].frames_z  = 16;
     g_ActorTurnRamps[*index].frames_xy = 0;
     offset                             = *index;
