@@ -1605,7 +1605,7 @@
         [2149494436,"g_BattlePanelScrollOffsetsX",12],
         [2149494448,"g_BattleCommandLabels",56],
         [2149494504,"g_BattleCommandFrames",56],
-        [2149494567,"g_BattlePartyPanelX",3],
+        [2149494567,"g_BattlePartyPanelX",4],
         [2149494572,"g_BattleCornerTileUVs",16],
         [2149494573,"g_BattleCornerTileVs",0],
         [2149494574,"g_BattleCornerTileDUs",0],
