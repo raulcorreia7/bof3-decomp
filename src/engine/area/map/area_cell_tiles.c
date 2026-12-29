@@ -394,11 +394,13 @@ MATCH void Area_CellDrawLayer(s32 layer) {
             cell = row_base[col];
             if (cell != 0) {
                 record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4 + cell * 4;
-                header = *(u32*)(record - 4);
+                header = Port_ReadLE32(record - 4);
+                ReturnIfZero(header >> 16);
                 end    = record + ((header >> 16) * 4 - 4);
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
+                    PORT(if (!Area_CellCommandFits(record, end)) break;)
                     HOOK_BEGIN_FIELD_MODEL(record);
                     VIEWPORT_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     HOOK_END_FIELD_DRAW();
@@ -1329,15 +1331,17 @@ MATCH void Area_BundleRunOpcodes(void) {
 
     record                  = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     g_AreaSceneScriptActive = g_ScenarioState.flags_01 & 0x1;
-    while (*(u32*)record != 0) {
-        g_BundleOpcodes[record[3] & 0x3F](record);
+    while (Port_ReadLE32(record) != 0) {
+        ReturnIfZero(((AreaMapListHeader*)record)->size);
+        BreakIfOob(((AreaMapListHeader*)record)->opcode & BUNDLE_OPCODE_MASK, BUNDLE_OPCODE_COUNT);
+        g_BundleOpcodes[record[3] & BUNDLE_OPCODE_MASK](record);
         record += record[2] * 4;
     }
     Area_PaletteCycle();
     record = AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4;
-    while (*(u32*)record != 0) {
+    while (Port_ReadLE32(record) != 0) {
         Area_ApplyCellPatches(record);
-        record += *(u16*)(record + 2) * 4 + 4;
+        record += Port_ReadLE16(record + 2) * 4 + 4;
     }
 }
 
@@ -1357,14 +1361,17 @@ MATCH void Area_PaletteCycle(void) {
     record = AREA_MAP_SECTION(g_AreaMapBundle.record_list_offset);
     while (*record != 0) {
         header = *record;
-        type   = header >> 24;
-        tag    = 0x80;
+        ReturnIfZero((header >> 16) & BYTE_MASK);
+        type = header >> 24;
+        tag  = 0x80;
         /* FAKE: retail reloads the 0x80 tag each record. */
         FAKE_OPAQUE(tag);
         if (type == tag) {
+            ReturnIfZero(header & BYTE_MASK);
             select = (g_FrameCount % (header & BYTE_MASK)) + 1;
             src    = record + 1;
             do {
+                PORT(if (src - record >= ((header >> 16) & BYTE_MASK)) return;)
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
             i    = 0;
@@ -1540,7 +1547,9 @@ MATCH void Area_BundleRunRecords(void) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
         record = (AreaBundleRecordWord*)(AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4);
         while (record->word != 0) {
-            g_BundleRecordOpcodes[record->header.opcode & 0x7F]((u8*)record);
+            ReturnIfZero(record->header.size);
+            BreakIfOob(record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, BUNDLE_RECORD_OPCODE_COUNT);
+            g_BundleRecordOpcodes[record->header.opcode & BUNDLE_RECORD_OPCODE_MASK]((u8*)record);
             record += record->header.size;
         }
     }
@@ -1784,7 +1793,7 @@ MATCH void Area_CellIndex(void) {
     }
 
     record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
-    if (*(u32*)record != 0) {
+    if (Port_ReadLE32(record) != 0) {
         table         = (u8*)&g_AreaCellGrid;
         origin_x      = g_AreaMap.tile_origin_x;
         origin_y      = g_AreaMap.tile_origin_y;
@@ -1838,7 +1847,8 @@ MATCH void Area_CellIndex(void) {
                     *cell      = difference;
                 }
             }
+            ReturnIfZero(((AreaMapCellHeader*)record)->words_02);
             record += ((AreaMapCellHeader*)record)->words_02 * 4;
-        } while (*(u32*)record != 0);
+        } while (Port_ReadLE32(record) != 0);
     }
 }

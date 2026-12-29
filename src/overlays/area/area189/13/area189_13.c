@@ -104,10 +104,13 @@ MATCH void Area_DesertMapDrawCells(void) {
         do {
             address = column_offset << (sizeof(AreaCellPacketList) == 16 ? 4 : 3);
             col++;
-            slot_offset                                                      = address + offset;
-            address                                                          = address + (uptr)base;
-            *(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + slot_offset)    = (u8*)(offset + address);
-            *(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].head + slot_offset) = NULL;
+            slot_offset = address + offset;
+            address     = address + (uptr)base;
+            PORT_EXPR(*(u8**)((u8*)&g_AreaCellPacketLists[0][0].tail + slot_offset),
+                      Area_PacketListAt(slot_offset)->tail) =
+                PORT_EXPR((u8*)(offset + address), (P_TAG*)(offset + address));
+            PORT_EXPR(*(P_TAG**)((u8*)&g_AreaCellPacketLists[0][0].head + slot_offset),
+                      Area_PacketListAt(slot_offset)->head) = NULL;
             column_offset += 2;
         } while (col < 2);
         row++;

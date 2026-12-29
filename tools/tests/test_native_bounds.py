@@ -691,6 +691,70 @@ int main(int argc, char** argv) {
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_map_command_boundaries(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "map-commands",
+        r"""
+#include <assert.h>
+#include "engine/area/map/area_cell_tiles.c"
+
+static u32 bundle[20];
+static int calls;
+u8 g_AreaDrawFlags = AREA_DRAW_CELL_LAYERS;
+u8 g_GfxPalettePending;
+u32 g_FrameCount;
+AreaCellPacketList g_AreaCellPacketLists[AREA_CELL_GRID_ROWS][AREA_CELL_PACKET_BANK_COUNT];
+
+uptr TestAddress(unsigned long address) {
+    assert(address == MAP_BUNDLE_BASE);
+    return (uptr)bundle;
+}
+
+static void command(void* record) {
+    assert(record == bundle + 16);
+    ++calls;
+    assert(calls == 1);
+}
+const BundleOpcodeCallback g_BundleOpcodes[BUNDLE_OPCODE_COUNT] = {0, 0, 0, command};
+
+int main(void) {
+    u8 cmd[4] = {0, 0, 1, 0};
+    assert(Area_CellCommandFits(cmd, cmd + 4));
+    assert(!Area_CellCommandFits(cmd, cmd + 3));
+    cmd[2] = 0;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    cmd[2] = 2;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    cmd[2] = 1;
+    cmd[3] = AREA_CELL_DRAW_HANDLER_COUNT;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    assert(Area_PacketListAt(sizeof(g_AreaCellPacketLists) - sizeof(AreaCellPacketList))
+           == &g_AreaCellPacketLists[AREA_CELL_GRID_ROWS - 1][AREA_CELL_PACKET_BANK_COUNT - 1]);
+    g_AreaMapBundle.record_list_offset = 16;
+    bundle[16] = 1;
+    Area_BundleRunRecords();
+    Area_PaletteCycle();
+    bundle[16] = 0x7F010000;
+    Area_BundleRunRecords();
+    bundle[16] = 0x80010000;
+    Area_PaletteCycle();
+    bundle[16] = 0x80010001;
+    Area_PaletteCycle();
+    assert(calls == 0 && !g_GfxPalettePending);
+    bundle[16] = 0x00010000;
+    Area_BundleRunRecords();
+    assert(calls == 1);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
 def test_logo_stream_recovers_after_failed_read(
     tmp_path: Path, host_psyq_headers: Path
 ) -> None:
