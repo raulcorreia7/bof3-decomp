@@ -186,8 +186,10 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
                 g_BattleBossFlags |= 1;
             }
             break;
-        case BOSS_EVENT_TURN_END:
         case BOSS_EVENT_TICK:
+            PORT(Boss_CheckWhelpDefeat();)
+            break;
+        case BOSS_EVENT_TURN_END:
         case BOSS_EVENT_EFFECTS_LOADED:
             break;
         case BOSS_EVENT_RESTART_END:

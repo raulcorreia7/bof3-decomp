@@ -59,7 +59,7 @@ MATCH void Boss_OperatorScriptIdle0(void) {
 
 /* func_800C19F4 */
 MATCH static void Boss_ClearHitDamage(void) {
-    ((BattleTurn*)g_Battle.active_turn)->hp_change = 0;
+    BATTLE_HIT_TURN->hp_change = 0;
 }
 
 /* func_800C1A04 */
