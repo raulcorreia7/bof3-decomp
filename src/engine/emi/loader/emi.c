@@ -375,16 +375,10 @@ MATCH s32 EMI_NextEntry(u8 slot) {
     u32                   first_sector;
 
     ReturnValueIfOob(slot, EMI_ARCHIVE_SLOT_COUNT, 0);
-#ifdef AVOID_UB
-    /* Retail reads the entry count before EMI_ReadToc has set the pointer; the unsigned compare against slot 0 makes the result "continue". */
-    if (g_EmiHeaderEntryCount != NULL && *g_EmiHeaderEntryCount < slot) {
+    /* Slot zero loads the header that supplies the entry count. */
+    if (PORT_EXPR(1, g_EmiHeaderEntryCount != NULL) && *g_EmiHeaderEntryCount < slot) {
         return 0;
     }
-#else
-    if (*g_EmiHeaderEntryCount < slot) {
-        return 0;
-    }
-#endif
     PORT(if (slot != 0 && g_EmiTocCursor.slots == NULL) return 0;)
     if (((g_EmiStreamFlags & 0x20u) != 0) && PORT_EXPR(1, slot != 0) &&
         (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {

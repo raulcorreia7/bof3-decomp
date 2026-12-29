@@ -25,6 +25,7 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
     s32 glyph_y;
 
     ReturnValueIfNull(text, NULL);
+    PORT(if (byte_count == 0) return text;)
     PORT(if (*text == STRING_END) return text + 1;)
     str             = text;
     current_palette = palette;
@@ -82,14 +83,9 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
                 break;
         }
         str++;
-    } while (
-#ifdef AVOID_UB
-        /* Retail reads *str after str++ before checking --count != 0, reading 1 byte past fixed-length labels like NameEntryLabels.start. */
-        (--count & BYTE_MASK) != 0 && *str != STRING_END
-#else
-        *str != STRING_END && (--count & BYTE_MASK) != 0
-#endif
-    );
+        /* A fixed-length label can end without a terminator. */
+        PORT(if (count == 1) return str;)
+    } while (*str != STRING_END && (--count & BYTE_MASK) != 0);
     return str + 1;
 }
 
@@ -142,6 +138,7 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
 
     left = x;
     ReturnValueIfNull(text, NULL);
+    PORT(if (byte_count == 0) return text;)
     str = (u8*)text;
     UI_TextAddDrawMode(0);
     clut  = (palette & TEXT_PALETTE_COLOR_MASK) | STAGE_PALETTE_CLUT;
@@ -183,17 +180,9 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
                 break;
         }
         str++;
-#ifdef AVOID_UB
-        /* Retail reads *str after str++ before checking byte_count == 0 on the next iteration. */
-        byte_count--;
-        if ((byte_count & BYTE_MASK) == 0) {
-            break;
-        }
-        c = *str;
-#else
+        PORT(if (byte_count == 1) return str;)
         c = *str;
         byte_count--;
-#endif
     }
     return str + 1;
 }

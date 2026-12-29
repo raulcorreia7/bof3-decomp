@@ -1892,24 +1892,19 @@ MATCH static bool Party_ResolveBlockedFacing(void) {
 
 /* func_801BB2B8 */
 MATCH s32 Party_ClassifyStepCell(s32 x0, s32 y0, s32 x1, s32 y1) {
-    s32    hx0;
-    s32    hy0;
-    Coord  to_x;
-    Coord  to_y;
-    s32    code1;
-    s32    code2;
-    s32    key;
-    s32    bit;
-    Actor* actor;
+    s32        hx0;
+    s32        hy0;
+    Coord to_x PORT(= {0});
+    Coord to_y PORT(= {0});
+    s32        code1;
+    s32        code2;
+    s32        key;
+    s32        bit;
+    Actor*     actor;
     FAKE_REG(s32, mask, "v0"); /* FAKE: keeps the high-half mask in v0. */
 
-    hx0 = TO_COORD((u32)x0);
-    hy0 = TO_COORD((u32)y0);
-    /* The retail pack preserves each old fraction until the high-half mask clears it. */
-#ifdef AVOID_UB
-    COORD_FRAC(to_x) = 0;
-    COORD_FRAC(to_y) = 0;
-#endif
+    hx0             = TO_COORD((u32)x0);
+    hy0             = TO_COORD((u32)y0);
     COORD_INT(to_x) = 0;
     to_x.fixed |= TO_COORD((u32)x1);
     COORD_INT(to_y) = 0;
