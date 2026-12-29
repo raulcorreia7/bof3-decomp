@@ -73,6 +73,13 @@ ASSERT_PSX_SIZE(AreaCellPacketList, 0x8);
 #define AREA_CELL_PACKET_BANK_COUNT 6
 /* D_80142CC0 as lists: six per grid row. */
 extern AreaCellPacketList g_AreaCellPacketLists[AREA_CELL_GRID_ROWS][AREA_CELL_PACKET_BANK_COUNT];
+
+/* Offsets into the six packet banks are relative to the whole grid. */
+PORT_HELPER static inline AreaCellPacketList* Area_PacketListAt(uptr offset) {
+    uptr index = offset / sizeof(AreaCellPacketList);
+    return &g_AreaCellPacketLists[index / AREA_CELL_PACKET_BANK_COUNT][index % AREA_CELL_PACKET_BANK_COUNT];
+}
+
 /* D_80143B92 */
 FAKE_ALIAS_DECL(u16 g_GameEntrySubstate);
 /* D_80143C10 */

@@ -274,7 +274,7 @@ MATCH void Area_PuzzleRun(void) {
         case 0:
             Game_ClearScriptActive();
             /* The event flags sit 0x63C bytes past the step byte. */
-            if (SYS_TestFlag(step + 0x63C, 0x27) == 0) {
+            if (SYS_TestFlag(SAVE_EVENT_FLAGS_AT(step + 0x63C), 0x27) == 0) {
                 Scene_SetupParty(4);
                 *step = 1;
                 /* The flag word has no named bits 12 and 1-2; the load sets them. */

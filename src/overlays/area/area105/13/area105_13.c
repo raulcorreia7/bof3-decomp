@@ -64,7 +64,7 @@ MATCH static void Area_TideDrawQuads(s32 phase) {
     SVECTOR*  corner;
 
     tw = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += sizeof(RECT);
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
     tw->x = 0x60;
     tw->y = 0x10;
     tw->h = 0x10;
@@ -100,7 +100,7 @@ MATCH static void Area_TideDrawQuads(s32 phase) {
     }
 
     tw = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += sizeof(RECT);
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
     tw->x = 0;
     tw->y = 0;
     tw->h = 0x100;

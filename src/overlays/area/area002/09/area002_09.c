@@ -69,7 +69,7 @@ MATCH static void Area_AnswerMineWorker(void) {
     }
     step  = &g_SaveData.scene_event.mode;
     *step = 5;
-    SYS_SetFlag(step + 0x63D, 30);
+    SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 30);
 }
 
 u8 g_AreaExits[AREA002_EXITS_BYTES] = {37, 26, 24, 0, 0, 67, 0, 28, 0, 3, 1, 0};

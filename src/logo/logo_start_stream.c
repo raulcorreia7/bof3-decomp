@@ -6,6 +6,8 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     u32* frame;
     s32  failures;
     s32  mode;
+    PORT(CdlLOC loc = {0};)
+    PORT(CdlFILTER filter = {0};)
     g_LogoVlcBufferIndex = 0;
     g_LogoSlicePending   = 0;
     g_LogoCurrentFrame   = 0;
@@ -16,13 +18,17 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     StSetStream(1, 1, 0x0FFFFFFF, 0, 0);
     g_LogoCDFilterFile    = 1;
     g_LogoCDFilterChannel = 1;
-    CdIntToPos(disc_lba, (CdlLOC*)&g_LogoStreamLoc);
+    PORT(filter.file = g_LogoCDFilterFile;)
+    PORT(filter.chan = g_LogoCDFilterChannel;)
+    CdIntToPos(disc_lba, PORT_EXPR((CdlLOC*)&g_LogoStreamLoc, &loc));
     failures = 0;
     do {
-        if (CdControl(CdlSetfilter, &g_LogoCDFilterFile, 0) == 0) {
+        /* A transient CD error belongs only to the failed attempt. */
+        PORT(failures = 0;)
+        if (CdControl(CdlSetfilter, PORT_EXPR(&g_LogoCDFilterFile, (void*)&filter), 0) == 0) {
             failures++;
         }
-        if (CdControl(CdlSetloc, &g_LogoStreamLoc, 0) == 0) {
+        if (CdControl(CdlSetloc, PORT_EXPR(&g_LogoStreamLoc, (void*)&loc), 0) == 0) {
             failures++;
         }
         if (CdRead2(mode) == 0) {
@@ -32,7 +38,7 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     do {
     } while (StGetNext(&vlc_data, &frame) != 0);
     g_LogoNextFrame = frame[2];
-    DecDCTvlc(vlc_data, ((u32**)&g_LogoVlcBufferA)[g_LogoVlcBufferIndex]);
+    DecDCTvlc(vlc_data, LOGO_VLC_BUFFER(g_LogoVlcBufferIndex));
     StFreeRing(vlc_data);
     return 0;
 }

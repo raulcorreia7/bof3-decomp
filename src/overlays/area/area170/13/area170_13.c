@@ -841,7 +841,7 @@ MATCH s32 Area_HeShellsStepHook(s32 x, s32 y) {
         mode                        = &g_SaveData.scene_event.mode;
         *mode                       = 0x25;
         g_SaveData.scene_event.step = 0x14;
-        SYS_SetFlag(mode + 0x63D, 0x7E);
+        SYS_SetFlag(SAVE_EVENT_FLAGS_AT(mode + 0x63D), 0x7E);
         g_GameFlags &= 0xEFEF;
         return 1;
     }
@@ -869,7 +869,7 @@ MATCH s32 Area_HeShellsOpenDialEvent(void) {
     flags                       = &g_SaveData.scene_event.mode;
     *flags                      = 0x25;
     g_SaveData.scene_event.step = 0x28;
-    SYS_ClearFlag(flags + 0x63D, 126U);
+    SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(flags + 0x63D), 126U);
     return 1;
 }
 

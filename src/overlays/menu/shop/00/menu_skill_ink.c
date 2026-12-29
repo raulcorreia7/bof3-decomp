@@ -154,7 +154,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
     g_ShopHeaderMessageId = 0x36;
     g_UICursorPanelActive = 1;
     side                  = 1 - *toggle;
-    g_UICursorPanelX      = g_MenuHeaderPanelX + (side << 5) + 0xDE;
+    g_UICursorPanelX      = g_MenuHeaderPanelX + (Shl32(side, 5)) + 0xDE;
     g_UICursorPanelY      = g_MenuHeaderPanelY + 5;
     if (*pad & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));

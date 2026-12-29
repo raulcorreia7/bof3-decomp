@@ -46,7 +46,7 @@ MATCH void Area_AnswerMineCartChoice(void) {
     }
     step  = &g_SaveData.scene_event.mode;
     *step = 5;
-    SYS_SetFlag(step + 0x63D, 30);
+    SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 30);
 resume:
     if (g_UIMessageChoice != 2 && g_ScenarioState.scenario_id == SCENARIO_ADULT_DAUNA &&
         SYS_TestFlag(g_SceneFlags, 3) == 0) {

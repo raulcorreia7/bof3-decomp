@@ -291,7 +291,7 @@ MATCH static void BMagic_GeoBreathRecordStart(void) {
     angle_cell                     = &g_ScratchPad.cells.halves[2];
     phase                          = SELF(PartyMember)->param.timer;
     *angle_cell                    = phase << 8;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin((s8)phase << 8) * 24;
+    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + rsin(Shl32((s8)phase, 8)) * 24;
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * 24;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     SELF(PartyMember)->arg.count   = 8;

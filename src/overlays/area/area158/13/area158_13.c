@@ -33,7 +33,7 @@ MATCH void Area_SampleDoorStart(void) {
 
 /* func_801F30D4 */
 MATCH void Area_Update(void) {
-    AREA_DRAW_FLOOR_QUAD((SELF(Actor)->direction * 0x21 << 16) | 0x150010F);
+    AREA_DRAW_FLOOR_QUAD((Shl32(SELF(Actor)->direction * 0x21, 16)) | 0x150010F);
 }
 
 /* D_801F2C00 */

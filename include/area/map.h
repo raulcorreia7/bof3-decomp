@@ -214,6 +214,33 @@ typedef enum AreaId {
     AREA_ID_END_GAME_SAVE                        = 199,
 } AreaId;
 
+typedef u8 (*AreaCheckSwitchCell)(s32, s32);
+typedef u8 (*AreaCheckTileCell)(u8, u8);
+typedef s32 (*AreaCheckVillageCell)(u16, u16);
+typedef s32 (*AreaCheckMapCell)(s32, s32);
+
+/* PS1 leaves the row offset and map id in argument registers. The loaded
+ * trigger consumes only the two coordinates, with widths specific to the map. */
+PORT_HELPER static inline s8 Area_CallTrigger(u8 map, Callback handler, u16 x, u16 y) {
+    switch (map) {
+        case AREA_ID_DAUNA_MINE_ZOMBIE_DRAGON:
+        case AREA_ID_FACTORY_BLOCK_ROOM:
+            return ((AreaCheckSwitchCell)handler)(x, y);
+        case AREA_ID_DUMP:
+        case AREA_ID_BLACK_SHIP_EARLY:
+        case AREA_ID_COLONY_OUTSIDE:
+        case AREA_ID_RELAY_POINT_A_PORTAL:
+        case AREA_ID_CAER_XHAN_LIFT_AREA:
+        case AREA_ID_RYU_DREAM_FIRST:
+            return ((AreaCheckTileCell)handler)(x, y);
+        default:
+            if (map >= AREA_ID_FAIRY_VILLAGE_DOLPHIN && map <= AREA_ID_FAIRY_VILLAGE_185) {
+                return ((AreaCheckVillageCell)handler)(x, y);
+            }
+            return ((AreaCheckMapCell)handler)(x, y);
+    }
+}
+
 /* Or-ed into the facing of an area request: only the scroll target is placed (Game_SpawnParty) and the map-loading walk flag is set (Game_EnterArea). */
 #define AREA_ENTRY_MAP_LOADING 0x80
 

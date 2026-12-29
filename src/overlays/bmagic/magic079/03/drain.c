@@ -242,14 +242,15 @@ MATCH static void BMagic_DrainOrbDraw(void) {
     g_ScratchPad.cells.halves[6] = SELF(PartyMember)->timer & 0xF;
     if (SELF(PartyMember)->header.step >= 2) {
         g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
-        g_ScratchPad.cells.halves[0] = *angle + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+        g_ScratchPad.cells.halves[0] = *angle + (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
         if (SELF(PartyMember)->header.mode != 0 && SELF(PartyMember)->arg.count != 0) {
             g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
-            g_ScratchPad.cells.halves[0] = *angle + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+            g_ScratchPad.cells.halves[0] =
+                *angle + (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
         }
     } else {
         g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
-        g_ScratchPad.cells.halves[0] = *angle + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+        g_ScratchPad.cells.halves[0] = *angle + (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
     }
     for (ring = 1; ring < 25; ring++) {
         g_ScratchPad.cells.halves[3] = g_ScratchPad.cells.halves[2];
@@ -265,10 +266,11 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
                 if (g_ScratchPad.cells.halves[6] < 8) {
                     g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
+                        g_ScratchPad.cells.halves[7] +
+                        FIXED_MUL(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), ring * 3 + 4);
                 } else {
-                    g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] +
+                                                   (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
                 }
                 /* FAKE: a volatile read keeps this arm apart from case 3's equal arm, which cross-jumping merges; best pure C 2 opcode hunks. */
                 hit = SELF(PartyMember)->header.mode != 0 ? ring < FAKE_VOLATILE(u8, SELF(PartyMember)->arg.count)
@@ -282,10 +284,11 @@ MATCH static void BMagic_DrainOrbDraw(void) {
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbBrightPulse[g_ScratchPad.cells.halves[6]];
                 if (g_ScratchPad.cells.halves[6] < 8) {
                     g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[6] << 8), ring * 3 + 4);
+                        g_ScratchPad.cells.halves[7] +
+                        FIXED_MUL(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), ring * 3 + 4);
                 } else {
-                    g_ScratchPad.cells.halves[0] =
-                        g_ScratchPad.cells.halves[7] + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+                    g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[7] +
+                                                   (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
                 }
                 hit = SELF(PartyMember)->header.mode == 0 ? ring < SELF(PartyMember)->arg.count
                                                           : SELF(PartyMember)->arg.count < ring;
@@ -297,7 +300,7 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             default:
                 g_ScratchPad.cells.halves[4] = s_BMagicDrainOrbDimPulse[g_ScratchPad.cells.halves[6]];
                 g_ScratchPad.cells.halves[0] =
-                    g_ScratchPad.cells.halves[7] + (Port_ShlI32(rsin(g_ScratchPad.cells.halves[6] << 8), 2) >> 12);
+                    g_ScratchPad.cells.halves[7] + (Port_ShlI32(rsin(Shl32(g_ScratchPad.cells.halves[6], 8)), 2) >> 12);
                 break;
         }
         g_ScratchPadVectors[1].vx = sway.vx + FIXED_MUL(rcos(0), g_ScratchPad.cells.halves[0]);
@@ -313,11 +316,11 @@ MATCH static void BMagic_DrainOrbDraw(void) {
             g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz;
-            g_ScratchPadVectors[1].vx = sway.vx + FIXED_MUL(rcos(step << 9), g_ScratchPad.cells.halves[0]);
-            g_ScratchPadVectors[1].vy = FIXED_MUL(rsin(step << 9), g_ScratchPad.cells.halves[0]);
+            g_ScratchPadVectors[1].vx = sway.vx + FIXED_MUL(rcos(Shl32(step, 9)), g_ScratchPad.cells.halves[0]);
+            g_ScratchPadVectors[1].vy = FIXED_MUL(rsin(Shl32(step, 9)), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[1].vz = g_ScratchPad.cells.halves[2];
-            g_ScratchPadVectors[3].vx = sway2.vx + FIXED_MUL(rcos(step << 9), g_ScratchPad.cells.halves[1]);
-            g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(step << 9), g_ScratchPad.cells.halves[1]);
+            g_ScratchPadVectors[3].vx = sway2.vx + FIXED_MUL(rcos(Shl32(step, 9)), g_ScratchPad.cells.halves[1]);
+            g_ScratchPadVectors[3].vy = FIXED_MUL(rsin(Shl32(step, 9)), g_ScratchPad.cells.halves[1]);
             g_ScratchPadVectors[3].vz = g_ScratchPad.cells.halves[3];
             prim                      = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
@@ -457,8 +460,8 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
         copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
-        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-                  FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
+        setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+                  FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
         g_ScratchPadVectors[0].vz = 0;
         RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,

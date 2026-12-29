@@ -11,7 +11,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
     s32  delta;
 
     if (((g_ScenarioState.sub_step - 4) < 3U) && ((g_FrameCount & 0xFu) == 0u)) {
-        bit             = (1 << (RANDOM_MOD(3)));
+        bit             = (Shl32(1, (RANDOM_MOD(3))));
         g_ScriptVars[3] = bit;
         if ((bit & BYTE_MASK) >= 2u) {
             g_ScriptVar2 += 0x10;
@@ -233,8 +233,8 @@ MATCH void Scene_RunWhelpAwakening(void) {
             count   = *counter;
             if (count != 0u) {
                 pos = &g_Actors[2].pos.x.fixed;
-                *pos += (s8)g_SceneQuakeOffsets[count & 0xFu] << 11;
-                delta    = (((s8)g_SceneQuakeOffsets[count & 0xFu])) << 11;
+                *pos += Shl32((s8)g_SceneQuakeOffsets[count & 0xFu], 11);
+                delta    = Shl32((((s8)g_SceneQuakeOffsets[count & 0xFu])), 11);
                 *counter = (count - 1u);
                 g_Actors[2].pos.y.fixed -= delta;
                 return;

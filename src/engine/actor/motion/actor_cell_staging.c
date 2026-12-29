@@ -100,8 +100,8 @@ MATCH void Actor_EndFieldStep(void) {
             ((work_f = SELF(Actor), speed = work_f->voice_flags.scene_flag, route_index2 = work_f->direction * 2,
               pos_x = work_f->pos.x.fixed + ((*(s32*)((u8*)g_FacingStepOffsets + route_index2 * 4)) * speed),
               pos_y = work_f->pos.y.fixed + (g_FacingStepY[route_index2] * speed),
-              (pos_x == TO_COORD(2)) || (pos_y == TO_COORD(2)) || (pos_x == ((g_AreaMapBundle.width - 3) << 0x10)) ||
-                  (pos_y == ((g_AreaMapBundle.height - 3) << 0x10))))) {
+              (pos_x == TO_COORD(2)) || (pos_y == TO_COORD(2)) || (pos_x == (Shl32(g_AreaMapBundle.width - 3, 0x10))) ||
+                  (pos_y == (Shl32(g_AreaMapBundle.height - 3, 0x10)))))) {
             Script_Request(SELF(Actor)->direction);
             Game_RequestAreaChange(g_GameLastAreaId, g_GameLastX, g_GameLastY, FACING_DOWN_RIGHT);
             goto end_step;

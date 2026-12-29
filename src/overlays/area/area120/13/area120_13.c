@@ -136,8 +136,8 @@ MATCH void Area_GaistTilesScatter(void) {
         for (col = 0; (s16)col < (s16)g_AreaCliffGaistImageRect.signed_box.w; col++) {
             if (*pixels != 0) {
                 tile->color = *pixels;
-                tile->x     = (col + (screen.vx - g_AreaCliffGaistImageRect.box.x)) << 4;
-                tile->y     = (screen.vy - g_AreaCliffGaistImageRect.box.y + row) << 4;
+                tile->x     = Shl32((col + (screen.vx - g_AreaCliffGaistImageRect.box.x)), 4);
+                tile->y     = Shl32(screen.vy - g_AreaCliffGaistImageRect.box.y + row, 4);
                 if (g_AreaCliffGaistTileHeightLimits[col] < (s16)tile->y) {
                     g_AreaCliffGaistTileHeightLimits[col] = tile->y;
                 }
@@ -454,7 +454,7 @@ MATCH void Area_GaistPulseStep(void) {
         t->timer                 = 0;
         SELF(Actor)->header.step = 2;
     }
-    Area_GaistDrawPulse(0x80, 0x40, 1, -a << 4);
+    Area_GaistDrawPulse(0x80, 0x40, 1, Shl32(-a, 4));
 }
 
 /* func_801F3E7C */

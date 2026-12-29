@@ -12,22 +12,25 @@
 #include "scenario/flags.h"
 #include "scenario/state.h"
 
+/* Retail keeps a nearby save field in a register to address the event bits. */
+#define SAVE_EVENT_FLAGS_AT(retail) PORT_EXPR(retail, g_SaveData.scene_event_flags)
+
 /* The persistent block: 4,272 bytes. */
-#define SAVE_BLOCK_SIZE            0x10B0u
-#define SCENE_EVENT_FLAG_BYTES     40
-#define BESTIARY_FLAG_WORDS        8
-#define ABILITY_FLAG_WORDS         8
-#define SEARCH_SPOT_FLAG_BYTES     0x20
-#define CHEST_FLAG_BYTES           0x20
-#define BATTLE_ABILITY_CURSOR_COLS 3
-#define BATTLE_TARGET_ROW_COUNT    6
-#define BATTLE_TARGET_COL_COUNT    4
-#define GENE_COMBO_BYTES           0x30
-#define MASTER_FLAG_BYTES          3
-#define SAVE_INPUT_MASK_COUNT      9
-#define FAIRY_GROUP_TIMER_COUNT    6
-#define FAIRY_ROOM_COUNT           16
-#define FAIRY_ROOM_SLOT_COUNT      4
+#define SAVE_BLOCK_SIZE             0x10B0u
+#define SCENE_EVENT_FLAG_BYTES      40
+#define BESTIARY_FLAG_WORDS         8
+#define ABILITY_FLAG_WORDS          8
+#define SEARCH_SPOT_FLAG_BYTES      0x20
+#define CHEST_FLAG_BYTES            0x20
+#define BATTLE_ABILITY_CURSOR_COLS  3
+#define BATTLE_TARGET_ROW_COUNT     6
+#define BATTLE_TARGET_COL_COUNT     4
+#define GENE_COMBO_BYTES            0x30
+#define MASTER_FLAG_BYTES           3
+#define SAVE_INPUT_MASK_COUNT       9
+#define FAIRY_GROUP_TIMER_COUNT     6
+#define FAIRY_ROOM_COUNT            16
+#define FAIRY_ROOM_SLOT_COUNT       4
 
 /* The Desert of Death crossing: area150 resets it on the way in, area189 runs it on every step. */
 typedef struct DesertCrossing {

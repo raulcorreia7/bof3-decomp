@@ -394,11 +394,13 @@ MATCH void Area_CellDrawLayer(s32 layer) {
             cell = row_base[col];
             if (cell != 0) {
                 record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4 + cell * 4;
-                header = *(u32*)(record - 4);
+                header = Port_ReadLE32(record - 4);
+                ReturnIfZero(header >> 16);
                 end    = record + ((header >> 16) * 4 - 4);
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
+                    PORT(if (!Area_CellCommandFits(record, end)) break;)
                     HOOK_BEGIN_FIELD_MODEL(record);
                     VIEWPORT_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     HOOK_END_FIELD_DRAW();
@@ -433,7 +435,7 @@ MATCH void Area_SceneAddPrim(s32 scene) {
 /* func_80155E7C */
 MATCH s8 Area_TestCondition(s32 request) {
     s16 tag     = request;
-    s32 shifted = request << 16;
+    s32 shifted = Shl32(request, 16);
 
     if ((tag & 0xFF00) == 0x4000) {
         return tag & 0x1;
@@ -604,9 +606,9 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
         order = g_AreaDrawMode;
     }
     index                       = (obj[3] & 0xF) - 1;
-    g_ScratchPad.cells.words[0] = (x - 0x81) << 7;
-    g_ScratchPad.cells.words[1] = (y - 0x80) << 7;
-    sampled_z                   = -((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
+    g_ScratchPad.cells.words[0] = Shl32(x - 0x81, 7);
+    g_ScratchPad.cells.words[1] = Shl32(y - 0x80, 7);
+    sampled_z                   = -((s16)Area_HeightSample(Shl32(x - 1, 0x10), Shl32(y, 0x10)) / 2);
     vector_2                    = &g_ScratchPadVectors[2];
     vector_3                    = vector_2 + 1;
     vector_0                    = vector_2 - 2;
@@ -717,10 +719,10 @@ MATCH void Area_DrawCellQuad(u32* record, s32 cell_x, s32 cell_y) {
     }
     row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
     cell    = (AreaCellCorners*)(cell_x * 4 + (uptr)row);
-    x       = (cell_x - 128) << 7;
+    x       = Shl32(cell_x - 128, 7);
     v[0].vx = v[2].vx = x - AREA_CELL_HALF;
     prim              = GFX_CURSOR(POLY_FT4);
-    y                 = (cell_y - 128) << 7;
+    y                 = Shl32(cell_y - 128, 7);
     y_edge            = y - AREA_CELL_HALF;
     v[0].vy = v[2].vy = y | AREA_CELL_HALF;
     z                 = cell->corner_pair[1];
@@ -761,8 +763,8 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
 
     height  = Area_HeightSample(TO_COORD(cell_x - 1), TO_COORD(cell_y)) / 2;
     height  = -height;
-    cell_x  = (cell_x - 0x81) << 7;
-    cell_y  = (cell_y - 0x80) << 7;
+    cell_x  = Shl32(cell_x - 0x81, 7);
+    cell_y  = Shl32(cell_y - 0x80, 7);
     i       = 0;
     corners = g_ScratchPadVectors;
     phase   = g_FrameCount & 7;
@@ -970,11 +972,11 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     s32       signed_coordinate;
     s32       draw_mode;
 
-    if ((Area_TestCondition(part_list[0].head.id) << 24) == 0) {
+    if ((Shl32(Area_TestCondition(part_list[0].head.id), 24)) == 0) {
         return;
     }
-    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2,
-              part_list[1].raw);
+    setVector(&pos, (Shl32(x - 0x80, 0x7)) + part_list[1].vertex.x * 2,
+              (Shl32(y - 0x80, 7)) + part_list[1].vertex.y * 2, part_list[1].raw);
     scale = (g_FrameCount & 0xFFF) * 4;
     setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * scale, (part_list[2].raw >> 0xA & 0x3FF) * scale,
               (part_list[2].raw & 0x3FF) * scale);
@@ -1130,7 +1132,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 3;
                 break;
             default:
-                *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> (cond * 16);
+                *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> ShiftMask((cond * 16));
                 i += 2;
                 break;
         }
@@ -1194,11 +1196,12 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     s32                   depth;
     s32                   flag;
 
-    if ((Area_TestCondition(((AreaSceneSpriteRecord*)record)->condition) << 24) == 0) {
+    if ((Shl32(Area_TestCondition(((AreaSceneSpriteRecord*)record)->condition), 24)) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dx * 2,
-              ((origin_y - 0x80) << 7) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
+    setVector(g_ScratchPadVectors,
+              (Shl32(origin_x - 0x80, 0x7)) + ((AreaSceneSpriteRecord*)record)->origin.parts.dx * 2,
+              (Shl32(origin_y - 0x80, 7)) + ((AreaSceneSpriteRecord*)record)->origin.parts.dy * 2,
               ((AreaSceneSpriteRecord*)record)->origin.raw);
     /* FAKE: retail reads D_1F800034 as u16[]. */
     z = RotTransPers(g_ScratchPadVectors, (s32*)((u16*)g_ScratchPad.screen), &depth, &flag);
@@ -1225,7 +1228,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
-    frame    = (AreaSceneSpriteFrame*)((i << 3) + ((n << 2) + (sptr)record));
+    frame    = (AreaSceneSpriteFrame*)((Shl32(i, 3)) + ((Shl32(n, 2)) + (sptr)record));
     /* FAKE: retail reads D_1F800034 as u16[]. */
     x        = ((u16*)g_ScratchPad.screen)[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
@@ -1267,9 +1270,9 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
     }
     row     = AREA_MAP_CELLS + cell_y * g_AreaMapBundle.width;
     cell    = (AreaCellCorners*)(cell_x * 4 + (uptr)row);
-    cell_x  = ((cell_x - 128) << 7) - 64;
+    cell_x  = (Shl32(cell_x - 128, 7)) - 64;
     v[0].vx = v[2].vx = cell_x;
-    cell_y            = ((cell_y - 128) << 7) - 64;
+    cell_y            = (Shl32(cell_y - 128, 7)) - 64;
     v[0].vy = v[2].vy = cell_y;
     while (count > 0) {
         prim = GFX_CURSOR(POLY_FT4);
@@ -1280,21 +1283,21 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
         if (side & 1) {
             if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1)) ||
                 (MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 2))) {
-                v[2].vz = -(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1) << 4);
-                v[3].vz = -(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3) << 4);
+                v[2].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 1), 4));
+                v[3].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(cell[-1].word, 3), 4));
             } else {
-                v[2].vz = -(MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) << 4);
-                v[3].vz = -((s8)cell->corner_pair[1] << 4);
+                v[2].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(cell[0].word, 0), 4));
+                v[3].vz = -(Shl32((s8)cell->corner_pair[1], 4));
             }
         } else {
             other = cell - g_AreaMapBundle.width;
             if ((MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) < MAP_CELL_CORNER_HEIGHT(other[0].word, 2)) ||
                 (MAP_CELL_CORNER_HEIGHT(other[0].word, 3) > MAP_CELL_CORNER_HEIGHT(cell[0].word, 1))) {
-                v[2].vz = -(MAP_CELL_CORNER_HEIGHT(other[0].word, 2) << 4);
-                v[3].vz = -(other->corner_height[3] << 4);
+                v[2].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(other[0].word, 2), 4));
+                v[3].vz = -(Shl32(other->corner_height[3], 4));
             } else {
-                v[2].vz = -(MAP_CELL_CORNER_HEIGHT(cell[0].word, 0) << 4);
-                v[3].vz = -(MAP_CELL_CORNER_HEIGHT(cell[0].word, 1) << 4);
+                v[2].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(cell[0].word, 0), 4));
+                v[3].vz = -(Shl32(MAP_CELL_CORNER_HEIGHT(cell[0].word, 1), 4));
             }
         }
         v[0].vz = v[2].vz - 128;
@@ -1328,15 +1331,17 @@ MATCH void Area_BundleRunOpcodes(void) {
 
     record                  = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
     g_AreaSceneScriptActive = g_ScenarioState.flags_01 & 0x1;
-    while (*(u32*)record != 0) {
-        g_BundleOpcodes[record[3] & 0x3F](record);
+    while (Port_ReadLE32(record) != 0) {
+        ReturnIfZero(((AreaMapListHeader*)record)->size);
+        BreakIfOob(((AreaMapListHeader*)record)->opcode & BUNDLE_OPCODE_MASK, BUNDLE_OPCODE_COUNT);
+        g_BundleOpcodes[record[3] & BUNDLE_OPCODE_MASK](record);
         record += record[2] * 4;
     }
     Area_PaletteCycle();
     record = AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4;
-    while (*(u32*)record != 0) {
+    while (Port_ReadLE32(record) != 0) {
         Area_ApplyCellPatches(record);
-        record += *(u16*)(record + 2) * 4 + 4;
+        record += Port_ReadLE16(record + 2) * 4 + 4;
     }
 }
 
@@ -1356,14 +1361,17 @@ MATCH void Area_PaletteCycle(void) {
     record = AREA_MAP_SECTION(g_AreaMapBundle.record_list_offset);
     while (*record != 0) {
         header = *record;
-        type   = header >> 24;
-        tag    = 0x80;
+        ReturnIfZero((header >> 16) & BYTE_MASK);
+        type = header >> 24;
+        tag  = 0x80;
         /* FAKE: retail reloads the 0x80 tag each record. */
         FAKE_OPAQUE(tag);
         if (type == tag) {
+            ReturnIfZero(header & BYTE_MASK);
             select = (g_FrameCount % (header & BYTE_MASK)) + 1;
             src    = record + 1;
             do {
+                PORT(if (src - record >= ((header >> 16) & BYTE_MASK)) return;)
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
             i    = 0;
@@ -1539,7 +1547,9 @@ MATCH void Area_BundleRunRecords(void) {
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
         record = (AreaBundleRecordWord*)(AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4);
         while (record->word != 0) {
-            g_BundleRecordOpcodes[record->header.opcode & 0x7F]((u8*)record);
+            ReturnIfZero(record->header.size);
+            BreakIfOob(record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, BUNDLE_RECORD_OPCODE_COUNT);
+            g_BundleRecordOpcodes[record->header.opcode & BUNDLE_RECORD_OPCODE_MASK]((u8*)record);
             record += record->header.size;
         }
     }
@@ -1561,7 +1571,7 @@ MATCH void Area_AnimateClut(u8* palette_list) {
     ptr = (AreaBundleRecordWord*)palette_list;
     id  = (g_FrameCount % ptr->u16_val) + 1;
     ptr += 1;
-    if ((Area_TestCondition(ptr->s16_val) << 24) != 0) {
+    if ((Shl32(Area_TestCondition(ptr->s16_val), 24)) != 0) {
         base = AREA_PALETTE_WORK;
         for (;;) {
             ptr += 1;
@@ -1656,7 +1666,7 @@ MATCH void Area_QueueMoveRect(void* obj) {
     u32        index;
 
     base = obj;
-    if ((Area_TestCondition(*(s16*)(base + 4)) << 0x18) != 0) {
+    if ((Shl32(Area_TestCondition(*(s16*)(base + 4)), 0x18)) != 0) {
         dividend = g_FrameCount;
         divisor  = base[0] + 1;
         rem      = dividend % divisor;
@@ -1783,7 +1793,7 @@ MATCH void Area_CellIndex(void) {
     }
 
     record = AREA_MAP_BYTES + g_AreaMapBundle.cell_record_offset * 4;
-    if (*(u32*)record != 0) {
+    if (Port_ReadLE32(record) != 0) {
         table         = (u8*)&g_AreaCellGrid;
         origin_x      = g_AreaMap.tile_origin_x;
         origin_y      = g_AreaMap.tile_origin_y;
@@ -1837,7 +1847,8 @@ MATCH void Area_CellIndex(void) {
                     *cell      = difference;
                 }
             }
+            ReturnIfZero(((AreaMapCellHeader*)record)->words_02);
             record += ((AreaMapCellHeader*)record)->words_02 * 4;
-        } while (*(u32*)record != 0);
+        } while (Port_ReadLE32(record) != 0);
     }
 }

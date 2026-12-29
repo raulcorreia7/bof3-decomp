@@ -64,7 +64,7 @@ MATCH void BMagic_OrbFly(void) {
     member->arg.count++;
     member->vars[1] += member->vars[5];
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2],
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (Shl32(draw->vars[3], 15)) >> 16, draw->vars[2],
                          draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0xB) {
         SELF(PartyMember)->header.mode++;
@@ -82,7 +82,7 @@ MATCH void BMagic_OrbDissolve(void) {
     member->script_pc -= 8;
     member->vars[2] += 0x20;
     draw = SELF(PartyMember);
-    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (draw->vars[3] << 15) >> 16, draw->vars[2],
+    BMagic_OrbDrawSphere(draw->vars[0] >> 16, draw->vars[1] >> 16, (Shl32(draw->vars[3], 15)) >> 16, draw->vars[2],
                          draw->rotation_angle, draw->script_pc);
     if (SELF(PartyMember)->arg.count >= 0x29) {
         Effect_Reset();

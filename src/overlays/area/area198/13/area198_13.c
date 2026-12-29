@@ -99,7 +99,7 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
             packed = ((s32)(color & 0x1F) * scale) / 0x80;
             green  = ((s32)((color & HALF_MASK) >> 5 & 0x1F) * scale) / 0x80;
             blue   = ((s32)((color & HALF_MASK) >> 10 & 0x1F) * scale) / 0x80;
-            packed |= (blue << 10) | (green << 5);
+            packed |= (Shl32(blue, 10)) | (Shl32(green, 5));
             if (packed == 0 && (color & HALF_MASK) != 0) {
                 packed = 0x8000;
             }
@@ -201,8 +201,8 @@ MATCH static void Area_MyriaShakeAndFlash(void) {
     Actor* task;
 
     work = SELF(Actor);
-    work->pos.x.fixed += g_AreaMyriaFightShakeOffsets[work->counter & 0xF] << 11;
-    work->pos.y.fixed -= g_AreaMyriaFightShakeOffsets[work->counter & 0xF] << 11;
+    work->pos.x.fixed += Shl32(g_AreaMyriaFightShakeOffsets[work->counter & 0xF], 11);
+    work->pos.y.fixed -= Shl32(g_AreaMyriaFightShakeOffsets[work->counter & 0xF], 11);
     COORD_INT(work->pos.z) += g_AreaMyriaFightShakeOffsets[work->counter & 0xF] * 16;
     work->counter -= 1;
     g_ScriptState->cursor -= 2;

@@ -44,19 +44,26 @@ ASSERT_SIZE(Scena03Line, 0x0E);
 #define SCENE_RAY_LINE ((Scena03Line*)&SELF(Actor)->vel)
 
 typedef struct Scena03Quad {
-    Vec3S32 pos;                       /* +0x00 centre */
-    VECTOR  corner[QUAD_VERTEX_COUNT]; /* +0x0C the centre plus a rotated offset, placed by Scene_ArmBuildQuad */
-    s16     angle;                     /* +0x4C offset direction */
-    s16     rotation_y;                /* +0x4E */
-    s16     rotation_z;                /* +0x50 */
-    s16     length;                    /* +0x52 offset length */
+    Vec3S32 pos; /* +0x00 centre */
+
+    /* Actor pointer fields widen the gap between the centre and the arm angles. */
+    union {
+        VECTOR corner[QUAD_VERTEX_COUNT];
+        u8     span[FIELD_DELTA(Actor, vel, script_pc) - sizeof(Vec3S32)];
+    } vertices;
+
+    s16 angle;      /* +0x4C offset direction */
+    s16 rotation_y; /* +0x4E */
+    s16 rotation_z; /* +0x50 */
+    s16 length;     /* +0x52 offset length */
 } Scena03Quad;
 
 ASSERT_OFFSET(Scena03Quad, pos, 0x00);
-ASSERT_OFFSET(Scena03Quad, corner, 0x0C);
-ASSERT_OFFSET(Scena03Quad, angle, 0x4C);
-ASSERT_OFFSET(Scena03Quad, length, 0x52);
-ASSERT_SIZE(Scena03Quad, 0x54);
+ASSERT_OFFSET(Scena03Quad, vertices, 0x0C);
+DECOMP_STATIC_ASSERT(arm_angle_offset, DECOMP_OFFSETOF(Scena03Quad, angle) == FIELD_DELTA(Actor, vel, script_pc));
+ASSERT_PSX_OFFSET(Scena03Quad, angle, 0x4C);
+ASSERT_PSX_OFFSET(Scena03Quad, length, 0x52);
+ASSERT_PSX_SIZE(Scena03Quad, 0x54);
 
 FAKE_ALIAS_DECL(u8 g_Scenario3FlagByte2);
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);

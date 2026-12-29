@@ -552,7 +552,7 @@ MATCH void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) 
     SetPolyFT4(prim);
     SetShadeTex(prim, 0);
     /* FAKE: integer address arithmetic keeps the retail add order and reuses the index register. */
-    frame    = (GroundSpriteFrame*)((i << 3) + ((n << 2) + (sptr)record));
+    frame    = (GroundSpriteFrame*)((Shl32(i, 3)) + ((Shl32(n, 2)) + (sptr)record));
     x        = SPAD_SCREEN_U16[0] - frame->box.parts.x_offset * 1125 / z;
     prim->x0 = prim->x2 = x;
     x += (s8)(frame->box.raw >> 8) * 1125 / z;

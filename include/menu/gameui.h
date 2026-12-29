@@ -133,7 +133,8 @@ typedef struct MessageTable {
 ASSERT_SIZE(MessageTable, 0x2);
 
 #define AREA_MESSAGE_TABLE            MEM_PTR(MessageTable, PSX_ARENA_TEXT)
-#define MESSAGE_TABLE_TEXT(table, id) ((u8*)(table) + (table)->offsets[id])
+#define MESSAGE_OFFSET_AT(table, id)  PORT_EXPR(&(table)->offsets[id], (u8*)(table) + (id) * sizeof(u16))
+#define MESSAGE_TABLE_TEXT(table, id) ((u8*)(table) + Port_ReadLE16(MESSAGE_OFFSET_AT(table, id)))
 
 /* The most bytes of a text record UI_TextDraw draws. */
 #define TEXT_LENGTH_MAX               0xFF

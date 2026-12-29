@@ -69,7 +69,7 @@ MATCH s8 Area_FindOverlappingActor(void) {
         if (g_Actors[i].range_54.table[3] & 0x10) {
             continue;
         }
-        range = (s8)g_Actors[i].range_54.table[2] << 15;
+        range = Shl32((s8)g_Actors[i].range_54.table[2], 15);
         if (range < abs(self->pos.x.fixed - g_Actors[i].pos.x.fixed)) {
             continue;
         }

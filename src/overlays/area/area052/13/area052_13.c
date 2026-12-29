@@ -71,7 +71,7 @@ MATCH static void Area_EffectRowDraw(AreaEffectRow* row) {
     /* The row's four leading words are the projection input; retail copies them whole, and no
      * view type describes that prefix. */
     memcpy(&object, row, sizeof(object));
-    object.vz <<= 8;
+    object.vz = Shl32(object.vz, 8);
 
     Game_ProjectWorldPoint(&object, &screen, size);
     Camera_ProjectPoint(&object.vx, &screen);
@@ -336,8 +336,8 @@ MATCH static void Area_BlockDropColumn(s32 x, s32 y) {
     row++;
     Area_HeightSet(column, row, 0);
     Area_CellSetCode(column, row, (u8)(SELF(Actor)->args[1] >> 8));
-    SELF(Actor)->args[0] <<= 8;
-    SELF(Actor)->args[1] <<= 8;
+    SELF(Actor)->args[0] = Shl32(SELF(Actor)->args[0], 8);
+    SELF(Actor)->args[1] = Shl32(SELF(Actor)->args[1], 8);
 }
 
 /* func_801F3C4C */

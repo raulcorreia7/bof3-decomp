@@ -72,7 +72,7 @@ MATCH static void Battle_OpenMenu(void) {
     mask  = &g_SaveData.found_genes;
     for (; row < 3U; row++) {
         for (col = 0; col < 6U; col++) {
-            shifted_mask    = (*mask) >> (row * 6 + col);
+            shifted_mask    = (*mask) >> ShiftMask((row * 6 + col));
             flags[row][col] = shifted_mask & 0x1;
         }
     }

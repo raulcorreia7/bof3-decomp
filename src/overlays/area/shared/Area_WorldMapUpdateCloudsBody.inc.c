@@ -44,7 +44,7 @@
     q1       = quad + 1;                                                                                        \
     q2       = quad + 2;                                                                                        \
     q3       = quad + 3;                                                                                        \
-    size     = ((2 - width) << 8) + abs(0xF - (g_FrameCount & 0x1F));                                           \
+    size     = (Shl32(2 - width, 8)) + abs(0xF - (g_FrameCount & 0x1F));                                        \
     x_high   = (SELF(Actor)->pos.x.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                           \
     y_high   = (SELF(Actor)->pos.y.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);                           \
     quad->vz = WORLD_CLOUD_DEPTH;                                                                               \

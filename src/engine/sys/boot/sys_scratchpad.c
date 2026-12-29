@@ -70,7 +70,8 @@ MATCH s8 SYS_ProjectPanelQuads(PanelSortItem* sort_list) {
     tpage = GetTPage(TPAGE_DEPTH_4BIT, abr & 0x3, 704, 256);
     prim  = g_GfxPrimCursor;
     p     = prim;
-    if (GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex) < (prim + count * sizeof(POLY_FT4))) {
+    if (GFX_PANEL_OVERFLOW(prim, count)) {
+        PORT(PopMatrix();)
         return 0;
     }
     i = 0;

@@ -1359,16 +1359,34 @@ def test_area_trigger_hooks_forward_coordinates() -> None:
     header = (root / "src/engine/game/00/game_00.h").read_text(encoding="utf-8")
     found = prototypes(header)
     data = (root / "src/engine/game/00/data.c").read_text(encoding="utf-8")
-    handlers = set(
+    rows = re.findall(
+        r"\{\s*(AREA_ID_\w+),\s*\{\s*0,\s*0,\s*0\s*\},\s*(?:\(Callback\))?func_([0-9A-F]{8})\s*\}",
+        data,
+    )
+    assert len(rows) == 28 and len({address for _, address in rows}) == 19
+    maps = dict(
         re.findall(
-            r"\{\s*AREA_ID_[A-Z0-9_]+,\s*\{\s*0,\s*0,\s*0\s*\},\s*(?:\(Callback\))?(func_[0-9A-F]{8})\s*\}",
-            data,
+            r"(AREA_ID_\w+)\s*=\s*(\d+)", (root / "include/area/map.h").read_text()
         )
     )
-    assert len(handlers) == 19
-    for name in sorted(handlers):
-        ret, params = found[name]
-        assert ret != "void" and len(params) == 4, name
+    areas = root / "src/overlays/area"
+    for map_id, address in rows:
+        area = f"area{int(maps[map_id]):03d}"
+        symbols = next((root / "config/symbols").glob(f"*+{area}+*.toml"))
+        target = re.search(
+            rf'^(\w+) = .*?0x{address}, type = "func"', symbols.read_text(), re.M
+        )
+        assert target, map_id
+        source = "\n".join(p.read_text() for p in (areas / area).rglob("*.[hc]"))
+        if "Area_FairyVillageCells.inc.c" in source:
+            source += (areas / "shared/Area_FairyVillageCells.inc.c").read_text()
+        declaration = re.search(rf"\b(u8|s32)\s+{target[1]}\(([^)]*)\)", source)
+        assert declaration, map_id
+        ret, params = found[f"func_{address}"]
+        assert ret == declaration[1] and len(params) == 2, map_id
+        assert [p.split()[0] for p in params] == [
+            p.split()[0] for p in declaration[2].split(",")
+        ], map_id
 
     scene = (root / "src/engine/state/scene/scene_return_point.c").read_text(
         encoding="utf-8"

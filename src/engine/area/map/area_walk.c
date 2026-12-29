@@ -20,7 +20,7 @@ MATCH void Area_SetWalkVelocity(void) {
     s32 pos_y;
     s16 result;
 
-    rate = g_RouteSpeedScale[g_Game.current->u.field.counter.unsigned_value];
+    rate = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_Game.current->u.field.counter.unsigned_value, 0);
     if ((SELF(Actor)->direction == FACING_UP_RIGHT) || (SELF(Actor)->direction == FACING_DOWN_LEFT)) {
         step               = 0x20;
         SELF(Actor)->timer = step;
@@ -28,7 +28,7 @@ MATCH void Area_SetWalkVelocity(void) {
         step               = 0x10;
         SELF(Actor)->timer = step;
     }
-    SELF(Actor)->timer = (SELF(Actor)->timer / (rate & BYTE_MASK));
+    SELF(Actor)->timer = DivSafe(SELF(Actor)->timer, rate & BYTE_MASK);
     if ((g_Game.flags & 0x1000) != 0) {
         SELF(Actor)->timer *= 2;
     }
@@ -41,7 +41,7 @@ MATCH void Area_SetWalkVelocity(void) {
     if (g_ScratchPad.cells.bytes[0] != 0) {
         result = Area_HeightRead(pos_x, pos_y);
     }
-    SELF(Actor)->vel.z = (result - COORD_INT(SELF(Actor)->pos.z)) / SELF(Actor)->timer;
+    SELF(Actor)->vel.z = DivSafe(result - COORD_INT(SELF(Actor)->pos.z), SELF(Actor)->timer);
 }
 
 /* func_801C2710 */
@@ -58,7 +58,7 @@ MATCH void Area_ScrollUpdateWalk(void) {
         g_AreaCameraSpeed = 8;
     }
     index                       = g_Game.current->u.field.counter.unsigned_value;
-    product                     = g_AreaCameraSpeed * g_RouteSpeedScale[index];
+    product                     = g_AreaCameraSpeed * ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, index, 0);
     state                       = SELF(Actor);
     g_AreaCameraSpeed           = product;
     g_AreaCamera.scroll_x.fixed = state->pos.x.fixed + state->vel.x * state->timer;

@@ -16,7 +16,7 @@ MATCH s32 INPUT_GetRepeatedButtons(s32 button_mask) {
     if (repeat_mask & g_PadStates[0].held) {
         counter            = g_InputRepeatDelay - 1;
         g_InputRepeatDelay = counter;
-        if ((counter << 16) == 0) {
+        if ((Shl32(counter, 16)) == 0) {
             g_InputRepeatDelay   = 3;
             g_InputRepeatButtons = g_PadStates[0].held;
             return g_PadStates[0].held;

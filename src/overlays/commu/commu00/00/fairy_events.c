@@ -157,7 +157,7 @@ MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
  * the table base (g_FairyRoomLevels-8) and loses the retail addiu/sll pair. */
 /* func_801F12C8 */
 MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
-    g_GameShopStock[slot->args[1]].item_count = g_FairyRoomLevels[(g_FairyJobs[slot->vars[2]].type - 1) << 3];
+    g_GameShopStock[slot->args[1]].item_count = g_FairyRoomLevels[Shl32(g_FairyJobs[slot->vars[2]].type - 1, 3)];
     return 0;
 }
 

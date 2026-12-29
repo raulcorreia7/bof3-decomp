@@ -255,7 +255,7 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
 
     layer = SELF(Actor)->param.value - 0x4B;
     if (SELF(Actor)->header.step == 0) {
-        SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
+        SELF(Actor)->vel.y    = (Shl32(layer * 3, 9)) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
         SELF(Actor)->screen_x = g_AreaMyriaWorkersDoorYBounds[side].start;
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
@@ -274,7 +274,7 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
 
     x    = (SELF(Actor)->pos.x.fixed >> 9) - 0x4EC0;
     y    = (SELF(Actor)->pos.y.fixed >> 9) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
-    size = ((2 - layer) << 8) + abs(0xF - (g_FrameCount & 0x1F));
+    size = (Shl32(2 - layer, 8)) + abs(0xF - (g_FrameCount & 0x1F));
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 
@@ -528,7 +528,7 @@ MATCH void Area_MyriaWorkersRunSceneEvent(void) {
                 *mode                       = 0;
                 g_SaveData.scene_event.step = 0;
                 /* FAKE: retail reaches g_SceneEventFlags as the mode byte plus 0x63D. */
-                SYS_SetFlag(mode + 0x63D, 0x46);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(mode + 0x63D), 0x46);
                 Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(8), TO_COORD(12),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP);
             }
@@ -628,7 +628,7 @@ MATCH void Area_MyriaWorkersRunSceneEvent(void) {
             if (--*countdown == 0) {
                 Game_ClearScriptActive();
                 /* FAKE: retail reaches g_SceneEventFlags as the countdown halfword plus 0x31D. */
-                SYS_SetFlag(countdown + 0x31D, 0x90);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(countdown + 0x31D), 0x90);
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_MAIN_HALL, TO_COORD(21), TO_COORD(4), FACING_LEFT);
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_SaveData.scene_event.mode = 0;

@@ -130,7 +130,7 @@ after_input:
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
-    i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
+    i = (sptr)MESSAGE_OFFSET_AT(AREA_MESSAGE_TABLE, message_id & HALF_MASK);
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MASTER_MESSAGE_AT(i));
 }
 
@@ -191,7 +191,7 @@ MATCH void Menu_MasterConfirmChoice(u32 message_id) {
     Menu_DrawHeaderBar(MASTER_MENU_FRAME_X, MASTER_MENU_FRAME_Y, MASTER_MENU_FRAME_WIDTH, MASTER_MENU_FRAME_HEIGHT,
                        g_SaveData.window_style);
     /* MESSAGE_TABLE_TEXT here changes the stock-row loop's register allocation. */
-    i = (sptr)&AREA_MESSAGE_TABLE->offsets[message_id & HALF_MASK];
+    i = (sptr)MESSAGE_OFFSET_AT(AREA_MESSAGE_TABLE, message_id & HALF_MASK);
     UI_TextDraw(MASTER_MENU_TEXT_X, MASTER_MENU_TEXT_Y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MASTER_MESSAGE_AT(i));
     UI_CursorDraw((g_MenuMasterBannerLock << 5) + 243, 21, 0);
 }
@@ -232,8 +232,8 @@ MATCH void Menu_MasterSlideOut(void) {
 static const OverlayHeader s_MasterMenuOverlayHeader                         = {0x1F};
 /* g_MenuStatFormat */
 /* D_801D0C04 */
-const u8                   g_MenuStatFormat[MASTER_MENU_FMT_A_SIZE]          = "%3d";
+const char                 g_MenuStatFormat[MASTER_MENU_FMT_A_SIZE]          = "%3d";
 /* D_801D0C08 */
-const u8                   g_MenuCurrentValueFormat[MASTER_MENU_FMT_BC_SIZE] = "%3d/   ";
+const char                 g_MenuCurrentValueFormat[MASTER_MENU_FMT_BC_SIZE] = "%3d/   ";
 /* D_801D0C10 */
-const u8                   g_MenuMaxValueFormat[MASTER_MENU_FMT_BC_SIZE]     = "   /%3d";
+const char                 g_MenuMaxValueFormat[MASTER_MENU_FMT_BC_SIZE]     = "   /%3d";

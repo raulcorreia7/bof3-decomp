@@ -139,15 +139,15 @@ MATCH static void Scene_SparkSpawn(void) {
     do {
         if (SELF(Actor)->vars[3] == 0) {
             setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x120000, (RANDOM_MASK(0x1FF) << 8) + 0x2E8000,
-                      TO_COORD(2112) - ((spark->pos.vx - 0x120000) << 7));
+                      TO_COORD(2112) - (Shl32(spark->pos.vx - 0x120000, 7)));
             setVector(&spark->velocity, (spark->pos.vx - 0x130000) >> 4, (spark->pos.vy - 0x2F8000) >> 4,
-                      (-RANDOM_MASK(0xFF)) << 5);
+                      Shl32(-RANDOM_MASK(0xFF), 5));
             spark->velocity.vx -= 0x800;
         } else {
             setVector(&spark->pos, (RANDOM_MASK(0x1FF) << 8) + 0x78000, (RANDOM_MASK(0x1FF) << 8) + 0x318000,
-                      TO_COORD(2112) - ((spark->pos.vy - 0x318000) << 7));
+                      TO_COORD(2112) - (Shl32(spark->pos.vy - 0x318000, 7)));
             setVector(&spark->velocity, (spark->pos.vx - 0x88000) >> 4, (spark->pos.vy - 0x328000) >> 4,
-                      (-RANDOM_MASK(0xFF)) << 5);
+                      Shl32(-RANDOM_MASK(0xFF), 5));
             spark->velocity.vy = -0x800;
         }
         spark->header.active = 1;
@@ -175,7 +175,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
-            SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
+            SYS_SetFlag(PORT_EXPR(g_Scenario2Flags + 0x20, g_SaveData.scene_flag_rows[6]), 0x3E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x2F);
             g_ScenarioState.step     = 0xF;

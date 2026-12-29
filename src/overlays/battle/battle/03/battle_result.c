@@ -893,10 +893,10 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
 
 /* FAKE: three word indices grow both frames from 40 to 56 bytes. A single
  * color load changes the bevel at +0x04 and the window tile at +0x6C. */
-#define BATTLE_SET_WINDOW_COLOR(packet, row)                                                            \
-    setRGB0(packet, PSX_COLOR_R(*FAKE_VOLATILE_PTR(u16, BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3, \
-            PSX_COLOR_G(BATTLE_WINDOW_COLORS[(row) * 16]) << 3,                                         \
-            PSX_COLOR_B(Port_ReadLE16(BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3)
+#define BATTLE_SET_WINDOW_COLOR(packet, row)                                                             \
+    setRGB0(packet, PSX_COLOR_R(*FAKE_VOLATILE_PTR(u16, BATTLE_GLOBAL_BYTES_3A08 + Shl32(row, 5))) << 3, \
+            PSX_COLOR_G(BATTLE_WINDOW_COLORS[(row) * 16]) << 3,                                          \
+            PSX_COLOR_B(Port_ReadLE16(BATTLE_GLOBAL_BYTES_3A08 + Shl32(row, 5))) << 3)
 
 /* Indexing the two-dimensional table changes the first register save at +0x04 from s1 to s2. */
 #define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)&g_BattleFrameBevels + (offset)))
@@ -2012,7 +2012,7 @@ MATCH static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip
             band = 0;
         if (damage < -0x33)
             band = 8;
-        damage <<= 8;
+        damage = Shl32(damage, 8);
         damage += (ENEMY_COMBATANT(attacker_slot).level << 8) * (((RANDOM_MOD(2)) + 2) << 8) /
                   (s_BattleDamageBandDivisors[band & BYTE_MASK] << 8);
         damage >>= 8;
@@ -2061,8 +2061,8 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     u16  elements;
     s16  element;
 
-    damage = damage_value << 8;
-    value  = (0x100 - ((damage / 0x3E800) << 17)) >> 8;
+    damage = Shl32(damage_value, 8);
+    value  = (0x100 - (Shl32(damage / 0x3E800, 17))) >> 8;
     CLAMP_MIN(value, 0xCD);
     scratch  = g_ScratchPad.cells.halves;
     damage   = ((damage * value) >> 8) * g_BattleDamageMultipliers[RANDOM_MASK(7u)] >> 8;
@@ -2086,7 +2086,7 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     if ((damage & BYTE_MASK) >= 0x80) {
         damage += 256;
     }
-    return ((damage << 8) >> 16);
+    return ((Shl32(damage, 8)) >> 16);
 }
 
 /* func_801DCEF8 */
@@ -2700,7 +2700,7 @@ MATCH void Battle_SetSlotPending(u32 slot) {
 MATCH void Battle_ClearSlotPending(u32 slot) {
     u16* pending_bits = &g_Battle.pending_slot_flags;
 
-    *pending_bits &= ~(1u << slot);
+    *pending_bits &= ~(1u << ShiftMask(slot));
 }
 
 /* Arms a queued action for every live battler: copies the battler's work

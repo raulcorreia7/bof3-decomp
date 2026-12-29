@@ -54,13 +54,13 @@ MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     s32       origin;
     s32       height;
 
-    rect            = GFX_CURSOR(s16);
-    rect[0]         = 0xD0;
-    rect[1]         = 0x40;
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[2]         = 0x10;
-    rect[3]         = 0x10;
+    rect    = GFX_CURSOR(s16);
+    rect[0] = 0xD0;
+    rect[1] = 0x40;
+    next    = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[2] = 0x10;
+    rect[3] = 0x10;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 
@@ -99,13 +99,13 @@ MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     SetShadeTex(prim, 0);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
 
-    rect            = GFX_CURSOR(s16);
-    next            = rect + 4;
-    g_GfxPrimCursor = (u8*)next;
-    rect[0]         = 0;
-    rect[1]         = 0;
-    rect[2]         = 0x100;
-    rect[3]         = 0x100;
+    rect = GFX_CURSOR(s16);
+    next = rect + 4;
+    GFX_STAGE_WINDOW((u8*)next);
+    rect[0] = 0;
+    rect[1] = 0;
+    rect[2] = 0x100;
+    rect[3] = 0x100;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 }
@@ -295,7 +295,7 @@ MATCH void Area_PressesEvent(void) {
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x58;
             /* The area's event flag word sits 0x50 bytes before g_SceneEventFlags. */
-            if (SYS_TestFlag(g_SaveData.scene_event_flags - 0x50, 1) != 0) {
+            if (SYS_TestFlag(PORT_EXPR(g_SaveData.scene_event_flags - 0x50, g_SaveData.scene_flag_rows[10]), 1) != 0) {
                 g_ScriptVars[0] = 0x13;
             } else {
                 g_ScriptVars[0] = 0;
@@ -604,7 +604,7 @@ MATCH void Area_ContestPhaseReached(void) {
 
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
-        SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
+        SYS_SetFlag(PORT_EXPR(g_SaveData.scene_event_flags - 0x50, g_SaveData.scene_flag_rows[10]), 0);
         actor_id                                                 = &g_Area075Contest.f.foreman_actor;
         g_Actors[*actor_id].script_index                         = 4;
         g_Actors[*actor_id].script_cursor                        = 0;

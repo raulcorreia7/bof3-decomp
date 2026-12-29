@@ -37,9 +37,9 @@ MATCH void Battle_RaiseScreenFlash(void) {
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         shade = g_BattleActiveEffect->vars[1];
-        Battle_DrawTile(0, 0, 11, ((shade << 10) + (shade << 5) + shade) & HALF_MASK, 1);
+        Battle_DrawTile(0, 0, 11, ((Shl32(shade, 10)) + (Shl32(shade, 5)) + shade) & HALF_MASK, 1);
     } else {
-        Battle_DrawTile(0, 0, 11, (g_BattleActiveEffect->vars[1] << 10) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (Shl32(g_BattleActiveEffect->vars[1], 10)) & 0xFC00, 1);
     }
     slot                     = g_BattleActiveEffect;
     g_AreaCameraRefreshCount = 2;
@@ -63,10 +63,10 @@ MATCH void Battle_LowerScreenFlash(void) {
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
         shade = g_BattleActiveEffect->vars[1];
-        Battle_DrawTile(0, 0, 11, ((shade << 0xA) + (shade << 5) + shade) & HALF_MASK, 1);
+        Battle_DrawTile(0, 0, 11, ((Shl32(shade, 0xA)) + (Shl32(shade, 5)) + shade) & HALF_MASK, 1);
     } else {
         /* Only the red channel of the scaled color is kept. */
-        Battle_DrawTile(0, 0, 11, (g_BattleActiveEffect->vars[1] << 0xA) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (Shl32(g_BattleActiveEffect->vars[1], 0xA)) & 0xFC00, 1);
     }
     slot                     = g_BattleActiveEffect;
     g_AreaCameraRefreshCount = 2;

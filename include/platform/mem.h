@@ -43,16 +43,38 @@
   #define GFX_PRIM_BUFFER_LIMIT(buf)     MEM_PTR(u8, (buf) * 0x9000 + PRIM_ARENA_BASE)
   #define GFX_DEFINE_NATIVE_PRIM_ARENA() typedef int GfxNativePrimArenaGuard_t
 #else
-  /* 64-bit native GPU packets are 20-100% larger than PS1 (POLY_FT4 48 vs 40, DR_MODE 24 vs 12)
-   * and widescreen submits extra geometry. Back the ring with 256 KiB per buffer (512 KiB total)
-   * while keeping a 52-byte safety tail matching retail 0x9000 - 0x8FCC. */
+  /* GPU packets are written before submission. Leave room for a full
+   * byte-sized packet claim, including the paired map quads. */
   #define GFX_PRIM_BUFFER_COUNT          2u
   #define GFX_PRIM_PAGE_BYTES            0x40000u
-  #define GFX_PRIM_GUARD_BYTES           0x34u
-extern u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES];
+  #define GFX_PRIM_GUARD_BYTES           0x100u
+ALIGN(8) extern u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES];
   #define GFX_PRIM_BUFFER_START(buf)     (&g_GfxNativePrimArena[(buf) & 1u][0])
   #define GFX_PRIM_BUFFER_LIMIT(buf)     (&g_GfxNativePrimArena[(buf) & 1u][GFX_PRIM_PAGE_BYTES - GFX_PRIM_GUARD_BYTES])
-  #define GFX_DEFINE_NATIVE_PRIM_ARENA() u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES]
+  #define GFX_DEFINE_NATIVE_PRIM_ARENA() ALIGN(8) u8 g_GfxNativePrimArena[GFX_PRIM_BUFFER_COUNT][GFX_PRIM_PAGE_BYTES]
+#endif
+
+/* Texture windows stage a rectangle immediately before the packet. Once
+ * the page is full, subsequent windows must keep reusing the safety tail. */
+#if MATCHING
+  #define GFX_STAGE_WINDOW(next)   (g_GfxPrimCursor = (next))
+  #define GFX_REQUIRE_BATCH(bytes) ((void)0)
+  #define GFX_PANEL_OVERFLOW(prim, count)                                               \
+      (GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex) < ((prim) + (count) * sizeof(POLY_FT4)))
+#else
+PORT_HELPER static inline u8* Gfx_WindowEnd(u8* next, u8* limit) {
+    return (uptr)next < (uptr)limit ? next : limit;
+}
+
+PORT_HELPER static inline int Gfx_PacketsFit(const u8* cursor, const u8* limit, size_t bytes) {
+    return (uptr)cursor <= (uptr)limit && bytes <= (uptr)limit - (uptr)cursor;
+}
+
+  #define GFX_STAGE_WINDOW(next) (g_GfxPrimCursor = Gfx_WindowEnd((next), GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex)))
+  #define GFX_REQUIRE_BATCH(bytes)                                                                    \
+      ReturnIfZero(Gfx_PacketsFit(g_GfxPrimCursor, GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex), (bytes)))
+  #define GFX_PANEL_OVERFLOW(prim, count)                                                            \
+      (!Gfx_PacketsFit((prim), GFX_PRIM_BUFFER_LIMIT(g_GfxBufferIndex), (count) * sizeof(POLY_FT4)))
 #endif
 
 /* Records whose only addresses are PsxAddress cells keep their PS1 layout
@@ -69,6 +91,19 @@ typedef u8* PsxAddress;
   #define ASSERT_GUEST_SIZE            ASSERT_PSX_SIZE
   #define PSX_PACK_ADDR(host)          ((u8*)(host))
   #define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
+#endif
+
+/* The PS1 linker places BSS between two symbols. Native loaders already
+ * zero each image's static storage and may place the symbols in any order. */
+#if TARGET_PSX && !USE_ASM
+PORT_HELPER static inline void Port_ClearStartupBss(u32* first, u32* end) {
+    uptr address;
+    for (address = (uptr)first; address < (uptr)end; address += sizeof(u32)) {
+        *(volatile u32*)address = 0;
+    }
+}
+#else
+  #define Port_ClearStartupBss(first, end) ((void)0)
 #endif
 
 /* Address conversion: no memory access occurs. The address is a PS1 absolute

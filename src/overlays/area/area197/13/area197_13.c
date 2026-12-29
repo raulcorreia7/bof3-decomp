@@ -418,8 +418,8 @@ MATCH void Area_ChimeraShakeStart(void) {
 /* func_801F3FC0 */
 MATCH static void Area_ChimeraShakeStep(void) {
     if (SELF(Actor)->counter != 0) {
-        SELF(Actor)->pos.x.fixed += g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->pos.x.fixed += Shl32(g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF], 11);
+        SELF(Actor)->pos.y.fixed -= Shl32(g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF], 11);
         SELF(Actor)->counter -= 1;
         g_CurrentActor->script_cursor -= 2;
     } else {
@@ -457,7 +457,7 @@ MATCH void Area_ChimeraEvent(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x24) {
-                SYS_SetFlag(state + 0x63C, 85);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 85);
                 Game_RequestAreaChange(AREA_ID_MYRIA_STATION_HE_SHELLS, TO_COORD(6), TO_COORD(63),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 *state = 0x1E;

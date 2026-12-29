@@ -101,14 +101,14 @@ MATCH void Area_MachineDockDepartEvent(void) {
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 Scene_SetupParty(6);
-                SYS_SetFlag(state + 0x63C, 136);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 136);
                 goto done;
             }
             break;
         case 10:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                SYS_SetFlag(state + 0x63C, 137);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 137);
                 Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, TO_COORD(0x2A), TO_COORD(0x1A), FACING_LEFT);
             done:
                 g_SaveData.scene_event.mode = 0;

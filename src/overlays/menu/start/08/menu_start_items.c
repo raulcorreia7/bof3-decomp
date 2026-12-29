@@ -568,7 +568,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     toggle                                         = (s8*)&g_MenuYesNoCursor;
     slot->active                                   = 1;
     sel                                            = 1 - *toggle;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_StartDescriptionPanelX + (sel << 5) + 0xDE;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_StartDescriptionPanelX + (Shl32(sel, 5)) + 0xDE;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = g_StartDescriptionPanelY + 5;
     records                                        = g_ItemCategoryIds;
     pad                                            = &g_PadStates[0].pressed;
@@ -811,7 +811,7 @@ MATCH void Menu_ItemSortAllTargetsFirst(void) {
     i = 0;
     do {
         row    = g_SaveData.inventory_ids[0];
-        mirror = row + 0x200;
+        mirror = PORT_EXPR(row + 0x200, g_SaveData.inventory_counts[0]);
         j      = 0;
         if (127 - (i & BYTE_MASK) > 0) {
             n   = INV_SLOTS_PER_CATEGORY - 1 - (i & BYTE_MASK);
@@ -851,7 +851,7 @@ MATCH void Menu_ItemSortSelectableFirst(void) {
     Menu_ItemSortPack();
     for (i = 0; (i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; i++) {
         a = g_SaveData.inventory_ids[0];
-        c = a + 0x200;
+        c = PORT_EXPR(a + 0x200, g_SaveData.inventory_counts[0]);
         n = INV_SLOTS_PER_CATEGORY - 1 - (i & BYTE_MASK);
         j = 0;
         if (n > 0) {
@@ -894,7 +894,7 @@ MATCH void Menu_ItemSortWeaponsByPower(void) {
     Menu_ItemSortPack();
     for (ring = 0; (u32)(ring & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; ring += 1) {
         left  = g_SaveData.inventory_ids[1];
-        out   = g_SaveData.inventory_ids[1] + 0x200;
+        out   = PORT_EXPR(g_SaveData.inventory_ids[1] + 0x200, g_SaveData.inventory_counts[1]);
         limit = 127 - (ring & BYTE_MASK);
         inner = 0;
         if (limit > 0) {
@@ -934,7 +934,7 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
     Menu_ItemSortPack();
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids  = g_SaveData.inventory_ids[2];
-        qtys = ids + 0x200;
+        qtys = PORT_EXPR(ids + 0x200, g_SaveData.inventory_counts[2]);
         for (j = 0; j < INV_SLOTS_PER_CATEGORY - 1 - i; j++) {
             current = *ids;
             if (current != 0) {
@@ -987,7 +987,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
 
     Menu_ItemSortPack();
     type = g_StartItemPanel.group;
-    mask = 1 << g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]];
+    mask = Shl32(1, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]]);
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         left  = g_ItemCategoryIds[type];
         right = g_ItemCategoryCounts[type];
@@ -1600,7 +1600,7 @@ MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
     for (i = 0; i < INV_SLOTS_PER_CATEGORY; i++) {
         item  = g_ItemCategoryIds[ITEM_CATEGORY_WEAPON][i];
         power = g_Weapons[item].power;
-        if (((Item_GetEquipability(ITEM_CATEGORY_WEAPON, item) >> character) & 0x1) &&
+        if (((Item_GetEquipability(ITEM_CATEGORY_WEAPON, item) >> ShiftMask(character)) & 0x1) &&
             (best < power || (best == power && item < g_EquipPreview[EQUIP_SLOT_WEAPON]))) {
             g_EquipPreview[EQUIP_SLOT_WEAPON] = item;
             best                              = g_Weapons[item].power;
@@ -1615,7 +1615,7 @@ MATCH static void Menu_PreviewStrongestEquipment(u8 character) {
             armor = &g_Armors[item];
             power = armor->power;
             if (armor->type == ITEM_TYPE_OF_SLOT(i) &&
-                ((Item_GetEquipability(ITEM_CATEGORY_ARMOR, item) >> character) & 0x1) &&
+                ((Item_GetEquipability(ITEM_CATEGORY_ARMOR, item) >> ShiftMask(character)) & 0x1) &&
                 (best < power || (best == power && item < g_EquipPreview[i]))) {
                 g_EquipPreview[i] = item;
                 best              = g_Armors[item].power;
@@ -1656,7 +1656,7 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
         item   = D_801C8940[i];
         power  = g_Weapons[item].power;
         weight = g_Weapons[item].weight;
-        if (((Item_GetEquipability(ITEM_CATEGORY_WEAPON, item) >> character) & 0x1) &&
+        if (((Item_GetEquipability(ITEM_CATEGORY_WEAPON, item) >> ShiftMask(character)) & 0x1) &&
             (g_EquipPreview[EQUIP_SLOT_WEAPON] == 0 || best_weight > weight ||
              (best_weight == weight &&
               (best < power || (best == power && item < g_EquipPreview[EQUIP_SLOT_WEAPON]))))) {
@@ -1676,7 +1676,7 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
             power  = armor->power;
             weight = armor->weight;
             if (armor->type - ITEM_TYPE_SHIELD == i - EQUIP_SLOT_SHIELD &&
-                ((Item_GetEquipability(ITEM_CATEGORY_ARMOR, item) >> character) & 0x1) &&
+                ((Item_GetEquipability(ITEM_CATEGORY_ARMOR, item) >> ShiftMask(character)) & 0x1) &&
                 (g_EquipPreview[i] == 0 || best_weight > weight ||
                  (best_weight == weight &&
                   (best < power || (best == power && item < g_EquipPreview[EQUIP_SLOT_WEAPON]))))) {
@@ -1734,7 +1734,8 @@ MATCH static void Menu_EquipLoadPreview(void) {
     index = g_UIPanelTasks[14].flags;
     bit_index =
         g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]];
-    if (((s32)(Item_GetEquipability(g_UIPanelTasks[14].v.equip.category, index) & BYTE_MASK) >> bit_index) & 0x1) {
+    if (((s32)(Item_GetEquipability(g_UIPanelTasks[14].v.equip.category, index) & BYTE_MASK) >> ShiftMask(bit_index)) &
+        0x1) {
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags = 0;
         record_index                                 = bit_index & BYTE_MASK;
     } else {

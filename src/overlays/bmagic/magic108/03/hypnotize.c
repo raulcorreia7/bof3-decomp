@@ -213,8 +213,8 @@ MATCH static void BMagic_HypnotizeDrawRays(void) {
         } else {
             g_ScratchPadVectors[0].vx = 0;
         }
-        g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.words[0]);
-        g_ScratchPadVectors[0].vz = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(Shl32(i, 7)), g_ScratchPad.cells.words[0]);
+        g_ScratchPadVectors[0].vz = FIXED_MUL(rsin(Shl32(i, 7)), g_ScratchPad.cells.words[0]);
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &p, &flag);
         if (SELF(PartyMember)->header.mode == 5) {
             g_ScratchPad.cells.words[1] = 0x60 - (SELF(PartyMember)->timer - 0x60) * 3;

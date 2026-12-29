@@ -2581,6 +2581,10 @@ typedef struct {
         + text[end:]
     )
 
+    # CLUT coordinates are packed into a GPU word, including negative Y offsets.
+    text = text.replace(
+        "((y<<6)|((x>>4)&0x3f))", "((int32_t)((uint32_t)(y)<<6)|(((x)>>4)&0x3f))"
+    )
     start = text.index("#define setlen(")
     end = text.index("#define setSemiTrans(", start)
     text = (
@@ -4413,9 +4417,11 @@ def stub_text(root: Path, images: list[str]) -> str:
             "extern unsigned int g_FrameCount;",
             "extern void SYS_Main(void);",
             "",
-            "static unsigned char s_psx_ram[0x200000];",
+            "static union { void* align; unsigned char bytes[0x200000]; } ram;",
+            "#define s_psx_ram ram.bytes",
             "/* 1 KiB scratchpad + margin for 64-bit ScratchPad pointer growth (sizeof == 0x408). */",
-            "static unsigned char s_psx_spad[0x440];",
+            "static union { void* align; unsigned char bytes[0x440]; } spad;",
+            "#define s_psx_spad spad.bytes",
             "",
             "void* native_psx_addr(unsigned int addr) {",
             "    if ((addr & 0xFFFFFC00u) == 0x1F800000u) {",

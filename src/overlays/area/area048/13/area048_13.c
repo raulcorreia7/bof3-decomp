@@ -341,7 +341,7 @@ MATCH void Area_LightColumnCopyFrame(s32 page, s32 column) {
     s32  base;
 
     rect.x = (column + 1) * 8;
-    base   = (page << 6) + 0x240;
+    base   = (Shl32(page, 6)) + 0x240;
     rect.x += base;
     rect.y = 352;
     setWH(&rect, 8, 0x78);

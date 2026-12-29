@@ -204,7 +204,7 @@ MATCH void Area_PlantRoomCheckMomoOrRyu(void) {
         if (*state != 0x4B) {
             return;
         }
-        SYS_SetFlag(state + 0x27E, 115);
+        SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x27E), 115);
         Area_CellSetCode(2, 33, 0xC0);
         Area_CellSetCode(2, 34, 0xC0);
         Area_CellSetCode(3, 33, 0);

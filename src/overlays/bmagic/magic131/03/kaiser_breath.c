@@ -621,7 +621,7 @@ MATCH static void BMagic_KaiserBreathDrawRings(void) {
             g_ScratchPad.cells.halves[3] = angle << 8;
             g_ScratchPadVectors[0].vx    = g_ScratchPadVectors[1].vx;
             g_ScratchPadVectors[0].vy    = g_ScratchPadVectors[1].vy;
-            g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(angle << 8), g_ScratchPad.cells.halves[1]);
+            g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(Shl32(angle, 8)), g_ScratchPad.cells.halves[1]);
             g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[3]), g_ScratchPad.cells.halves[1]);
             g_ScratchPadVectors[2].vx    = g_ScratchPadVectors[3].vx;
             g_ScratchPadVectors[2].vy    = g_ScratchPadVectors[3].vy;

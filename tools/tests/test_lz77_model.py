@@ -23,17 +23,21 @@ HARNESS = r"""
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/mman.h>
+
 
 typedef unsigned char u8;
 
 /* The models' externals, declared by hand: the game's include path shadows the system headers. */
 void LZ77_DecodeBegin(u8* dest);
 int  LZ77_DecodeStep(void);
-u8   D_8016432C;
-unsigned int test_lz77_ctx[16];
-#define CONTEXT_DEST  ((u8*)test_lz77_ctx[0])
-#define CONTEXT_STATE test_lz77_ctx[4]
+unsigned int decoder_state(void);
+static u8 window[WINDOW];
+
+void* scratch(unsigned int address) {
+    unsigned int offset = address - 0x1F800000u;
+    if (offset >= WINDOW) abort();
+    return window + offset;
+}
 
 static u8* slurp(const char* path, long* size) {
     FILE* fh = fopen(path, "rb");
@@ -58,16 +62,15 @@ int main(int argc, char** argv) {
     u8*  got;
     int  i, status;
 
-    if (mmap((void*)0x1F800000, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0) != (void*)0x1F800000) { return 3; }
     packed = slurp(argv[1], &packed_size);
     want   = slurp(argv[2], &want_size);
     got    = calloc(want_size + 0x1000, 1);
     LZ77_DecodeBegin(got);
     status = 1;
     for (offset = 0; status != 15 && offset < packed_size; offset += WINDOW) {
-        memcpy((void*)0x1F800000, packed + offset, WINDOW);
+        memcpy(window, packed + offset, WINDOW);
         status = LZ77_DecodeStep();
-        seen[CONTEXT_STATE / 4 % 24]++;
+        seen[decoder_state() / 4 % 24]++;
     }
     if (status != 15) { printf("no end marker\n"); return 1; }
     if (memcmp(got, want, want_size) != 0) {
@@ -142,35 +145,48 @@ def random_entry(rng: random.Random, size: int) -> tuple[bytes, bytes]:
     return packed, bytes(out)
 
 
-@pytest.fixture(scope="module")
-def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
+@pytest.fixture(scope="module", params=["-m32", "-m64"])
+def harness(
+    request: pytest.FixtureRequest,
+    tmp_path_factory: pytest.TempPathFactory,
+    host_psyq_headers: Path,
+) -> Path:
     gcc = shutil.which("gcc")
     if gcc is None:
         pytest.skip("no host gcc")
     work = tmp_path_factory.mktemp("lz77")
     probe = work / "probe.c"
-    probe.write_text("int main(void) { return sizeof(void*) != 4; }\n")
+    probe.write_text("int main(void) { return 0; }\n")
     if (
         subprocess.run(
-            [gcc, "-m32", str(probe), "-o", str(work / "probe")],
+            [gcc, request.param, str(probe), "-o", str(work / "probe")],
             capture_output=True,
             check=False,
         ).returncode
         != 0
     ):
-        pytest.skip("no 32-bit host compiler")
+        pytest.skip(f"no {request.param} host compiler")
     main = work / "main.c"
     main.write_text("#define WINDOW_PAD 0x800\n#define WINDOW 0x400\n" + HARNESS)
     seam = work / "seam.h"
     seam.write_text(
-        "extern unsigned int test_lz77_ctx[16];\n"
-        "#define g_LZ77DecodeContext ((EMIDecodeContext*)test_lz77_ctx)\n"
+        """void* scratch(unsigned int address);
+#define PSX_ADDR(addr) scratch(addr)
+#define g_LZ77DecodeContext (&test_lz77_ctx)
+#include "engine/slus/slus.h"
+#ifdef DEFINE_CONTEXT
+EMIDecodeContext test_lz77_ctx;
+unsigned int decoder_state(void) { return test_lz77_ctx.state; }
+#else
+extern EMIDecodeContext test_lz77_ctx;
+#endif
+"""
     )
     objs = []
     exe = work / "model"
     game = [
         gcc,
-        "-m32",
+        request.param,
         "-std=gnu89",
         "-w",
         "-funsigned-char",
@@ -183,12 +199,19 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         "-I" + str(ROOT / "src"),
         "-I" + str(ROOT / "include"),
         "-isystem",
-        str(ROOT / "include/platform/psx/psyq"),
+        str(host_psyq_headers),
     ]
     for unit in UNITS:
         obj = work / (Path(unit).stem + ".o")
         built = subprocess.run(
-            [*game, "-c", str(ROOT / unit), "-o", str(obj)],
+            [
+                *game,
+                *(["-DDEFINE_CONTEXT"] if not objs else []),
+                "-c",
+                str(ROOT / unit),
+                "-o",
+                str(obj),
+            ],
             capture_output=True,
             text=True,
             cwd=ROOT,
@@ -197,7 +220,7 @@ def harness(tmp_path_factory: pytest.TempPathFactory) -> Path:
         assert built.returncode == 0, built.stderr
         objs.append(str(obj))
     built = subprocess.run(
-        [gcc, "-m32", "-std=gnu89", "-w", str(main), *objs, "-o", str(exe)],
+        [gcc, request.param, "-std=gnu89", "-w", str(main), *objs, "-o", str(exe)],
         capture_output=True,
         text=True,
         check=False,

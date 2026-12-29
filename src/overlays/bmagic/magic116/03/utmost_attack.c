@@ -126,7 +126,7 @@ MATCH static void BMagic_UtmostAttackInitStreak(BMagicStreakSegment* record) {
     record->active = 1;
     record->unk_01 = 0;
     record->life   = 16;
-    offset         = (RANDOM_MASK(0x1FF) - 0x100) << 8;
+    offset         = Shl32((RANDOM_MASK(0x1FF) - 0x100), 8);
     setVector(&record->head, SELF(PartyMember)->pos.x.fixed + offset + offset, SELF(PartyMember)->pos.y.fixed + 0x20000,
               SELF(PartyMember)->pos.z.fixed);
     setVector(&record->tail, SELF(PartyMember)->pos.x.fixed + offset, SELF(PartyMember)->pos.y.fixed,

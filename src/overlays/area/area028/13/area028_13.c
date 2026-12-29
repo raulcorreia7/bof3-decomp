@@ -392,11 +392,11 @@ MATCH static void Area_RingDrawDot(void) {
     u16           x_base;
 
     work           = s_AreaRingSlot;
-    ratio_x        = DivSafe(work->offset.vx << 7, work->scale);
+    ratio_x        = DivSafe(Shl32(work->offset.vx, 7), work->scale);
     x_base         = (u16)g_RingScreenCenter.vx;
     i              = 0;
     work->screen.x = (x_base + ratio_x);
-    ratio_y        = DivSafe(work->offset.vy << 7, work->scale);
+    ratio_y        = DivSafe(Shl32(work->offset.vy, 7), work->scale);
     y_base         = (u16)g_RingScreenCenter.vy;
     w              = work;
     work->screen.y = (y_base + ratio_y);
