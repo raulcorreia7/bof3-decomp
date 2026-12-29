@@ -269,7 +269,7 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(g_AreaMyriaStationDoorParts[part].cell, prim, 1);
-        Area_CellAddPrim(TO_COORD(g_AreaMyriaStationDoorParts[part].x) + (g_ScratchPadScreen2 << 9),
+        Area_CellAddPrim(TO_COORD(g_AreaMyriaStationDoorParts[part].x) + (Shl32(g_ScratchPadScreen2, 9)),
                          TO_COORD(g_AreaMyriaStationDoorParts[part].y), 0, sizeof(POLY_FT4));
         part++;
     }

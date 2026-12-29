@@ -92,10 +92,10 @@ MATCH static void Effect_SparkleDrawDisc(void) {
     for (i = 0; i < 8; i++) {
         prim = GFX_BeginPolyG3(1);
         setXY3(prim, g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1],
-               g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[2]),
-               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[2]));
+               g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[0] + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[2]),
+               g_ScratchPad.cells.halves[1] + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[2]));
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);
         setRGB2(prim, g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7], g_ScratchPad.cells.halves[7]);

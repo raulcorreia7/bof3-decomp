@@ -1,0 +1,13 @@
+.git
+**/.git
+build/
+inputs/
+.venv/
+.cache/
+ccache/
+toolchains/
+*.bin
+*.cue
+*.iso
+*.img
+*.log

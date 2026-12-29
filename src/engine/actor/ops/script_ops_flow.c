@@ -74,9 +74,7 @@ MATCH u8 Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed) {
                     break;
                 case ACTOR_SCRIPT_FLOW_CALL_AREA_SCRIPT:
                     area = SAFETY_AREA_LOAD(g_AreaLoads, g_GameArea.area_id);
-                    PORT(if (area != NULL && area->area_scripts != NULL &&
-                             ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)] != NULL))(
-                        (AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)](area);
+                    Script_CallArea(area, state, base);
                     sel = SELF(Actor)->direction;
                     state->cursor += 2;
                     break;

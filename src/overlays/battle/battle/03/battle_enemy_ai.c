@@ -30,7 +30,7 @@ MATCH void Battle_UpdateEnemies(void) {
                     enemy->script_handler(BOSS_SCRIPT_TICK);
                 }
                 /* Native builds skip the empty scripted-enemy slot instead of calling through NULL. */
-                PORT(if (g_BattleCurrentEnemy->voice_bank_offset != 0))
+                PORT_WHEN(g_BattleCurrentEnemy->voice_bank_offset != 0)
                 g_BattleEnemyAIHandlers[g_BattleCurrentEnemy->voice_bank_offset]();
             } else {
                 g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();
@@ -602,9 +602,11 @@ MATCH void Battle_EnemyUpdateIdle(void) {
         }
         work = SELF(PartyMember);
         if (work->facing == FACING_UP || work->facing == FACING_RIGHT) {
-            work->pos.x.fixed = g_BattleEffects[work->slot].pos.x.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+            work->pos.x.fixed =
+                g_BattleEffects[work->slot].pos.x.fixed + (Shl32(g_BattleEffects[work->slot].arg.sway, 9));
         } else {
-            work->pos.y.fixed = g_BattleEffects[work->slot].pos.y.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+            work->pos.y.fixed =
+                g_BattleEffects[work->slot].pos.y.fixed + (Shl32(g_BattleEffects[work->slot].arg.sway, 9));
         }
     }
     if (!(g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_SKIP_ACTION_STEP)) {

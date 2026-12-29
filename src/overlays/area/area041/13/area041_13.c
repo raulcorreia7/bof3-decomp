@@ -32,7 +32,7 @@ MATCH void Area_SlideStart(void) {
         Area_CellSetCode(0x29, g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value] + 1, 0x50);
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
-    SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
+    SELF(Actor)->pos.y.fixed = (Shl32(SELF(Actor)->pos.y.fixed, 7)) - 0x4040;
     Area_SlideDraw();
     Area_SlideDrawTop();
 }
@@ -90,8 +90,8 @@ MATCH void Area_SlideDraw(void) {
         RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, &depth, &flag);
         Area_ApplyTileToQuad(g_AreaWyndiaBasementPillarTiles[i], prim, 1);
-        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
-                         (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1,
+        Area_CellAddPrim(Shl32((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN), 9),
+                         Shl32((SELF(Actor)->pos.y.fixed + (Shl32(i, 7)) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)), 9), 1,
                          sizeof(POLY_FT4));
         i++;
     } while (i < 2);
@@ -128,8 +128,8 @@ MATCH static void Area_SlideDrawTop(void) {
     RotTransPers4(quad, corner1, corner2, corner3, (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                   &depth, &flag);
     Area_ApplyTileToQuad((0xBD50u << 16) | 0x00F9u, prim, 1);
-    Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9, (SELF(Actor)->pos.y.fixed + 0x40C0) << 9, 1,
-                     sizeof(POLY_FT4));
+    Area_CellAddPrim(Shl32((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN), 9),
+                     Shl32((SELF(Actor)->pos.y.fixed + 0x40C0), 9), 1, sizeof(POLY_FT4));
 }
 
 /* func_801F31AC */
@@ -331,8 +331,8 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(g_AreaWyndiaBasementPillarTiles[i], prim, 1);
-        Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
-                         (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 2,
+        Area_CellAddPrim(Shl32((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN), 9),
+                         Shl32((SELF(Actor)->pos.y.fixed + (Shl32(i, 7)) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)), 9), 2,
                          sizeof(POLY_FT4));
     }
     PopMatrix();

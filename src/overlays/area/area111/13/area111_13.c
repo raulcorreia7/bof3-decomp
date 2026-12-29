@@ -592,9 +592,9 @@ MATCH void Area_RelayPlatformSetCellBlock(s32 cell_x, s32 cell_y, s32 tile_value
     s32 y_top;
     s32 x_left;
 
-    x      = (cell_x << 0x10) >> 0xF;
+    x      = (Shl32(cell_x, 0x10)) >> 0xF;
     x_left = x + 0xB;
-    y      = (cell_y << 0x10) >> 0xF;
+    y      = (Shl32(cell_y, 0x10)) >> 0xF;
     y_top  = y + 0xB1;
     value  = tile_value & BYTE_MASK;
     Area_CellSetCode(x_left, y_top, value);

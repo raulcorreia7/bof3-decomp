@@ -43,5 +43,5 @@ static inline void Area_InitShardSprite(AreaSprite* work, volatile Actor* scratc
     work->stage     = 0u;
     work->half_size = 0u;
     work->count     = 4u;
-    work->normal.vz <<= 8;
+    work->normal.vz = Shl32(work->normal.vz, 8);
 }

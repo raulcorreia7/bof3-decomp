@@ -132,6 +132,7 @@ MATCH static void BMagic_FireWhipDrawRing(void) {
     u32 i;
     u32 row;
 
+    GFX_REQUIRE_BATCH(8 * sizeof(POLY_G3));
     BMagic_FireWhipSetModelMatrix();
     prim = g_GfxPrimCursor;
     i    = 0;
@@ -253,7 +254,7 @@ MATCH void BMagic_FireWhipSetModelMatrix(void) {
     s32          flags;
 
     PushMatrix();
-    setVector(&rot, 0, 0, ((SELF(PartyMember)->timer & 0x1F) - 2) << 7);
+    setVector(&rot, 0, 0, Shl32(((SELF(PartyMember)->timer & 0x1F) - 2), 7));
     src = (PartyMember*)g_BattleEffectBattler;
     setVector(&pos, (src->pos.x.fixed >> 9) - AREA_CELL_ORIGIN, (src->pos.y.fixed >> 9) - AREA_CELL_ORIGIN,
               -(COORD_INT(src->pos.z) + 0x200) / 2);
@@ -486,7 +487,7 @@ MATCH static void BMagic_FireWhipDrawBeamOver(void) {
         g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 32) {
-            SELF(PartyMember)->vars[0] = left << 14;
+            SELF(PartyMember)->vars[0] = Shl32(left, 14);
         } else {
             SELF(PartyMember)->vars[0] = 0x80000;
         }
@@ -499,7 +500,7 @@ MATCH static void BMagic_FireWhipDrawBeamOver(void) {
         g_ScratchPadVectors[2].vz = -COORD_INT(SELF(PartyMember)->pos.z) / 2;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 8) {
-            SELF(PartyMember)->vars[0] = -((left * 3) << 13);
+            SELF(PartyMember)->vars[0] = -(Shl32(left * 3, 13));
         } else {
             SELF(PartyMember)->vars[0] = -0x30000;
         }
@@ -572,7 +573,7 @@ MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
         g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 32) {
-            SELF(PartyMember)->vars[0] = left << 14;
+            SELF(PartyMember)->vars[0] = Shl32(left, 14);
         } else {
             SELF(PartyMember)->vars[0] = 0x80000;
         }
@@ -585,7 +586,7 @@ MATCH static void BMagic_FireWhipDrawBeamBehind(s32 semi) {
         g_ScratchPadVectors[2].vz = -COORD_INT(SELF(PartyMember)->pos.z) / 2;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 8) {
-            SELF(PartyMember)->vars[0] = -((left * 3) << 13);
+            SELF(PartyMember)->vars[0] = -(Shl32(left * 3, 13));
         } else {
             SELF(PartyMember)->vars[0] = -0x30000;
         }
@@ -653,7 +654,7 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 8) {
-            SELF(PartyMember)->vars[0] = -((left * 3) << 13);
+            SELF(PartyMember)->vars[0] = -(Shl32(left * 3, 13));
         } else {
             SELF(PartyMember)->vars[0] = -0x30000;
         }
@@ -665,7 +666,7 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
         g_ScratchPadVectors[1].vy = (y >> 9) - AREA_CELL_ORIGIN;
         left                      = SELF(PartyMember)->vars[2] - i;
         if (left < 8) {
-            SELF(PartyMember)->vars[0] = -((left * 5) << 13);
+            SELF(PartyMember)->vars[0] = -(Shl32(left * 5, 13));
         } else {
             SELF(PartyMember)->vars[0] = -0x50000;
         }

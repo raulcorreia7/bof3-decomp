@@ -3,9 +3,6 @@
 
 #include "types.h"
 
-/* func_801C7A54 */
-void Game_BattleStartScripted(u8 mode_byte);
-
 /* func_80197A60 */
 void Game_BattleTurnToEncounter(void);
 void Game_BattleLoadPartySprites(void);
@@ -31,6 +28,9 @@ void Game_BattleRunPartyAnims(void);
 /* func_801BFB34 */
 void Game_BattlePlaceFieldMembers(void);
 
+/* func_801BFE34 */
 void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
+/* func_801C7A54 */
+void Game_BattleStartScripted(u8 mode_byte);
 
 #endif

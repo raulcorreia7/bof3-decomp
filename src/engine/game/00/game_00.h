@@ -13,8 +13,6 @@
 #include "engine/actor/ops/ops.h"
 #include "engine/actor/task/task.h"
 #include "engine/area/action/action.h"
-#include "engine/area/encounter/encounter.h"
-#include "engine/area/map/map.h"
 #include "engine/state/progress/progress.h"
 #include "engine/game/00/data.h"
 
@@ -36,8 +34,6 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
-s32 func_801F4FA4(s32 x, s32 y);
-
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
@@ -199,11 +195,6 @@ typedef enum AreaActionFadeStep {
     AREA_ACTION_FADE_STEP_COUNT
 } AreaActionFadeStep;
 
-/* Route step handler: advances one script cursor and reports a byte result. */
-
-/* An area script call: the area load record names the routine. */
-typedef void (*AreaScriptCallback)(void* area);
-
 typedef struct AreaActionStepHandlers {
     Callback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;
@@ -340,15 +331,7 @@ void func_80117004(void);
 void func_80117610(void);
 void func_80117A30(void);
 void func_80117BF4(void);
-/* func_8015A7E8 */
-void Area_StepPartyActors(void);
-/* func_80164020 */
-void SND_XAStreamNoop(s32 stream_id, s32 mode);
-/* func_80167910 */
-void Area_DrawIndicator(void);
 
-/* func_80167E00 */
-void    Area_AssignDrawLayers(void);
 /* func_801979D4 */
 void    Game_MessageUpdate(void);
 /* func_80198F1C */
@@ -435,8 +418,6 @@ void    Area_PickEntryRequestType(void);
 u8      Area_GetZoneType(s16 map_x, s16 map_y);
 /* func_801A0380 */
 void    Area_SelectEntryMusic(s16 x, s16 y, u16 type);
-/* func_801A17A0 */
-s32     Actor_StartMessage(ScriptState* entry_record);
 /* func_801A21EC */
 s32     Area_IsStepTooHighAt(s32 x, s32 y);
 /* func_801A223C */
@@ -539,12 +520,8 @@ s32   Area_TestCellCodeAhead(u8 wanted_code);
 bool  Area_TryLeaderIdleAction(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);
-/* func_801B6258 */
-bool  Game_RequestInteract(void);
 /* func_801B6418 */
 void  Game_SetBattlefieldEntry(void);
-/* func_801B6674 */
-bool  Game_WorldMapRequest(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
 /* No prototype: the retail caller passes a leftover register value the callee ignores. */
@@ -800,7 +777,7 @@ void  func_801F2CF0(void);
 void  func_801F2CF8(void);
 void  func_801F2D0C(void);
 void  func_801F2D18(void);
-s8    func_801F2D78(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F2D78(s32 x, s32 y);
 void  func_801F2D90(void);
 void  func_801F2DA4(void);
 void  func_801F2DB0(void);
@@ -838,7 +815,7 @@ void  func_801F30EC(void);
 s32   func_801F3118(s32 entry_x, s32 entry_y);
 void  func_801F3120(void);
 void  func_801F3180(void);
-s8    func_801F3194(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F3194(s32 x, s32 y);
 void  func_801F3198(void);
 void  func_801F31AC(void);
 void  func_801F31B0(void);
@@ -853,11 +830,11 @@ void  func_801F3264(void);
 void  func_801F32DC(void);
 void  func_801F32E0(void);
 void  func_801F3304(void);
-s8    func_801F3350(s32 x, s32 y, s32 offset, s32 current);
-s8    func_801F3378(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F3350(s32 x, s32 y);
+s32   func_801F3378(u16 x, u16 y);
 void  func_801F3380(void);
 void  func_801F338C(void);
-s8    func_801F33A8(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F33A8(s32 x, s32 y);
 void  func_801F33AC(void);
 void  func_801F33B4(void);
 void  func_801F33C8(void);
@@ -904,7 +881,7 @@ void  func_801F390C(void);
 s32   func_801F3944(s32 entry_x, s32 entry_y);
 void  func_801F394C(void);
 void  func_801F39BC(void);
-s8    func_801F3A14(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F3A14(u8 x, u8 y);
 void  func_801F3A24(void);
 s32   func_801F3A28(void);
 void  func_801F3A38(void);
@@ -934,7 +911,7 @@ void  func_801F3D6C(void);
 s32   func_801F3D78(s32 x, s32 y);
 void  func_801F3E04(void);
 void  func_801F3E0C(void);
-s8    func_801F3E14(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F3E14(u8 x, u8 y);
 void  func_801F3E20(void);
 s32   func_801F3EBC(void);
 void  func_801F3EE8(void);
@@ -950,10 +927,10 @@ void  func_801F40E4(void);
 s32   func_801F4108(s32 handler_x, s32 handler_y);
 void  func_801F410C(void);
 s32   func_801F4140(s32 handler_x, s32 handler_y);
-s8    func_801F4158(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F4158(u8 x, u8 y);
 void  func_801F4164(void);
 void  func_801F4178(void);
-s8    func_801F41A0(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F41A0(u8 x, u8 y);
 void  func_801F41A8(void);
 s32   func_801F41D8(void);
 s32   func_801F41F4(s32 entry_x, s32 entry_y);
@@ -962,17 +939,17 @@ void  func_801F4254(void);
 void  func_801F427C(void);
 s32   func_801F42F4(s32 entry_x, s32 entry_y);
 void  func_801F4344(void);
-s8    func_801F4364(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F4364(s32 x, s32 y);
 void  func_801F4378(void);
-s8    func_801F4380(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F4380(s32 x, s32 y);
 s32   func_801F43DC(s32 entry_x, s32 entry_y);
 void  func_801F448C(void);
 void  func_801F44B0(void);
 void  func_801F44F8(void);
 void  func_801F4500(void);
-s8    func_801F4504(s32 x, s32 y, s32 offset, s32 current);
-s8    func_801F4528(s32 x, s32 y, s32 offset, s32 current);
-s8    func_801F4534(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F4504(u8 x, u8 y);
+s32   func_801F4528(u16 x, u16 y);
+s32   func_801F4534(s32 x, s32 y);
 void  func_801F4538(void);
 void  func_801F455C(void);
 void  func_801F45BC(void);
@@ -990,7 +967,7 @@ void  func_801F477C(void);
 void  func_801F4798(void);
 void  func_801F47A0(void);
 s32   func_801F48B4(s32 handler_x, s32 handler_y);
-s8    func_801F4914(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F4914(s32 x, s32 y);
 void  func_801F49D4(void);
 void  func_801F4A0C(void);
 s32   func_801F4A18(s32 entry_x, s32 entry_y);
@@ -1006,18 +983,18 @@ void  func_801F4D14(void);
 void  func_801F4D9C(void);
 s32   func_801F4DF8(s32 handler_x, s32 handler_y);
 void  func_801F4F00(void);
-s8    func_801F4F60(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F4F60(s32 x, s32 y);
 void  func_801F4F9C(void);
-s8    func_801F502C(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F502C(s32 x, s32 y);
 void  func_801F50F0(void);
-s8    func_801F5130(s32 x, s32 y, s32 offset, s32 current);
+u8    func_801F5130(u8 x, u8 y);
 void  func_801F529C(void);
 void  func_801F52C8(void);
 void  func_801F532C(void);
 s32   func_801F53A4(s32 entry_x, s32 entry_y);
 void  func_801F53D4(void);
 void  func_801F5608(void);
-s8    func_801F5880(s32 x, s32 y, s32 offset, s32 current);
+s32   func_801F5880(s32 x, s32 y);
 void  func_801F5918(void);
 void  func_801F5E1C(void);
 void  func_801F5E4C(void);

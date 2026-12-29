@@ -429,7 +429,7 @@ MATCH void Menu_SkillsConfirmAction(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x31;
     toggle                                                    = &g_MenuYesNoCursor;
     sel                                                       = 1 - *toggle;
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = bar + (sel << 5) + 0xDE;
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = bar + (Shl32(sel, 5)) + 0xDE;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy            = g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vy + 5;
     key                                                       = &g_PadStates[0].pressed;
     slot -= 5 * sizeof(MenuPanelTask);

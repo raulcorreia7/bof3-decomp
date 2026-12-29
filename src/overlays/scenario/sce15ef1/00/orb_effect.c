@@ -269,9 +269,9 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
         setXY0(segment, projected.vx, projected.vy);
         setRGB0(segment, intensity, intensity, 0);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
-        current.vx += SELF(Actor)->angle.x << 4;
-        current.vy += SELF(Actor)->angle.y << 4;
-        current.vz += SELF(Actor)->angle.z << 4;
+        current.vx += Shl32(SELF(Actor)->angle.x, 4);
+        current.vy += Shl32(SELF(Actor)->angle.y, 4);
+        current.vz += Shl32(SELF(Actor)->angle.z, 4);
     }
 }
 
@@ -354,7 +354,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_a.vx + rcos(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_a.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_a.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -364,7 +364,7 @@ MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_b.vx - rsin(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_b.vx + rcos(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_b.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_b.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -846,9 +846,9 @@ MATCH static void Scene_Scenario15RingDrawRing(s32* point, s32 orange_radius, s3
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     Camera_SetMatrix(&camera);
-    setVector(&vertex, point[0] + (orange_radius << 4), point[1], point[2]);
+    setVector(&vertex, point[0] + (Shl32(orange_radius, 4)), point[1], point[2]);
     Camera_ProjectPoint(&vertex.vx, &inner);
-    vertex.vx = point[0] + (black_radius << 4);
+    vertex.vx = point[0] + (Shl32(black_radius, 4));
     Camera_ProjectPoint(&vertex.vx, &outer);
     turn = 0;
     i    = 0;

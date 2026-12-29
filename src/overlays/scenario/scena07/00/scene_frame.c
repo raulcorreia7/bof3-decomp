@@ -582,7 +582,7 @@ MATCH static void Scene_SparkStart(FallingSpark* spark) {
     spark->life_reload   = 1;
     yaw                  = RANDOM_MASK(0x7FF);
     pitch                = RANDOM_MASK(0xFFF);
-    radius               = (RANDOM_MOD(2) << 12) | RANDOM_MASK(0xFFF);
+    radius               = (Shl32(RANDOM_MOD(2), 12)) | RANDOM_MASK(0xFFF);
     spark->pos.vx        = SELF(Actor)->pos.x.fixed + ((radius * FIXED_MUL(rsin(yaw), rcos(pitch))) >> 8);
     spark->pos.vy        = SELF(Actor)->pos.y.fixed + ((radius * FIXED_MUL(rsin(yaw), rsin(pitch))) >> 8);
     spark->pos.vz        = SELF(Actor)->pos.z.fixed + radius * rcos(yaw) + TO_COORD(512);
@@ -700,9 +700,9 @@ MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
             }
             buffer->shade[0][i] = ((light & 0xF00) >> 5) + 7;
         }
-        pos[0] = buffer->pos.vx + (dir[0] << 5);
-        pos[1] = buffer->pos.vy + (dir[1] << 5);
-        pos[2] = buffer->pos.vz + (dir[2] << 13);
+        pos[0] = buffer->pos.vx + (Shl32(dir[0], 5));
+        pos[1] = buffer->pos.vy + (Shl32(dir[1], 5));
+        pos[2] = buffer->pos.vz + (Shl32(dir[2], 13));
         Camera_ProjectPoint(pos, &buffer->points[0][i]);
         for (row = 1; row < 8; row++) {
             buffer->points[row][i] = buffer->points[0][i];
@@ -748,9 +748,9 @@ MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
             }
             buffer->shade[0][row] = ((light & 0xF00) >> 5) + 7;
         }
-        pos[0] = buffer->pos.vx + (dir[0] << 5);
-        pos[1] = buffer->pos.vy + (dir[1] << 5);
-        pos[2] = buffer->pos.vz + (dir[2] << 13);
+        pos[0] = buffer->pos.vx + (Shl32(dir[0], 5));
+        pos[1] = buffer->pos.vy + (Shl32(dir[1], 5));
+        pos[2] = buffer->pos.vz + (Shl32(dir[2], 13));
         Camera_ProjectPoint(pos, &buffer->points[0][row]);
         phase += 0x80;
     }
@@ -849,12 +849,12 @@ MATCH static s32 Scene_DrawLightStreak(SceneEffectRow* effect) {
     PSX_SET_SEMI_TRANSPARENT(poly);
     point[0] = effect->x;
     point[1] = effect->y;
-    point[2] = effect->z + (effect->half_height << 8);
+    point[2] = effect->z + (Shl32(effect->half_height, 8));
     Camera_ProjectPoint(point, &screen);
     setXY2(poly, screen.vx - 1, screen.vy, screen.vx + 1, screen.vy);
     point[0] = effect->x;
     point[1] = effect->y;
-    point[2] = effect->z - (effect->half_height << 8);
+    point[2] = effect->z - (Shl32(effect->half_height, 8));
     landed   = 0;
     if (point[2] < effect->floor_z) {
         point[2] = effect->floor_z;
@@ -954,7 +954,7 @@ MATCH static void Scene_EffectRowStart(u8* effect) {
     effect[2] = 16;
     cell[6]   = 0;
     cell[5]   = 0;
-    radius    = (RANDOM_MOD(2) << 16) | ((RANDOM_MASK(BYTE_MASK)) << 8);
+    radius    = (Shl32(RANDOM_MOD(2), 16)) | ((RANDOM_MASK(BYTE_MASK)) << 8);
     angle     = RANDOM_MASK(0xFC0);
     cell[1]   = SELF(Actor)->pos.x.fixed + FIXED_MUL(radius, rcos(angle));
     cell[2]   = SELF(Actor)->pos.y.fixed + FIXED_MUL(radius, rsin(angle));
@@ -1100,9 +1100,9 @@ MATCH static void Scene_DrawLightSphere(void) {
     screen = SCENE_SPHERE_WORK->screen;
     vertex = &SCENE_SPHERE_WORK->vertices[0].vx;
     for (i = 0, depth = &SCENE_SPHERE_WORK->vertices[0].vz; i < 482; i++) {
-        pos[0] = SELF(Actor)->pos.x.fixed + (vertex[0] << 5);
-        pos[1] = SELF(Actor)->pos.y.fixed + (depth[-1] << 5);
-        pos[2] = SELF(Actor)->pos.z.fixed + (depth[0] << 13) + TO_COORD(0x200);
+        pos[0] = SELF(Actor)->pos.x.fixed + (Shl32(vertex[0], 5));
+        pos[1] = SELF(Actor)->pos.y.fixed + (Shl32(depth[-1], 5));
+        pos[2] = SELF(Actor)->pos.z.fixed + (Shl32(depth[0], 13)) + TO_COORD(0x200);
         Camera_ProjectPoint(pos, screen);
         vertex += 4;
         depth += 4;

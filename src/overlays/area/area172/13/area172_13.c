@@ -469,7 +469,7 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_a.vx + rcos(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_a.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_a.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -479,7 +479,7 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_b.vx - rsin(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_b.vx + rcos(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_b.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_b.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -711,8 +711,8 @@ MATCH static void Area_TeepoDrift(void) {
 
     if (g_ScriptVars[0] < 7) {
         work = SELF(Actor);
-        work->pos.x.fixed += g_AreaTeepoShakeOffsets[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= g_AreaTeepoShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.x.fixed += Shl32(g_AreaTeepoShakeOffsets[work->counter & 0xF], 11);
+        work->pos.y.fixed -= Shl32(g_AreaTeepoShakeOffsets[work->counter & 0xF], 11);
         work->counter--;
         g_GameState->u.field.slide_counter -= 2;
     } else {
@@ -786,7 +786,7 @@ MATCH void Area_TeepoFightEvent(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x14) {
-                SYS_SetFlag(state + 0x63C, 0x4E);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(10), TO_COORD(5),
                                        AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
@@ -799,7 +799,7 @@ MATCH void Area_TeepoFightEvent(void) {
             break;
         case 6:
             if (g_ScriptVars[3] == 0x14) {
-                SYS_SetFlag(state + 0x63C, 0x4E);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 0x4E);
                 Game_RequestAreaChange(AREA_ID_EDEN_TEEPO_FIGHT, TO_COORD(38), TO_COORD(54),
                                        AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;

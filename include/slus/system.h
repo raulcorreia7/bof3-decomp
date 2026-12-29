@@ -17,5 +17,7 @@ void SYS_StartFrontend(void);
 void SYS_CopyString(u8* dest, u8* src, s32 limit);
 /* func_8015AC8C */
 void SYS_InitScratchpad(u8* panel);
+/* func_8015B2AC */
+void SYS_TransformLightVector(s16* out, s32* in);
 
 #endif

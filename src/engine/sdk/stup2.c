@@ -7,12 +7,7 @@ INCLUDE_ASM(stup2);
 /* Out: the words from g_SysStartupReturn up to D_80190C60 are zero; the original then falls into stup1, which has no C model. */
 /* func_8014AA0C */
 static void stup2(void) {
-    u32* word;
-
-    word = &g_SysStartupReturn;
-    do {
-        *word++ = 0;
-    } while (word < &D_80190C60);
+    Port_ClearStartupBss(&g_SysStartupReturn, &D_80190C60);
 }
 #endif
 

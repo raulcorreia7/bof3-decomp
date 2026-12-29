@@ -261,12 +261,12 @@ MATCH static void BMagic_WardOfLightMoteDraw(void) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy;
-        g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]);
-        g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]);
+        g_ScratchPadVectors[0].vx = FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[1]);
+        g_ScratchPadVectors[0].vy = FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[1]);
         g_ScratchPadVectors[3].vx = g_ScratchPadVectors[2].vx;
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[2].vy;
-        g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
-        g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[2].vx = FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[2].vy = FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);

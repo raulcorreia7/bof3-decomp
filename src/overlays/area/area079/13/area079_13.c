@@ -321,7 +321,7 @@ MATCH static void Area_AnswerPickScript5(void) {
 
 /* func_801F2E68 */
 MATCH void Area_ContestStartShake(void) {
-    AREA_SLIDE_BACK_STEP();
+    Area_StartSlideBack();
 }
 
 /* func_801F2EA8 */
@@ -330,8 +330,8 @@ MATCH static void Area_ContestStepShake(void) {
 
     work = SELF(Actor);
     if (work->counter != 0) {
-        work->pos.x.fixed += g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.x.fixed += Shl32(g_AreaContestShakeOffsets[work->counter & 0xF], 11);
+        work->pos.y.fixed -= Shl32(g_AreaContestShakeOffsets[work->counter & 0xF], 11);
         work->counter -= 1;
         g_GameState->u.field.slide_counter -= 2;
     } else {

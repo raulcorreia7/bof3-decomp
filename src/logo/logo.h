@@ -19,6 +19,10 @@ enum {
     LOGO_DISPLAY_BUFFERS     = 2,
 };
 
+/* The two MDEC input cells contain guest addresses, in display order. */
+#define LOGO_VLC_BUFFER(i)                                                                            \
+    PORT_EXPR(((u32**)&g_LogoVlcBufferA)[i], MEM_PTR(u32, (i) ? g_LogoVlcBufferB : g_LogoVlcBufferA))
+
 /* Data, in address order. */
 /* D_801D7544 */
 extern u16          g_LogoVlcSizeLimit[LOGO_VLC_SIZE_HALFWORDS];   /* the word DecDCTvlcSize swaps */

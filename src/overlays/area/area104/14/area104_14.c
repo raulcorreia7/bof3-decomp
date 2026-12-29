@@ -355,7 +355,7 @@ MATCH void Area_TidalCavesRunEvent(void) {
             break;
         case 2:
             if (g_GameRequest == GAME_REQUEST_IDLE) {
-                flags = &state[0x63C];
+                flags = SAVE_EVENT_FLAGS_AT(&state[0x63C]);
                 if (SYS_TestFlag(flags, 0x5B) == 0) {
                     SYS_SetFlag(flags, 0x5B);
                     message = 2;
@@ -496,7 +496,7 @@ MATCH void Area_BuildMinimap(void) {
             *cursor++ = Area_MinimapClassifyCell(col, row) | (Area_MinimapClassifyCell(col + 1, row) << 4);
         }
     }
-    PORT(if (g_GfxTransferCount < 20)) {
+    PORT(if (g_GfxTransferCount < GFX_TRANSFER_QUEUE_COUNT)) {
         g_GfxTransferDestParams[g_GfxTransferCount]      = 0x380;
         g_GfxTransferDestParams[g_GfxTransferCount + 20] = 0x100;
         g_GfxTransferSources[g_GfxTransferCount]         = PSX_PACK_ADDR(MEM_PTR(u8, AREA_CODE_BASE));

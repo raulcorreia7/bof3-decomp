@@ -196,7 +196,7 @@ MATCH void Area_ZigBoatDepartEvent(void) {
             g_GameFlags ^= 0x16;
             Scene_ClearEventState();
             g_SaveData.return_point.pending = 0;
-            SYS_ClearFlag(state + 0x63C, 119);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 119);
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x1A0000, 0x350000, FACING_RIGHT);
             break;
     }

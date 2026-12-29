@@ -24,7 +24,7 @@ MATCH void Camera_Update(void) {
     /* FAKE: the block around the x step and one local for the x position, then the y distance: together they give both steps the retail register homes. */
     do {
         value = g_AreaCameraX;
-        dist  = 0x800000 - ((value + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF);
+        dist  = 0x800000 - (Shl32(value + 1, 8)) - (g_AreaScrollTargetX & ~0x7FFF);
         if (dist != 0) {
             g_AreaCameraMoving = 1;
             dir                = -1;
@@ -55,7 +55,7 @@ MATCH void Camera_Update(void) {
             g_AreaTileRemainderY -= g_AreaCameraHeightDelta * 2;
         }
         g_AreaCameraRefreshCount = 2;
-        dir                      = ((0x800000 - ((g_AreaCameraX + 1) << 8) - (g_AreaScrollTargetX & ~0x7FFF)) |
+        dir                      = ((0x800000 - (Shl32(g_AreaCameraX + 1, 8)) - (g_AreaScrollTargetX & ~0x7FFF)) |
                                     (0x800000 - (g_AreaCameraY << 8) - (g_AreaScrollTargetY & ~0x7FFF)));
         if (dir == 0) {
             g_AreaCameraMoving = 0;

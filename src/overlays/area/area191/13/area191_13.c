@@ -307,7 +307,7 @@ MATCH void Area_BreakCampEvent(void) {
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_SaveData.return_point.pending = 0;
                 /* The scene-event flag block sits 0x120 bytes before the saved area id. */
-                SYS_ClearFlag((u8*)area - 0x120, 0x77);
+                SYS_ClearFlag(SAVE_EVENT_FLAGS_AT((u8*)area - 0x120), 0x77);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
             }
@@ -331,7 +331,7 @@ MATCH void Area_BreakCampEvent(void) {
                 word  = &g_SaveData.return_point.pending;
                 *word = 0;
                 /* The scene-event flag block sits 0x122 bytes before the saved area byte. */
-                SYS_ClearFlag((u8*)word - 0x122, 0x77);
+                SYS_ClearFlag(SAVE_EVENT_FLAGS_AT((u8*)word - 0x122), 0x77);
                 flag                        = &g_ScenarioState.flags_01;
                 value                       = *flag;
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;

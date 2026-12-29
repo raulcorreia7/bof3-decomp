@@ -2,6 +2,7 @@
 #define OVERLAY_ACTOR_OPS_H
 
 #include "types.h"
+#include "area/map.h"
 #include "game/script.h"
 #include "menu/gameui.h"
 
@@ -177,6 +178,18 @@ typedef enum ActorScriptMotion {
 /* The operand at offset N after the opcode of the script at STATE->cursor in the stream BASE; a 16-bit operand is big-endian. */
 #define SCRIPT_ARG8(base, state, n)  ((base + (state)->cursor)[n])
 #define SCRIPT_ARG16(base, state, n) (SCRIPT_ARG8(base, state, n) << 8 | SCRIPT_ARG8(base, state, (n) + 1))
+
+/* Both flow and wait opcodes dispatch through the current area's callback table. */
+typedef void (*AreaScriptCallback)(void* area);
+
+static inline void Script_CallArea(AreaLoad* area, ScriptState* state, ScriptStream base) {
+    PORT_WHEN(area != NULL && area->area_scripts != NULL) {
+        AreaScriptCallback callback = ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)];
+        PORT_WHEN(callback != NULL) {
+            callback(area);
+        }
+    }
+}
 
 /* func_801A8F94 */
 u8   Script_OpsUpdateFlow(ScriptState* state, ScriptStream base, s32 seed);

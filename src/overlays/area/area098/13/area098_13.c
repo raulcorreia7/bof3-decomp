@@ -262,7 +262,7 @@ MATCH static void Area_DeisBurstUpdate(void) {
 
 /* func_801F3814 */
 MATCH static void Area_DeisBurstStart(void) {
-    AREA_BURST_LAUNCH_START();
+    Area_StartBurstLaunch();
 }
 
 /* func_801F3878 */
@@ -491,8 +491,8 @@ MATCH static void Area_DeisSpawnRay(s32 unused) {
             slot->head.vy    = slot->tail.vy;
             slot->tail.vz    = SELF(Actor)->pos.z.fixed;
             slot->head.vz    = slot->tail.vz;
-            slot->vel[0]     = (-rcos(angle)) << 1;
-            slot->vel[1]     = (-rsin(angle)) << 1;
+            slot->vel[0]     = Shl32((-rcos(angle)), 1);
+            slot->vel[1]     = Shl32((-rsin(angle)), 1);
             slot->vel[2]     = 0;
             return;
         }
@@ -578,9 +578,9 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, tpage);
     Camera_SetMatrix(&camera);
-    setVector(&vertex, pos->x.fixed + (orange_radius << 4), pos->y.fixed, pos->z.fixed);
+    setVector(&vertex, pos->x.fixed + (Shl32(orange_radius, 4)), pos->y.fixed, pos->z.fixed);
     Camera_ProjectPoint(&vertex.vx, &inner);
-    vertex.vx = pos->x.fixed + (black_radius << 4);
+    vertex.vx = pos->x.fixed + (Shl32(black_radius, 4));
     Camera_ProjectPoint(&vertex.vx, &outer);
     turn = 0;
     i    = 0;

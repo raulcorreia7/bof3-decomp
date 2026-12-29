@@ -41,6 +41,8 @@ MATCH u8* HOOK_TextDrawRun(HOOK_TextPen* pen, u8 palette, u8 byte_count, u8* tex
     u32 index;
     s32 glyph_y;
 
+    ReturnValueIfNull(text, NULL);
+    PORT(if (*text == STRING_END) return text + 1;)
     str             = text;
     current_palette = palette;
     count           = byte_count;
@@ -174,15 +176,16 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
 
     HOOK_TEXT_PEN(x, TEXT_SMALL_LINE_HEIGHT);
     left = x;
-    str  = (u8*)text;
+    ReturnValueIfNull(text, NULL);
+    str = (u8*)text;
     SAFETY_TEXT_RETURN_IF_EMPTY_RUN(byte_count, str);
     UI_TextAddDrawMode(0);
     clut  = (palette & TEXT_PALETTE_COLOR_MASK) | STAGE_PALETTE_CLUT;
     index = SafeIndex(((u32)palette & TEXT_PALETTE_SHADE_MASK) >> 3, TEXT_SMALL_SHADE_BYTES - 1u, 0u);
     c     = *str;
     /* FAKE: the non-const read keeps the retail load order of the table bytes. */
-    shade = ((u8*)g_TextRowShades)[index];
-    trim  = ((u8*)g_TextRowShades)[index + 1];
+    shade = ReadU8((u8*)g_TextRowShades, TEXT_SMALL_SHADE_BYTES, index, 0);
+    trim  = ReadU8((u8*)g_TextRowShades, TEXT_SMALL_SHADE_BYTES, index + 1, 0);
 
     while (c != STRING_END) {
         if ((byte_count & BYTE_MASK) == 0) {
@@ -347,14 +350,14 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
                 } else {
                     v0b = t1;
                 }
-                sprite->u0 = ((t1 - ((v0b >> 5) << 5)) << 3);
+                sprite->u0 = (Shl32((t1 - (Shl32(v0b >> 5, 5))), 3));
                 cb         = *p;
                 if (((cb) - ' ') < 0) {
                     v0a = (cb)-1;
                 } else {
                     v0a = (cb) - ' ';
                 }
-                sprite->v0 = ((v0a >> 5) << 3);
+                sprite->v0 = (Shl32(v0a >> 5, 3));
                 setXY0(sprite, HOOK_TEXT_X(pen, X), HOOK_TEXT_Y(pen, Y));
                 SetSprt8(sprite);
                 PSX_SET_SEMI_TRANSPARENT(sprite);

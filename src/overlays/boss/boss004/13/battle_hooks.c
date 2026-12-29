@@ -62,7 +62,7 @@ MATCH static void Boss_DropCharredBody(void) {
         Script_Select(1U);
         result = &g_Battle.outcome.result;
         *result |= 4;
-        g_Battle.boss_flags |= 1 << SELF(PartyMember)->slot;
+        g_Battle.boss_flags |= Shl32(1, SELF(PartyMember)->slot);
         SELF(PartyMember)->header.step += 1;
     }
     Script_AnimStepLoop();

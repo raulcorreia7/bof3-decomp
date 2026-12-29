@@ -165,8 +165,8 @@ MATCH void Scene_RattleTrainCage(void) {
 
             request = &g_ScriptVars[2];
             if (*request & 0x1) {
-                g_PartyActors[3].pos.x.fixed = ((RANDOM_MASK(7) - 3) << 0xA) + (TO_COORD(26) + COORD_HALF);
-                g_PartyActors[3].pos.y.fixed = ((RANDOM_MASK(7) - 3) << 0xA) + (TO_COORD(21) + COORD_HALF);
+                g_PartyActors[3].pos.x.fixed = (Shl32((RANDOM_MASK(7) - 3), 0xA)) + (TO_COORD(26) + COORD_HALF);
+                g_PartyActors[3].pos.y.fixed = (Shl32((RANDOM_MASK(7) - 3), 0xA)) + (TO_COORD(21) + COORD_HALF);
             }
             if (*request == 3) {
                 if (g_ScenarioState.timer != 0) {

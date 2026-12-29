@@ -162,7 +162,7 @@ MATCH void Area_RunHealRoomEvent(void) {
         case 3:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
-                SYS_SetFlag(state + 0x63C, 116);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(state + 0x63C), 116);
                 g_SaveData.scene_event.mode = 0;
                 *state                      = 0;
             }

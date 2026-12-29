@@ -5,7 +5,6 @@
 
 #include "hooks/viewport.h"
 #include "shared/etc.h"
-#include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
 /* Antique IDs: GAME.EMI item table, @source: wiki:data/records#gameemi-fixed-tables. */
@@ -440,8 +439,6 @@ extern u8                 g_SkillInkMemberIds[SHOP_SKILL_INK_MEMBER_SLOTS];
 
 void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF494 */
-/* func_801AF930 */
-void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost, u8 flags);
 /* func_801D0EDC */
 void Menu_SelectScreen(void);
 /* func_801D1000 */
@@ -822,9 +819,6 @@ void Shop_SkillInkCountPanelSlideLeft(void);
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 /* func_801EF200 */
 s32  SAVE_FormatCard(void);
-
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 /* Decrement the countdown; on zero run the panel reset and latch g_MenuStep.step. */
 static inline void Menu_TickCountdown(void) {

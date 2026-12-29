@@ -597,7 +597,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
             for (i = 1; i < g_Game.party_size; i++) {
                 if (COORD_INT(g_Game.members[i].pos.x) >= 0x28 &&
                     (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
-                    mask |= 1 << (i - 1);
+                    mask |= Shl32(1, (i - 1));
                 }
             }
             Scene_SetupParty(mask);
@@ -616,7 +616,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
                 if (COORD_INT(g_Game.members[i].pos.x) < 0x39 && (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x53) < 2) {
-                    mask |= 1 << (i - 1);
+                    mask |= Shl32(1, (i - 1));
                 }
             }
             Scene_SetupParty(mask);
@@ -628,7 +628,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
             for (i = 1; i < g_Game.party_size; i++) {
                 if (COORD_INT(g_Game.members[i].pos.y) >= 0x3B &&
                     (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x33) < 2) {
-                    mask |= 1 << (i - 1);
+                    mask |= Shl32(1, (i - 1));
                 }
             }
             Scene_SetupParty(mask);
@@ -641,7 +641,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
             for (i = 1; i < g_Game.party_size; i++) {
                 if (COORD_INT(g_Game.members[i].pos.x) >= 0x22 &&
                     (u16)(COORD_INT(g_Game.members[i].pos.y) - 0x41) < 2) {
-                    mask |= 1 << (i - 1);
+                    mask |= Shl32(1, (i - 1));
                 }
             }
             Scene_SetupParty(mask);
@@ -652,7 +652,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
             mask = 0;
             for (i = 1; i < g_Game.party_size; i++) {
                 if (COORD_INT(g_Game.members[i].pos.y) < 0x41 && (u16)(COORD_INT(g_Game.members[i].pos.x) - 0x1C) < 2) {
-                    mask |= 1 << (i - 1);
+                    mask |= Shl32(1, (i - 1));
                 }
             }
             Scene_SetupParty(mask);

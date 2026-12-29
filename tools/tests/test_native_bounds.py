@@ -278,7 +278,7 @@ def test_black_ship_marker_placed_before_draw(
             "src/overlays/area/area135/14/area135_14.c",
             "src/engine/area/map/area_party_update.c",
             "src/engine/actor/task/actor_project_for_draw.c",
-            "src/engine/actor/task/actor_spawn_from_def_row.c",
+            "src/engine/actor/task/actor_spawn_record.c",
             "src/engine/sys/boot/sys_scratchpad.c",
         ],
         host_psyq_headers,
@@ -688,6 +688,205 @@ int main(int argc, char** argv) {
     return 0;
 }
 """
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
+def test_map_command_boundaries(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "map-commands",
+        r"""
+#include <assert.h>
+#include "engine/area/map/area_cell_tiles.c"
+
+static u32 bundle[20];
+static int calls;
+u8 g_AreaDrawFlags = AREA_DRAW_CELL_LAYERS;
+u8 g_GfxPalettePending;
+u32 g_FrameCount;
+AreaCellPacketList g_AreaCellPacketLists[AREA_CELL_GRID_ROWS][AREA_CELL_PACKET_BANK_COUNT];
+
+uptr TestAddress(unsigned long address) {
+    assert(address == MAP_BUNDLE_BASE);
+    return (uptr)bundle;
+}
+
+static void command(void* record) {
+    assert(record == bundle + 16);
+    ++calls;
+    assert(calls == 1);
+}
+const BundleOpcodeCallback g_BundleOpcodes[BUNDLE_OPCODE_COUNT] = {0, 0, 0, command};
+
+int main(void) {
+    u8 cmd[4] = {0, 0, 1, 0};
+    assert(Area_CellCommandFits(cmd, cmd + 4));
+    assert(!Area_CellCommandFits(cmd, cmd + 3));
+    cmd[2] = 0;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    cmd[2] = 2;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    cmd[2] = 1;
+    cmd[3] = AREA_CELL_DRAW_HANDLER_COUNT;
+    assert(!Area_CellCommandFits(cmd, cmd + 4));
+    assert(Area_PacketListAt(sizeof(g_AreaCellPacketLists) - sizeof(AreaCellPacketList))
+           == &g_AreaCellPacketLists[AREA_CELL_GRID_ROWS - 1][AREA_CELL_PACKET_BANK_COUNT - 1]);
+    g_AreaMapBundle.record_list_offset = 16;
+    bundle[16] = 1;
+    Area_BundleRunRecords();
+    Area_PaletteCycle();
+    bundle[16] = 0x7F010000;
+    Area_BundleRunRecords();
+    bundle[16] = 0x80010000;
+    Area_PaletteCycle();
+    bundle[16] = 0x80010001;
+    Area_PaletteCycle();
+    assert(calls == 0 && !g_GfxPalettePending);
+    bundle[16] = 0x00010000;
+    Area_BundleRunRecords();
+    assert(calls == 1);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_logo_stream_recovers_after_failed_read(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "logo-retry",
+        r"""
+#include <assert.h>
+#include "logo/logo_start_stream.c"
+
+s32 g_LogoRingBuffer = 1, g_LogoVlcBufferA = 2, g_LogoVlcBufferB = 3;
+s32 g_LogoVlcBufferIndex, g_LogoCurrentFrame, g_LogoNextFrame;
+volatile s32 g_LogoSlicePending;
+s8 g_LogoCDFilterFile, g_LogoCDFilterChannel, g_LogoStreamLoc;
+static u32 ram[4], frame[] = {0, 0, 17};
+static int attempts;
+
+uptr TestAddress(unsigned long address) {
+    assert(address > 0 && address < 4);
+    return (uptr)&ram[address];
+}
+void Logo_DecodeSlice(void) {}
+void DecDCTReset(int mode) {}
+int DecDCToutCallback(void (*callback)()) { return 0; }
+void StSetRing(u32* base, u32 size) { assert(base == &ram[1]); }
+void StSetStream(u32 mode, u32 start, u32 end, void (*a)(), void (*b)()) {}
+CdlLOC* CdIntToPos(int lba, CdlLOC* loc) {
+    loc->sector = lba;
+    return loc;
+}
+int CdControl(u8 command, u8* param, u8* result) {
+    if (command == CdlSetfilter) { assert(param[0] == 1 && param[1] == 1); }
+    else assert(command == CdlSetloc && param[2] == 9);
+    return 1;
+}
+int CdRead2(s32 mode) {
+    attempts++;
+    assert(attempts <= 2);
+    return attempts == 2;
+}
+u32 StGetNext(u32** data, u32** header) {
+    *data = &ram[1];
+    *header = frame;
+    return 0;
+}
+int DecDCTvlc(u32* data, u32* out) {
+    assert(data == &ram[1] && out == &ram[2]);
+    return 0;
+}
+u32 StFreeRing(u32* data) { return 0; }
+int main(void) {
+    assert(Logo_StartStream(9) == 0);
+    assert(attempts == 2 && g_LogoNextFrame == 17);
+    assert(LOGO_VLC_BUFFER(1) == &ram[3]);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_native_graphics_capacity(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "graphics-capacity",
+        r"""
+#include <assert.h>
+#include "overlays/bmagic/magic008/00/magic008_00.h"
+
+GFX_DEFINE_NATIVE_PRIM_ARENA();
+u8 g_GfxBufferIndex = 1;
+u8* g_GfxPrimCursor;
+u8 g_GfxTransferCount;
+PsxAddress g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT];
+u16 g_GfxTransferDestParams[GFX_TRANSFER_PARAM_COUNT];
+static ScratchPad scratch;
+static PartyMember caster;
+static int upload;
+
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+void Script_Select(u8 script) {
+    assert(script == 12);
+    if (upload && g_GfxTransferCount < GFX_TRANSFER_QUEUE_COUNT) {
+        g_GfxTransferSources[g_GfxTransferCount++] = &caster.facing;
+    }
+}
+
+int main(void) {
+    u8 count;
+    u8* limit = GFX_PRIM_BUFFER_LIMIT(1);
+    size_t bytes = 16 * sizeof(POLY_F4) + 12 * sizeof(LINE_F4);
+    int i;
+    assert(PSX_GUEST_ADDR((uptr)0x80010000u) == 0x80010000u);
+    if (sizeof(uptr) > 4) {
+        assert(PSX_GUEST_ADDR((uptr)0x180010000ULL) == 0);
+    }
+    assert((uptr)GFX_PRIM_BUFFER_START(1) % sizeof(void*) == 0);
+    assert(Gfx_PacketsFit(limit - bytes, limit, bytes));
+    assert(!Gfx_PacketsFit(limit - bytes + 1, limit, bytes));
+    g_GfxPrimCursor = limit - sizeof(RECT);
+    for (i = 0; i < 128; i++) {
+        GFX_STAGE_WINDOW(g_GfxPrimCursor + sizeof(RECT));
+        GFX_CURSOR(POLY_GT4)->y3 = 42;
+    }
+    assert(g_GfxPrimCursor == limit);
+
+    SELF_SET(&caster);
+    MAGIC008_SELECT_HIT(count);
+    assert(g_GfxTransferCount == 0);
+    upload = 1;
+    MAGIC008_SELECT_HIT(count);
+    assert(g_GfxTransferCount == 0 && !g_GfxTransferSources[0]);
+    g_GfxTransferCount = GFX_TRANSFER_QUEUE_COUNT;
+    g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] = &caster.facing;
+    MAGIC008_SELECT_HIT(count);
+    assert(g_GfxTransferCount == GFX_TRANSFER_QUEUE_COUNT);
+    assert(g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] == &caster.facing);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
 
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")

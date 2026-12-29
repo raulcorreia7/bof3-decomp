@@ -783,7 +783,7 @@ def test_native_stat_calls(tmp_path: Path, host_psyq_headers: Path) -> None:
         sources=[
             _BATTLE15 / "battle_hit_results.c",
             _BATTLE15 / "battle_item_effects.c",
-            "src/engine/party/character/char_ability_add.c",
+            "src/engine/party/character/char_modifiers.c",
         ],
         extra_flags=["-Werror"],
         std="gnu90",

@@ -184,14 +184,14 @@ MATCH void Area_PlantSyncConveyorWalk(void) {
             if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_HIDDEN_FACTORY], 0x25) != 0 ||
                 SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_CONTEST], 0x3A) != 0 ||
                 (bounds = Area_TestTriggerBoxes((u8)index)) == 0xFF) {
-                if (((saved->param.vars >> index) & 1) != 0) {
+                if (((saved->param.vars >> ShiftMask(index)) & 1) != 0) {
                     /* FAKE: the loop weight lifts the mask 1 over the flag table base in the allocator (s3 above s4); pure C best 10 rows. */
                     do {
                         do {
                             do {
                                 do {
-                                    saved->param.vars &= ~(one << index);
-                                    g_AreaWalkFlags &= ~(one << index);
+                                    saved->param.vars &= ~(Shl32(one, index));
+                                    g_AreaWalkFlags &= ~(Shl32(one, index));
                                 } while (0);
                             } while (0);
                         } while (0);
@@ -199,14 +199,14 @@ MATCH void Area_PlantSyncConveyorWalk(void) {
                 }
                 goto next_record;
             }
-            if (((saved->param.vars >> index) & 1) == 0) {
-                if ((((g_GameFlags | g_AreaWalkFlags) >> index) & 1) != 0) {
+            if (((saved->param.vars >> ShiftMask(index)) & 1) == 0) {
+                if ((((g_GameFlags | g_AreaWalkFlags) >> ShiftMask(index)) & 1) != 0) {
                     goto next_record;
                 }
                 g_GameState->u.field.counter.unsigned_value = 2;
                 SELF(PartyMember)->arg.count                = 0;
-                saved->param.vars |= (one << index);
-                g_AreaWalkFlags |= (one << index);
+                saved->param.vars |= (Shl32(one, index));
+                g_AreaWalkFlags |= (Shl32(one, index));
                 SELF(PartyMember)->facing = g_AreaPlantConveyorBoxes[bounds].facing;
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaPlantConveyorBoxes[bounds].flag_id) != 0) {
                     SELF(PartyMember)->facing ^= 4;

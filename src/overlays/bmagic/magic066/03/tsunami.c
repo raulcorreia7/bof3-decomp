@@ -158,7 +158,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
     g_ScratchPadVectors[0].vy    = 0;
     angle &= 0x1F;
     g_ScratchPad.cells.halves[3] = angle << 7;
-    g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+    g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
     for (i = 1; i < 128; i++) {
         poly = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(poly);
@@ -173,7 +173,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
         g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
-        g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;
@@ -198,7 +198,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
     g_ScratchPadVectors[0].vx    = 0;
     g_ScratchPad.cells.halves[3] = angle << 7;
     g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
-    g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+    g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
     for (i++; i < 129; i++) {
         prim                         = GFX_BeginPolyG4(1);
         g_ScratchPadVectors[2].vx    = 0;
@@ -211,7 +211,7 @@ MATCH static void BMagic_TsunamiWaveDraw(void) {
         g_ScratchPadVectors[0].vx    = 0;
         g_ScratchPad.cells.halves[3] = angle << 7;
         g_ScratchPadVectors[0].vy    = -(i * 128 + (SELF(PartyMember)->vars[1] >> 1) * i);
-        g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[0].vz    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vx    = 0x1000;
         g_ScratchPadVectors[1].vy    = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[1].vz    = g_ScratchPadVectors[0].vz;

@@ -329,13 +329,11 @@ void              func_800C19E4(void);
 void              func_800C19E8(void);
 /* func_800B0118 */
 void              Battle_SetDragonBreathOffset(void);
-/* func_80164EF8 */
-void              Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 u8                Battle_TargetPrev(u8 slot);
 void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
 
 #define BATTLE_COPY_MEMBER_BASE_STATS(index)                                                                   \
-    PORT(if (BATTLER_IS_PLAYER(index)))                                                                        \
+    PORT_WHEN(BATTLER_IS_PLAYER(index))                                                                        \
     memcpy(&((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember)],                                \
            &((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats))
 

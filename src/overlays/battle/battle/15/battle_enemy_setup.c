@@ -449,7 +449,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             k       = 0;
             j       = groups[i].count;
             y       = y - 0x15;
-            y       = y - ((j - 1) << 3);
+            y       = y - (Shl32(j - 1, 3));
             saved_y = y;
             for (; k < g_Battle.enemy_count; k++) {
                 if (j == 0) {
@@ -492,7 +492,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             k       = 0;
             j       = groups[i].count;
             y       = y - 0x15;
-            y       = y - ((j - 1) << 3);
+            y       = y - (Shl32(j - 1, 3));
             saved_y = y;
             for (; k < g_Battle.enemy_count; k++) {
                 if (j == 0) {

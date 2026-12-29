@@ -383,8 +383,8 @@ MATCH static void Fishing_ShopDrawBackdrop(void) {
     s32 i;
     s32 tpage;
 
-    cursor             = g_GfxPrimCursor;
-    g_GfxPrimCursor    = cursor + 8;
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + 8);
     ((RECT*)cursor)->x = (g_FrameCount * 2) & 0x60;
     ((RECT*)cursor)->y = 128;
     ((RECT*)cursor)->h = 32;
@@ -412,8 +412,8 @@ MATCH static void Fishing_ShopDrawBackdrop(void) {
         ((POLY_FT4*)cursor)->x3 = ((POLY_FT4*)cursor)->x1;
         GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
     }
-    cursor             = g_GfxPrimCursor;
-    g_GfxPrimCursor    = cursor + 8;
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + 8);
     ((RECT*)cursor)->x = 0;
     ((RECT*)cursor)->y = 0;
     ((RECT*)cursor)->h = 256;

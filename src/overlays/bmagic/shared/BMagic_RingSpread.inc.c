@@ -9,7 +9,7 @@ MATCH void Effect_RingSpreadRise(void) {
     angle_cell = &g_ScratchPad.cells.halves[2];
     phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 2;
-    *angle_cell = phase << 8;
+    *angle_cell = Shl32(phase, 8);
     SELF(PartyMember)->pos.x.fixed =
         g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed =
@@ -37,7 +37,7 @@ MATCH void Effect_RingSpreadFade(void) {
     angle_cell = &g_ScratchPad.cells.halves[2];
     phase      = SELF(PartyMember)->param.timer & 0xF;
     SELF(PartyMember)->vars[0] += 1;
-    *angle_cell = phase << 8;
+    *angle_cell = Shl32(phase, 8);
     SELF(PartyMember)->pos.x.fixed =
         g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed =
@@ -76,10 +76,10 @@ MATCH static void BMagic_DrawRingTriangles(void) {
         prim = (POLY_G3*)g_GfxPrimCursor;
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY3(prim, x, y, x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-               y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
-               x + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
-               y + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
+        setXY3(prim, x, y, x + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               x + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]),
+               y + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[3]);
         setRGB1(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
@@ -106,14 +106,14 @@ MATCH static void BMagic_DrawRingQuads(void) {
         prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        setXY0(prim, x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[1]),
-               y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[1]));
-        prim->x2 = x + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->y2 = y + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]);
-        prim->x1 = x + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[1]);
-        prim->y1 = y + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[1]);
-        prim->x3 = x + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]);
-        prim->y3 = y + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]);
+        setXY0(prim, x + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[1]),
+               y + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[1]));
+        prim->x2 = x + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
+        prim->y2 = y + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]);
+        prim->x1 = x + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[1]);
+        prim->y1 = y + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[1]);
+        prim->x3 = x + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]);
+        prim->y3 = y + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]);
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);

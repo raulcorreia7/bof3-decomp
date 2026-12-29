@@ -127,19 +127,9 @@ extern PORT(const) Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT];
 extern PORT(const) Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT];
 #endif
 
-void Game_ScenarioDispatch(s32 handler_index);
-
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
-void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
-
-s32 Camera_TurnX(s16 target_degrees, s8 step_degrees);
-
-s32 Camera_TurnZ(s16 target_degrees, s8 step_degrees);
-
 void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h);
-
-void Party_FlashDamage(s32 color_index);
 
 /* Shows a one-shot warning message, then clears script active and sets the scenario step. */
 #define SCENE_SHOW_WARNING_STEP(msg_id, next_step)       \

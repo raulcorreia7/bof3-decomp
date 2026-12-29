@@ -16,6 +16,7 @@
 #include "engine/party/item/item.h"
 #include "engine/ui/text/text.h"
 #include "engine/ui/menu/menu.h"
+#include "engine/area/encounter/encounter.h"
 #include "engine/area/map/map.h"
 #include "engine/camera/camera.h"
 
@@ -139,10 +140,6 @@ bool Game_IsWorldMapExitBlockedCell(s16 map_x, s16 map_y);
 /* Area_QueuePartyDraw */
 /* func_801BDAB8 */
 void Area_QueuePartyDraw(void);
-/* func_801BFE34 */
-void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode);
-/* func_801C1E3C */
-void Game_ScenarioDispatch(s32 handler_index);
 /* Area_StepFadeOut */
 /* func_801C29A0 */
 bool Area_StepFadeOut(s8 tuning_delta);

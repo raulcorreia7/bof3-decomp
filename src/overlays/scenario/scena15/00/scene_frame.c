@@ -181,7 +181,7 @@ MATCH static bool Scene_DrawSparks(void) {
     i     = 0;
     do {
         if (spark->active != 0) {
-            spark->pos.vz -= spark->fall_speed << 8;
+            spark->pos.vz -= Shl32(spark->fall_speed, 8);
             Scene_DrawSparkDot(spark);
             if (spark->pos.vz < SELF(Actor)->pos.z.fixed) {
                 spark->active = 0;
@@ -291,8 +291,8 @@ MATCH static void Scene_GlowStart(void) {
         task->pos.z.fixed        = pz;
     }
 
-    cursor             = g_GfxPrimCursor;
-    g_GfxPrimCursor    = cursor + sizeof(RECT);
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + sizeof(RECT));
     ((RECT*)cursor)->x = 0x340;
     ((RECT*)cursor)->y = 0x100;
     ((RECT*)cursor)->w = 0xC0;
@@ -312,8 +312,8 @@ MATCH static void Scene_GlowStart(void) {
     setRGB0(tile, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(TILE));
 
-    cursor          = g_GfxPrimCursor;
-    g_GfxPrimCursor = cursor + sizeof(RECT);
+    cursor = g_GfxPrimCursor;
+    GFX_STAGE_WINDOW(cursor + sizeof(RECT));
     memcpy(cursor, &g_GfxCurrentBuffer->draw.clip, sizeof(RECT));
     SetDrawArea(GFX_CURSOR(DR_AREA), (RECT*)cursor);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_AREA));
@@ -611,9 +611,9 @@ MATCH static void Scene_BandStart(void) {
     }
     SELF(Actor)->gravity = 0x200000;
     if (SELF(Actor)->vars[3] & 0x8) {
-        SELF(Actor)->vel.x += SELF(Actor)->args[0] << 3;
-        SELF(Actor)->vel.y += SELF(Actor)->args[1] << 3;
-        SELF(Actor)->vel.z += SELF(Actor)->gravity << 3;
+        SELF(Actor)->vel.x += Shl32(SELF(Actor)->args[0], 3);
+        SELF(Actor)->vel.y += Shl32(SELF(Actor)->args[1], 3);
+        SELF(Actor)->vel.z += Shl32(SELF(Actor)->gravity, 3);
         SELF(Actor)->header.mode += 3;
     } else {
         SELF(Actor)->timer       = 8;
@@ -1175,13 +1175,13 @@ MATCH void Scene_BeginSampleFight(u8 point) {
         g_SpawnedActors[g_SceneActorSlot].link = point;
     }
     row                 = point * 10;
-    g_AreaScrollTargetX = LOH(g_SampleEncounters[row]) << 8;
-    g_AreaScrollTargetY = LOH(g_SampleEncounters[row + 2]) << 8;
+    g_AreaScrollTargetX = Shl32(LOH(g_SampleEncounters[row]), 8);
+    g_AreaScrollTargetY = Shl32(LOH(g_SampleEncounters[row + 2]), 8);
     Area_InitMapRenderer();
     g_Game.gather.active = 0;
     HOOK_SCENE_SETUP_PARTY_OR_CLEAR(0);
-    x = LOH(g_SampleEncounters[row + 4]) << 8;
-    y = LOH(g_SampleEncounters[row + 6]) << 8;
+    x = Shl32(LOH(g_SampleEncounters[row + 4]), 8);
+    y = Shl32(LOH(g_SampleEncounters[row + 6]), 8);
     g_Game.walk_flags &= ~AREA_WALK_ACCEPT_LOCK;
     Game_BattleStartEncounter(x, y, g_SampleEncounters[row + 9]);
     g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;

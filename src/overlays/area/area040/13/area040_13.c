@@ -274,7 +274,7 @@ MATCH void Area_PuzzleRun(void) {
         case 0:
             Game_ClearScriptActive();
             /* The event flags sit 0x63C bytes past the step byte. */
-            if (SYS_TestFlag(step + 0x63C, 0x27) == 0) {
+            if (SYS_TestFlag(SAVE_EVENT_FLAGS_AT(step + 0x63C), 0x27) == 0) {
                 Scene_SetupParty(4);
                 *step = 1;
                 /* The flag word has no named bits 12 and 1-2; the load sets them. */
@@ -310,16 +310,10 @@ MATCH void Area_PuzzleRun(void) {
 
 /* func_801F3400 */
 MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
-    s32 i;
-    s32 j;
-    /* FAKE: un-pinned C leaves 6 rows different; keep the x range value in a0. */
-    FAKE_REG(s32, test_x, "a0");
-    /* FAKE: un-pinned C leaves 6 rows different; keep the y range value in a1. */
-    FAKE_REG(s32, test_y, "a1");
-    /* FAKE: un-pinned C leaves 6 rows different; preserve the accepted x in s0. */
-    FAKE_REG(s32, cell_x, "s0");
-    /* FAKE: un-pinned C leaves 6 rows different; preserve the accepted y in s1. */
-    FAKE_REG(s32, cell_y, "s1");
+    u32 column;
+    u32 row;
+    s32 test_x;
+    s32 test_y;
 
     if (g_GameCellType != 6) {
         return 0;
@@ -336,9 +330,11 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     Area_PuzzleClearGrid();
     test_x = FIX_INT(x);
     test_y = FIX_INT(y);
-    if ((u32)(test_x - 0x94) < 4U && (u32)(test_y - 0x20) < 4U) {
-        cell_x = test_x;
-        cell_y = test_y;
+    if ((u32)(test_x - AREA_PUZZLE_ORIGIN_X) < AREA_PUZZLE_COLUMNS &&
+        (u32)(test_y - AREA_PUZZLE_ORIGIN_Y) < AREA_PUZZLE_ROWS) {
+        s16 cell_x = test_x;
+        s16 cell_y = test_y;
+
         if ((Area_PuzzleTileLit(cell_x, cell_y) & BYTE_MASK) == 0) {
             Area_CellSetPalette(cell_x, cell_y);
         } else {
@@ -351,9 +347,10 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
     if ((Area_IsPuzzleSolved() & BYTE_MASK) != 0) {
         return 0;
     }
-    for (i = 0; (i & BYTE_MASK) < 4U; i++) {
-        for (j = 0; (j & BYTE_MASK) < 4U; j++) {
-            Area_CellClearPalette((s16)((i & BYTE_MASK) + 0x94), (j & BYTE_MASK) + 0x20);
+    for (column = 0; (column & BYTE_MASK) < AREA_PUZZLE_COLUMNS; column++) {
+        for (row = 0; (row & BYTE_MASK) < AREA_PUZZLE_ROWS; row++) {
+            Area_CellClearPalette((s16)((column & BYTE_MASK) + AREA_PUZZLE_ORIGIN_X),
+                                  (row & BYTE_MASK) + AREA_PUZZLE_ORIGIN_Y);
         }
     }
     return 0;
@@ -364,10 +361,10 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
     u8 row;
     u8 column;
 
-    for (row = 0; row < 4; row++) {
-        for (column = 0; column < 4; column++) {
-            if ((Area_PuzzleTileLit((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) !=
-                g_AreaMomoTowerPuzzleGrid[row][column]) {
+    for (row = 0; row < AREA_PUZZLE_ROWS; row++) {
+        for (column = 0; column < AREA_PUZZLE_COLUMNS; column++) {
+            if ((Area_PuzzleTileLit((s16)(column + AREA_PUZZLE_ORIGIN_X), (s16)(row + AREA_PUZZLE_ORIGIN_Y)) &
+                 BYTE_MASK) != g_AreaMomoTowerPuzzleGrid[row][column]) {
                 return 0;
             }
         }
@@ -389,9 +386,9 @@ MATCH static void Area_PuzzleClearGrid(void) {
     s8 row;
     s8 col;
 
-    for (row = 0; row < 4; row++) {
-        for (col = 0; col < 4; col++) {
-            Area_CellSetCode(col + 0x94, row + 0x20, 0);
+    for (row = 0; row < AREA_PUZZLE_ROWS; row++) {
+        for (col = 0; col < AREA_PUZZLE_COLUMNS; col++) {
+            Area_CellSetCode(col + AREA_PUZZLE_ORIGIN_X, row + AREA_PUZZLE_ORIGIN_Y, 0);
         }
     }
 }
@@ -414,10 +411,10 @@ MATCH static void Area_PuzzleMarkPrevCell(s32 pos0, s32 pos1) {
     cell1 -= g_FacingCellSteps[off].y;
     pos1 = pos1 | Port_ShlI32(cell1, 16);
     x    = FIX_INT(pos0);
-    if ((u32)(x - 0x94) < 4) {
+    if ((u32)(x - AREA_PUZZLE_ORIGIN_X) < AREA_PUZZLE_COLUMNS) {
         y = FIX_INT(pos1);
-        if ((u32)(y - 0x20) < 4) {
-            Area_CellSetCode(x, y, 0x50);
+        if ((u32)(y - AREA_PUZZLE_ORIGIN_Y) < AREA_PUZZLE_ROWS) {
+            Area_CellSetCode(x, y, AREA_PUZZLE_MARKED_CELL);
         }
     }
 }
@@ -432,31 +429,32 @@ MATCH static void Area_DrawMarkedCellQuads(void) {
     u8       i;
     s32      j;
 
-    for (i = 0; i < 4; i++) {
-        for (j = 0; (u8)j < 4; j++) {
-            if ((u8)Area_CellGetCode((j & BYTE_MASK) + 0x94, (s16)(i + 0x20)) != 0x50) {
+    for (i = 0; i < AREA_PUZZLE_ROWS; i++) {
+        for (j = 0; (u8)j < AREA_PUZZLE_COLUMNS; j++) {
+            if ((u8)Area_CellGetCode((j & BYTE_MASK) + AREA_PUZZLE_ORIGIN_X, (s16)(i + AREA_PUZZLE_ORIGIN_Y)) !=
+                AREA_PUZZLE_MARKED_CELL) {
                 continue;
             }
-            x  = ((u8)j) + 0x94;
-            id = Area_CellGetId(x, i + 0x20);
+            x  = ((u8)j) + AREA_PUZZLE_ORIGIN_X;
+            id = Area_CellGetId(x, i + AREA_PUZZLE_ORIGIN_Y);
             if (id == 0) {
                 continue;
             }
             prim = GFX_CURSOR(POLY_F4);
             SetPolyF4(prim);
             PSX_SET_SEMI_TRANSPARENT(prim);
-            prim->x0 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x0,
-            prim->y0 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y0,
-            prim->x1 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x1,
-            prim->y1 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y1,
-            prim->x2 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x2,
-            prim->y2 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y2,
-            prim->x3 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].x3,
-            prim->y3 = g_AreaCellPrims[id][(g_GfxBufferIndex) ? (0) : (1)].y3;
+            prim->x0 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].x0;
+            prim->y0 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].y0;
+            prim->x1 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].x1;
+            prim->y1 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].y1;
+            prim->x2 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].x2;
+            prim->y2 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].y2;
+            prim->x3 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].x3;
+            prim->y3 = g_AreaCellPrims[id][g_GfxBufferIndex ? 0 : 1].y3;
             shade    = ((g_FrameCount >> 1) & 0xF) - 8;
             shade    = (shade < 0 ? -shade : shade) * 31;
             prim->r0 = (prim->g0 = (prim->b0 = shade));
-            Area_CellAddPrim(TO_COORD(x), TO_COORD(i + 0x20), 0, sizeof(POLY_F4));
+            Area_CellAddPrim(TO_COORD(x), TO_COORD(i + AREA_PUZZLE_ORIGIN_Y), 0, sizeof(POLY_F4));
         }
     }
 }
@@ -480,8 +478,8 @@ MATCH static void Area_PuzzleInitCells(void) {
     if (g_GameCellType == 6 && SYS_TestFlag(g_SaveData.scene_event_flags, 0x27) == 0) {
         Area_CellSetCode(0x92, 0x1D, 0);
         Area_CellSetCode(0x93, 0x1D, 0);
-        Area_CellSetCode(0x92, 0x1C, 0x50);
-        Area_CellSetCode(0x93, 0x1C, 0x50);
+        Area_CellSetCode(0x92, 0x1C, AREA_PUZZLE_MARKED_CELL);
+        Area_CellSetCode(0x93, 0x1C, AREA_PUZZLE_MARKED_CELL);
     }
     if (g_GameLastCellType == 6) {
         if (g_GameCellType == 2) {
@@ -491,10 +489,10 @@ MATCH static void Area_PuzzleInitCells(void) {
         }
     }
     if (g_GameLastCellType == 4) {
-        for (y = 0; y < 4; y++) {
-            for (x = 0; x < 4; x++) {
+        for (y = 0; y < AREA_PUZZLE_ROWS; y++) {
+            for (x = 0; x < AREA_PUZZLE_COLUMNS; x++) {
                 if (g_AreaMomoTowerPuzzleGrid[y][x] != 0) {
-                    Area_CellSetPalette((s16)(x + 0x94), (s16)(y + 0x20));
+                    Area_CellSetPalette((s16)(x + AREA_PUZZLE_ORIGIN_X), (s16)(y + AREA_PUZZLE_ORIGIN_Y));
                 }
             }
         }
@@ -793,7 +791,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_PuzzleInitCells};
 
 /* D_801F4960 */
-u8 g_AreaMomoTowerPuzzleGrid[AREA040_MOMO_TOWER_PUZZLE_GRID_ROWS][AREA040_MOMO_TOWER_PUZZLE_GRID_BYTES] = {
+u8 g_AreaMomoTowerPuzzleGrid[AREA_PUZZLE_ROWS][AREA_PUZZLE_COLUMNS] = {
     {1, 1, 1, 1},
     {1, 0, 1, 0},
     {1, 1, 0, 1},

@@ -237,7 +237,7 @@ MATCH static void BMagic_CycloneFunnelDraw(void) {
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 12;
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer;
     g_ScratchPad.cells.halves[5] = phase << 6;
-    g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
+    g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(Shl32(phase, 6)), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
@@ -304,7 +304,7 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
     g_ScratchPad.cells.halves[4] = phase;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->timer * 2;
     g_ScratchPad.cells.halves[5] = phase << 6;
-    g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
+    g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(Shl32(phase, 6)), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[0]);
     g_ScratchPadVectors[3].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);
     g_ScratchPadVectors[3].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[5]), g_ScratchPad.cells.halves[1]);

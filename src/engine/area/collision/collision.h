@@ -16,8 +16,6 @@ s16         Area_HeightRead(s32 x, s32 y);
 s32         Area_HeightReadStep(s32 x, s32 y, u8 mode);
 /* func_80155038 */
 void        Area_HeightSet(s32 x, s32 y, u8 value);
-/* func_80167848 */
-void        Area_HeightSyncScroll(void);
 
 s32  Area_IsStepBlocked(s32 handler_x, s32 handler_y);
 /* func_801A20F8 */

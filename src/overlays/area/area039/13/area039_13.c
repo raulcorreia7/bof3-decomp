@@ -117,8 +117,8 @@ MATCH void Area_CastleStepShake(void) {
 
     actor = SELF(Actor);
     if (actor->counter != 0) {
-        actor->pos.x.fixed += g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF] << 11;
-        actor->pos.y.fixed -= g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF] << 11;
+        actor->pos.x.fixed += Shl32(g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF], 11);
+        actor->pos.y.fixed -= Shl32(g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF], 11);
         actor->counter -= 1;
         g_CurrentActor->script_cursor -= 2;
     } else {

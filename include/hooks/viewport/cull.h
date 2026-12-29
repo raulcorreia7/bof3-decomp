@@ -72,7 +72,7 @@
       }                                                                                                           \
       (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
   #define VIEWPORT_CELL_ROW_IN_RANGE(count)          ((u32)(count) < AREA_CELL_GRID_ROWS)
-  #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset) (((actor)->sort_key + (offset)) << 8)
+  #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset) Shl32((actor)->sort_key + (offset), 8)
   #define VIEWPORT_GRID_ACTOR_SORT_OR_CULL(task, sort)  \
       if ((u16)(task)->sort_key >= 0x37) {              \
           (task)->header.flags |= ACTOR_FLAG_OFFSCREEN; \
@@ -240,7 +240,7 @@ PORT_HELPER static inline u16 DecompWs_ActorSortRowKey(s32 row) {
     if (row >= -VIEWPORT_EXT_MAX_PAD_ROWS && row <= VIEWPORT_CELL_MAX_DRAW_ROW + VIEWPORT_EXT_MAX_PAD_ROWS) {
         row = ClampS32(row, 0, VIEWPORT_CELL_MAX_DRAW_ROW);
     }
-    return (u16)(row << 8);
+    return (u16)Shl32(row, 8);
 }
 
   #define VIEWPORT_ACTOR_SORT_ROW_KEY(actor, offset)                        \

@@ -214,7 +214,7 @@ MATCH void Area_LiftAreaEvent(void) {
                 event_mode                  = &g_SaveData.scene_event.mode;
                 *event_mode                 = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
-                SYS_SetFlag(event_mode + 0x63D, 70);
+                SYS_SetFlag(SAVE_EVENT_FLAGS_AT(event_mode + 0x63D), 70);
                 Game_RequestAreaChange(AREA_ID_CAER_XHAN_LIFT_RIDE, TO_COORD(28), TO_COORD(12), AREA_ENTRY_MAP_LOADING);
             }
             break;

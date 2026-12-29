@@ -323,7 +323,7 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     if (g_ScriptVars[0] != 5) {
         return;
     }
-    SYS_SetFlag(g_Scenario2Flags + 0x40, 4);
+    SYS_SetFlag(PORT_EXPR(g_Scenario2Flags + 0x40, g_SaveData.scene_flag_rows[10]), 4);
     task               = SELF(Actor);
     vx                 = task->vel.x;
     vy                 = task->vel.y;
@@ -442,7 +442,7 @@ MATCH static void Area_AngelTowerSpinTrailsOut(void) {
         g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
         g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
 
-        Area_AngelTowerDrawTrail((SELF(Actor)->timer - 8) << 2, 0x1E, i << 10, 0x10);
+        Area_AngelTowerDrawTrail(Shl32((SELF(Actor)->timer - 8), 2), 0x1E, Shl32(i, 10), 0x10);
         i++;
     } while (i < 4);
 

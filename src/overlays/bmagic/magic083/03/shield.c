@@ -369,6 +369,7 @@ MATCH static void BMagic_ShieldDrawGem(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 0, sizeof(DR_MODE));
+    GFX_REQUIRE_BATCH(8 * sizeof(POLY_G3));
     start = g_GfxPrimCursor;
     for (i = SELF(PartyMember)->arg.count; i < SELF(PartyMember)->arg.count + 32; i += 8) {
         g_ScratchPad.cells.halves[1] = 0x50;
@@ -385,12 +386,12 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         g_ScratchPadVectors[0].vz    = g_ScratchPad.cells.halves[1];
         angle                        = i & 0x1F;
         g_ScratchPad.cells.halves[2] = angle << 7;
-        g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vz    = 0;
         angle                        = (i + 8) & 0x1F;
         g_ScratchPad.cells.halves[2] = angle << 7;
-        g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vz    = 0;
         prim                         = GFX_CURSOR(POLY_G3);
@@ -421,12 +422,12 @@ MATCH static void BMagic_ShieldDrawGem(void) {
         g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[1];
         angle                        = i & 0x1F;
         g_ScratchPad.cells.halves[2] = angle << 7;
-        g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vz    = 0;
         angle                        = (i + 8) & 0x1F;
         g_ScratchPad.cells.halves[2] = angle << 7;
-        g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(angle << 7), g_ScratchPad.cells.halves[0]);
+        g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(Shl32(angle, 7)), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[2].vz    = 0;
         prim                         = GFX_CURSOR(POLY_G3);

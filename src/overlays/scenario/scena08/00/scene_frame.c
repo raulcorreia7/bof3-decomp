@@ -259,7 +259,7 @@ MATCH static void Scene_DrawRedBillboard(Scena08Billboard* sprite) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = sprite->size >> 6;
     pos       = sprite->pos;
-    pos.vz <<= 8;
+    pos.vz    = Shl32(pos.vz, 8);
     Game_ProjectWorldPoint(&pos, &screen, &scale);
     Camera_ProjectPoint((s32*)&pos, &screen);
     prim->x0 = prim->x2 = screen.vx - scale.vx;
@@ -471,8 +471,8 @@ MATCH static s32 Scene_BillboardsRun(void) {
                     }
                     break;
             }
-            pos = billboard->pos;
-            pos.vz <<= 8;
+            pos    = billboard->pos;
+            pos.vz = Shl32(pos.vz, 8);
             Scene_DrawRedBillboard(billboard);
             billboard->pos.vx += billboard->vel.vx;
             billboard->pos.vy += billboard->vel.vy;

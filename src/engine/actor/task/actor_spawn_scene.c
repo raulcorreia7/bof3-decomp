@@ -27,7 +27,7 @@ MATCH static s8 Actor_ScaleScreenYOffset(void) {
     s8 scaled;
 
     unit   = (s8)(LOBU(SELF(Actor)->screen_y) - ((u8*)&g_Game.members[0].screen_y)[0]) / 28;
-    scaled = unit < 0 ? unit << 2 : unit;
+    scaled = unit < 0 ? Shl32(unit, 2) : unit;
     return scaled;
 }
 

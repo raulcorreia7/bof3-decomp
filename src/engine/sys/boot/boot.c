@@ -352,19 +352,23 @@ MATCH static void SYS_ShowException(void) {
     u32*             exception_frame;
     ExceptionContext saved_context;
     u32              exception_code;
-    u32*             exception_pc;
+    void*            exception_pc;
     u32              i;
     s16              y;
     u8               x_value;
     s16              x_label;
 
-    exception_frame = **(u32***)KERNEL_RAM(0x08);
-    saved_context   = *(ExceptionContext*)exception_frame;
+    exception_frame = PORT_EXPR(**(u32***)KERNEL_RAM(0x08), SYS_ExceptionFrame());
+    if (PORT_EXPR(0, !exception_frame)) {
+        ExitCriticalSection();
+        return;
+    }
+    Port_LoadRecord(ExceptionContext, saved_context, exception_frame);
 
-    exception_code = exception_frame[0x26];
-    exception_pc   = MEM_PTR(u32, exception_frame[0x22]);
-
+    exception_code = PORT_EXPR(exception_frame[0x26], saved_context.regs[36]);
+    exception_pc   = MEM_PTR(void, PORT_EXPR(exception_frame[0x22], saved_context.regs[32]));
     ExitCriticalSection();
+    ReturnIfNull(exception_pc);
 
     while (1) {
         VSync(2);
@@ -401,12 +405,15 @@ MATCH static void SYS_ShowException(void) {
         }
 
         UI_TextDrawGlyphString(20, 20, UI_TEXT_NORMAL, (void*)g_ExceptionTitle);
-        UI_TextDrawGlyphString(100, 20, UI_TEXT_HIGHLIGHT,
-                               *(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)));
+        UI_TextDrawGlyphString(
+            100, 20, UI_TEXT_HIGHLIGHT,
+            PORT_EXPR(*(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)),
+                      (void*)g_ExceptionCauseNames[SafeIndex((exception_code & CAUSE_EXCMASK) >> CAUSE_EXCSHIFT,
+                                                             EXCEPTION_CAUSE_COUNT, 1)]));
 
-        TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc);
+        TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, PORT_EXPR(exception_pc, saved_context.regs[32]));
         UI_TextDrawGlyphString(70, 36, UI_TEXT_ACCENT, (void*)g_UITextFormatBuffer);
-        TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc[0]);
+        TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, Port_ReadLE32(exception_pc));
         UI_TextDrawGlyphString(142, 36, UI_TEXT_CAUTION, (void*)g_UITextFormatBuffer);
 
         DrawSync(0);

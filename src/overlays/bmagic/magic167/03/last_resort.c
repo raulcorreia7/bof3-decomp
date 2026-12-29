@@ -286,8 +286,8 @@ MATCH static void BMagic_LastResortBeamDrawColumn(void) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[0].vx;
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[0].vy;
         g_ScratchPadVectors[2].vz = g_ScratchPad.cells.words[2] - span / 2;
-        x                         = (g_ScratchPadVectors[3].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y                         = (g_ScratchPadVectors[3].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x                         = (Shl32(g_ScratchPadVectors[3].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y                         = (Shl32(g_ScratchPadVectors[3].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage                     = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));
@@ -454,8 +454,8 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         if (g_ScratchPadVectors[0].vz > 0) {
             g_ScratchPadVectors[0].vz = 0;
         }
-        x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x     = (Shl32(g_ScratchPadVectors[0].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y     = (Shl32(g_ScratchPadVectors[0].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 0, sizeof(DR_MODE));

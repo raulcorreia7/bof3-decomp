@@ -28,7 +28,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 
     rect = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += 8;
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + 8);
     rect->y = UI_TEXWIN_Y;
     rect->x = 0;
     rect->w = rect->h = 16;
@@ -39,7 +39,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     poly = GFX_CURSOR(POLY_GT4);
     SetPolyGT4(poly);
     poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
-    poly->clut  = GetClut(((s8)g_SaveData.window_style << 5) | 0x10, STAGE_PALETTE_Y + 1);
+    poly->clut  = GetClut((Shl32((s8)g_SaveData.window_style, 5)) | 0x10, STAGE_PALETTE_Y + 1);
     GFX_SET_RGB_ALL(poly, 255, 255, 255);
     setXY4(poly, x, y, x + tile_w, y, x, y + tile_h, x + tile_w, y + tile_h);
     setUV4(poly, 0, 0, w, 0, 0, h, w, h);
@@ -47,7 +47,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_GT4));
 
     rect = GFX_CURSOR(RECT);
-    g_GfxPrimCursor += 8;
+    GFX_STAGE_WINDOW(g_GfxPrimCursor + 8);
     rect->y = 0;
     rect->x = 0;
     rect->w = rect->h = 256;

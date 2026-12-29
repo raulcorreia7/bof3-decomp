@@ -198,8 +198,8 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
         setVector(&g_ScratchPadVectors[1], FIXED_MUL(rsin(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(SELF(PartyMember)->vars[1]), g_ScratchPad.cells.halves[0]),
                   g_ScratchPad.cells.halves[1]);
-        x     = (g_ScratchPadVectors[0].vx << 9) + SELF(PartyMember)->pos.x.fixed;
-        y     = (g_ScratchPadVectors[0].vy << 9) + SELF(PartyMember)->pos.y.fixed;
+        x     = (Shl32(g_ScratchPadVectors[0].vx, 9)) + SELF(PartyMember)->pos.x.fixed;
+        y     = (Shl32(g_ScratchPadVectors[0].vy, 9)) + SELF(PartyMember)->pos.y.fixed;
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));

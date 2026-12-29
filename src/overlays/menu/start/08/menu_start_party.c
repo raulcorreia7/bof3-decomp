@@ -181,9 +181,9 @@ MATCH void Menu_UpdateFormation(void) {
         g_UIPanelTasks[MENU_PANEL_CARD_FIRST + i].v.member.shaded = 0;
     }
     g_UIPanelTasks[MENU_PANEL_CARD_FIRST - 1 + g_FormationRow * 2 + g_FormationColumn].v.member.shaded =
-        g_FormationCursorColumn == 0 ? 1 << g_FormationCursorRow : 7;
+        g_FormationCursorColumn == 0 ? Shl32(1, g_FormationCursorRow) : 7;
     if (g_FormationCursorColumn != 0) {
-        message = (s16)(g_FormationCursorRow << 1) + (s16)(g_FormationCursorColumn + 0x76);
+        message = (s16)(Shl32(g_FormationCursorRow, 1)) + (s16)(g_FormationCursorColumn + 0x76);
     } else {
         message = 0x3B;
     }

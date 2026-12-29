@@ -836,7 +836,7 @@ MATCH void Scene_EnterSaveMenu(void) {
 
     SYS_SetFlag(g_SaveData.scene_event_flags, 146);
     for (i = 9; i < 23; i++) {
-        SYS_ClearFlag(g_Scenario2Flags + 0x68, i);
+        SYS_ClearFlag(PORT_EXPR(g_Scenario2Flags + 0x68, g_SaveData.scene_flag_rows[15]), i);
     }
     Char_RebuildPartyStats();
     g_GameArea.area_id = AREA_ID_DRAGNIER_SURFACE;

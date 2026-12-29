@@ -89,7 +89,7 @@ MATCH void Title_AdvanceFade(void) { /* func_801D0D94 */
     timer      = *timer_ptr - 1u;
     *timer_ptr = timer;
 
-    if ((timer << 16) == 0) {
+    if ((Shl32(timer, 16)) == 0) {
         g_SysThreads[1].tail.title_screen.popup.bytes.fade_phase   = 3u;
         g_SysThreads[1].tail.title_screen.popup.bytes.choice_phase = 1u;
         *timer_ptr                                                 = 900u;
@@ -109,7 +109,7 @@ MATCH void Title_StartFade(void) { /* func_801D0DF0 */
     timer      = *timer_ptr - 1u;
     *timer_ptr = timer;
 
-    if ((timer << 0x10) == 0) {
+    if ((Shl32(timer, 0x10)) == 0) {
         UI_ModeSet(UI_MODE_FADE_OUT);
         Title_StartSelectionEffect();
         g_SysThreads[1].tail.title_screen.state = g_SysThreads[1].tail.title_screen.state + 1u;

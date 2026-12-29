@@ -136,7 +136,7 @@ next_tile:
         for (vertex = 0; vertex < 4; vertex++) {
             g_ScratchPadVectors[vertex].vx = g_AreaTidalCavesInnerRingCorners[*tile][vertex].x << 7;
             g_ScratchPadVectors[vertex].vy = g_AreaTidalCavesInnerRingCorners[*tile][vertex].y << 7;
-            g_ScratchPadVectors[vertex].vz = -g_AreaTidalCavesInnerRingCorners[*tile][vertex].depth << 7;
+            g_ScratchPadVectors[vertex].vz = Shl32(-g_AreaTidalCavesInnerRingCorners[*tile][vertex].depth, 7);
         }
         corner = g_ScratchPadVectors;
         xy0    = &prim->x0;
@@ -146,7 +146,7 @@ next_tile:
         RotTransPers4(corner, &corner[1], &corner[2], &corner[3], xy0, xy1, xy2, xy3, &depth, &flag);
         Area_ApplyTileToQuad(
             g_AreaTidalCavesInnerTileWords[*tile] +
-                (((height * g_AreaTidalCavesInnerTileDepthScales[*tile]) << 8) & AREA106_TILE_WORD_MASK),
+                ((Shl32(height * g_AreaTidalCavesInnerTileDepthScales[*tile], 8)) & AREA106_TILE_WORD_MASK),
             prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
@@ -342,46 +342,46 @@ MATCH void Area_TidalCavesInnerSwitchEvent(void) {
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x51);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x51);
             break;
         case 2:
             Scene_SetupParty(1);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x51);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x51);
             break;
         case 10:
             Scene_SetupParty(2);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x52);
-            SYS_ClearFlag(step + 0x63D, 0x53);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 12:
             Scene_SetupParty(3);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x52);
-            SYS_SetFlag(step + 0x63D, 0x53);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 14:
             Scene_SetupParty(4);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_SetFlag(step + 0x63D, 0x52);
-            SYS_SetFlag(step + 0x63D, 0x53);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_SetFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
         case 16:
             Scene_SetupParty(5);
             step                        = &g_SaveData.scene_event.mode;
             *step                       = SCENE_EVENT_NONE;
             g_SaveData.scene_event.step = 0;
-            SYS_ClearFlag(step + 0x63D, 0x52);
-            SYS_ClearFlag(step + 0x63D, 0x53);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x52);
+            SYS_ClearFlag(SAVE_EVENT_FLAGS_AT(step + 0x63D), 0x53);
             break;
     }
 }

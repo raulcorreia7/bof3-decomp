@@ -105,41 +105,41 @@ MATCH static void BMagic_MainCannonShellAim(void) {
         if (g_BattleEffectBattler->arg.count & 1) {
             left = SELF(PartyMember)->screen_x.signed_value - 40;
             SELF(PartyMember)->vars[0] =
-                ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
-                                           SELF(PartyMember)->screen_y.signed_value)
-                                          << 4) /
+                (Shl32(g_Game.members[g_Battle.active_battler].screen_x.signed_value - left, 4)) / 8;
+            SELF(PartyMember)->vars[1] = (Shl32((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
+                                                 SELF(PartyMember)->screen_y.signed_value),
+                                                4)) /
                                          8;
         } else {
             left = SELF(PartyMember)->screen_x.signed_value - 20;
             SELF(PartyMember)->vars[0] =
-                ((g_Game.members[g_Battle.active_battler].screen_x.signed_value - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
-                                           SELF(PartyMember)->screen_y.signed_value)
-                                          << 4) /
+                (Shl32(g_Game.members[g_Battle.active_battler].screen_x.signed_value - left, 4)) / 8;
+            SELF(PartyMember)->vars[1] = (Shl32((g_Game.members[g_Battle.active_battler].screen_y.signed_value -
+                                                 SELF(PartyMember)->screen_y.signed_value),
+                                                4)) /
                                          8;
         }
     } else {
         if (g_BattleEffectBattler->arg.count & 1) {
             left = SELF(PartyMember)->screen_x.signed_value - 40;
             SELF(PartyMember)->vars[0] =
-                ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
-                                           SELF(PartyMember)->screen_y.signed_value)
-                                          << 4) /
+                (Shl32(g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left, 4)) / 8;
+            SELF(PartyMember)->vars[1] = (Shl32((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
+                                                 SELF(PartyMember)->screen_y.signed_value),
+                                                4)) /
                                          8;
         } else {
             left = SELF(PartyMember)->screen_x.signed_value - 20;
             SELF(PartyMember)->vars[0] =
-                ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left) << 4) / 8;
-            SELF(PartyMember)->vars[1] = ((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
-                                           SELF(PartyMember)->screen_y.signed_value)
-                                          << 4) /
+                (Shl32(g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_x - left, 4)) / 8;
+            SELF(PartyMember)->vars[1] = (Shl32((g_BattleEnemyBattlers[g_Battle.active_battler - 3].screen_y -
+                                                 SELF(PartyMember)->screen_y.signed_value),
+                                                4)) /
                                          8;
         }
     }
-    SELF(PartyMember)->vars[3]              = SELF(PartyMember)->screen_x.signed_value << 4;
-    SELF(PartyMember)->vars[4]              = SELF(PartyMember)->screen_y.signed_value << 4;
+    SELF(PartyMember)->vars[3]              = Shl32(SELF(PartyMember)->screen_x.signed_value, 4);
+    SELF(PartyMember)->vars[4]              = Shl32(SELF(PartyMember)->screen_y.signed_value, 4);
     SELF(PartyMember)->sheet_page           = 30;
     SELF(PartyMember)->sheet_row            = 0;
     SELF(PartyMember)->scale_flag           = 1;
