@@ -10,7 +10,7 @@ INCLUDE_ASM(DecDCTvlcSize);
 int DecDCTvlcSize(int size) {
     u32 old = Port_ReadLE32(g_LogoVlcSizeLimit);
     if (size > 1) {
-        Port_WriteLE32(g_LogoVlcSizeLimit, (u32)size * 2u);
+        Port_WriteLE32(g_LogoVlcSizeLimit, size * 2u);
     } else {
         Port_WriteLE32(g_LogoVlcSizeLimit, 0x00FFFFFF);
     }

@@ -24,6 +24,8 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
     u32 index;
     s32 glyph_y;
 
+    ReturnValueIfNull(text, NULL);
+    PORT(if (*text == STRING_END) return text + 1;)
     str             = text;
     current_palette = palette;
     count           = byte_count;
@@ -62,6 +64,7 @@ MATCH u8* UI_TextDrawGlyphs(u8 palette, u8 byte_count, u8* text) {
                 break;
             case STRING_VAR:
                 str++;
+                ReturnValueIfOob(*str, TEXT_VARIABLE_SLOTS, str + 1);
                 UI_TextDrawGlyphs(current_palette & BYTE_MASK, TEXT_VARIABLE_LENGTH, &g_TextVariables[*str][0]);
                 break;
             case STRING_SPACE:

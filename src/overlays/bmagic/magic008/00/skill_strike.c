@@ -664,7 +664,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsWait(void) {
 MATCH void BMagic_SkillStrikeTwoBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
     FAKE_STACK_PADS(u8, 16);
-    FAKE(u8 count;)
+    u8 count;
 
     MAGIC008_HIT_OR_ABORT(6);
 }
@@ -704,7 +704,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsWait(void) {
 MATCH void BMagic_SkillStrikeThreeBlowsHit(void) {
     /* FAKE: retail reserves 16 bytes of frame that no statement uses; pure C differs only in that frame. */
     FAKE_STACK_PADS(u8, 16);
-    FAKE(u8 count;)
+    u8 count;
 
     MAGIC008_HIT_OR_ABORT(9);
     if (SELF(PartyMember)->header.step != 9 && g_Battle.action_id == ABILITY_MULTISTRIKE && RANDOM_MASK(7) == 0) {

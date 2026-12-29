@@ -47,6 +47,8 @@
   #define Port_SafeRem(val, den)                         RemSafe(val, den)
   #define Port_SafeModU32(val, den)                      ((val) % (den))
   #define Port_ShlI32(value, shift)                      Shl32(value, shift)
+  #define Port_Offset32(base, i)                         (((u32*)(base))[i])
+  #define Port_Offset16(base, i)                         (((u16*)(base))[i])
   #define Port_ReadLE16(ptr)                             (*(u16*)(ptr))
   #define Port_ReadS16(ptr)                              (*(s16*)(ptr))
   #define Port_WriteLE16(ptr, value)                     (*(u16*)(ptr) = (u16)(value))
@@ -203,6 +205,15 @@ PORT_HELPER static inline u32 Port_ReadLE32(const void* ptr) {
 
 PORT_HELPER static inline s32 Port_ReadS32(const void* ptr) {
     return (s32)Port_ReadLE32(ptr);
+}
+
+/* Sprite records select byte offsets from packed word and halfword directories. */
+PORT_HELPER static inline u32 Port_Offset32(const u8* base, u32 index) {
+    return Port_ReadLE32(base + index * sizeof(u32));
+}
+
+PORT_HELPER static inline u16 Port_Offset16(const u8* base, u32 index) {
+    return Port_ReadLE16(base + index * sizeof(u16));
 }
 
 PORT_HELPER static inline u16 Port_ReadIndexedU16(const void* base, u32 count, u32 index, u32 stride) {

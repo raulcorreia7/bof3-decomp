@@ -722,6 +722,7 @@ void Script_Select(u8 script) {
 }
 
 int main(void) {
+    u8 count;
     u8* limit = GFX_PRIM_BUFFER_LIMIT(1);
     size_t bytes = 16 * sizeof(POLY_F4) + 12 * sizeof(LINE_F4);
     int i;
@@ -736,14 +737,14 @@ int main(void) {
     assert(g_GfxPrimCursor == limit);
 
     SELF_SET(&caster);
-    BMagic_SelectHitScript();
+    MAGIC008_SELECT_HIT(count);
     assert(g_GfxTransferCount == 0);
     upload = 1;
-    BMagic_SelectHitScript();
+    MAGIC008_SELECT_HIT(count);
     assert(g_GfxTransferCount == 0 && !g_GfxTransferSources[0]);
     g_GfxTransferCount = GFX_TRANSFER_QUEUE_COUNT;
     g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] = &caster.facing;
-    BMagic_SelectHitScript();
+    MAGIC008_SELECT_HIT(count);
     assert(g_GfxTransferCount == GFX_TRANSFER_QUEUE_COUNT);
     assert(g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT - 1] == &caster.facing);
     return 0;

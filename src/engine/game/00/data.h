@@ -47,29 +47,32 @@ typedef struct AreaHook {
 
 ASSERT_PSX_SIZE(AreaHook, 0x8);
 
-#if !MATCHING
+typedef u8 (*AreaSwitchTrigger)(s32, s32);
+typedef u8 (*AreaTileTrigger)(u8, u8);
+typedef s32 (*AreaVillageTrigger)(u16, u16);
+typedef s32 (*AreaMapTrigger)(s32, s32);
+
 /* PS1 leaves the row offset and map id in argument registers. The loaded
  * trigger consumes only the two coordinates, with widths specific to the map. */
 PORT_HELPER static inline s8 Area_CallTrigger(const AreaHook* row, u16 x, u16 y) {
     switch (row->map) {
         case AREA_ID_DAUNA_MINE_ZOMBIE_DRAGON:
         case AREA_ID_FACTORY_BLOCK_ROOM:
-            return (s8)((u8 (*)(s32, s32))row->handler)(x, y);
+            return ((AreaSwitchTrigger)row->handler)(x, y);
         case AREA_ID_DUMP:
         case AREA_ID_BLACK_SHIP_EARLY:
         case AREA_ID_COLONY_OUTSIDE:
         case AREA_ID_RELAY_POINT_A_PORTAL:
         case AREA_ID_CAER_XHAN_LIFT_AREA:
         case AREA_ID_RYU_DREAM_FIRST:
-            return (s8)((u8 (*)(u8, u8))row->handler)((u8)x, (u8)y);
+            return ((AreaTileTrigger)row->handler)(x, y);
         default:
             if (row->map >= AREA_ID_FAIRY_VILLAGE_DOLPHIN && row->map <= AREA_ID_FAIRY_VILLAGE_185) {
-                return (s8)((s32 (*)(u16, u16))row->handler)(x, y);
+                return ((AreaVillageTrigger)row->handler)(x, y);
             }
-            return (s8)((s32 (*)(s32, s32))row->handler)(x, y);
+            return ((AreaMapTrigger)row->handler)(x, y);
     }
 }
-#endif
 
 /* Four-byte world routing row: a world id and the context seed it selects. */
 typedef struct WorldMapBattlefield {

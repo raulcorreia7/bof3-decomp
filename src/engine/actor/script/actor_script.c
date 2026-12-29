@@ -93,8 +93,10 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         Actor_SelectSprite(SELF(Actor)->script_record);
     } else {
         table = MEM_PTR(u8, g_Scripts);
-        table += Port_ReadLE32(table + SELF(Actor)->script_section * 4);
-        SELF(Actor)->script = table + Port_ReadLE16(table + SELF(Actor)->script_record * 2);
+        table += PORT_EXPR((&((AreaScripts*)table)->dir_size)[SELF(Actor)->script_section],
+                           Port_Offset32(table, SELF(Actor)->script_section));
+        SELF(Actor)->script = table + PORT_EXPR((&((AreaScriptSection*)table)->slot_size)[SELF(Actor)->script_record],
+                                                Port_Offset16(table, SELF(Actor)->script_record));
     }
     Script_Seek(code);
 }

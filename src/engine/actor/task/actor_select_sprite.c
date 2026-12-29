@@ -26,10 +26,9 @@ MATCH void Actor_SelectSprite(u32 record_index) {
             g_GfxTransferDestParams[g_GfxTransferCount] = level << 6;
             (&g_GfxTransferDestY)[g_GfxTransferCount]   = work->sheet_row;
         }
-        g_GfxTransferSources[g_GfxTransferCount] =
-            PSX_PACK_ADDR(base0 + PORT_EXPR(((u32*)base0)[entry[0]], Port_ReadLE32(base0 + entry[0] * 4)));
+        g_GfxTransferSources[g_GfxTransferCount] = PSX_PACK_ADDR(base0 + Port_Offset32(base0, entry[0]));
         g_GfxTransferCount++;
     }
     SELF(Actor)->mirror = entry[2];
-    SELF(Actor)->script = base8 + PORT_EXPR(((u16*)base8)[entry[1]], Port_ReadLE16(base8 + entry[1] * 2));
+    SELF(Actor)->script = base8 + Port_Offset16(base8, entry[1]);
 }
