@@ -18,7 +18,7 @@ SETUP_ARGS ?= --dev
 FUNC ?=
 CMAKE := cmake
 CTEST := ctest
-COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS) -- -l $(LOAD_LIMIT)
+COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS) $(if $(1),--target $(1)) -- -l $(LOAD_LIMIT)
 
 .PHONY: help setup sync doctor build check check-fast gate test format lint clean distclean \
   archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
@@ -55,16 +55,16 @@ build: need-payloads $(BLD)/build.ninja ## Build every image.
 	$(COMPILE)
 
 check: need-payloads $(BLD)/build.ninja ## Build every image and compare each with its retail SHA-1.
-	$(COMPILE) --target check
+	$(call COMPILE,check)
 
 check-%: need-payloads $(BLD)/build.ninja ## Check one image or one CMake check, for example check-exe+slus_004_22.
-	$(COMPILE) --target check-$*
+	$(call COMPILE,check-$*)
 
 archives: need-disc $(BLD)/build.ninja ## Repack every EMI archive with the built images in place.
-	$(COMPILE) --target archives
+	$(call COMPILE,archives)
 
 disc: need-disc $(BLD)/build.ninja ## Rebuild the disc in build/disc-rebuild and compare every file and both tracks.
-	$(COMPILE) --target disc
+	$(call COMPILE,disc)
 
 verify-disc: need-disc ## Check your disc dump and its extracted files against the manifest.
 	.venv/bin/python tools/build/disc.py verify --no-images
@@ -73,14 +73,14 @@ checksums: need-disc ## Verify every disc file and built image against config/di
 	.venv/bin/python tools/build/disc.py verify
 
 report: need-payloads $(BLD)/build.ninja ## Write build/report.json, the status site input (needs objdiff-cli).
-	$(COMPILE) --target report
+	$(call COMPILE,report)
 
 match: need-payloads $(BLD)/build.ninja ## Compare one function with retail: make match FUNC=exe/slus_004_22@0x8015C9CC.
 	@[ -n "$(FUNC)" ] || { echo "make: set FUNC='<target>@0x<ADDR>' or FUNC='<target> <Name>'" >&2; exit 1; }
 	tools/match.sh $(FUNC)
 
 native: need-cmake $(BLD)/build.ninja ## Build the optional native (host C) program; print what blocks its link.
-	$(COMPILE) --target native-report
+	$(call COMPILE,native-report)
 
 test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --dev).
 	$(CTEST) --test-dir $(BLD) --output-on-failure -j $(JOBS) --test-load $(LOAD_LIMIT)
@@ -97,10 +97,10 @@ lint: ## Verify formatting, include layers, seam hygiene, and branch hygiene.
 check-fast: need-cmake $(BLD)/build.ninja ## Run fast disc-free checks (lint, pytest, native-smoke).
 	$(MAKE) lint
 	$(MAKE) test
-	$(COMPILE) --target native-smoke
+	$(call COMPILE,native-smoke)
 
 gate: need-cmake $(BLD)/build.ninja ## Run the full pre-push gate via tools/pre_push.sh (commit first).
-	$(COMPILE) --target pre-push
+	$(call COMPILE,pre-push)
 
 clean: ## Remove built objects, images, the report and scratch; keep the disc, venv, CMake setup and split cache.
 	if [ -f $(BLD)/build.ninja ]; then $(CMAKE) --build $(BLD) --target clean >/dev/null; fi
