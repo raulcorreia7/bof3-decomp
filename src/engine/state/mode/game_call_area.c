@@ -20,6 +20,7 @@ scan_loop:
     if (count == 28) {
         return 0;
     }
-    return ((s8 (*)(s32, s32, s32, s32))g_AreaHooks.rows[count].handler)(handler_x & HALF_MASK, handler_y & HALF_MASK,
-                                                                         offset, current);
+    return PORT_EXPR(((s8 (*)(s32, s32, s32, s32))g_AreaHooks.rows[count].handler)(
+                         handler_x & HALF_MASK, handler_y & HALF_MASK, offset, current),
+                     Area_CallTrigger(&g_AreaHooks.rows[count], handler_x, handler_y));
 }

@@ -155,7 +155,7 @@ MATCH void Scene_BurstSpawn(void) {
     u8             i;
     u8             slot;
 
-    effects = (SpawnedActor**)&SELF(Actor)->vel.x;
+    effects = sizeof(void*) == 4 ? (SpawnedActor**)&SELF(Actor)->vel.x : NULL;
     for (i = 0; i < SCENE_BURST_COUNT; i++) {
         slot = Actor_FindFreeSpawned();
         PORT(if (sizeof(void*) != 4) * Scene_BurstSlot(SELF(Actor), i) = slot;)
@@ -186,7 +186,7 @@ MATCH void Scene_BurstWait(void) {
     SpawnedActor** effects; /* the five effect slots spawned at +0x0C */
     u8             i;
 
-    effects = (SpawnedActor**)&SELF(Actor)->vel.x;
+    effects = sizeof(void*) == 4 ? (SpawnedActor**)&SELF(Actor)->vel.x : NULL;
     for (i = 0; i < SCENE_BURST_COUNT; i++) {
         SpawnedActor* eff;
 
@@ -218,6 +218,7 @@ MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
     RotMatrixY(quad->rotation_y, &mat);
     RotMatrixZ(quad->rotation_z, &mat);
     /* Retail applies the matrix once to the uninitialised vector before the loop. */
+    Port_ZeroBytes(&in, sizeof(in));
     ApplyMatrixLV(&mat, &in, &out);
     in.vz = 0;
     do {
@@ -240,9 +241,9 @@ MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
                 break;
         }
         ApplyMatrixLV(&mat, &in, &out);
-        quad->corner[i].vx = quad->pos.x + out.vx;
-        quad->corner[i].vy = quad->pos.y + out.vy;
-        quad->corner[i].vz = quad->pos.z + Port_ShlI32(out.vz, 8);
+        quad->vertices.corner[i].vx = quad->pos.x + out.vx;
+        quad->vertices.corner[i].vy = quad->pos.y + out.vy;
+        quad->vertices.corner[i].vz = quad->pos.z + Port_ShlI32(out.vz, 8);
         i++;
     } while (i < 4);
 }

@@ -175,7 +175,7 @@ MATCH void Scene_ModeEnterArea(void) {
     if (g_GameAreaId == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x2F)) {
             Game_SetScriptActive();
-            SYS_SetFlag(g_Scenario2Flags + 0x20, 0x3E);
+            SYS_SetFlag(PORT_EXPR(g_Scenario2Flags + 0x20, g_SaveData.scene_flag_rows[6]), 0x3E);
             g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
             SYS_SetFlag(g_SceneFlags, 0x2F);
             g_ScenarioState.step     = 0xF;

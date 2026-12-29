@@ -29,7 +29,8 @@ s32 LZ77_DecodeStep(void) {
     ctx   = g_LZ77DecodeContext;
     dest  = PSX_UNPACK_ADDR(u8, ctx->dest);
     src   = PSX_UNPACK_ADDR(u8, ctx->src);
-    limit = PSX_UNPACK_ADDR(u8, ctx->limit);
+    /* Only bytes inside the scratchpad have a guest mapping. */
+    limit = PSX_UNPACK_ADDR(u8, ctx->limit - 1) + 1;
 
     switch (ctx->state) {
         case LZ77_DECODER_MATCH_OFFSET:

@@ -93,8 +93,8 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
         Actor_SelectSprite(SELF(Actor)->script_record);
     } else {
         table = MEM_PTR(u8, g_Scripts);
-        table += (&((AreaScripts*)table)->dir_size)[SELF(Actor)->script_section];
-        SELF(Actor)->script = table + (&((AreaScriptSection*)table)->slot_size)[SELF(Actor)->script_record];
+        table += Port_ReadLE32(table + SELF(Actor)->script_section * 4);
+        SELF(Actor)->script = table + Port_ReadLE16(table + SELF(Actor)->script_record * 2);
     }
     Script_Seek(code);
 }
@@ -122,7 +122,7 @@ MATCH void Script_Seek(u16 position) {
     current_work                  = SELF(Actor);
     current_work->script          = current_work->script + 2;
     current_work->script_pc       = position;
-    current_work->range_54.table  = (u8*)((u16*)current_work->script + current_work->script_step_count);
+    current_work->range_54.table  = current_work->script + current_work->script_step_count * 2;
     Script_AnimStageStep();
 }
 

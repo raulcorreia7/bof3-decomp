@@ -365,10 +365,14 @@ enum {
 PORT_HELPER static inline u8* Port_TextVarCursor(u8* base, u32 slot, u32 slots, u32 shift) {
     static u8 zero_slot[PORT_TEXT_VAR_EMPTY_LENGTH + PORT_TEXT_VAR_MAX_LENGTH];
     static u8 empty_slot[PORT_TEXT_VAR_EMPTY_LENGTH];
-    u32       len = 1u << shift;
+    u32       len;
     u32       i;
 
-    if (slot >= slots || len > (u32)PORT_TEXT_VAR_MAX_LENGTH) {
+    if (base == NULL || shift > SHIFT_MASK_32 || slot >= slots) {
+        return empty_slot;
+    }
+    len = 1u << shift;
+    if (len > (u32)PORT_TEXT_VAR_MAX_LENGTH) {
         return empty_slot;
     }
     if (slot == 0u) {

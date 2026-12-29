@@ -322,7 +322,7 @@ DECOMP_STATIC_ASSERT(PartyMember_chr_parity,
                      DECOMP_OFFSETOF(PartyMember, chr) == DECOMP_OFFSETOF(Actor, interaction_flags));
 
 /* The four bytes at +0x08 as one word; the bmagic tests mask it. */
-#define PARTY_MEMBER_WORD_08(battler) (*(u32*)&(battler)->facing)
+#define PARTY_MEMBER_WORD_08(battler) (*(u32_alias*)&(battler)->facing)
 
 /* The party-gather state (GameState +0x3D0): active flag, handler mode index (g_GameGatherModeHandlers),
  * member cursor and 16.16 gather origin. */

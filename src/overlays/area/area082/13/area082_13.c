@@ -323,7 +323,7 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     if (g_ScriptVars[0] != 5) {
         return;
     }
-    SYS_SetFlag(g_Scenario2Flags + 0x40, 4);
+    SYS_SetFlag(PORT_EXPR(g_Scenario2Flags + 0x40, g_SaveData.scene_flag_rows[10]), 4);
     task               = SELF(Actor);
     vx                 = task->vel.x;
     vy                 = task->vel.y;

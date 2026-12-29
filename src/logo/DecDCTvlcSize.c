@@ -8,15 +8,11 @@ INCLUDE_ASM(DecDCTvlcSize);
 /* In: `$a0` size. Out: the word at D_801D7544 holds twice the size, or 0x00FFFFFF for a size of 1 or less (func_801D7568, which the branch enters); returns the old word. */
 /* func_801D7548 */
 int DecDCTvlcSize(int size) {
-    u32* word;
-    u32  old;
-
-    word = (u32*)g_LogoVlcSizeLimit;
-    old  = *word;
+    u32 old = Port_ReadLE32(g_LogoVlcSizeLimit);
     if (size > 1) {
-        *word = size * 2;
+        Port_WriteLE32(g_LogoVlcSizeLimit, (u32)size * 2u);
     } else {
-        *word = 0x00FFFFFF;
+        Port_WriteLE32(g_LogoVlcSizeLimit, 0x00FFFFFF);
     }
     return old;
 }

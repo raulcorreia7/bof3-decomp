@@ -100,7 +100,7 @@ ASSERT_SIZE(ScenarioState, 0x10);
 /* D_80146870 */
 extern ScenarioState g_ScenarioState; /* 0x80146870 */
 /* step and sub_step as one halfword (sub_step in the high byte); area085 and area105 compare the pair with one lhu. */
-#define SCENARIO_PROGRESS (*(u16*)&g_ScenarioState.step)
+#define SCENARIO_PROGRESS (*(u16_alias*)&g_ScenarioState.step)
 /* mode as a signed byte so Scene_RunFrame dispatches with lb. */
 #define SCENARIO_MODE     (*(s8*)&g_ScenarioState.mode)
 

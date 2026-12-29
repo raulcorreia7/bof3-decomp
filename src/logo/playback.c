@@ -31,10 +31,10 @@ MATCH static s32 Logo_DrawFrame(void) { /* func_801CEA98 */
     g_LogoSliceRect.h  = 240;
     g_LogoNextFrame    = size;
     DecDCTReset(1);
-    DecDCTin(((u32**)&g_LogoVlcBufferA)[g_LogoVlcBufferIndex], 1);
+    DecDCTin(LOGO_VLC_BUFFER(g_LogoVlcBufferIndex), 1);
     DecDCTout(g_LogoSliceBuffer, 2880);
     next                 = (g_LogoVlcBufferIndex == 0);
-    next_buf             = ((u32**)&g_LogoVlcBufferA)[next];
+    next_buf             = LOGO_VLC_BUFFER(next);
     g_LogoVlcBufferIndex = next;
     DecDCTvlc(vlc_data, next_buf);
     StFreeRing(vlc_data);

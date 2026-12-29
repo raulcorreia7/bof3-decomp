@@ -295,7 +295,7 @@ MATCH void Area_PressesEvent(void) {
             Game_RequestAreaChange(AREA_ID_STEEL_BEACH, 0x170000, 0x190000, AREA_ENTRY_MAP_LOADING | FACING_UP_RIGHT);
             g_GamePrevSelection = 0x58;
             /* The area's event flag word sits 0x50 bytes before g_SceneEventFlags. */
-            if (SYS_TestFlag(g_SaveData.scene_event_flags - 0x50, 1) != 0) {
+            if (SYS_TestFlag(PORT_EXPR(g_SaveData.scene_event_flags - 0x50, g_SaveData.scene_flag_rows[10]), 1) != 0) {
                 g_ScriptVars[0] = 0x13;
             } else {
                 g_ScriptVars[0] = 0;
@@ -604,7 +604,7 @@ MATCH void Area_ContestPhaseReached(void) {
 
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
-        SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
+        SYS_SetFlag(PORT_EXPR(g_SaveData.scene_event_flags - 0x50, g_SaveData.scene_flag_rows[10]), 0);
         actor_id                                                 = &g_Area075Contest.f.foreman_actor;
         g_Actors[*actor_id].script_index                         = 4;
         g_Actors[*actor_id].script_cursor                        = 0;

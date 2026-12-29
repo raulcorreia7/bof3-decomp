@@ -138,14 +138,15 @@ MATCH const u8* UI_TextDrawString(s16 x, s16 y, s32 palette, u8 byte_count, cons
     u8  c;
 
     left = x;
-    str  = (u8*)text;
+    ReturnValueIfNull(text, NULL);
+    str = (u8*)text;
     UI_TextAddDrawMode(0);
     clut  = (palette & TEXT_PALETTE_COLOR_MASK) | STAGE_PALETTE_CLUT;
     index = ((u32)palette & TEXT_PALETTE_SHADE_MASK) >> 3;
     c     = *str;
     /* FAKE: the non-const read keeps the retail load order of the table bytes. */
-    shade = ((u8*)g_TextRowShades)[index];
-    trim  = ((u8*)g_TextRowShades)[index + 1];
+    shade = ReadU8((u8*)g_TextRowShades, TEXT_SMALL_SHADE_BYTES, index, 0);
+    trim  = ReadU8((u8*)g_TextRowShades, TEXT_SMALL_SHADE_BYTES, index + 1, 0);
 
     while (c != STRING_END) {
         if ((byte_count & BYTE_MASK) == 0) {
@@ -220,6 +221,8 @@ MATCH void UI_TextDrawASCII(s16 left, s16 top, s32 flags, u8* text) {
     x0     = x;
     shade  = GFX_COLOR_NEUTRAL;
     sprite = GFX_CURSOR(SPRT);
+    ReturnIfNull(str);
+    ReturnIfZero(*str);
     do {
         if (*str == '\n') {
             x = x0;
@@ -268,6 +271,8 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
     cl      = cl & TEXT_PALETTE_CLUT_MASK;
     color   = (cl | STAGE_PALETTE_CLUT);
     start_x = X;
+    ReturnIfNull(p);
+    ReturnIfZero(*p);
     do {
         cc = *p;
         if (cc == '\n') {

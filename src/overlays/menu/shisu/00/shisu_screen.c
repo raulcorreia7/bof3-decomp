@@ -700,15 +700,17 @@ MATCH void Shisu_DrawDishModel(void* record) {
 /* Sets the base and topping models at the scroll target, full size, unturned and neutral-tinted. */
 /* func_801D27BC */
 MATCH static void Shisu_InitModels(void) {
-    s32*  scroll_x;
-    s32*  scroll_y;
-    s32** record_cell;
+    s32* scroll_x;
+    s32* scroll_y;
+    FAKE(s32 * *record_cell;)
+    PORT(const AreaDefRow* models;)
 
-    record_cell                     = &g_ShisuModels;
+    FAKE(record_cell = &g_ShisuModels;)
+    PORT(models = g_AreaLoads[AREA_ID_PARCH]->def_rows;)
     scroll_x                        = &g_AreaScrollTargetX;
     scroll_y                        = &g_AreaScrollTargetY;
-    g_ShisuBaseActor.range_54.words = *record_cell;
-    g_ShisuBaseActor.script         = MEM_PTR(u8, g_ShisuBaseActor.range_54.words[1]);
+    g_ShisuBaseActor.range_54.words = PORT_EXPR(*record_cell, (s32*)models[0].setup);
+    g_ShisuBaseActor.script         = PORT_EXPR(MEM_PTR(u8, g_ShisuBaseActor.range_54.words[1]), (u8*)models[0].quads);
     g_ShisuBaseActor.header.mode    = 0;
     g_ShisuBaseActor.scale_flag     = 0;
     g_ShisuBaseActor.scale.x        = ONE;
@@ -723,19 +725,19 @@ MATCH static void Shisu_InitModels(void) {
     g_ShisuBaseActor.pos.z.fixed =
         TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
 
-    g_ShisuToppingActor.range_54.words = *record_cell + 2;
-    g_ShisuToppingActor.script         = MEM_PTR(u8, g_ShisuToppingActor.range_54.words[1]);
-    g_ShisuToppingActor.header.mode    = 0;
-    g_ShisuToppingActor.scale_flag     = 0;
-    g_ShisuToppingActor.scale.x        = ONE;
-    g_ShisuToppingActor.angle.x        = 0;
-    g_ShisuToppingActor.angle.y        = 0;
-    g_ShisuToppingActor.angle.z        = 0;
-    g_ShisuToppingActor.tint.delta.r   = -0x80;
-    g_ShisuToppingActor.tint.delta.g   = -0x80;
-    g_ShisuToppingActor.tint.delta.b   = -0x80;
-    g_ShisuToppingActor.pos.x.fixed    = *scroll_x;
-    g_ShisuToppingActor.pos.y.fixed    = *scroll_y;
+    g_ShisuToppingActor.range_54.words = PORT_EXPR(*record_cell + 2, (s32*)models[1].setup);
+    g_ShisuToppingActor.script = PORT_EXPR(MEM_PTR(u8, g_ShisuToppingActor.range_54.words[1]), (u8*)models[1].quads);
+    g_ShisuToppingActor.header.mode  = 0;
+    g_ShisuToppingActor.scale_flag   = 0;
+    g_ShisuToppingActor.scale.x      = ONE;
+    g_ShisuToppingActor.angle.x      = 0;
+    g_ShisuToppingActor.angle.y      = 0;
+    g_ShisuToppingActor.angle.z      = 0;
+    g_ShisuToppingActor.tint.delta.r = -0x80;
+    g_ShisuToppingActor.tint.delta.g = -0x80;
+    g_ShisuToppingActor.tint.delta.b = -0x80;
+    g_ShisuToppingActor.pos.x.fixed  = *scroll_x;
+    g_ShisuToppingActor.pos.y.fixed  = *scroll_y;
     g_ShisuToppingActor.pos.z.fixed =
         TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS;
 }

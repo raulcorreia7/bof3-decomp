@@ -811,7 +811,7 @@ MATCH void Menu_ItemSortAllTargetsFirst(void) {
     i = 0;
     do {
         row    = g_SaveData.inventory_ids[0];
-        mirror = row + 0x200;
+        mirror = PORT_EXPR(row + 0x200, g_SaveData.inventory_counts[0]);
         j      = 0;
         if (127 - (i & BYTE_MASK) > 0) {
             n   = INV_SLOTS_PER_CATEGORY - 1 - (i & BYTE_MASK);
@@ -851,7 +851,7 @@ MATCH void Menu_ItemSortSelectableFirst(void) {
     Menu_ItemSortPack();
     for (i = 0; (i & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; i++) {
         a = g_SaveData.inventory_ids[0];
-        c = a + 0x200;
+        c = PORT_EXPR(a + 0x200, g_SaveData.inventory_counts[0]);
         n = INV_SLOTS_PER_CATEGORY - 1 - (i & BYTE_MASK);
         j = 0;
         if (n > 0) {
@@ -894,7 +894,7 @@ MATCH void Menu_ItemSortWeaponsByPower(void) {
     Menu_ItemSortPack();
     for (ring = 0; (u32)(ring & BYTE_MASK) < INV_SLOTS_PER_CATEGORY - 1; ring += 1) {
         left  = g_SaveData.inventory_ids[1];
-        out   = g_SaveData.inventory_ids[1] + 0x200;
+        out   = PORT_EXPR(g_SaveData.inventory_ids[1] + 0x200, g_SaveData.inventory_counts[1]);
         limit = 127 - (ring & BYTE_MASK);
         inner = 0;
         if (limit > 0) {
@@ -934,7 +934,7 @@ MATCH void Menu_ItemSortArmorsByPower(void) {
     Menu_ItemSortPack();
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         ids  = g_SaveData.inventory_ids[2];
-        qtys = ids + 0x200;
+        qtys = PORT_EXPR(ids + 0x200, g_SaveData.inventory_counts[2]);
         for (j = 0; j < INV_SLOTS_PER_CATEGORY - 1 - i; j++) {
             current = *ids;
             if (current != 0) {

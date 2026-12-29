@@ -81,6 +81,30 @@ u32                                            Battle_CopyCellPalette(PartyMembe
 /* func_800AFAB8 */
 void                                           Battle_ClearCellPaletteEntry(PartyMember* record);
 
+/* The hit animation discards only its own pending sprite transfer. A skipped
+ * upload or a full queue leaves the previous transfer intact. */
+#if MATCHING
+  #define MAGIC008_SELECT_HIT(count)                         \
+      Script_Select(SELF(PartyMember)->facing + 12);         \
+      count                          = --g_GfxTransferCount; \
+      g_GfxTransferSources[count]    = 0;                    \
+      g_GfxTransferDestParams[count] = 0;                    \
+      (&g_GfxTransferDestY)[count]   = 0
+#else
+FIX_HELPER static inline void BMagic_SelectHitScript(void) {
+    u8 before = g_GfxTransferCount;
+    Script_Select(SELF(PartyMember)->facing + 12);
+    if (g_GfxTransferCount > before && g_GfxTransferCount <= GFX_TRANSFER_QUEUE_COUNT) {
+        u8 slot                                                  = --g_GfxTransferCount;
+        g_GfxTransferSources[slot]                               = 0;
+        g_GfxTransferDestParams[slot]                            = 0;
+        g_GfxTransferDestParams[GFX_TRANSFER_QUEUE_COUNT + slot] = 0;
+    }
+}
+
+  #define MAGIC008_SELECT_HIT(count) BMagic_SelectHitScript()
+#endif
+
 /* Unless the target check fails, a target still standing makes the caster play its hit script (a party caster also drops its last queued sprite upload) and the effect advances; a failed check marks the battler and jumps to ABORT_STEP. A statement macro. */
 /* BMagic_SkillStrikeTwoBlowsHit, BMagic_SkillStrikeThreeBlowsHit */
 #define MAGIC008_HIT_OR_ABORT(ABORT_STEP)                                                                           \
@@ -88,11 +112,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
         if (g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT) {                                             \
             if (g_Game.members[g_Battle.target_selector].header.mode != 6) {                                        \
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
-                    Script_Select(SELF(PartyMember)->facing + 12);                                                  \
-                    count                          = --g_GfxTransferCount;                                          \
-                    g_GfxTransferSources[count]    = 0;                                                             \
-                    g_GfxTransferDestParams[count] = 0;                                                             \
-                    (&g_GfxTransferDestY)[count]   = 0;                                                             \
+                    MAGIC008_SELECT_HIT(count);                                                                     \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
@@ -103,11 +123,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
         } else {                                                                                                    \
             if (g_BattleEnemyBattlers[g_Battle.target_selector - BATTLE_PARTY_CHARACTERS_COUNT].header.mode != 6) { \
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
-                    Script_Select(SELF(PartyMember)->facing + 12);                                                  \
-                    count                          = --g_GfxTransferCount;                                          \
-                    g_GfxTransferSources[count]    = 0;                                                             \
-                    g_GfxTransferDestParams[count] = 0;                                                             \
-                    (&g_GfxTransferDestY)[count]   = 0;                                                             \
+                    MAGIC008_SELECT_HIT(count);                                                                     \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \

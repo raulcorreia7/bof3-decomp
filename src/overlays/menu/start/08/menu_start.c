@@ -143,7 +143,7 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
 }
 
 /* D_801448D8 spelled from g_Characters so the block base stays one symbol. */
-#define START_PARTY ((SaveData*)((u8*)g_Characters - DECOMP_OFFSETOF(SaveData, characters)))
+#define START_PARTY PORT_EXPR((SaveData*)((u8*)g_Characters - DECOMP_OFFSETOF(SaveData, characters)), &g_SaveData)
 #define RECORDS     (g_Characters)
 
 /* func_801D15C0 */
