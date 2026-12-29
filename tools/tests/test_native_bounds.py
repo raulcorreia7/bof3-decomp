@@ -1469,3 +1469,58 @@ int main(void) {
         extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stderr
+
+
+def test_fairy_casino_draws(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "fairy-casino-draws",
+        r"""
+#include <assert.h>
+#include "overlays/commu/commu02/08/fairy_casino.c"
+
+Commu02Scratch g_Commu02Scratch;
+u8 g_Commu02Selection, g_Commu02Tick, g_CommuSubStep;
+u8 g_WordPhraseFirst, g_WordPhraseSecond;
+u8 g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT] = {{0, 0, 0, 9}};
+u8 g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS] = {{0, 22}};
+u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS] = {{0, 0, 255}};
+u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
+u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+static u16 messages[700];
+static int calls;
+int rand(void) { assert(++calls < 1000000); return 0; }
+uptr TestAddress(unsigned long address) {
+    assert(address == PSX_ARENA_TEXT);
+    return (uptr)messages;
+}
+
+int main(void) {
+    unsigned used = 0;
+    int i;
+    for (i = 256; i < 260; i++) messages[i] = 1000;
+    Fairy_RollWordPhrase();
+    for (i = 0; i < 3; i++) {
+        assert(g_Commu02Scratch.words.picked[i] == i);
+    }
+    FairyCasino_ShuffleCards();
+    for (i = 0; i < 9; i++) {
+        assert(g_Commu02Scratch.bytes[i] >= 1 && g_Commu02Scratch.bytes[i] <= 9);
+        used |= 1u << g_Commu02Scratch.bytes[i];
+    }
+    assert(used == 0x3FE);
+    g_CasinoNumbersPrizes[47][1] = 9;
+    assert(CASINO_PRIZE_FIELD(94, 1) == 9);
+    messages[496] = 1100;
+    messages[560] = 1100;
+    for (i = 550; i < 558; i++) messages[i] = 0x4141;
+    Fairy_GenerateName();
+    assert(g_Commu02Scratch.bytes[4] == 'A' && g_Commu02Scratch.bytes[5] == 0);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr

@@ -440,7 +440,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                 if (j == 0) {
                     break;
                 }
-                PORT(if (!(g_BattleEnemyBattlers[k].header.flags & 1)) continue;)
+                PORT(if (!ACTOR_IN_USE(g_BattleEnemyBattlers[k])) continue;)
                 if (groups[i].id == g_BattleEnemyBattlers[k].enemy_id.byte.type) {
                     groups[i].count = groups[i].count - 1;
                     UI_PanelOpenTask(0xC - panels, 3);
@@ -484,7 +484,7 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                 if (j == 0) {
                     break;
                 }
-                PORT(if (!(g_BattleEnemyBattlers[k].header.flags & 1)) continue;)
+                PORT(if (!ACTOR_IN_USE(g_BattleEnemyBattlers[k])) continue;)
                 if (groups[i].id == g_BattleEnemyBattlers[k].enemy_id.byte.type) {
                     groups[i].count = groups[i].count - 1;
                     UI_PanelOpenTask(0xC - panels, 3);

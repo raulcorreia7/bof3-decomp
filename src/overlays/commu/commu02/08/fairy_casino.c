@@ -23,7 +23,7 @@ MATCH void FairyCasino_StartBGM(void) {
     i    = 9;
     dest = &g_Commu02Scratch.bytes[9];
     while (i >= 0) {
-        *dest-- = space;
+        PORT_EXPR(*dest--, g_Commu02Scratch.bytes[i]) = space;
         i--;
     }
     g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
@@ -252,6 +252,7 @@ MATCH void FairyCasino_HighLowDealCards(void) {
     u8  n;
     u32 r;
     s32 bit;
+    PORT(u32 tries = 0;)
     s32 off;
     s32 base;
 
@@ -278,7 +279,7 @@ MATCH void FairyCasino_HighLowDealCards(void) {
                     n = 3;
                 }
                 while (n != 0) {
-                    bit = RANDOM_MASK(7);
+                    bit = FAIRY_DRAW(tries, RANDOM_MASK(7), 0, 8);
                     if (((g_Commu02ChoiceCursor >> bit) & 1) == 0) {
                         g_Commu02ChoiceCursor |= 1 << bit;
                         n--;
@@ -657,9 +658,11 @@ MATCH static void FairyCasino_DrawCursorTriangle(s32 x, s32 y) {
 /* func_801D2750 */
 MATCH static s32 FairyCasino_RollCardValue(s32 limit) {
     s32 roll;
+    PORT(u32 tries = 0;)
 
+    PORT(if (!(limit & BYTE_MASK)) return 0;)
     do {
-        roll = RANDOM_MASK(0xF);
+        roll = FAIRY_DRAW(tries, RANDOM_MASK(0xF), 1, limit & BYTE_MASK);
     } while (roll == 0 || roll >= ((limit & BYTE_MASK) + 1));
     return roll;
 }
@@ -693,11 +696,12 @@ MATCH static void FairyCasino_ShuffleCards(void) {
     s32 i;
     s32 j;
     s32 card;
+    PORT(u32 tries = 0;)
 
     g_Commu02Scratch.bytes[0] = FairyCasino_RollCardValue(9);
     for (i = 1; i < 9; i++) {
         do {
-            card = FairyCasino_RollCardValue(9);
+            card = FAIRY_DRAW(tries, FairyCasino_RollCardValue(9), 1, 9);
             for (j = 0; j < i; j++) {
                 if ((u8)card == g_Commu02Scratch.bytes[j]) {
                     break;
@@ -992,6 +996,7 @@ MATCH void FairyCasino_NumbersPickAnswer(void) {
     u8   v;
     s32  zenny;
     s32* zp;
+    PORT(u32 tries = 0;)
 
     i             = 0;
     p             = g_Commu02Scratch.bytes;
@@ -1001,7 +1006,7 @@ MATCH void FairyCasino_NumbersPickAnswer(void) {
     *zp           = zenny - 500;
     for (; i < 3; i++, p++) {
         do {
-            v  = FairyCasino_RollCardValue(9);
+            v  = FAIRY_DRAW(tries, FairyCasino_RollCardValue(9), 1, 9);
             *p = v;
             if (i == 0) {
                 break;
@@ -1156,8 +1161,9 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
             g_Commu02ChoiceCursor =
                 (g_Commu02ChoiceCursor < 0) ? 0 : ((g_Commu02ChoiceCursor < 3) ? g_Commu02ChoiceCursor : 2);
         }
-        index  = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        record = Item_GetRecord(g_CasinoNumbersPrizes[0][index + 1], g_CasinoNumbersPrizes[0][index]);
+        index = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        ReturnIfOob(index, CASINO_PRIZE_ENTRY_COUNT * CASINO_PRIZE_FIELD_COUNT);
+        record = Item_GetRecord(CASINO_PRIZE_FIELD(index, 1), CASINO_PRIZE_FIELD(index, 0));
         for (i = 0; i < 12; i++) {
             g_TextVariables[1][i] = record[i];
         }
@@ -1247,9 +1253,10 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
         u8 category;
         u8 item;
 
-        index    = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        category = g_CasinoNumbersPrizes[0][index + 1];
-        item     = g_CasinoNumbersPrizes[0][index];
+        index = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
+        ReturnIfOob(index, CASINO_PRIZE_ENTRY_COUNT * CASINO_PRIZE_FIELD_COUNT);
+        category = CASINO_PRIZE_FIELD(index, 1);
+        item     = CASINO_PRIZE_FIELD(index, 0);
         if (!(u8)Item_Add(category, item, 1, 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
@@ -1543,14 +1550,17 @@ MATCH void Fairy_RollWordPhrase(void) {
         if (digit == 9) {
             break;
         }
+        ReturnIfOob(digit, WORD_PHRASE_CAT_COUNT);
+        ReturnIfOob(g_Commu02Scratch.words.count[digit], g_WordPhraseRanges[digit][1]);
         value = Fairy_RollWordIndex(g_WordPhraseRanges[digit][1]);
         for (;;) {
             for (i = 0; i < g_Commu02Scratch.words.count[digit]; i++) {
-                if (g_Commu02Scratch.words.picked[digit * 10 + i] != (u8)value) {
+                if (PORT_EXPR(g_Commu02Scratch.words.picked[digit * 10 + i] != (u8)value,
+                              g_Commu02Scratch.words.picked[digit * WORD_PHRASE_PICKED_COUNT + i] == value)) {
                     break;
                 }
             }
-            if (i < g_Commu02Scratch.words.count[digit]) {
+            if (PORT_EXPR(i < g_Commu02Scratch.words.count[digit], i == g_Commu02Scratch.words.count[digit])) {
                 break;
             }
             if (g_Commu02Scratch.words.count[digit] == 0) {
@@ -1569,6 +1579,7 @@ MATCH void Fairy_RollWordPhrase(void) {
         src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id + FAIRY_WORD_PHRASE_MESSAGE_BASE);
         for (; i < TEXT_VARIABLE_LENGTH; i++) {
             g_TextVariables[row][i] = *src;
+            PORT(if (i == 0 && *src == STRING_END) break;)
             if (*src == STRING_END && src[-1] != STRING_SKIP && src[-1] != STRING_SKIP_ALT) {
                 break;
             }
@@ -1717,11 +1728,13 @@ MATCH void Fairy_EndWordPhraseMessage(void) {
 MATCH static s32 Fairy_RollWordIndex(s32 limit) {
     s32 roll;
 
+    PORT(u32 tries = 0;)
+    PORT(if (!(limit & BYTE_MASK)) return 0;)
     roll = RANDOM_MASK(0x7F);
     do {
     scan_loop:
         if ((roll & BYTE_MASK) >= (u32)(limit & BYTE_MASK)) {
-            roll -= RANDOM_MASK(0xF);
+            roll -= FAIRY_DRAW(tries, RANDOM_MASK(0xF), 1, 1);
             goto scan_loop;
         }
     } while (0);
@@ -2652,7 +2665,7 @@ MATCH static void Fairy_GenerateName(void) {
     do {
         *dest = 0;
         i -= 1;
-        dest -= 1;
+        dest -= PORT_EXPR(1, i >= 0);
     } while (i >= 0);
 
     src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FAIRY_NAME_FIRST_HALF_INDEX + RANDOM_MASK(0x3F));
@@ -2663,6 +2676,7 @@ MATCH static void Fairy_GenerateName(void) {
         if (ch == 0) {
             break;
         }
+        BreakIfOob(count, FAIRY_NAME_LENGTH);
         g_Commu02Scratch.bytes[count] = ch;
         count++;
         src++;
@@ -2676,6 +2690,7 @@ MATCH static void Fairy_GenerateName(void) {
         if (ch == 0) {
             break;
         }
+        BreakIfOob(count, FAIRY_NAME_LENGTH);
         g_Commu02Scratch.bytes[count] = ch;
         count++;
         src++;
