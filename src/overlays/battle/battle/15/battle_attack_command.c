@@ -3,6 +3,36 @@
 
 /* The attack command: choosing the attack, its target and its confirmation. */
 
+static void Battle_ClearMenuPanels(void);
+
+/* Close the command panels once the selection panel is idle. */
+static inline void Battle_ResetSelectionState(void) {
+    if (g_UIPanelTasks[16].state != 0u) {
+        return;
+    }
+
+    g_Battle.phase.step     = 1u;
+    g_Battle.phase.sub_step = 0u;
+    g_Battle.ui_step        = 0u;
+    Battle_ClearMenuPanels();
+}
+
+static inline void Battle_InitTargetSide(u32 enemy_mask) {
+    if (enemy_mask) {
+        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
+    } else {
+        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
+    }
+    g_Battle.ui_mode         = 1;
+    g_InputRepeatButtons     = 0;
+    g_Battle.selection_latch = 1;
+}
+
+static inline void Battle_QueueCommandMessage(void) {
+    u8* text = UI_MessageGetText(GAME_TEXT_BLANK);
+    Battle_AddMessage(2, 0xFF, text);
+}
+
 /* func_80096A74 */
 MATCH void Battle_UpdateAttackCommand(void) {
     g_BattleAttackCommandStepHandlers[g_Battle.ui_step]();
@@ -23,7 +53,7 @@ MATCH static void Battle_UpdateAttackCommandMode(void) {
 MATCH static void Battle_StartAttackTarget(void) {
     u8 ui_state;
 
-    g_BattleActorTurn->command.target = Battle_TargetNext(3);
+    g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
     ui_state                          = g_BattleUIState;
     g_Battle.selection_latch          = 1;
     g_InputRepeatButtons              = 0;
@@ -54,7 +84,10 @@ MATCH static void Battle_SelectAttackPartyTarget(void) {
     BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
-        BATTLE_SWITCH_TARGET_TO_ENEMY();
+        g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
+        g_Battle.ui_mode -= 1u;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        return;
     }
     if ((trigger & PADLright) != 0) {
         g_BattleActorTurn->command.target =
@@ -98,7 +131,6 @@ Callback g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT] = {
                                                                                 Battle_ConfirmAttack,
                                                                                 Battle_CancelAttack};
 
-/* Merged from battle_ability_command.c */
 /* The ability command: choosing the ability and its target. */
 
 static void Battle_InitAbilityPanel(void);
@@ -116,9 +148,8 @@ MATCH static void Battle_UpdateAbilityCommandMode(void) {
 
 /* func_80096F78 */
 MATCH static void Battle_ShowAbilityMessage(void) {
-    u8* temp;
-
-    BATTLE_SHOW_COMMAND_MESSAGE();
+    Battle_QueueCommandMessage();
+    g_Battle.ui_mode += 1;
 }
 
 /* func_80096FBC */
@@ -346,7 +377,7 @@ MATCH static void Battle_SetCommandId(void) {
 
     type = g_BattleActorTurn->command.id;
     if ((g_Abilities[type].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(3);
+        g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
         g_Battle.ui_mode                  = 1u;
     } else {
         if (Battle_AbilityAllowsAnyTarget() != 0u) {
@@ -396,7 +427,10 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
             0u &&
         (trigger & (PADLup | PADLdown)) != 0) {
-        BATTLE_SWITCH_TARGET_TO_ENEMY();
+        g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
+        g_Battle.ui_mode -= 1u;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+        return;
     }
     BATTLE_STEP_PARTY_TARGET_COND(trigger, Battle_AbilityAllowsAnyTarget() != 0u);
 }
@@ -436,7 +470,7 @@ MATCH static void Battle_SetAbilityTargetSide(void) {
     u16 type;
 
     type = g_BattleActorTurn->command.id;
-    BATTLE_INIT_TARGET_SIDE((g_Abilities[type].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT) != 0);
+    Battle_InitTargetSide(g_Abilities[type].targeting_flags & ABILITY_TARGET_FLAG_OPPONENT);
 }
 
 /* func_80097DC0 */
@@ -560,7 +594,6 @@ Callback g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT] =
                                                                                   Battle_ResetSelectionLatch,
                                                                                   Battle_SetPhaseStep};
 
-/* Merged from battle_examine_command.c */
 /* The examine command: choosing the enemy to examine. */
 
 /* func_800980A8 */
@@ -572,7 +605,7 @@ MATCH void Battle_UpdateExamineCommand(void) {
 MATCH static void Battle_StartExamineTarget(void) {
     u8 result;
 
-    result                            = Battle_TargetNext(3);
+    result                            = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
     g_BattleActorTurn->command.target = result;
 
     Battle_SetTextActionName(2, 0);
@@ -627,8 +660,9 @@ PORT(const)
 Callback g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT] = {
     Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};
 
-/* Merged from battle_item_command.c */
 /* The item command: choosing the item and its target. */
+
+static void Battle_InitItemPanel(void);
 
 /* func_8009834C */
 MATCH void Battle_UpdateItemCommand(void) {
@@ -642,9 +676,8 @@ MATCH static void Battle_UpdateItemCommandMode(void) {
 
 /* func_800983C4 */
 MATCH static void Battle_ShowItemMessage(void) {
-    u8* temp;
-
-    BATTLE_SHOW_COMMAND_MESSAGE();
+    Battle_QueueCommandMessage();
+    g_Battle.ui_mode += 1;
 }
 
 /* func_80098408 */
@@ -840,7 +873,7 @@ MATCH static void Battle_StartItemTarget(void) {
     flags = Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                           g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]);
     if ((flags & ITEM_SHOW_NAME) != 0u) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(3);
+        g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
         g_Battle.ui_mode                  = 1u;
     } else if (Battle_ReturnTrue() != 0u) {
         g_BattleActorTurn->command.target = 0u;
@@ -909,7 +942,10 @@ MATCH static void Battle_SelectItemPartyTarget(void) {
         if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                            g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
              ITEM_USABLE_MENU) != 0u) {
-            BATTLE_SWITCH_TARGET_TO_ENEMY();
+            g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
+            g_Battle.ui_mode -= 1u;
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+            return;
         }
     }
     BATTLE_STEP_PARTY_TARGET_COND(trigger, (Battle_ReturnTrue() & BYTE_MASK) != 0u);
@@ -961,7 +997,7 @@ MATCH static void Battle_UpdateItemTargetSideMode(void) {
 
 /* func_800991B4 */
 MATCH static void Battle_SetItemTargetSide(void) {
-    BATTLE_INIT_TARGET_SIDE(
+    Battle_InitTargetSide(
         Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                       g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
         ITEM_SHOW_NAME);
@@ -996,6 +1032,14 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
     g_BattleEquipChoiceModeHandlers[g_Battle.ui_mode]();
 }
 
+static void Battle_ChooseEquipAction(void);
+static void Battle_SelectEquipSlot(void);
+static void Battle_SelectEquipChoice(void);
+static void Battle_SelectEquipItem(void);
+static void Battle_RouteEquipItem(void);
+static void Battle_UpdateEquipItemMode(void);
+static void Battle_UpdateEquipCommandMode(void);
+
 /* D_800B4428 */
 PORT(const)
 Callback g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT] = {
@@ -1017,7 +1061,6 @@ PORT(const)
 Callback g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT] = {
     Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};
 
-/* Merged from battle_equip_command.c */
 /* The equip command: choosing the slot and the item, the preview and the menu panels. */
 
 static void Battle_InitEquipUsePanel(void);
@@ -1026,7 +1069,7 @@ static void Battle_PreviewEquipment(void);
 static void Battle_ApplyEquipment(void);
 
 /* func_80099364 */
-MATCH void Battle_ChooseEquipAction(void) {
+MATCH static void Battle_ChooseEquipAction(void) {
     u8* option;
     u8* choice;
     u8  mode;
@@ -1077,7 +1120,7 @@ MATCH void Battle_ChooseEquipAction(void) {
 static bool Battle_Unequip(void);
 
 /* func_80099568 */
-MATCH void Battle_SelectEquipSlot(void) {
+MATCH static void Battle_SelectEquipSlot(void) {
     /* FAKE: stack_scratch reserves the retail 0x28 frame; no instruction
      * references it — keep the slot so the frame layout matches. */
     u8            stack_scratch[BATTLE_EQUIP_STACK_SCRATCH_BYTES];
@@ -1161,7 +1204,7 @@ MATCH void Battle_SelectEquipSlot(void) {
 
 /* Runs the equipment choice list: moves the cursor by row or page, shows the item description and applies or cancels the choice. */
 /* func_80099830 */
-MATCH void Battle_SelectEquipChoice(void) {
+MATCH static void Battle_SelectEquipChoice(void) {
     u16*           pad_state;
     MenuPanelTask* panel;
     s32            buttons;
@@ -1255,7 +1298,7 @@ MATCH void Battle_SelectEquipChoice(void) {
 
 /* Runs the equipment slot list: steps the slot cursor with wrap, queues the chosen item for the active member or backs out to the command ring. */
 /* func_80099B74 */
-MATCH void Battle_SelectEquipItem(void) {
+MATCH static void Battle_SelectEquipItem(void) {
     s32  repeated;
     u16* pad_state;
     u16  pressed;
@@ -1323,7 +1366,7 @@ MATCH void Battle_SelectEquipItem(void) {
 }
 
 /* func_80099E80 */
-MATCH void Battle_RouteEquipItem(void) {
+MATCH static void Battle_RouteEquipItem(void) {
     u16 packed;
     s32 flags;
 
@@ -1355,7 +1398,7 @@ MATCH void Battle_RouteEquipItem(void) {
 }
 
 /* func_80099F90 */
-MATCH void Battle_UpdateEquipItemMode(void) {
+MATCH static void Battle_UpdateEquipItemMode(void) {
     g_BattleEquipItemModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -1367,7 +1410,7 @@ MATCH static void Battle_SetEquipTarget(void) {
     packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
     if ((flags & ITEM_SHOW_NAME) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(3);
+        g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
         g_Battle.ui_mode                  = 1;
     } else {
         if (Battle_ReturnTrue() != 0u) {
@@ -1433,7 +1476,7 @@ MATCH static void Battle_SelectEquipPartyTarget(void) {
     input = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     if (input & (PADLup | PADLdown)) {
         if (Item_GetFlags(slot_data >> 8, slot_data & BYTE_MASK) & ITEM_USABLE_MENU) {
-            g_BattleActorTurn->command.target = Battle_TargetNext(3);
+            g_BattleActorTurn->command.target = Battle_TargetNext(BATTLE_PARTY_CHARACTERS_COUNT);
             {
                 u8* state = (u8*)&g_Battle.ui_mode;
 
@@ -1477,7 +1520,7 @@ MATCH static void Battle_CancelEquipItem(void) {
 }
 
 /* func_8009A590 */
-MATCH void Battle_UpdateEquipCommandMode(void) {
+MATCH static void Battle_UpdateEquipCommandMode(void) {
     g_BattleEquipCommandModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -1488,7 +1531,7 @@ MATCH static void Battle_SetItemCommandTarget(void) {
 
     packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
-    BATTLE_INIT_TARGET_SIDE((flags & ITEM_SHOW_NAME) != 0);
+    Battle_InitTargetSide(flags & ITEM_SHOW_NAME);
 }
 
 /* func_8009A664 */
@@ -1670,7 +1713,7 @@ MATCH u8 Battle_ReturnTrue(void) {
 }
 
 /* func_8009AF84 */
-MATCH void Battle_InitItemPanel(void) {
+MATCH static void Battle_InitItemPanel(void) {
     MenuChoicePanel* panel;
 
     panel               = &g_BattleChoicePanel.items;
@@ -1770,7 +1813,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
 }
 
 /* func_8009B20C */
-MATCH void Battle_ClearMenuPanels(void) {
+MATCH static void Battle_ClearMenuPanels(void) {
     u8  i;
     u8* base;
     u8* panel;
@@ -1799,7 +1842,6 @@ u8 g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT]   = {0x01, 0x02
 /* D_800B44B8 */
 u8 g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
 
-/* Merged from battle_escape.c */
 /* The escape command: the chance, the scroll out and back, success and failure. */
 
 static u8 Battle_CalcEscapeChance(s32 diff);
@@ -1842,7 +1884,7 @@ MATCH static void Battle_TryEscape(void) {
             }
         }
         divisor = g_Battle.living_enemy_count;
-        PORT(if (divisor != 0))
+        PORT_WHEN(divisor != 0)
         enemy_sum /= divisor;
 
         for (slot = 0; slot < g_Battle.party_count; slot++) {
@@ -1850,7 +1892,7 @@ MATCH static void Battle_TryEscape(void) {
                 player_sum += g_Game.members[slot].chr.stats.agility;
             }
         }
-        PORT(if (g_Battle.living_party_count != 0))
+        PORT_WHEN(g_Battle.living_party_count != 0)
         player_sum /= g_Battle.living_party_count;
 
         roll = Battle_CalcEscapeChance(player_sum - enemy_sum) & BYTE_MASK;

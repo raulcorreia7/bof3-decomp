@@ -12,8 +12,6 @@
 #include "engine/actor/ops/ops.h"
 #include "engine/actor/task/task.h"
 #include "engine/area/action/action.h"
-#include "engine/area/encounter/encounter.h"
-#include "engine/area/map/map.h"
 #include "engine/state/progress/progress.h"
 #include "engine/game/00/data.h"
 
@@ -35,8 +33,6 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
-s32 func_801F4FA4(s32 x, s32 y);
-
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
@@ -193,11 +189,6 @@ typedef enum AreaActionFadeStep {
     AREA_ACTION_FADE_STEP_COUNT
 } AreaActionFadeStep;
 
-/* Route step handler: advances one script cursor and reports a byte result. */
-
-/* An area script call: the area load record names the routine. */
-typedef void (*AreaScriptCallback)(void* area);
-
 typedef struct AreaActionStepHandlers {
     Callback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;
@@ -334,15 +325,7 @@ void func_80117004(void);
 void func_80117610(void);
 void func_80117A30(void);
 void func_80117BF4(void);
-/* func_8015A7E8 */
-void Area_StepPartyActors(void);
-/* func_80164020 */
-void SND_XAStreamNoop(s32 stream_id, s32 mode);
-/* func_80167910 */
-void Area_DrawIndicator(void);
 
-/* func_80167E00 */
-void    Area_AssignDrawLayers(void);
 /* func_801979D4 */
 void    Game_MessageUpdate(void);
 /* func_80198F1C */
@@ -429,8 +412,6 @@ void    Area_PickEntryRequestType(void);
 u8      Area_GetZoneType(s16 map_x, s16 map_y);
 /* func_801A0380 */
 void    Area_SelectEntryMusic(s16 x, s16 y, u16 type);
-/* func_801A17A0 */
-s32     Actor_StartMessage(ScriptState* entry_record);
 /* func_801A21EC */
 s32     Area_IsStepTooHighAt(s32 x, s32 y);
 /* func_801A223C */
@@ -533,12 +514,8 @@ s32   Area_TestCellCodeAhead(u8 wanted_code);
 bool  Area_TryLeaderIdleAction(void);
 /* func_801B5C54 */
 void* Actor_FindExamineRecord(void);
-/* func_801B6258 */
-bool  Game_RequestInteract(void);
 /* func_801B6418 */
 void  Game_SetBattlefieldEntry(void);
-/* func_801B6674 */
-bool  Game_WorldMapRequest(void);
 /* func_801B9598 */
 s32   Party_GetWalkType(void);
 /* No prototype: the retail caller passes a leftover register value the callee ignores. */

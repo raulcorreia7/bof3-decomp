@@ -321,7 +321,7 @@ MATCH static void Area_AnswerPickScript5(void) {
 
 /* func_801F2E68 */
 MATCH void Area_ContestStartShake(void) {
-    AREA_SLIDE_BACK_STEP();
+    Area_StartSlideBack();
 }
 
 /* func_801F2EA8 */

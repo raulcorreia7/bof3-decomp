@@ -6,10 +6,6 @@
 #include "game.h"
 #include "area/effects.h"
 #include "scenario/runtime.h"
-#include "menu/save_data.h"
-
-/* func_801576FC */
-void Area_ApplyCellPatches(u8* record);
 
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
@@ -204,6 +200,9 @@ typedef struct TorchGaugeCell {
     u8 u;    /* 0x01 */
 } TorchGaugeCell;
 
+ASSERT_OFFSET(TorchGaugeCell, u, 0x01);
+ASSERT_SIZE(TorchGaugeCell, 0x02);
+
 /* State count of a torch gauge cell table (two gauge states). */
 #define TORCH_GAUGE_STATE_COUNT 2
 
@@ -212,10 +211,8 @@ typedef struct TorchGaugeCells {
     TorchGaugeCell rows[TORCH_GAUGE_STATE_COUNT]; /* 0x00 */
 } TorchGaugeCells;
 
-ASSERT_SIZE(TorchGaugeCell, 0x02);
-ASSERT_OFFSET(TorchGaugeCell, u, 0x01);
-ASSERT_SIZE(TorchGaugeCells, 0x04);
 ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
+ASSERT_SIZE(TorchGaugeCells, 0x04);
 
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
@@ -223,7 +220,6 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType);
 extern u8 g_MenuMasterStep;
 /* func_801F3360 */
 void      Area_ActorZoomOut(void);
-s32       Actor_StartMessage(ScriptState* entry_record);
 void      Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void      Area_DrawHUDBanner(s16 x, s16 y);
 
@@ -436,40 +432,35 @@ void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
 extern PORT(const) Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 
-void Area_EncounterRollThreshold(u32 keep_armed);
-s8   Area_FindOverlappingActor(void);
-u8   Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
+u8 Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 
-bool Game_RequestInteract(void);
+static inline void Area_BeginTimedEffect(void) {
+    SELF(Actor)->timer       = 0;
+    SELF(Actor)->header.mode = 1;
+}
 
-bool Game_WorldMapRequest(void);
+static inline void Area_StartSlideBack(void) {
+    SELF(Actor)->counter = 64;
+    SELF(Actor)->vars[1] = 1;
+    g_Game.current->u.field.slide_counter -= 2;
+}
 
-#define AREA_TARGET_START()           \
-    do {                              \
-        SELF(Actor)->timer       = 0; \
-        SELF(Actor)->header.mode = 1; \
-    } while (0)
+/* The burst starts 128 units above the party leader. */
+static inline void Area_StartBurstLaunch(void) {
+    Actor*    work;
+    WorldPos* pos;
+    s32       z;
 
-#define AREA_SLIDE_BACK_STEP()                      \
-    do {                                            \
-        SELF(Actor)->counter = 0x40;                \
-        SELF(Actor)->vars[1] = 1;                   \
-        g_Game.current->u.field.slide_counter -= 2; \
-    } while (0)
-
-#define AREA_BURST_LAUNCH_START()             \
-    Actor*    work;                           \
-    WorldPos* pos;                            \
-    s32       z;                              \
-    work           = SELF(Actor);             \
-    pos            = &g_Game.members[0].pos;  \
-    work->angle.x  = pos->x.fixed;            \
-    work->angle.y  = pos->y.fixed;            \
-    z              = pos->z.fixed + 0x800000; \
-    work->timer    = 8;                       \
-    work->screen_x = 0;                       \
-    work->angle.z  = z;                       \
-    SELF(Actor)->header.mode++
+    work           = SELF(Actor);
+    pos            = &g_Game.members[0].pos;
+    work->angle.x  = pos->x.fixed;
+    work->angle.y  = pos->y.fixed;
+    z              = pos->z.fixed + TO_COORD(128);
+    work->timer    = 8;
+    work->screen_x = 0;
+    work->angle.z  = z;
+    SELF(Actor)->header.mode++;
+}
 
 #define AREA_TOGGLE_TRIGGER_SWITCH(x, y, t0, t1, t2, t3)                  \
     s32 i;                                                                \

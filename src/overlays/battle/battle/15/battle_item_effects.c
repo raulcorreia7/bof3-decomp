@@ -723,7 +723,6 @@ s8       g_BattleSuperComboWeights[BATTLE_SUPER_COMBO_WEIGHT_COUNT] = {
     0x05, 0x05, 0x05, 0x04, 0x04, 0x04, 0x03, 0x03,
 };
 
-/* Merged from battle_spell_effects.c */
 /* The spell effects: the casts, the fixed damage and heal effects. */
 
 /* func_8009EA30 */
@@ -1456,7 +1455,6 @@ MATCH void Battle_Heal5HP(void) {
 MATCH void Battle_DoNothing(void) {
 }
 
-/* Merged from battle_ability_effects.c */
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 
 /* func_800A0000 */
@@ -2326,26 +2324,25 @@ MATCH void Battle_CastNoting(void) {
     Battle_MarkDamageApplied();
     for (slot = 0u; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) == 0u) {
-            PORT(if (g_Battle.target < BATTLE_PARTY_CHARACTERS_COUNT))
+            PORT_WHEN(g_Battle.target < BATTLE_PARTY_CHARACTERS_COUNT)
             g_Game.members[g_Battle.target].u.turn.action_flags.value &= ~BATTLER_ACTION_SELECTED;
         }
     }
 
-    for (slot = 3u; slot < 11u; slot++) {
+    for (slot = BATTLE_PARTY_CHARACTERS_COUNT; slot < COMBATANT_COUNT; slot++) {
         if ((Battle_SlotIsBlocked(slot) & BYTE_MASK) == 0u) {
-            PORT(if (g_Battle.target >= 3u && g_Battle.target < 11u))
+            PORT_WHEN(g_Battle.target >= BATTLE_PARTY_CHARACTERS_COUNT && g_Battle.target < COMBATANT_COUNT)
             ENEMY_COMBATANT(g_Battle.target).turn.action_flags.value &= ~BATTLER_ACTION_SELECTED;
         }
     }
 
-    if (LOBU(g_Battle.target) < 3u) {
+    if (LOBU(g_Battle.target) < BATTLE_PARTY_CHARACTERS_COUNT) {
         g_Game.members[LOBU(g_Battle.target)].u.turn.action_flags.value |= BATTLER_ACTION_SELECTED;
         return;
     }
     ENEMY_COMBATANT(LOBU(g_Battle.target)).turn.action_flags.value |= BATTLER_ACTION_SELECTED;
 }
 
-/* Merged from battle_damage_rules.c */
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);

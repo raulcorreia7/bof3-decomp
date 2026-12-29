@@ -27,5 +27,7 @@ void SND_XAStatePauseResult(void);
 void SND_XAStateWaitSync(void);
 /* func_80163EA0 */
 u8   SND_XAIsIdle(void);
+/* func_80164020 */
+void SND_XAStreamNoop(s32 stream_id, s32 mode);
 
 #endif

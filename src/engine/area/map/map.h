@@ -47,6 +47,8 @@ extern void Area_SwapActors(s32 first, s32 second);
 extern void Area_DrawActors(void);
 /* func_8014C4D4 */
 extern void Area_DrawObjectSprite(void);
+/* func_800C3254 (boss055), func_8014CE48 (slus), func_801F3DCC (area198) */
+extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
 /* func_8014CE78 */
 extern void Area_BuildClut(u16* dest);
 /* func_8014D260 */
@@ -58,6 +60,8 @@ extern void Area_AddActor(void);
 /* func_8014DD3C */
 bool        Area_SceneSelectRecord(s32 wanted_id);
 
+/* func_8014DE78 */
+s8          Area_FindOverlappingActor(void);
 /* func_801A3E50 */
 void        Area_RunSetupStream(u8* cursor);
 /* func_801A4BC0 */
@@ -112,6 +116,8 @@ s8          Area_TestCondition(s32 request);
 void        Area_CellDrawQuad(s32 mask, s32 index);
 /* func_80157358 */
 void        Area_DrawParts(ScenePart* part_list, s32 x, s32 y);
+/* func_801576FC */
+void        Area_ApplyCellPatches(u8* record);
 /* func_801579A8 */
 void        Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y);
 /* func_80157F98 */
@@ -134,17 +140,26 @@ void        Area_DrawGouraudQuad(u32* record);
 void        Area_CellIndex(void);
 /* func_8015A758 */
 void        Area_UpdateParty(void);
+/* func_8015A7E8 */
+void        Area_StepPartyActors(void);
 /* func_80166CB0 */
 s32         Area_CellGetCode(s32 x, s32 y);
 /* func_80167344 */
 void        Area_SceneDispatch(void);
 /* func_801673AC */
 void        Area_SceneInit(void);
-/* func_800C3254 (boss055), func_8014CE48 (slus), func_801F3DCC (area198) */
-extern s32  Area_RoundSpriteCoordinate(s32 pair, s32 step);
+/* func_80167428 */
+void        Area_SceneCameraUpdate(void);
 /* func_80167800 */
 void        Area_SceneStepTimer(void);
+/* func_80167848 */
+void        Area_HeightSyncScroll(void);
+/* func_8016788C */
 void        Area_SceneReset(void);
+/* func_80167910 */
+void        Area_DrawIndicator(void);
+/* func_80167E00 */
+void        Area_AssignDrawLayers(void);
 
 /* func_80198BC4 */
 void        Area_WaitWindowEffect(u32 wait_steps);
@@ -235,12 +250,6 @@ u8* Area_SkipSetupChainBody(u8* cursor);
 void Area_ScrollUpdateWalk(void);
 void Area_SetWalkVelocity(void);
 
-/* func_80167E00 */
-void Area_AssignDrawLayers(void);
-
-/* func_8015A7E8 */
-void Area_StepPartyActors(void);
-
 /* Tests a scene-part visibility condition and converts cell coordinates into centered 128-unit world offsets. */
 #define AREA_CHECK_PARTS_ORIGIN(parts, ox, oy)                          \
     if ((Port_ShlI32(Area_TestCondition((parts)->head.id), 24)) == 0) { \
@@ -262,14 +271,6 @@ static inline void Area_StepActorTimer(Actor* work, Callback on_expire) {
     Actor_MovementUpdate();
 }
 
-/* func_80167910 */
-void       Area_DrawIndicator(void);
 extern s32 Area_CellAllocPrimSlot(void);
-
-#endif
-
-/* Declarations of the executable and game/00 sources: an overlay that calls these without a prototype compiles the call differently, so they are visible only after ENGINE_LOCAL_DECLS. */
-#if defined(ENGINE_LOCAL_DECLS) && !defined(OVERLAY_AREA_MAP_H_LOCAL)
-#define OVERLAY_AREA_MAP_H_LOCAL
 
 #endif

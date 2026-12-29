@@ -32,7 +32,6 @@ MATCH s32 Char_AbilityAdd(s32 ability_id, s32 character_index, s32 to_stock, s32
     return 0;
 }
 
-/* Merged from char_restore.c */
 /* func_80165280 */
 MATCH bool Char_HPRestore(s32 character_index, s32 amount, s32 use_battle_copy) {
     Character* rec;
@@ -107,7 +106,6 @@ MATCH s32 Char_RestoreWillpower(s32 character_index, s32 amount, s32 mode) {
     return 1;
 }
 
-/* Merged from char_stats_add.c */
 /* The stat adds of a character: capped stat, willpower, stat, points, resistance and percent. */
 
 /* Adds delta to *value unless already 999, clamps at 999. */
@@ -268,7 +266,6 @@ MATCH u32 Char_AddPercent(u8* value, u8 delta) {
     return 1;
 }
 
-/* Merged from char_clear_status.c */
 /* Clears mask bits in a record's status word, reading either the field records (0x80144968, stride 0xA4) or their battle copies (0x80145F04, stride 0x140). */
 /* func_801656EC */
 MATCH u32 Char_ClearStatus(u8 index, u16 mask, u8 mode) {
@@ -290,4 +287,61 @@ MATCH u32 Char_ClearStatus(u8 index, u16 mask, u8 mode) {
         return true;
     }
     return false;
+}
+
+/* Weapon weight reduces agility before weapon-specific bonuses apply. */
+/* func_80165760 */
+MATCH void Char_ApplyWeapon(Character* character) {
+    Character* record;
+    Stats*     stats;
+    u8         type;
+
+    record = character;
+    type   = record->equip.weapon;
+    Char_AddStat(&record->stats.power, g_Weapons[type].power);
+    Char_AddStat(&record->stats.agility, -g_Weapons[type].weight);
+    stats = &record->stats;
+    switch (type - WEAPON_DEADLY_BLADE) {
+        case 0:
+            Char_AddPercent(&stats->critical_chance, 8);
+            break;
+        case WEAPON_SEEKING_SWORD - WEAPON_DEADLY_BLADE:
+            Char_AddStat(&stats->defense, 5);
+            Char_AddStat(&stats->agility, 5);
+            Char_AddStat(&stats->intelligence, 5);
+            break;
+        case WEAPON_ASHURAS_SWORD - WEAPON_DEADLY_BLADE:
+            Char_AddResistance(&stats->resistances[RES_INDEX_DEATH], 3);
+            break;
+        case WEAPON_MAGICIAN_ROD - WEAPON_DEADLY_BLADE:
+            Char_AddStat(&stats->intelligence, 3);
+            break;
+        case WEAPON_BERYL_ROD - WEAPON_DEADLY_BLADE:
+            Char_AddStat(&stats->intelligence, 5);
+            break;
+        case WEAPON_BLESSED_STAFF - WEAPON_DEADLY_BLADE:
+            Char_AddResistance(&stats->resistances[RES_INDEX_DEATH], 1);
+            break;
+        case WEAPON_OUROBOROS - WEAPON_DEADLY_BLADE:
+            Char_AddStat(&stats->intelligence, 0xA);
+            Char_AddResistance(&stats->resistances[RES_INDEX_DEATH], 1);
+            Char_AddResistance(&stats->resistances[RES_INDEX_STATUS], 1);
+            break;
+        case WEAPON_GUNGINIR - WEAPON_DEADLY_BLADE:
+            Char_AddPercent(&stats->accuracy, 0xA);
+            break;
+        case WEAPON_THIEVES_KNIFE - WEAPON_DEADLY_BLADE:
+            Char_AddPercent(&stats->surprise_chance, 5);
+            Char_AddPercent(&stats->critical_chance, 4);
+            break;
+        case WEAPON_SLICER - WEAPON_DEADLY_BLADE:
+            Char_AddPercent(&stats->critical_chance, 8);
+            break;
+        case WEAPON_LIFESTEALER - WEAPON_DEADLY_BLADE:
+            Char_AddResistance(&stats->resistances[RES_INDEX_DEATH], 3);
+            break;
+        case WEAPON_HOMING_BOMB - WEAPON_DEADLY_BLADE:
+            Char_AddPercent(&stats->accuracy, 0x1E);
+            break;
+    }
 }

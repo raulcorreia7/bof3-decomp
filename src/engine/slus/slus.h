@@ -5,14 +5,11 @@
 /* The main executable's local declarations. */
 #include "game.h"
 
-#include "platform/platform.h"
 #include "sys/cd.h"
 #include "sys/exe.h"
 #include "sys/loader_tail.h"
 #include "sys/lz77.h"
-#include "menu/save_data.h"
 #include "engine/actor/task/task.h"
-#include "engine/area/map/map.h"
 #include "engine/state/progress/progress.h"
 #include "engine/ui/text/text.h"
 
@@ -920,7 +917,6 @@ extern u8                      D_801F6AD0;
 extern const CallbackHandlers9 g_UIPanels;
 
 /* Retail function prototypes (one declaration each). */
-s8          Area_FindOverlappingActor(void);
 /* func_8014FB80 */
 extern void UI_TextQueueGlyph(s16 x, s16 y, u16 clut, u8 shade);
 /* func_80150E48 */
@@ -1010,8 +1006,6 @@ void        Area_CellDrawNone(void);
 void        Area_RetagBundle25AndRun(u32* record, s32 unused_x, s32 unused_y);
 /* func_801576A0 */
 void        Area_RetagBundle23AndRun(u32* record, s32 unused_x, s32 unused_y);
-/* func_801576FC */
-void        Area_ApplyCellPatches(u8* record);
 /* func_801583BC */
 void        Area_LatchBundleColors(void* obj);
 /* func_80158830 */
@@ -1022,24 +1016,18 @@ void        Area_UpdateLayerRects(void* obj);
 extern void Actor_ProjectVisible(void);
 /* func_8015AD00 */
 s8          SYS_ProjectPanelQuads(PanelSortItem* sort_list);
-/* func_8015B2AC */
-void        SYS_TransformLightVector(s16* out, s32* in);
 /* func_8015B83C */
 u8          Game_IsGeneFound(u8** cursor);
 /* func_80163698 */
 void        EMI_DoNothing(void);
 /* func_801642F4 */
 u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
-/* func_80167428 */
-extern void Area_SceneCameraUpdate(void);
 /* func_8016BA04 */
 void        SND_QuitSPU(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
         [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
-/* func_801A17A0 */
-s32  Actor_StartMessage(ScriptState* entry_record);
 void func_801D0C04(void);
 
 /* Pause or replay the sequence player for the selected sound entry. */

@@ -489,11 +489,6 @@ MATCH void Menu_InventoryPanelSlideOutRight(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_PanelSlideLeft.inc.c"
 
-/* func_801EA070 */
-MATCH void UI_PanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
-}
-
 /* Panel handler table selected by the shared panel task's state byte; draw helper owned by this overlay. */
 
 /* func_801EA0B0 */
@@ -647,12 +642,9 @@ MATCH void Menu_EquipChoicePanelSlideOutRight(void) {
     Menu_SlidePanelIn();
 }
 
-/* Shared code, placed here for link order. */
-#include "shared/UI_PanelSlideLeft.inc.c"
-
 /* func_801EA900 */
 MATCH void Menu_MasterPanelSlideLeft(void) {
-    MENU_SLIDE_PANEL_LEFT();
+    MENU_RETREAT_PANEL(pos.vx, MENU_PANEL_STEP_X, MENU_PANEL_MASTER_X);
 }
 
 /* func_801EA940 */

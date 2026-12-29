@@ -10,6 +10,8 @@ void Char_RebuildPartyStats(void);
 void Char_RebuildStats(Character* record);
 /* func_80164D2C */
 void Char_PreviewEquip(u8 character_id, u8 slot, u8 item_id, u8* flags, u16* values);
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801651DC */
 s32  Char_AbilityAdd(s32 ability_id, s32 character_index, s32 to_stock, s32 mode);
 /* func_80165280 */

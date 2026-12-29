@@ -7,7 +7,7 @@ count = 1
 reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
 
 [[kept]]
-file = "src/engine/party/party/party_field_walk.c"
+file = "src/engine/party/party/party_script_walk.c"
 kind = "avoid-ub"
 count = 1
 reason = "uninitialized COORD_FRAC(to_x/to_y) read-modify-write before high-half mask clears it; no standard-C form keeps the bytes"
