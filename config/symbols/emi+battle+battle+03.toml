@@ -556,7 +556,7 @@ s_BattlePanelOffsets = { addr = 0x801EAE94, type = "Vec2U8", size = 0x10, source
 g_BattlePanelScrollOffsetsX = { addr = 0x801EAEA4, type = "s8", size = 0xC, source = "Horizontal battle panel offsets indexed by facing or scroll direction." }
 g_BattleCommandLabels = { addr = 0x801EAEB0, type = "u32", size = 0x38, source = "Three-letter captions for the seven radial battle command buttons." }
 g_BattleCommandFrames = { addr = 0x801EAEE8, type = "BattlePanelFrame", size = 0x38, source = "Screen origins and frame geometry for the seven battle command buttons." }
-g_BattlePartyPanelX = { addr = 0x801EAF27, type = "u8", size = 0x3, source = "Horizontal origin of the battle party status panel by party count." }
+g_BattlePartyPanelX = { addr = 0x801EAF27, type = "u8", size = 0x4, source = "Horizontal origin of the battle party status panel by party count." }
 g_BattleCornerTileUVs = { addr = 0x801EAF2C, type = "u8", size = 0x10, source = "UV origin and extent bytes for the four battle window corner tiles." }
 g_BattleCornerTileVs = { addr = 0x801EAF2D, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile V coordinates." }
 g_BattleCornerTileDUs = { addr = 0x801EAF2E, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile U deltas." }

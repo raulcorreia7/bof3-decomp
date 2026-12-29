@@ -60,7 +60,7 @@
 #define BATTLE_CHARACTER_SPRITE_COUNT          0x28
 #define BATTLE_DESERT_SCRIPT_BYTES             12
 #define BATTLE_FULL_FORMATION_COUNT            6
-#define BATTLE_PARTY_PANEL_X_COUNT             3
+#define BATTLE_PARTY_PANEL_X_COUNT             4
 #define BATTLE_ENEMY_PANEL_STEP_COUNT          4
 #define BATTLE_COMMAND_STEP_COUNT              5
 #define BATTLE_COMMAND_PANEL_SUBSTEP_COUNT     3
