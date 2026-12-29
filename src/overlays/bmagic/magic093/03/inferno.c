@@ -150,7 +150,7 @@ MATCH static void BMagic_InfernoSlotUpdate(void) {
 
 /* func_801EF41C */
 MATCH static void BMagic_InfernoFlameColumnUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 6, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

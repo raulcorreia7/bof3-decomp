@@ -38,7 +38,7 @@ static void BMagic_ThunderClapBoltDrawFlash(void);
 
 /* func_801EEDB4 */
 MATCH static void BMagic_ThunderClapBoltUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 1, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();

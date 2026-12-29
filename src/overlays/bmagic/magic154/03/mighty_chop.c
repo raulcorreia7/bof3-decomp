@@ -89,7 +89,7 @@ MATCH void BMagic_MightyChopEnd(void) {
 MATCH static void BMagic_MightyChopBladeUpdate(void) {
     GFX_AddDitheredDrawMode(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicEffectModeHandlers + 2, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 2, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
     }

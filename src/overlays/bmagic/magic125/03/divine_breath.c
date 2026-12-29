@@ -272,7 +272,7 @@ MATCH static void BMagic_DivineBreathSlotUpdate(void) {
 MATCH static void BMagic_DivineBreathMoteUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((s_BMagicDivineBreathBeamStepHandlers + 4), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(s_BMagicDivineBreathBeamStepHandlers, 4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);

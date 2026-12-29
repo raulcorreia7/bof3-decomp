@@ -67,7 +67,7 @@ MATCH void BMagic_PurifyFadeDown(void) {
 
 /* func_801EF038 */
 MATCH static void BMagic_PurifyMoteTask(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicEffectModeHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID_FROM(g_BMagicEffectModeHandlers, 1);
 }
 
 /* func_801EF0D0 */
