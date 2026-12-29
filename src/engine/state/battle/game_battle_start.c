@@ -500,7 +500,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
     ReturnIfOob(scroll_mode & BYTE_MASK, BATTLE_ENC_COUNT);
     ReturnIfOob(g_Game.party_size, AREA_FORMATION_PARTY_COUNT + 1);
     mode = s_BattleEncounters[scroll_mode & BYTE_MASK].scroll_dir;
-    ReturnIfOob(mode, BATTLE_SCROLL_DIR_COUNT);
+    ReturnIfOob(mode, CAMERA_DIR_COUNT);
     g_EncounterOriginX  = origin_x;
     g_EncounterOriginY  = origin_y;
     g_Battle.scroll_dir = mode;

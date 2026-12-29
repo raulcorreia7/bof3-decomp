@@ -1,16 +1,17 @@
 #include "engine/slus/slus.h"
+#include "platform/emi.h"
 
 /* Latches the last CdSync callback result bytes and marks the async sync status. */
 /* func_801621E8 */
 MATCH void CD_OnSync(CDSyncStatus status, u8* result) {
     s32 i;
 
-    result += (i = 7);
+    PORT_EXPR(result += (i = 7), i = 7);
 
     do {
         /* The folded pair preserves the original GCC setup scheduling. */
         FAKE(i++; i--);
-        g_EmiStream.sync_result[i] = *result--;
+        g_EmiStream.sync_result[i] = PORT_EXPR(*result--, result ? result[i] : 0);
     } while (i-- != 0);
 
     if (status == CdlComplete) {
@@ -51,8 +52,10 @@ MATCH void CD_OnReady(u8 status, u8* result) {
     }
 
     state = g_EmiEntryType;
+    Fix_RequireEmi(state < EMI_ENTRY_TYPE_COUNT, 1);
+    Fix_RequireEmi(InBounds(g_EmiRingSlot, EMI_CALLBACK_SLOT_COUNT), 1);
     if ((state == 0) || (state == 4) || (state == 6) || ((u16)(state - 8) < 2) || (state == 10)) {
-        g_EmiEntryTypes[g_EmiEntryType]();
+        g_EmiEntryTypes[PORT_EXPR(g_EmiEntryType, state)]();
     } else {
         slot = g_EmiRingSlot;
         if ((g_EmiRingStates[slot] & 0x80) == 0) {
@@ -80,7 +83,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
             return;
         }
 
-        g_EmiEntryTypes[g_EmiEntryType]();
+        g_EmiEntryTypes[PORT_EXPR(g_EmiEntryType, state)]();
         cursor = &g_EmiRingSlot;
         (*cursor)++;
         if (*cursor == 0x18) {

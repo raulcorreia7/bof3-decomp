@@ -782,7 +782,7 @@ s32 g_LogoVlcBufferIndex, g_LogoCurrentFrame, g_LogoNextFrame;
 volatile s32 g_LogoSlicePending;
 s8 g_LogoCDFilterFile, g_LogoCDFilterChannel, g_LogoStreamLoc;
 static u32 ram[4], frame[] = {0, 0, 17};
-static int attempts;
+static int attempts, failed, missing;
 
 uptr TestAddress(unsigned long address) {
     assert(address > 0 && address < 4);
@@ -804,10 +804,12 @@ int CdControl(u8 command, u8* param, u8* result) {
 }
 int CdRead2(s32 mode) {
     attempts++;
+    if (failed) return 0;
     assert(attempts <= 2);
     return attempts == 2;
 }
 u32 StGetNext(u32** data, u32** header) {
+    if (missing) return 1;
     *data = &ram[1];
     *header = frame;
     return 0;
@@ -821,6 +823,13 @@ int main(void) {
     assert(Logo_StartStream(9) == 0);
     assert(attempts == 2 && g_LogoNextFrame == 17);
     assert(LOGO_VLC_BUFFER(1) == &ram[3]);
+    failed = 1;
+    attempts = 0;
+    assert(Logo_StartStream(9) == -1);
+    assert(attempts == LOGO_CD_ATTEMPTS && g_LogoNextFrame == -1);
+    attempts = failed = 0;
+    missing = 1;
+    assert(Logo_StartStream(9) == -1 && g_LogoNextFrame == -1);
     return 0;
 }
 """,
@@ -1522,5 +1531,92 @@ int main(void) {
         [],
         host_psyq_headers,
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_disc_and_dma_failures(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "disc-and-dma-failures",
+        r"""
+#include <assert.h>
+#include "engine/sys/boot/sys_load_exe.c"
+#include "engine/cd/drive/cd_callbacks.c"
+
+EMIStream g_EmiStream;
+AreaRuntimePointers g_AreaRuntime;
+struct XF_HDR g_LogoHeader;
+static u32 sector[EMI_SECTOR_SIZE / 4], payload[EMI_SECTOR_SIZE / 4];
+static int mode, calls, frames, polls;
+
+uptr TestAddress(unsigned long address) {
+    assert(address == 0x801CE000);
+    return (uptr)payload;
+}
+CdlFILE* CdSearchFile(CdlFILE* file, char* path) {
+    file->size = 2 * EMI_SECTOR_SIZE;
+    return file;
+}
+int CdControl(u8 command, u8* param, u8* result) { return 1; }
+int CdControlB(u8 command, u8* param, u8* result) { return 1; }
+int CdPosToInt(CdlLOC* pos) { return 1; }
+CdlLOC* CdIntToPos(int lba, CdlLOC* pos) { return pos; }
+int CdRead(int count, u32* dst, int speed) {
+    calls++;
+    assert(count == 1);
+    if (mode == 0) return 0;
+    if (dst == sector) {
+        struct XF_HDR header = {0};
+        memcpy(header.key, "PS-X EXE", 8);
+        header.exec.pc0 = header.exec.t_addr = 0x801CE000;
+        header.exec.t_size = mode == 2 ? 0xFFFFF800u : EMI_SECTOR_SIZE;
+        memcpy(dst, &header, sizeof(header));
+    } else {
+        assert(dst == payload);
+    }
+    return 1;
+}
+int CdReadSync(int sync, u8* result) {
+    assert(sync == 1);
+    return mode == 1;
+}
+int VSync(int sync) { frames++; return 0; }
+static s16 ready(s16 type) {
+    ++polls;
+    if (mode == 0) return 0;
+    return mode == 1 ? -1 : polls == 3;
+}
+int main(void) {
+    u8 result[8] = {1,2,3,4,5,6,7,8};
+    g_AreaRuntime.work = (void*)sector;
+    assert(SYS_LoadExe("logo") == -1 && calls == 10 && !frames);
+    calls = 0;
+    mode = 1;
+    assert(SYS_LoadExe("logo") == -1 && calls == 10 && frames == 10 * EMI_STREAM_TIMEOUT_FRAMES);
+    assert(!Fix_DiscIdle(CdReadSync, VSync, 5));
+    calls = 0;
+    mode = 2;
+    assert(SYS_LoadExe("logo") == -1 && calls == 1);
+    calls = 0;
+    mode = 3;
+    assert(SYS_LoadExe("logo") == 0 && calls == 2);
+    CD_OnSync(CdlComplete, result);
+    assert(g_EmiStream.cd_sync_status == 1 && g_EmiStream.sync_result[7] == 8);
+    CD_OnSync(CdlDiskError, NULL);
+    assert(g_EmiStream.cd_sync_status == -1 && g_EmiStream.sync_result[7] == 0);
+    mode = 0;
+    assert(!Fix_VabReady(ready, 0));
+    mode = 1;
+    assert(!Fix_VabReady(ready, 0));
+    mode = 2;
+    polls = 0;
+    assert(Fix_VabReady(ready, 0) && polls == 3);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stderr

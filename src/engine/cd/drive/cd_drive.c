@@ -1,10 +1,12 @@
 #include "engine/slus/slus.h"
+#include "platform/emi.h"
 
 /* Snapshots the target-local EMI callback table and invokes the callback selected by the current loader mode. */
 /* func_80162D18 */
 MATCH void CD_Update(void) {
     Callback callbacks[CD_STATE_COUNT];
 
+    Fix_RequireEmi(InBounds(g_EmiStream.cd_state, CD_STATE_COUNT), 1);
     memcpy(callbacks, g_CDStateHandlers, sizeof(callbacks));
     callbacks[g_EmiStream.cd_state]();
 }
