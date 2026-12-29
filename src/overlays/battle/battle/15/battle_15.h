@@ -1100,17 +1100,6 @@ static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
     }
 }
 
-/* Sets initial side targeting (enemy vs party) and latches the target-selection UI. */
-#define BATTLE_INIT_TARGET_SIDE(is_enemy)                             \
-    if (is_enemy) {                                                   \
-        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE; \
-    } else {                                                          \
-        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE; \
-    }                                                                 \
-    g_Battle.ui_mode         = 1;                                     \
-    g_InputRepeatButtons     = 0;                                     \
-    g_Battle.selection_latch = 1
-
 /* Plays the cancel sound, dismisses target panels, and returns to the command menu. */
 static inline void Battle_CancelCommandTarget(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -1317,12 +1306,6 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
     g_UIPanelCurrent->state           = (u8)(g_UIPanelCurrent->state + 1);
 }
 
-/* Add the queued text message and advance the battle UI state. The member declares temp. */
-#define BATTLE_SHOW_COMMAND_MESSAGE()          \
-    temp = UI_MessageGetText(GAME_TEXT_BLANK); \
-    Battle_AddMessage(2, 0xFF, temp);          \
-    g_Battle.ui_mode += 1;
-
 /* Checks cancel/confirm inputs for a target selector and advances g_Battle.field on press. */
 #define BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, field, cancel_val, confirm_val) \
     (held) = g_PadStates[0].pressed;                                             \
@@ -1342,13 +1325,6 @@ static inline void Battle_ResetCommandPhase(void) {
     g_Battle.ui_step        = 0;
     g_Battle.ui_mode        = 0;
 }
-
-/* Switches party targeting back to the enemy group and plays the cursor move sound. */
-#define BATTLE_SWITCH_TARGET_TO_ENEMY()                       \
-    g_BattleActorTurn->command.target = Battle_TargetNext(3); \
-    g_Battle.ui_mode -= 1u;                                   \
-    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                \
-    return
 
 /* Initializes the shared sheet page, row, active flags, and CLUT for battle grid/gene icon actors. */
 static inline void Battle_InitCommandGridSprite(void) {

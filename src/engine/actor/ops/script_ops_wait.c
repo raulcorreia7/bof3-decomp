@@ -105,9 +105,7 @@ MATCH u8 Script_OpsRunWait(ScriptState* state, ScriptStream base, u8 value) {
             return value;
         case ACTOR_SCRIPT_WAIT_CALL_AREA_SCRIPT:
             area = g_AreaLoads[g_GameArea.area_id];
-            PORT(if (area != NULL && area->area_scripts != NULL &&
-                     ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)] != NULL))(
-                (AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)](area);
+            Script_CallArea(area, state, base);
             value = SELF(Actor)->direction;
             state->cursor += 1;
             break;

@@ -189,11 +189,6 @@ typedef enum AreaActionFadeStep {
     AREA_ACTION_FADE_STEP_COUNT
 } AreaActionFadeStep;
 
-/* Route step handler: advances one script cursor and reports a byte result. */
-
-/* An area script call: the area load record names the routine. */
-typedef void (*AreaScriptCallback)(void* area);
-
 typedef struct AreaActionStepHandlers {
     Callback steps[AREA_ACTION_STEP_COUNT];
 } AreaActionStepHandlers;

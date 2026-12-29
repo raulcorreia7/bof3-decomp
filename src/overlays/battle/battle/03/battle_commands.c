@@ -588,7 +588,7 @@ MATCH void Battle_SelectAbility(void) {
         *battle_half = g_Battle.action->ability_id;
         if (Battle_CanUseAbilityOnTarget() & BYTE_MASK) {
             Battle_CancelTurn(g_Battle.active_battler);
-            PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+            PORT_WHEN(BATTLER_IS_PLAYER(g_Battle.active_battler)) {
                 BATTLE_ACTIVE_PARTY.header.mode = 2;
                 BATTLE_ACTIVE_PARTY.header.step = 0;
             }
@@ -792,7 +792,7 @@ MATCH void Battle_TurnItemName(void) {
     if ((Battle_CanUseItemOnTarget() & BYTE_MASK) != 0) {
         Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
-        PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+        PORT_WHEN(BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             BATTLE_ACTIVE_PARTY.header.mode = 2;
             BATTLE_ACTIVE_PARTY.header.step = 0;
         }
