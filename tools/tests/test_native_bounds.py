@@ -57,7 +57,7 @@ def _build_and_run_bounds(
     build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
     assert build.returncode == 0, build.stderr
     return subprocess.run(
-        [str(exe), *run_args], capture_output=True, text=True, check=False
+        [str(exe), *run_args], capture_output=True, text=True, check=False, timeout=15
     )
 
 
@@ -1368,3 +1368,104 @@ def test_battle_stat_mult_ptr_and_scene_setup_party_bounds(
         extra_flags=asan,
     )
     assert res2.returncode == 0, res2.stderr
+
+
+def test_battle_panel_groups(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "battle-panel-groups",
+        r"""
+#include <assert.h>
+#include "overlays/battle/battle/15/battle_enemy_setup.c"
+
+BattleState g_Battle;
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+static int panels;
+
+u8 UI_PanelOpenTask(u8 index, u8 panel) {
+    assert(index == 12 - panels && panel == 3);
+    panels++;
+    return 0;
+}
+
+int main(void) {
+    int i, dir;
+    g_Battle.enemy_count = BATTLE_ENEMY_SLOT_COUNT;
+    for (dir = 0; dir < BATTLE_SCROLL_DIR_COUNT; ++dir) {
+        g_Battle.scroll_dir = dir;
+        panels = 0;
+        for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+            g_BattleEnemyBattlers[i].header.flags = 1;
+            g_BattleEnemyBattlers[i].enemy_id.byte.type = i;
+        }
+        Battle_PlaceEnemyPanels();
+        assert(panels == BATTLE_ENEMY_SLOT_COUNT);
+        panels = 0;
+        for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+            g_BattleEnemyBattlers[i].header.flags = 0;
+        }
+        Battle_PlaceEnemyPanels();
+        assert(!panels);
+        g_BattleEnemyBattlers[1].header.flags = 1;
+        g_BattleEnemyBattlers[1].enemy_id.byte.type = 0;
+        Battle_PlaceEnemyPanels();
+        assert(panels == 1 && g_UIPanelTasks[12].v.gauge.slot == 4);
+    }
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_script_control_records(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "script-control-records",
+        r"""
+#include <assert.h>
+#include "engine/actor/script/script_labels.c"
+u8 s_ActorScriptLengths[BYTE_VALUE_COUNT];
+#include "engine/area/map/area_setup_script.c"
+#include "engine/area/map/area_skip_setup_branch.c"
+#include "engine/area/map/area_run_setup_chain_body.c"
+#include "engine/area/map/area_skip_setup_chain_body.c"
+#include "engine/area/map/area_skip_setup_if_chain.c"
+
+s16 g_ScriptScenarioId;
+ScenarioState g_ScenarioState;
+u8 s_ScriptOpcodeLengths[SETUP_SCRIPT_OPCODE_COUNT];
+static u8 match(u8** cursor) { return **cursor == 1; }
+const ScriptOpCallback g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT] = {match};
+u8* Area_RunSetupRecord(u8* script) { assert(0); return script; }
+
+int main(void) {
+    u8 bad[] = {0xF2, 0xFF};
+    u8 invalid[] = {0xF0, 0x1F, 0, 0xFE, 0xFF};
+    u8 chain[] = {0xF4, 0, 0xF6, 1, 0xFF};
+    u8 skip[] = {0xF0, 0, 0, 0xF4, 0, 0xFF};
+    u8 nested[] = {0xF0, 0, 1, 0xF1, 0, 0, 0xF9, 7, 0xFE, 0xFD, 0xF9, 8, 0xFE, 0xFF};
+    ScriptState state = {0};
+    u8 labels[] = {0x10, ACTOR_SCRIPT_FLOW_SKIP, 7};
+    state.cursor = ACTOR_SCRIPT_LABEL_FLAG;
+    assert(Script_FindLabel(&state, 7, labels) == 0);
+    s_ActorScriptLengths[0x10] = 1;
+    assert(Script_FindLabel(&state, 7, labels) == 1);
+    Area_RunSetupRecords(bad);
+    Area_RunSetupRecords(invalid);
+    Area_RunSetupRecords(chain);
+    Area_RunSetupRecords(skip);
+    Area_RunSetupRecords(nested);
+    assert(g_ScriptScenarioId == 7);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr

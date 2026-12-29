@@ -55,6 +55,7 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
     u8 flag;
     u8 count;
 
+    ReturnValueIfOob(*cursor & SCRIPT_TEST_MASK, AREA_SCRIPT_TEST_COUNT, Fix_SetupEnd());
     count = 0;
     flag  = 0;
     if (g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK) {
@@ -67,6 +68,7 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
             } else {
                 cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
             }
+            PORT(if (*cursor == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
             if (count != 0) {
                 goto loop_forward;
             }
@@ -84,6 +86,7 @@ MATCH u8* Area_RunSetupIf(u8* cursor) {
             } else {
                 cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
             }
+            PORT(if (*cursor == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
             if (count != 0) {
                 goto loop_backward;
             }
@@ -103,6 +106,7 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
     u8 flag;
     u8 count;
 
+    ReturnValueIfOob(*cursor & SCRIPT_TEST_MASK, AREA_SCRIPT_TEST_COUNT, Fix_SetupEnd());
     count = 0;
     flag  = 0;
     if (!(g_AreaScriptTests[*cursor++ & SCRIPT_TEST_MASK](&cursor) & BYTE_MASK)) {
@@ -115,6 +119,7 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
             } else {
                 cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
             }
+            PORT(if (*cursor == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
             if (count != 0) {
                 goto loop_forward;
             }
@@ -132,6 +137,7 @@ MATCH u8* Area_RunSetupIfNot(u8* cursor) {
             } else {
                 cursor = Area_SkipSetupBlockStep(cursor, (s8*)&flag, &count);
             }
+            PORT(if (*cursor == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
             if (count != 0) {
                 goto loop_backward;
             }
@@ -151,6 +157,7 @@ MATCH static u8* Area_RunSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left) 
     u8 opcode;
 
     opcode = *cursor;
+    PORT(if (opcode == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
     if (opcode >= AREA_SETUP_CONTROL_IF) {
         if (opcode < AREA_SETUP_CONTROL_BLOCK_ELSE) {
             cursor = Area_RunSetupBranch(cursor);
@@ -175,6 +182,7 @@ MATCH static u8* Area_SkipSetupBlockStep(u8* cursor, s8* in_else, u8* ends_left)
     u8 opcode;
 
     opcode = *cursor;
+    PORT(if (opcode == AREA_SETUP_CONTROL_STREAM_END) return cursor;)
     if (opcode >= AREA_SETUP_CONTROL_IF) {
         if (opcode < AREA_SETUP_CONTROL_BLOCK_ELSE) {
             cursor = Area_SkipSetupBranch(cursor);
@@ -223,6 +231,7 @@ MATCH u8* Area_RunSetupBranch(u8* script) {
             script += 1;
             (LOH(g_ScriptScenarioId)) = (s8)scenario_id;
             break;
+            PORT(default : return Fix_SetupEnd();)
     }
     return script;
 }

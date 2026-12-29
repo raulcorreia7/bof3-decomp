@@ -42,6 +42,7 @@ MATCH u8* Area_SkipSetupIfChain(u8* script) {
                 case 0xA:
                     cursor = Area_SkipSetupBranch(cursor);
                     break;
+                    PORT(default : return Fix_SetupEnd();)
             }
         } else {
             cursor += s_ScriptOpcodeLengths[opcode >> 4];

@@ -31,6 +31,7 @@ MATCH u8* Area_RunSetupChainBody(u8* cursor) {
                 case AREA_SETUP_CONTROL_CHAIN_ELSE:
                     cursor += 1;
                     break;
+                    PORT(default : return Fix_SetupEnd();)
             }
         } else {
             cursor = Area_RunSetupRecord(cursor);
