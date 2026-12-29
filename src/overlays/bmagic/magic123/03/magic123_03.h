@@ -7,8 +7,20 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-#define BMAGIC_FROST_BREATH_EFFECT_COUNT    90
-#define BMAGIC_FROST_BREATH_HEX_PHASE_COUNT 8
+#define BMAGIC_FROST_BREATH_EFFECT_COUNT     90
+#define BMAGIC_FROST_BREATH_HEX_PHASE_COUNT  8
+#define BMAGIC_FROST_BREATH_RING_JITTER_MASK 7
+
+/* Rings in the wider margins must not advance the battle random sequence.
+ * The retail draw condition excludes both horizontal edges. */
+PORT_HELPER static inline s32 BMagic_FrostBreathRingJitter(const PartyMember* mote) {
+    s32 x = mote->screen_x.signed_value;
+
+    if (x > 0 && x < SCREEN_WIDTH) {
+        return RANDOM_MASK(BMAGIC_FROST_BREATH_RING_JITTER_MASK);
+    }
+    return (mote->screen_x.value + mote->param.timer) & BMAGIC_FROST_BREATH_RING_JITTER_MASK;
+}
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicFrostBreathEffects[BMAGIC_FROST_BREATH_EFFECT_COUNT];

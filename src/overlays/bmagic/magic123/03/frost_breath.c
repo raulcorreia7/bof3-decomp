@@ -211,7 +211,8 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
     u16      phase;
 
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->timer << 1) + RANDOM_MASK(7);
+    g_ScratchPad.cells.halves[7] =
+        (SELF(PartyMember)->timer << 1) + PORT_EXPR(RANDOM_MASK(7), BMagic_FrostBreathRingJitter(SELF(PartyMember)));
     for (i = 0; i < 6; i++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
