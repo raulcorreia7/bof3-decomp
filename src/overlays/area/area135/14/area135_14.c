@@ -114,7 +114,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
         SetSemiTrans(poly, 0);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     } else if (SELF(Actor)->screen_depth >= 0x1E1) {
-        shade = ((SELF(Actor)->screen_depth & BYTE_MASK) - 0x1E0) << 1;
+        shade = Shl32(((SELF(Actor)->screen_depth & BYTE_MASK) - 0x1E0), 1);
         setRGB0(poly, shade, shade, shade);
         PSX_SET_SEMI_TRANSPARENT(poly);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));

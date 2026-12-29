@@ -1239,8 +1239,8 @@ MATCH void Battle_CenterCamera(void) {
             }
         }
         work                   = SELF(PartyMember);
-        work->pos.x.fixed      = DivSafe(sum_x, count) << 9;
-        work->pos.y.fixed      = DivSafe(sum_y, count) << 9;
+        work->pos.x.fixed      = Shl32(DivSafe(sum_x, count), 9);
+        work->pos.y.fixed      = Shl32(DivSafe(sum_y, count), 9);
         COORD_INT(work->pos.z) = DivSafe(sum_span, count);
     }
 }

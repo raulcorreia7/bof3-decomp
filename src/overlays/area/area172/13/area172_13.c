@@ -469,7 +469,7 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_a.vx - rsin(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_a.vx + rcos(work->spin_angle) * work->vertex_a.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_a.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_a.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -479,7 +479,7 @@ MATCH static void Area_TeepoDrawDebrisPiece(const SpinEffect* spin) {
         ((rcos(work->spin_angle) * work->vertex_b.vx - rsin(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
     point[1] =
         ((rsin(work->spin_angle) * work->vertex_b.vx + rcos(work->spin_angle) * work->vertex_b.vy) >> 8) * work->scale;
-    point[2] = (work->vertex_b.vz << 12) * work->scale;
+    point[2] = (Shl32(work->vertex_b.vz, 12)) * work->scale;
     point[0] += work->origin.x;
     point[1] += work->origin.y;
     point[2] += work->origin.z;
@@ -711,8 +711,8 @@ MATCH static void Area_TeepoDrift(void) {
 
     if (g_ScriptVars[0] < 7) {
         work = SELF(Actor);
-        work->pos.x.fixed += g_AreaTeepoShakeOffsets[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= g_AreaTeepoShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.x.fixed += Shl32(g_AreaTeepoShakeOffsets[work->counter & 0xF], 11);
+        work->pos.y.fixed -= Shl32(g_AreaTeepoShakeOffsets[work->counter & 0xF], 11);
         work->counter--;
         g_GameState->u.field.slide_counter -= 2;
     } else {

@@ -413,7 +413,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
     PSX_SET_SEMI_TRANSPARENT(prim);
     screen.vx = (u32)particle->scale >> 6;
     pos       = particle->pos;
-    pos.vz <<= 8;
+    pos.vz    = Shl32(pos.vz, 8);
     Game_ProjectWorldPoint(&pos, &screen, &scale);
     Camera_ProjectPoint((s32*)&pos, &screen);
     prim->x0 = prim->x2 = screen.vx - scale.vx;

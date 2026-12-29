@@ -44,7 +44,7 @@
     q1        = quad + 1;                                                                                       \
     q2        = quad + 2;                                                                                       \
     q3        = quad + 3;                                                                                       \
-    base_size = (2 - width) << 8;                                                                               \
+    base_size = Shl32(2 - width, 8);                                                                            \
     size      = base_size;                                                                                      \
     setVector(quad, x_high - size, y_high - size, 0);                                                           \
     setVector(q1, x_high + size, y_high - size, 0);                                                             \

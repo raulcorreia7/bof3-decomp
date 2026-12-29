@@ -27,12 +27,12 @@ MATCH s8 Actor_MovementInit(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
         SELF(Actor)->param.value = 0;
     }
     SELF(Actor)->counter = 16 / size;
-    SELF(Actor)->vel.z   = vz_start << 8;
+    SELF(Actor)->vel.z   = Shl32(vz_start, 8);
 
     if ((u8)(Actor_GetOwner()) != 2) {
         if (span != 0) {
-            SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->counter * span);
-            SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->counter * span);
+            SELF(Actor)->vel.x = (Shl32(dir_x, 15)) / (SELF(Actor)->counter * span);
+            SELF(Actor)->vel.y = (Shl32(dir_y, 15)) / (SELF(Actor)->counter * span);
         } else {
             SELF(Actor)->vel.y = 0;
             SELF(Actor)->vel.x = 0;
@@ -41,8 +41,8 @@ MATCH s8 Actor_MovementInit(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
     } else {
         g_AreaCameraSpeed           = size * 8;
         g_AreaCameraHeightDelta     = 0;
-        g_AreaCamera.scroll_x.fixed = g_PartyPos.x.fixed + (dir_x << 15);
-        g_AreaCamera.scroll_y.fixed = g_PartyPos.y.fixed + (dir_y << 15);
+        g_AreaCamera.scroll_x.fixed = g_PartyPos.x.fixed + (Shl32(dir_x, 15));
+        g_AreaCamera.scroll_y.fixed = g_PartyPos.y.fixed + (Shl32(dir_y, 15));
         SELF(Actor)->vars[1]        = 2;
     }
     return 1;

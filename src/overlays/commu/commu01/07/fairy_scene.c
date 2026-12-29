@@ -546,8 +546,8 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
             }
             cursor                                       = &g_SaveData.scene_event.selection;
             g_SaveData.fairy_rooms[(*cursor - 1) * 2][0] = g_FairySelectedIndex + 4;
-            g_FairyRoomSubtypes[(*cursor - 1) << 3]      = g_FairySelectedSubtype;
-            g_FairyRoomStyles[(*cursor - 1) << 3]        = g_FairySelectedStyle;
+            g_FairyRoomSubtypes[Shl32(*cursor - 1, 3)]   = g_FairySelectedSubtype;
+            g_FairyRoomStyles[Shl32(*cursor - 1, 3)]     = g_FairySelectedStyle;
             g_FairyCursorColumn                          = g_FairySavedCursorColumn;
             g_FairyCursorGridRow                         = g_FairySavedCursorGridRow;
             g_FairyCursorZone                            = g_FairySavedCursorZone;

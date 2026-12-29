@@ -212,8 +212,8 @@ MATCH static void Scene_ArmBuildQuad(Scena03Quad* quad) {
     u8     i;
 
     i  = 0;
-    dx = (quad->length * rcos(quad->angle)) << 4;
-    dy = (quad->length * rsin(quad->angle)) << 4;
+    dx = Shl32((quad->length * rcos(quad->angle)), 4);
+    dy = Shl32((quad->length * rsin(quad->angle)), 4);
     MATH_SetIdentity(&mat);
     RotMatrixY(quad->rotation_y, &mat);
     RotMatrixZ(quad->rotation_z, &mat);

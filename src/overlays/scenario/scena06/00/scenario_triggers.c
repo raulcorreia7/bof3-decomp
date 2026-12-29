@@ -230,10 +230,10 @@ MATCH s8 Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 
         SELF(Actor)->param.value = 0;
     }
     SELF(Actor)->counter = 16 / size;
-    SELF(Actor)->vel.z   = vz_start << 8;
+    SELF(Actor)->vel.z   = Shl32(vz_start, 8);
     if (span != 0) {
-        SELF(Actor)->vel.x = (dir_x << 15) / (SELF(Actor)->counter * span);
-        SELF(Actor)->vel.y = (dir_y << 15) / (SELF(Actor)->counter * span);
+        SELF(Actor)->vel.x = (Shl32(dir_x, 15)) / (SELF(Actor)->counter * span);
+        SELF(Actor)->vel.y = (Shl32(dir_y, 15)) / (SELF(Actor)->counter * span);
     } else {
         SELF(Actor)->vel.y = 0;
         SELF(Actor)->vel.x = 0;

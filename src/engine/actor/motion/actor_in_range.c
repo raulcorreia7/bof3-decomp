@@ -13,14 +13,14 @@ MATCH u8 Actor_IsInRange(s32 pos_x, s32 pos_y, s16 z, s32 reach, Actor* record) 
 
     height = abs(COORD_INT(record->pos.z) - z);
     reach += record->voice_flags.scene_flag;
-    if (height > (reach << 7) + 0x100) {
+    if (height > (Shl32(reach, 7)) + 0x100) {
         return 0;
     }
     step_x = record->vel.x * record->timer;
     step_y = record->vel.y * record->timer;
     x      = record->pos.x.fixed + step_x;
     y      = record->pos.y.fixed + step_y;
-    bound  = (reach + 2) << 15;
+    bound  = Shl32(reach + 2, 15);
     if (abs(pos_x - x) < bound) {
         if (abs(pos_y - y) < bound) {
             return 1;

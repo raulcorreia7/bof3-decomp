@@ -399,8 +399,8 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
             prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
             prim->clut  = getClut(160, 483);
             /* the band fades from its bottom row toward the top of the pillar */
-            setRGB0(prim, (0x3F - row) * (level << 1) / 0x80, (0x3F - row) * level / 0x80,
-                    (0x3F - row) * (level << 1) / 0x80);
+            setRGB0(prim, (0x3F - row) * (Shl32(level, 1)) / 0x80, (0x3F - row) * level / 0x80,
+                    (0x3F - row) * (Shl32(level, 1)) / 0x80);
             GFX_AddPrim(4, sizeof(POLY_FT4));
         }
 

@@ -284,7 +284,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
             g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] + ANGLE_90) & ANGLE_MASK;
             radius                       = rsin(inner_angle);
             previous_iteration           = iteration - 1;
-            radius                       = FIXED_MUL((radius * 3) << 1, previous_iteration) + 4;
+            radius                       = FIXED_MUL(Shl32(radius * 3, 1), previous_iteration) + 4;
             g_ScratchPad.cells.halves[0] = previous_iteration * 18 + radius;
             g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
             prim->x1                     = g_ScratchPad.cells.halves[6] +
@@ -292,7 +292,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
             prim->y1                     = g_ScratchPad.cells.halves[7] +
                                            FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
             radius                       = rsin(outer_angle);
-            radius                       = FIXED_MUL((radius * 3) << 1, iteration) + 4;
+            radius                       = FIXED_MUL(Shl32(radius * 3, 1), iteration) + 4;
             g_ScratchPad.cells.halves[0] = iteration * 18 + radius;
             g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
             prim->x3                     = g_ScratchPad.cells.halves[4] +
@@ -313,7 +313,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
             PSX_SET_SEMI_TRANSPARENT(prim);
             g_ScratchPad.cells.halves[2] = (g_ScratchPad.cells.halves[1] - ANGLE_90) & ANGLE_MASK;
             radius                       = rsin(inner_angle);
-            radius                       = FIXED_MUL((radius * 3) << 1, previous_iteration) + 4;
+            radius                       = FIXED_MUL(Shl32(radius * 3, 1), previous_iteration) + 4;
             g_ScratchPad.cells.halves[0] = previous_iteration * 18 + radius;
             g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
             setXY0(prim,
@@ -322,7 +322,7 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
                    g_ScratchPad.cells.halves[7] +
                        FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]));
             radius                       = rsin(outer_angle);
-            radius                       = FIXED_MUL((radius * 3) << 1, iteration) + 4;
+            radius                       = FIXED_MUL(Shl32(radius * 3, 1), iteration) + 4;
             g_ScratchPad.cells.halves[0] = iteration * 18 + radius;
             g_ScratchPad.cells.halves[0] = g_ScratchPad.cells.halves[0] / SELF(PartyMember)->param.timer + 1;
             prim->x2                     = g_ScratchPad.cells.halves[4] +

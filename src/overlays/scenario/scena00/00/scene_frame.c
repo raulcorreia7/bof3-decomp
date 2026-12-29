@@ -709,14 +709,14 @@ MATCH static void Scene_BladesDraw(void) {
     v2y = (u32)(size * rsin(angle)) >> 8;
 
     setVector(&v[0], 0, 0, 0);
-    setVector(&v[1], size << 4, 0, 0);
+    setVector(&v[1], Shl32(size, 4), 0, 0);
     setVector(&v[2], v2x, v2y, 0);
 
     v2x = (u32)(size * rcos(172)) >> 8;
     v2y = (u32)(size * rsin(172)) >> 8;
 
     setVector(&v[3], 0, 0, 0);
-    setVector(&v[4], size << 4, 0, 0);
+    setVector(&v[4], Shl32(size, 4), 0, 0);
     setVector(&v[5], v2x, v2y, 0);
 
     i = 0;
@@ -778,7 +778,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
     prim = GFX_CURSOR(POLY_G3);
 
     setVector(&v[0], 0, 0, 0);
-    setVector(&v[1], size << 4, 0, 0);
+    setVector(&v[1], Shl32(size, 4), 0, 0);
     setVector(&v[2], v2x, v2y, 0);
 
     SetPolyG3(prim);

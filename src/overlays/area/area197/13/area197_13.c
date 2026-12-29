@@ -418,8 +418,8 @@ MATCH void Area_ChimeraShakeStart(void) {
 /* func_801F3FC0 */
 MATCH static void Area_ChimeraShakeStep(void) {
     if (SELF(Actor)->counter != 0) {
-        SELF(Actor)->pos.x.fixed += g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF] << 11;
+        SELF(Actor)->pos.x.fixed += Shl32(g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF], 11);
+        SELF(Actor)->pos.y.fixed -= Shl32(g_AreaChimeraShakeOffsets[SELF(Actor)->counter & 0xF], 11);
         SELF(Actor)->counter -= 1;
         g_CurrentActor->script_cursor -= 2;
     } else {

@@ -86,15 +86,15 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
     corner[2]   = AREA_CELL_CORNER(*cell_next, 0) + heights[next] * g_AreaHeightOffsetEnabled;
     corner[3]   = AREA_CELL_CORNER(*cell_below, 1) + *heights_below * g_AreaHeightOffsetEnabled;
     if ((corner[0] >= corner[1]) & (corner[0] >= corner[2]) & (corner[0] >= corner[3])) {
-        return corner[0] << 5;
+        return Shl32(corner[0], 5);
     }
     if ((corner[1] >= corner[2]) & (corner[1] >= corner[3])) {
-        return corner[1] << 5;
+        return Shl32(corner[1], 5);
     }
     if (corner[2] < corner[3]) {
-        return corner[3] << 5;
+        return Shl32(corner[3], 5);
     }
-    return corner[2] << 5;
+    return Shl32(corner[2], 5);
 }
 
 /* The height step at the 16.16 point (x, y) for one facing: 0 off the grid, the corner rise on a

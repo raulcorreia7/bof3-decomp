@@ -106,8 +106,8 @@ MATCH void BMagic_RingBandFade(void) {
         g_ScratchPadVectors[3].vx    = FIXED_MUL(rcos(i << 7), g_ScratchPad.cells.halves[2]);                        \
         g_ScratchPadVectors[3].vy    = FIXED_MUL(rsin(i << 7), g_ScratchPad.cells.halves[2]);                        \
         g_ScratchPadVectors[3].vz    = 0;                                                                            \
-        x                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.x.fixed;            \
-        y                            = (g_ScratchPadVectors[1].vx << 9) + SELF(PartyMember)->pos.y.fixed;            \
+        x                            = (Shl32(g_ScratchPadVectors[1].vx, 9)) + SELF(PartyMember)->pos.x.fixed;       \
+        y                            = (Shl32(g_ScratchPadVectors[1].vx, 9)) + SELF(PartyMember)->pos.y.fixed;       \
         tpage                        = getTPage(TPAGE_DEPTH_4BIT, (ABR), 320, 256);                                  \
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, 0);                                                      \
         Area_CellAddPrim(x, y, 2, sizeof(DR_MODE));                                                                  \

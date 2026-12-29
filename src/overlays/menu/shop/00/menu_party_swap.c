@@ -330,8 +330,8 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
             } while (i < g_PartySize);
         }
         if (mode != CHAR_ID_GARR && g_Game.members[0].chr.character_id == CHAR_ID_GARR) {
-            g_Game.members[0].pos.x.fixed += g_ShopFacingSteps[g_Game.members[0].facing].vx << 15;
-            g_Game.members[0].pos.y.fixed += g_ShopFacingSteps[g_Game.members[0].facing].vy << 15;
+            g_Game.members[0].pos.x.fixed += Shl32(g_ShopFacingSteps[g_Game.members[0].facing].vx, 15);
+            g_Game.members[0].pos.y.fixed += Shl32(g_ShopFacingSteps[g_Game.members[0].facing].vy, 15);
         }
         if (!(g_ScenarioState.flags_01 & SCENARIO_STATE_SCRIPT_ACTIVE)) {
             g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;

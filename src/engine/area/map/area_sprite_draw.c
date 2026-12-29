@@ -142,8 +142,8 @@ MATCH void Area_DrawObjectSprite(void) {
             tint        = SELF(Actor)->tint.rgb.b - 0x80;
             prim->b0    = tint;
             tpage       = getTPage(SELF(Actor)->palette_8bit ? 1 : 0, SELF(Actor)->tint.rgb.flags,
-                                   ((SELF(Actor)->sheet_page + page_offset) % 16) << 6,
-                                   ((SELF(Actor)->sheet_page + page_offset) / 16) << 8);
+                                   Shl32(((SELF(Actor)->sheet_page + page_offset) % 16), 6),
+                                   Shl32(((SELF(Actor)->sheet_page + page_offset) / 16), 8));
             prim->tpage = tpage;
             prim->clut  = clut;
             SetSemiTrans(prim, (SELF(Actor)->header.flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0);

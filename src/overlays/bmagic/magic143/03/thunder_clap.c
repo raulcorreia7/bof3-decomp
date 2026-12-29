@@ -239,10 +239,10 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), *radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), *radius),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), *radius),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), *radius));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), *radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), *radius),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), *radius),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), *radius));
         setRGB0(prim, SELF(PartyMember)->timer * 8, SELF(PartyMember)->timer * 8, SELF(PartyMember)->timer * 6);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

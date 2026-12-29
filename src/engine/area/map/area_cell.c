@@ -298,7 +298,7 @@ MATCH void Area_CellDrawRing(void) {
                             if (((height_sample & BYTE_MASK) ^ 0x80) < *min_corner_height) {
                                 *min_corner_height = height_sample ^ 0x80;
                             }
-                            VIEWPORT_EMIT_CELL_PACKET(packet_index, (draw_row << 0x18) |
+                            VIEWPORT_EMIT_CELL_PACKET(packet_index, (Shl32(draw_row, 0x18)) |
                                                                         (cell->prim_slot & AREA_CELL_PRIM_MASK) |
                                                                         (*min_corner_height << 0x10));
                         } else {
@@ -322,7 +322,7 @@ MATCH void Area_CellDrawRing(void) {
                             g_ScratchPadVectors[0].vx = east_x;
                             wall_y                    = cell->tile_y;
                             wall_y -= 0x80;
-                            wall_y <<= 7;
+                            wall_y                    = Shl32(wall_y, 7);
                             g_ScratchPadVectors[0].vy = wall_y - AREA_CELL_HALF;
                             {
                                 s8* height_row;
@@ -355,7 +355,7 @@ MATCH void Area_CellDrawRing(void) {
                             LOWU(wall_packet->x1) = LOWU(wall_top_source->x3);
                             wall_x                = cell->tile_x;
                             wall_x -= 0x80;
-                            wall_x <<= 7;
+                            wall_x                    = Shl32(wall_x, 7);
                             g_ScratchPadVectors[0].vx = wall_x - AREA_CELL_HALF;
                             south_y                   = cell->tile_y;
                             south_y <<= 7;

@@ -265,7 +265,7 @@ MATCH void Area_DesertManmoDrawSweep(void) {
     if (abs(0x80 - SELF(Actor)->timer) >= 0x41) {
         shade[1] = 0x80 - abs(0x80 - SELF(Actor)->timer);
     } else {
-        shade[1] = ((rcos((SELF(Actor)->timer - 0x40) << 5) >> 7) + 0x60) >> 1;
+        shade[1] = ((rcos(Shl32((SELF(Actor)->timer - 0x40), 5)) >> 7) + 0x60) >> 1;
     }
     size[0] = -(SELF(Actor)->timer & 0x3F);
     size[1] = -((SELF(Actor)->timer << 1) & 0x3F);

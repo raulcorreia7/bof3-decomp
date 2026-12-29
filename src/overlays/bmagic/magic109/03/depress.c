@@ -128,9 +128,9 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
     for (ring = 0; ring < BMAGIC_SWIRL_RINGS + 1; ring++) {
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
             g_BMagicSwirlTexOffsets[ring][segment].x =
-                FIXED_MUL(rsin(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
+                FIXED_MUL(rsin(Shl32(segment, 8)) * ring, (SELF(Magic109Task)->radius >> 3));
             g_BMagicSwirlTexOffsets[ring][segment].y =
-                FIXED_MUL(rcos(segment << 8) * ring, (SELF(Magic109Task)->radius >> 3));
+                FIXED_MUL(rcos(Shl32(segment, 8)) * ring, (SELF(Magic109Task)->radius >> 3));
         }
     }
     move.x = SELF(Magic109Task)->screen_x.value - SELF(Magic109Task)->radius;
@@ -141,16 +141,16 @@ MATCH static void BMagic_SwirlDraw(s32 twist) {
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS, getTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF,
                                                                     BMAGIC_SWIRL_TEXTURE_X, BMAGIC_SWIRL_TEXTURE_Y));
     for (ring = 0; ring < BMAGIC_SWIRL_SEGMENTS; ring++) {
-        g_BMagicSwirlOuter[ring].x = FIXED_MUL(rsin(ring << 8), SELF(Magic109Task)->radius);
-        g_BMagicSwirlOuter[ring].y = FIXED_MUL(rcos(ring << 8), SELF(Magic109Task)->radius);
+        g_BMagicSwirlOuter[ring].x = FIXED_MUL(rsin(Shl32(ring, 8)), SELF(Magic109Task)->radius);
+        g_BMagicSwirlOuter[ring].y = FIXED_MUL(rcos(Shl32(ring, 8)), SELF(Magic109Task)->radius);
     }
     for (ring = BMAGIC_SWIRL_RINGS - 1; ring >= 0; ring--) {
         ring_angle += twist * (BMAGIC_SWIRL_RINGS - ring);
         for (segment = 0; segment < BMAGIC_SWIRL_SEGMENTS; segment++) {
             g_BMagicSwirlInner[segment].x =
-                FIXED_MUL(rsin(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
+                FIXED_MUL(rsin(ring_angle + (Shl32(segment, 8))) * ring, (SELF(Magic109Task)->radius >> 3));
             g_BMagicSwirlInner[segment].y =
-                FIXED_MUL(rcos(ring_angle + (segment << 8)) * ring, (SELF(Magic109Task)->radius >> 3));
+                FIXED_MUL(rcos(ring_angle + (Shl32(segment, 8))) * ring, (SELF(Magic109Task)->radius >> 3));
         }
         outer = g_BMagicSwirlOuter;
         inner = g_BMagicSwirlInner;

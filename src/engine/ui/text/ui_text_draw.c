@@ -288,14 +288,14 @@ MATCH void UI_TextDrawGlyphString(s16 x, s16 y, u32 clut, const u8* text) {
             } else {
                 v0b = t1;
             }
-            sprite->u0 = ((t1 - ((v0b >> 5) << 5)) << 3);
+            sprite->u0 = (Shl32((t1 - (Shl32(v0b >> 5, 5))), 3));
             cb         = *p;
             if (((cb) - ' ') < 0) {
                 v0a = (cb)-1;
             } else {
                 v0a = (cb) - ' ';
             }
-            sprite->v0 = ((v0a >> 5) << 3);
+            sprite->v0 = (Shl32(v0a >> 5, 3));
             setXY0(sprite, X, Y);
             SetSprt8(sprite);
             PSX_SET_SEMI_TRANSPARENT(sprite);

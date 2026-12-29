@@ -442,7 +442,7 @@ MATCH static void Area_AngelTowerSpinTrailsOut(void) {
         g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
         g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
 
-        Area_AngelTowerDrawTrail((SELF(Actor)->timer - 8) << 2, 0x1E, i << 10, 0x10);
+        Area_AngelTowerDrawTrail(Shl32((SELF(Actor)->timer - 8), 2), 0x1E, Shl32(i, 10), 0x10);
         i++;
     } while (i < 4);
 

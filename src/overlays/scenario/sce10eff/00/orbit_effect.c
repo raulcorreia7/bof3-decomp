@@ -122,7 +122,7 @@ MATCH void Scene_DrawBandLines(void) {
             vec[0]  = 0;
             cell[0] = page;
             vec[1]  = FIXED_MUL(rsin(page), cell[-1]);
-            vec[2]  = -(i << 6);
+            vec[2]  = -(Shl32(i, 6));
             RotTransPers((SVECTOR*)vec, (s32*)&prim->x1, &p, &flag);
             setRGB0(prim, cell[1], cell[1], 32);
             cell[1] = (rand() + 0x40) & 0x3F;

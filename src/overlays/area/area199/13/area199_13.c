@@ -361,7 +361,7 @@ MATCH static void Area_DrawLightPillar(void) {
     if (abs(0x80 - SELF(Actor)->header.step) > 0x40) {
         shade[1] = 0x80 - abs(0x80 - SELF(Actor)->header.step);
     } else {
-        shade[1] = ((rcos((SELF(Actor)->header.step - 0x40) << 5) >> 7) + 0x60) >> 1;
+        shade[1] = ((rcos(Shl32((SELF(Actor)->header.step - 0x40), 5)) >> 7) + 0x60) >> 1;
     }
     size[0] = SELF(Actor)->header.step & 0x3F;
     size[1] = (SELF(Actor)->header.step * 2) & 0x3F;

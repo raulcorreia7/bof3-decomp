@@ -597,9 +597,11 @@ MATCH void Battle_EnemyUpdateIdle(void) {
         }
         work = SELF(PartyMember);
         if (work->facing == FACING_UP || work->facing == FACING_RIGHT) {
-            work->pos.x.fixed = g_BattleEffects[work->slot].pos.x.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+            work->pos.x.fixed =
+                g_BattleEffects[work->slot].pos.x.fixed + (Shl32(g_BattleEffects[work->slot].arg.sway, 9));
         } else {
-            work->pos.y.fixed = g_BattleEffects[work->slot].pos.y.fixed + (g_BattleEffects[work->slot].arg.sway << 9);
+            work->pos.y.fixed =
+                g_BattleEffects[work->slot].pos.y.fixed + (Shl32(g_BattleEffects[work->slot].arg.sway, 9));
         }
     }
     if (!(g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_SKIP_ACTION_STEP)) {

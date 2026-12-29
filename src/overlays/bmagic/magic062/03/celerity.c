@@ -361,10 +361,10 @@ MATCH void BMagic_BuffSpikeDrawGlow(s32 shade) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY3(prim, SELF(PartyMember)->screen_x.value, SELF(PartyMember)->screen_y.value,
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin((i + 1) << 9), g_ScratchPad.cells.halves[0]),
-               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos((i + 1) << 9), g_ScratchPad.cells.halves[0]));
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_x.value + FIXED_MUL(rsin(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]),
+               SELF(PartyMember)->screen_y.value + FIXED_MUL(rcos(Shl32(i + 1, 9)), g_ScratchPad.cells.halves[0]));
         setRGB0(prim, g_ScratchPad.cells.halves[4], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[6]);
         setRGB1(prim, 1, 1, 1);
         setRGB2(prim, 1, 1, 1);

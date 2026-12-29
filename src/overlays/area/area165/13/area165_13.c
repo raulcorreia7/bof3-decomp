@@ -71,7 +71,7 @@ MATCH void Area_SampleGateClose(void) {
 
     screen_y              = SELF(Actor)->screen_y - 0x10;
     SELF(Actor)->screen_y = screen_y;
-    if ((screen_y << 0x10) <= 0) {
+    if ((Shl32(screen_y, 0x10)) <= 0) {
         if (g_GameRequest == GAME_REQUEST_IDLE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         }

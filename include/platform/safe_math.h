@@ -40,6 +40,7 @@
   #define RemSafe(val, den)                      ((val) % (den))
   #define ModSafe(val, den)                      ((val) % (den))
   #define ModSafeU32(val, den)                   ((val) % (den))
+  #define MulWrap32(a, b)                        ((a) * (b))
   #define Shl32(value, shift)                    ((value) << (shift))
   #define ShiftMask(shift)                       (shift)
   #define MinS32(a, b)                           ((a) < (b) ? (a) : (b))
@@ -113,6 +114,11 @@ PORT_HELPER static inline s32 ModSafe(s32 val, s32 den) {
 
 PORT_HELPER static inline u32 ModSafeU32(u32 val, u32 den) {
     return den != 0u ? val % den : 0u;
+}
+
+/* The R3000 stores the low product word before fixed-point rescaling. */
+PORT_HELPER static inline s32 MulWrap32(s32 a, s32 b) {
+    return (s32)((u32)a * (u32)b);
 }
 
 PORT_HELPER static inline s32 Shl32(s32 value, u32 shift) {

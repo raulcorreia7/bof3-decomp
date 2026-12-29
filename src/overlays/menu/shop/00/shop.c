@@ -513,7 +513,7 @@ MATCH void Shop_BuyChooseMember(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if ((Item_GetEquipability(g_ShopItemCategory, g_ShopItemId) >>
-             g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]]) &
+             ShiftMask(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]])) &
             1) {
             for (i = 0; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
                 if (i == (s8)g_InoculationCursor) {

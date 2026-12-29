@@ -23,7 +23,9 @@ MATCH s32 MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_poi
 
     first_x = first_point->vx;
     first_y = first_point->vy;
-    winding = ((first_x - origin->vx) * (second_point->vy - first_y)) -
-              ((first_y - origin->vy) * (second_point->vx - first_x));
+    winding = PORT_EXPR(((first_x - origin->vx) * (second_point->vy - first_y)) -
+                            ((first_y - origin->vy) * (second_point->vx - first_x)),
+                        (u32)(first_x - origin->vx) * (u32)(second_point->vy - first_y) -
+                            (u32)(first_y - origin->vy) * (u32)(second_point->vx - first_x));
     return winding;
 }

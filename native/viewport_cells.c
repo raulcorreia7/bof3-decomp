@@ -27,9 +27,7 @@ PORT_HELPER void Viewport_InvalidateCellCache(void) {
     s_AreaWsCacheGen++;
 }
 
-PORT_HELPER POLY_FT4 (*Area_GetExtendedPrims(void))[GFX_BUFFER_COUNT] {
-    return s_AreaWsExtPrims;
-}
+PORT_HELPER POLY_FT4 (*Area_GetExtendedPrims(void)) [GFX_BUFFER_COUNT] { return s_AreaWsExtPrims; }
 
 PORT_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     s32 zoom_pad;
@@ -50,7 +48,7 @@ PORT_HELPER static int Viewport_ComputeRingExtents(ViewportRingExtents* out) {
     }
     out->active_inset = MaxS32(out->active_inset, 0);
     zoom_pad          = (g_AreaCameraOffsetZ > 0) ? (g_AreaCameraOffsetZ / VIEWPORT_ZOOM_PAD_DIV) : 0;
-    out->pad_c = MinS32(DecompWs_ExtPadCols(out->margin, out->rotated) + zoom_pad, VIEWPORT_EXT_MAX_PAD_COLS);
+    out->pad_c        = MinS32(DecompWs_ExtPadCols(out->margin, out->rotated) + zoom_pad, VIEWPORT_EXT_MAX_PAD_COLS);
     out->pad_r = MinS32(DecompWs_ExtPadRows(out->margin, out->rotated) + zoom_pad * 2, VIEWPORT_EXT_MAX_PAD_ROWS);
     return 1;
 }
@@ -86,162 +84,163 @@ PORT_HELPER void Area_CellDrawExtendedRing(void) {
         const s32 cull_left  = HOOK_VIEWPORT_LEFT();
         const s32 cull_right = HOOK_VIEWPORT_RIGHT();
 
-    for (px = -ext.pad_r; px <= VIEWPORT_CELL_LAST_SLICE + ext.pad_r; px++) {
-        s32 clamped_row = ClampS32(px, 0, AREA_CELL_GRID_ROWS - 2);
-        for (py = -ext.pad_c; py < AREA_CELL_GRID_COLS + ext.pad_c; py++) {
-            s32       tile_x;
-            s32       tile_y;
-            u16       tile;
-            s8*       heights;
-            s8*       next_row_heights;
-            u32*      entry;
-            u32       tile_word;
-            u32       east_word;
-            u32       south_word;
-            s32       flags;
-            s32       has_east;
-            s32       has_south;
-            s32       corner_x;
-            s32       corner_y;
-            s32       sz;
-            s32       sz1;
-            s32       sz2;
-            s32       sz3;
-            POLY_FT4* top_prim;
-            POLY_FT4* wall_prim;
+        for (px = -ext.pad_r; px <= VIEWPORT_CELL_LAST_SLICE + ext.pad_r; px++) {
+            s32 clamped_row = ClampS32(px, 0, AREA_CELL_GRID_ROWS - 2);
+            for (py = -ext.pad_c; py < AREA_CELL_GRID_COLS + ext.pad_c; py++) {
+                s32       tile_x;
+                s32       tile_y;
+                u16       tile;
+                s8*       heights;
+                s8*       next_row_heights;
+                u32*      entry;
+                u32       tile_word;
+                u32       east_word;
+                u32       south_word;
+                s32       flags;
+                s32       has_east;
+                s32       has_south;
+                s32       corner_x;
+                s32       corner_y;
+                s32       sz;
+                s32       sz1;
+                s32       sz2;
+                s32       sz3;
+                POLY_FT4* top_prim;
+                POLY_FT4* wall_prim;
 
-            if (DecompWs_InMainRingCell(px, py, g_AreaMap.grid_row, ext.active_inset)) {
-                continue;
-            }
-            tile_x = DecompWs_ExtTileX(origin_x, px, py);
-            tile_y = DecompWs_ExtTileY(origin_y, px, py);
-            if (tile_x <= 0 || tile_x >= width - 1 || tile_y <= 0 || tile_y >= height - 1) {
-                g_AreaBackdropFlags |= 1;
-                continue;
-            }
-            tile = AREA_MAP_GRID[tile_x + tile_y * width];
-            if (tile == 0) {
-                g_AreaBackdropFlags |= 1;
-                continue;
-            }
-            if (ext_count + 3 > VIEWPORT_EXT_CELL_CAPACITY) {
-                return;
-            }
-            heights                   = (s8*)AREA_MAP_CELLS + tile_y * width * 4 + tile_x * 4;
-            g_ScratchPadVectors[0].vx = (tile_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-            g_ScratchPadVectors[0].vy = (tile_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-            g_ScratchPadVectors[0].vz = -(heights[0] * 0x10);
-            gte_ldv0(&g_ScratchPadVectors[0]);
-            gte_rtps();
-            gte_stsz(&sz);
-            gte_stsxy(screen_xy);
-            if (sz <= 16 || DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, ext.rotated) ||
-                VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
-                continue;
-            }
-
-            top_prim = &s_AreaWsExtPrims[ext_count++][bank];
-            SetPolyFT4(top_prim);
-            SetShadeTex(top_prim, 0);
-            entry     = &AREA_MAP_TILES[tile];
-            tile_word = *entry++;
-            flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);
-            Area_ApplyTileToQuad(tile_word, top_prim, 1);
-
-            next_row_heights = heights + width * 4;
-            south_word       = 0;
-            has_south        = (next_row_heights[0] < heights[2]) | (next_row_heights[1] < heights[3]);
-            if (has_south) {
-                south_word = *entry++;
-                flags |= (south_word & 0x40000000) >> 18;
-            }
-            east_word = 0;
-            has_east  = (heights[4] < heights[1]) | (heights[6] < heights[3]);
-            if (has_east) {
-                east_word = *entry;
-                if (east_word != 0) {
-                    flags |= (east_word & 0x40000000) >> 17;
-                } else {
-                    has_east = 0;
+                if (DecompWs_InMainRingCell(px, py, g_AreaMap.grid_row, ext.active_inset)) {
+                    continue;
                 }
-            }
-
-            LOWU(top_prim->x0) = LOWU(*screen_xy);
-            corner_x           = g_ScratchPadVectors[0].vx;
-            corner_y           = g_ScratchPadVectors[0].vy;
-            setVector(&g_ScratchPadVectors[1], corner_x + 0x80, corner_y, -(heights[1] * 0x10));
-            setVector(&g_ScratchPadVectors[2], corner_x, corner_y + 0x80, -(heights[2] * 0x10));
-            setVector(&g_ScratchPadVectors[3], corner_x + 0x80, corner_y + 0x80, -(heights[3] * 0x10));
-            gte_ldv3c(&g_ScratchPadVectors[1]);
-            gte_rtpt();
-            gte_stsz3(&sz1, &sz2, &sz3);
-            if (sz1 <= 16 || sz2 <= 16 || sz3 <= 16) {
-                ext_count--;
-                continue;
-            }
-            gte_stsxy3((s32*)&top_prim->x1, (s32*)&top_prim->x2, (s32*)&top_prim->x3);
-
-            if (flags & 0x8000) {
-                if (flags & 0x4000) {
-                    Viewport_LinkPacket((clamped_row != 0) ? clamped_row - 1 : 0, bank, top_prim);
-                } else {
-                    Viewport_LinkPacket(clamped_row, bank + 2, top_prim);
+                tile_x = DecompWs_ExtTileX(origin_x, px, py);
+                tile_y = DecompWs_ExtTileY(origin_y, px, py);
+                if (tile_x <= 0 || tile_x >= width - 1 || tile_y <= 0 || tile_y >= height - 1) {
+                    g_AreaBackdropFlags |= 1;
+                    continue;
                 }
-            } else {
-                Viewport_LinkPacket(clamped_row, bank, top_prim);
-            }
+                tile = AREA_MAP_GRID[tile_x + tile_y * width];
+                if (tile == 0) {
+                    g_AreaBackdropFlags |= 1;
+                    continue;
+                }
+                if (ext_count + 3 > VIEWPORT_EXT_CELL_CAPACITY) {
+                    return;
+                }
+                heights                   = (s8*)AREA_MAP_CELLS + tile_y * width * 4 + tile_x * 4;
+                g_ScratchPadVectors[0].vx = (tile_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+                g_ScratchPadVectors[0].vy = (tile_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+                g_ScratchPadVectors[0].vz = -(heights[0] * 0x10);
+                gte_ldv0(&g_ScratchPadVectors[0]);
+                gte_rtps();
+                gte_stsz(&sz);
+                gte_stsxy(screen_xy);
+                if (sz <= 16 ||
+                    DecompWs_OutsideCellEx(screen_xy[0], cull_left, cull_right, SCREEN_WIDTH, ext.rotated) ||
+                    VIEWPORT_CELL_CULL_Y(screen_xy[1])) {
+                    continue;
+                }
 
-            if (has_east) {
-                s32 east_x = (tile_x << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
-                s32 wall_y = (tile_y - 0x80) << 7;
-                s8* eh     = heights + 4;
-                wall_prim  = &s_AreaWsExtPrims[ext_count++][bank];
-                SetPolyFT4(wall_prim);
-                SetShadeTex(wall_prim, 0);
-                Area_ApplyTileToQuad(east_word, wall_prim, 1);
-                LOWU(wall_prim->x0)       = LOWU(top_prim->x3);
-                LOWU(wall_prim->x1)       = LOWU(top_prim->x1);
-                g_ScratchPadVectors[0].vx = east_x;
-                g_ScratchPadVectors[0].vy = wall_y - AREA_CELL_HALF;
-                g_ScratchPadVectors[0].vz = -(eh[0] * 0x10);
-                setVector(&g_ScratchPadVectors[1], east_x, wall_y + AREA_CELL_HALF, -(eh[2] * 0x10));
-                gte_ldv3c(&g_ScratchPadVectors[0]);
+                top_prim = &s_AreaWsExtPrims[ext_count++][bank];
+                SetPolyFT4(top_prim);
+                SetShadeTex(top_prim, 0);
+                entry     = &AREA_MAP_TILES[tile];
+                tile_word = *entry++;
+                flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);
+                Area_ApplyTileToQuad(tile_word, top_prim, 1);
+
+                next_row_heights = heights + width * 4;
+                south_word       = 0;
+                has_south        = (next_row_heights[0] < heights[2]) | (next_row_heights[1] < heights[3]);
+                if (has_south) {
+                    south_word = *entry++;
+                    flags |= (south_word & 0x40000000) >> 18;
+                }
+                east_word = 0;
+                has_east  = (heights[4] < heights[1]) | (heights[6] < heights[3]);
+                if (has_east) {
+                    east_word = *entry;
+                    if (east_word != 0) {
+                        flags |= (east_word & 0x40000000) >> 17;
+                    } else {
+                        has_east = 0;
+                    }
+                }
+
+                LOWU(top_prim->x0) = LOWU(*screen_xy);
+                corner_x           = g_ScratchPadVectors[0].vx;
+                corner_y           = g_ScratchPadVectors[0].vy;
+                setVector(&g_ScratchPadVectors[1], corner_x + 0x80, corner_y, -(heights[1] * 0x10));
+                setVector(&g_ScratchPadVectors[2], corner_x, corner_y + 0x80, -(heights[2] * 0x10));
+                setVector(&g_ScratchPadVectors[3], corner_x + 0x80, corner_y + 0x80, -(heights[3] * 0x10));
+                gte_ldv3c(&g_ScratchPadVectors[1]);
                 gte_rtpt();
                 gte_stsz3(&sz1, &sz2, &sz3);
-                if (sz1 > 16 && sz2 > 16) {
-                    Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);
-                    gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);
-                } else {
+                if (sz1 <= 16 || sz2 <= 16 || sz3 <= 16) {
                     ext_count--;
+                    continue;
                 }
-            }
+                gte_stsxy3((s32*)&top_prim->x1, (s32*)&top_prim->x2, (s32*)&top_prim->x3);
 
-            if (has_south) {
-                s32 south_y = (tile_y << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
-                s32 wall_x  = (tile_x - 0x80) << 7;
-                s8* sh      = next_row_heights;
-                wall_prim   = &s_AreaWsExtPrims[ext_count++][bank];
-                SetPolyFT4(wall_prim);
-                SetShadeTex(wall_prim, 0);
-                Area_ApplyTileToQuad(south_word, wall_prim, 1);
-                LOWU(wall_prim->x0)       = LOWU(top_prim->x2);
-                LOWU(wall_prim->x1)       = LOWU(top_prim->x3);
-                g_ScratchPadVectors[0].vx = wall_x - AREA_CELL_HALF;
-                g_ScratchPadVectors[0].vy = south_y;
-                g_ScratchPadVectors[0].vz = -(sh[0] * 0x10);
-                setVector(&g_ScratchPadVectors[1], wall_x + AREA_CELL_HALF, south_y, -(sh[1] * 0x10));
-                gte_ldv3c(&g_ScratchPadVectors[0]);
-                gte_rtpt();
-                gte_stsz3(&sz1, &sz2, &sz3);
-                if (sz1 > 16 && sz2 > 16) {
-                    Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);
-                    gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);
+                if (flags & 0x8000) {
+                    if (flags & 0x4000) {
+                        Viewport_LinkPacket((clamped_row != 0) ? clamped_row - 1 : 0, bank, top_prim);
+                    } else {
+                        Viewport_LinkPacket(clamped_row, bank + 2, top_prim);
+                    }
                 } else {
-                    ext_count--;
+                    Viewport_LinkPacket(clamped_row, bank, top_prim);
+                }
+
+                if (has_east) {
+                    s32 east_x = (tile_x << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
+                    s32 wall_y = Shl32(tile_y - 0x80, 7);
+                    s8* eh     = heights + 4;
+                    wall_prim  = &s_AreaWsExtPrims[ext_count++][bank];
+                    SetPolyFT4(wall_prim);
+                    SetShadeTex(wall_prim, 0);
+                    Area_ApplyTileToQuad(east_word, wall_prim, 1);
+                    LOWU(wall_prim->x0)       = LOWU(top_prim->x3);
+                    LOWU(wall_prim->x1)       = LOWU(top_prim->x1);
+                    g_ScratchPadVectors[0].vx = east_x;
+                    g_ScratchPadVectors[0].vy = wall_y - AREA_CELL_HALF;
+                    g_ScratchPadVectors[0].vz = -(eh[0] * 0x10);
+                    setVector(&g_ScratchPadVectors[1], east_x, wall_y + AREA_CELL_HALF, -(eh[2] * 0x10));
+                    gte_ldv3c(&g_ScratchPadVectors[0]);
+                    gte_rtpt();
+                    gte_stsz3(&sz1, &sz2, &sz3);
+                    if (sz1 > 16 && sz2 > 16) {
+                        Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xC) & 2) ^ 2), wall_prim);
+                        gte_stsxy3((s32*)&wall_prim->x3, (s32*)&wall_prim->x2, (s32*)screen_xy);
+                    } else {
+                        ext_count--;
+                    }
+                }
+
+                if (has_south) {
+                    s32 south_y = (tile_y << 7) - (AREA_CELL_ORIGIN - AREA_CELL_HALF);
+                    s32 wall_x  = Shl32(tile_x - 0x80, 7);
+                    s8* sh      = next_row_heights;
+                    wall_prim   = &s_AreaWsExtPrims[ext_count++][bank];
+                    SetPolyFT4(wall_prim);
+                    SetShadeTex(wall_prim, 0);
+                    Area_ApplyTileToQuad(south_word, wall_prim, 1);
+                    LOWU(wall_prim->x0)       = LOWU(top_prim->x2);
+                    LOWU(wall_prim->x1)       = LOWU(top_prim->x3);
+                    g_ScratchPadVectors[0].vx = wall_x - AREA_CELL_HALF;
+                    g_ScratchPadVectors[0].vy = south_y;
+                    g_ScratchPadVectors[0].vz = -(sh[0] * 0x10);
+                    setVector(&g_ScratchPadVectors[1], wall_x + AREA_CELL_HALF, south_y, -(sh[1] * 0x10));
+                    gte_ldv3c(&g_ScratchPadVectors[0]);
+                    gte_rtpt();
+                    gte_stsz3(&sz1, &sz2, &sz3);
+                    if (sz1 > 16 && sz2 > 16) {
+                        Viewport_LinkPacket(clamped_row, bank + (((flags >> 0xB) & 2) ^ 2), wall_prim);
+                        gte_stsxy3((s32*)&wall_prim->x2, (s32*)&wall_prim->x3, (s32*)screen_xy);
+                    } else {
+                        ext_count--;
+                    }
                 }
             }
         }
-    }
     }
 }
 
@@ -274,19 +273,19 @@ PORT_HELPER static void Area_DrawCellRecordCommands(u8* record) {
 }
 
 PORT_HELPER void Area_PrepareExtendedRecords(void) {
-    static AreaMapBundle* s_cached_bundle     = NULL;
-    static u32            s_cached_offset     = 0;
-    static s32            s_cached_origin_x   = 0;
-    static s32            s_cached_origin_y   = 0;
-    static s32            s_cached_grid_row   = 0;
-    static s32            s_cached_inset      = 0;
-    static s32            s_cached_pad_r      = 0;
-    static s32            s_cached_pad_c      = 0;
-    static s32            s_cached_margin     = 0;
-    static int            s_cached_rotated    = 0;
-    static u16            s_cached_area_id    = 0;
-    static u32            s_cached_gen        = 0;
-    static int            s_cache_valid       = 0;
+    static AreaMapBundle* s_cached_bundle   = NULL;
+    static u32            s_cached_offset   = 0;
+    static s32            s_cached_origin_x = 0;
+    static s32            s_cached_origin_y = 0;
+    static s32            s_cached_grid_row = 0;
+    static s32            s_cached_inset    = 0;
+    static s32            s_cached_pad_r    = 0;
+    static s32            s_cached_pad_c    = 0;
+    static s32            s_cached_margin   = 0;
+    static int            s_cached_rotated  = 0;
+    static u16            s_cached_area_id  = 0;
+    static u32            s_cached_gen      = 0;
+    static int            s_cache_valid     = 0;
     ViewportRingExtents   ext;
     s32                   origin_x;
     s32                   origin_y;

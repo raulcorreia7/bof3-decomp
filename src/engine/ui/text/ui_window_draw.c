@@ -172,7 +172,7 @@ MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 fra
     x     = frame_x;
     far_x = frame_y + frame_height;
 
-    color = UI_WINDOW_COLOR(((GAME_WINDOW_STYLE << 6) | 0x20));
+    color = UI_WINDOW_COLOR(((Shl32(GAME_WINDOW_STYLE, 6)) | 0x20));
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -210,7 +210,7 @@ MATCH void UI_WindowDrawOutline(s32 frame_x, s32 frame_y, s32 frame_width, s32 h
     y            = frame_y;
     width        = frame_width;
     mode_a       = 2;
-    color_offset = (GAME_WINDOW_STYLE << 6) | 0x20;
+    color_offset = (Shl32(GAME_WINDOW_STYLE, 6)) | 0x20;
     color        = UI_WINDOW_COLOR(color_offset);
     frame_height = height;
     r            = PSX_COLOR_R(color) << 3;

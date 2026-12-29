@@ -136,7 +136,7 @@ next_tile:
         for (vertex = 0; vertex < 4; vertex++) {
             g_ScratchPadVectors[vertex].vx = g_AreaTidalCavesInnerRingCorners[*tile][vertex].x << 7;
             g_ScratchPadVectors[vertex].vy = g_AreaTidalCavesInnerRingCorners[*tile][vertex].y << 7;
-            g_ScratchPadVectors[vertex].vz = -g_AreaTidalCavesInnerRingCorners[*tile][vertex].depth << 7;
+            g_ScratchPadVectors[vertex].vz = Shl32(-g_AreaTidalCavesInnerRingCorners[*tile][vertex].depth, 7);
         }
         corner = g_ScratchPadVectors;
         xy0    = &prim->x0;
@@ -146,7 +146,7 @@ next_tile:
         RotTransPers4(corner, &corner[1], &corner[2], &corner[3], xy0, xy1, xy2, xy3, &depth, &flag);
         Area_ApplyTileToQuad(
             g_AreaTidalCavesInnerTileWords[*tile] +
-                (((height * g_AreaTidalCavesInnerTileDepthScales[*tile]) << 8) & AREA106_TILE_WORD_MASK),
+                ((Shl32(height * g_AreaTidalCavesInnerTileDepthScales[*tile], 8)) & AREA106_TILE_WORD_MASK),
             prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }

@@ -62,7 +62,7 @@ MATCH s32 Area_CheckReach(s32 pos_x, s32 pos_y, s32 reach) {
     xa    = xa >> 0x10;
     ya    = ya >> 0x10;
     tile  = Area_GetWidth(xa, ya) & BYTE_MASK;
-    index = ((reach << 2) | 0x1) & BYTE_MASK;
+    index = ((Shl32(reach, 2)) | 0x1) & BYTE_MASK;
     if (tile < index) {
         return 0;
     }

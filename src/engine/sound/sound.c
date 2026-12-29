@@ -725,12 +725,12 @@ MATCH void SND_UpdateSelectionVolume(uptr unused) {
         return;
     }
     do {
-        q        = ((s32)SELF(Actor)->voice_flags.raw >> shift) & SE_VOICE_FREE;
+        q        = ((s32)SELF(Actor)->voice_flags.raw >> ShiftMask(shift)) & SE_VOICE_FREE;
         voice_id = q;
         if (q != SE_VOICE_FREE) {
             voice_bit = SPU_KEYCH(voice_id);
             if (SpuGetKeyStatus(voice_bit) == SPU_OFF) {
-                SELF(Actor)->voice_flags.raw |= SE_VOICE_FREE << shift;
+                SELF(Actor)->voice_flags.raw |= Shl32(SE_VOICE_FREE, shift);
             } else {
                 active_voices |= voice_bit;
             }

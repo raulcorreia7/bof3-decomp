@@ -140,8 +140,8 @@ MATCH void Area_DesertMapDrawCells(void) {
                     (row + 1) * g_AreaDesertMapScanRows[index + 5] / 2;
 
             block                     = g_AreaDesertMapBlockGrid[(y & 0xF0) | ((x & 0xF0) >> 4)];
-            g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-            g_ScratchPadVectors[0].vy = (y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+            g_ScratchPadVectors[0].vx = (Shl32(x, 7)) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+            g_ScratchPadVectors[0].vy = (Shl32(y, 7)) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             cell_index                = ((block & 0xF0) | (y & 0xF)) * 0x60 + (((block & 0xF) << 4) | (x & 0xF));
             rec                       = (s8*)&AREA_MAP_CELLS[cell_index];
             g_ScratchPadCellCursor    = rec;
@@ -172,7 +172,7 @@ MATCH void Area_DesertMapDrawCells(void) {
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
             g_ScratchPadVector1.vy = uy = g_ScratchPadVectors[0].vy;
             corner                      = g_ScratchPadCellCursor;
-            g_ScratchPadVector1.vz      = -(((LOW(corner[0]) << 16) >> 24) * 16);
+            g_ScratchPadVector1.vz      = -(((Shl32(LOW(corner[0]), 16)) >> 24) * 16);
             setVector(&g_ScratchPadVectors[2], ux, uy + 0x80, -(corner[2] * 16));
             /* The far corner reads the first corner's x again. */
             ux = g_ScratchPadVectors[0].vx;
@@ -491,7 +491,8 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
     SetTile1(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, (((g_AreaCameraAngle.vz + ANGLE_45) & 0xFFFu) * 5) >> 4, 0x2D);
-    setRGB0(tile, ((scale << 8) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128, (RANDOM_MASK(0x7F)) * scale / 128);
+    setRGB0(tile, ((Shl32(scale, 8)) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128,
+            (RANDOM_MASK(0x7F)) * scale / 128);
     Area_ReservePrimBytes(sizeof(TILE_1));
     Area_DesertMapSkyDrawTwinkle(tile);
 
@@ -503,7 +504,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
         tile->x0 = (((g_AreaCameraAngle.vz + ANGLE_90) & 0xFFFu) * 5) >> 4;
-        setRGB0(tile, ((scale << 8) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128,
+        setRGB0(tile, ((Shl32(scale, 8)) - scale) / 128, (RANDOM_MASK(0x7F)) * scale / 128,
                 (RANDOM_MASK(0x7F)) * scale / 128);
         Area_ReservePrimBytes(sizeof(TILE_1));
         Area_DesertMapSkyDrawTwinkle(tile);
@@ -551,7 +552,7 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
             angle    = g_AreaCameraAngle.vz + ratan2(cy - 0x1380, x - 0x1480) + 0x633;
             tile->x0 = ((angle & ANGLE_MASK) * 5 >> 4) - step;
             setRGB0(tile, (RANDOM_MASK(0x7F)) * scale / 128, (RANDOM_MASK(0x7F)) * scale / 128,
-                    ((scale << 8) - scale) / 128);
+                    ((Shl32(scale, 8)) - scale) / 128);
             Area_ReservePrimBytes(sizeof(TILE_1));
         }
         step += 0xA;
@@ -601,7 +602,7 @@ MATCH static s16 Area_DesertMapSampleHeight(s32 x, s32 y) {
         height = c3 - (c3 - c2) * (COORD_ONE - COORD_FRAC(x_pos)) / COORD_ONE -
                  (c3 - c1) * (COORD_ONE - COORD_FRAC(y_pos)) / COORD_ONE;
     }
-    return height << 5;
+    return Shl32(height, 5);
 }
 
 /* func_801F4B64 */
