@@ -10,7 +10,14 @@
 #endif
 
 #ifndef PSX_GUEST_ADDR
-  #define PSX_GUEST_ADDR(ptr) ((u32)(uptr)(ptr))
+/* Only an identity-mapped guest address fits this fallback. A relocated
+ * port supplies its own inverse mapping for host objects. */
+PORT_HELPER static inline u32 Port_IdentityGuestAddress(uptr address) {
+    u32 guest = (u32)address;
+    return address == guest ? guest : 0;
+}
+
+  #define PSX_GUEST_ADDR(ptr) Port_IdentityGuestAddress((uptr)(ptr))
 #endif
 
 #define g_Self (g_ScratchPad.self)

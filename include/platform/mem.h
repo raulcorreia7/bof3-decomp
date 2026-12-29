@@ -93,6 +93,19 @@ typedef u8* PsxAddress;
   #define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
 #endif
 
+/* The PS1 linker places BSS between two symbols. Native loaders already
+ * zero each image's static storage and may place the symbols in any order. */
+#if TARGET_PSX && !USE_ASM
+PORT_HELPER static inline void Port_ClearStartupBss(u32* first, u32* end) {
+    uptr address;
+    for (address = (uptr)first; address < (uptr)end; address += sizeof(u32)) {
+        *(volatile u32*)address = 0;
+    }
+}
+#else
+  #define Port_ClearStartupBss(first, end) ((void)0)
+#endif
+
 /* Address conversion: no memory access occurs. The address is a PS1 absolute
  * address; for a pointer the program already holds use typed struct or array
  * members. Add const and volatile to the type directly, e.g.

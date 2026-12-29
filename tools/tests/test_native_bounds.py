@@ -790,6 +790,10 @@ int main(void) {
     u8* limit = GFX_PRIM_BUFFER_LIMIT(1);
     size_t bytes = 16 * sizeof(POLY_F4) + 12 * sizeof(LINE_F4);
     int i;
+    assert(PSX_GUEST_ADDR((uptr)0x80010000u) == 0x80010000u);
+    if (sizeof(uptr) > 4) {
+        assert(PSX_GUEST_ADDR((uptr)0x180010000ULL) == 0);
+    }
     assert((uptr)GFX_PRIM_BUFFER_START(1) % sizeof(void*) == 0);
     assert(Gfx_PacketsFit(limit - bytes, limit, bytes));
     assert(!Gfx_PacketsFit(limit - bytes + 1, limit, bytes));

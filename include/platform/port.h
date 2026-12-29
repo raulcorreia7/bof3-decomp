@@ -150,6 +150,7 @@
   #define Port_OnZeroDivisor(divisor, on_zero)                                ((void)0)
   #define Port_SafeShiftCount(shift)                                          ShiftMask(shift)
   #define Port_ZeroInit(array)                                                ((void)0)
+  #define Port_LoadRecord(type, dst, src)                                     ((dst) = *(type*)(src))
   #define Port_ZeroBytes(dst, bytes)                                          ((void)0)
   #define Port_SetDefaultU16(dst, value)                                      ((void)0)
   #define Port_ClearMaskIf(flags, mask, cond)                                 ((void)0)
@@ -744,6 +745,18 @@ PORT_HELPER static inline int Port_RunBattleEffectTarget(u8 type_index, u8 comba
               ((u8*)(array))[port_zero_i__] = 0u;                                         \
           }                                                                               \
       } while (0)
+
+/* A saved PS1 record may be backed by an unaligned byte array. */
+PORT_HELPER static inline void Port_CopyRecord(void* dst, const void* src, size_t bytes) {
+    u8*       out = (u8*)dst;
+    const u8* in  = (const u8*)src;
+    size_t    i;
+    for (i = 0; i < bytes; i++) {
+        out[i] = in[i];
+    }
+}
+
+  #define Port_LoadRecord(type, dst, src) Port_CopyRecord(&(dst), (src), sizeof(type))
 
 PORT_HELPER static inline void Port_ZeroBytes(void* dst, uptr bytes) {
     uptr i;

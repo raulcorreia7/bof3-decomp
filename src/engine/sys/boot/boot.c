@@ -351,20 +351,23 @@ MATCH static void SYS_ShowException(void) {
     u32*             exception_frame;
     ExceptionContext saved_context;
     u32              exception_code;
-    u32*             exception_pc;
+    void*            exception_pc;
     u32              i;
     s16              y;
     u8               x_value;
     s16              x_label;
 
-    exception_frame = PORT_EXPR(**(u32***)KERNEL_RAM(0x08),
-                                MEM_PTR(u32, Port_ReadLE32(MEM_PTR(u8, Port_ReadLE32(KERNEL_RAM(0x08))))));
-    saved_context   = *(ExceptionContext*)exception_frame;
+    exception_frame = PORT_EXPR(**(u32***)KERNEL_RAM(0x08), SYS_ExceptionFrame());
+    if (PORT_EXPR(0, !exception_frame)) {
+        ExitCriticalSection();
+        return;
+    }
+    Port_LoadRecord(ExceptionContext, saved_context, exception_frame);
 
-    exception_code = exception_frame[0x26];
-    exception_pc   = MEM_PTR(u32, exception_frame[0x22]);
-
+    exception_code = PORT_EXPR(exception_frame[0x26], saved_context.regs[36]);
+    exception_pc   = MEM_PTR(void, PORT_EXPR(exception_frame[0x22], saved_context.regs[32]));
     ExitCriticalSection();
+    ReturnIfNull(exception_pc);
 
     while (1) {
         VSync(2);
