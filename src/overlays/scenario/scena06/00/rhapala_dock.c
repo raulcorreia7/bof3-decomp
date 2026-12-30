@@ -85,7 +85,7 @@ MATCH static void Scene_RunWyndiaCourt(void) {
             }
             break;
         case 17:
-            if (g_SpawnedActors[g_ScriptVars[1]].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[1]) == 0) {
                 g_ScriptVars[0]          = 0x1B;
                 g_ScriptVars[1]          = 0;
                 g_ScenarioState.sub_step = 18;
@@ -514,7 +514,7 @@ MATCH static void Scene_RunShisuDock(void) {
             }
             break;
         case 8:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) == 0) {
                 g_ScriptVars[0]          = 0x14;
                 g_ScenarioState.sub_step = 9;
             }

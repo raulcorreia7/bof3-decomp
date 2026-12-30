@@ -63,6 +63,8 @@ MATCH void Actor_LeaderExamineStart(void) {
     u8             type;
     u16            result;
 
+    PORT(Actor * saved_actor;)
+
     sel = Actor_FindExamineRecord();
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         Actor_RequestRoute(SELF(Actor)->direction);
@@ -85,16 +87,21 @@ MATCH void Actor_LeaderExamineStart(void) {
                 Port_ZeroBytes(&rec, sizeof(rec));
                 Port_SetDefaultU16(&rec.message_id, 0xFFFFu);
                 rec.callback_index = GAME_NONE;
-                base               = g_AreaLoads[LOHU(g_GameArea.area_id)];
-                list               = base->setup_lists;
-                entry              = list[sel->key.raw & 0xFFF];
-                g_CurrentActor     = &rec;
+                base               = AREA_LOAD_AT(LOHU(g_GameArea.area_id));
+                list               = PORT_EXPR(base->setup_lists, base != NULL ? base->setup_lists : NULL);
+                Port_GuardNullExamineAction(list, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE,
+                                            &SELF(Actor)->header.step, -1, UI_MessageRequest);
+                entry = list[sel->key.raw & 0xFFF];
+                PORT(saved_actor = g_CurrentActor;)
+                g_CurrentActor = &rec;
                 Area_RunSetupRecords(entry);
                 result = rec.message_id;
                 if (result != 0xFFFF) {
                     UI_MessageStartArea(result & 0xFFF);
                 }
-                g_Game.current->u.field.type  = g_CurrentActor->callback_index;
+                g_Game.current->u.field.type = g_CurrentActor->callback_index;
+                /* The tile's temporary actor expires here. A newly spawned actor remains current. */
+                PORT(if (g_CurrentActor == &rec) g_CurrentActor = saved_actor;)
                 state                         = SELF(Actor);
                 g_Game.current->u.field.value = sel->key.raw;
                 state->header.step++;
@@ -175,7 +182,8 @@ MATCH void Actor_LeaderExamineRecord(void) {
     u8    type;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        type                  = g_Game.current->u.field.type;
+        type = g_Game.current->u.field.type;
+        Port_ZeroBytes(&record, sizeof(record));
         record.callback_index = type;
         record.message_id     = g_Game.current->u.field.value;
         if (type != GAME_NONE) {

@@ -27,7 +27,7 @@ MATCH void Scene_RunFreighterArrival(void) {
             }
             break;
         case 11:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1)) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0xD);
                 g_ScenarioState.step     = 0;

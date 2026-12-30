@@ -204,7 +204,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             Scene_ShowMemberReply(g_EdenIntroOrder, g_EdenIntroMessages);
@@ -226,7 +226,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             }
             break;
         case 5:
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             g_ScriptVars[0]++;
@@ -532,7 +532,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             SND_BGMRequest(0x50);
@@ -548,7 +548,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             }
             break;
         case 70:
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x14);
@@ -565,7 +565,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             }
             break;
         case 72:
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             g_ScenarioState.sub_step = 0x49;

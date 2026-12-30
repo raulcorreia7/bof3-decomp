@@ -337,6 +337,7 @@ MATCH static void Menu_ApplyEquipment(void) {
 MATCH static void Menu_BateSetEquipability(void) {
     u8 slot;
 
+    ReturnIfOob(g_UIPanelTasks[1].v.selection.cursor, EQUIP_SLOT_COUNT);
     slot = g_UIPanelTasks[0].flags;
     if (Item_GetEquipability(g_UIPanelTasks[0].v.equip.category, slot) & 0x1) {
         g_UIPanelTasks[13].flags = 0;

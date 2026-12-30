@@ -40,4 +40,12 @@ extern PORT(const) Callback g_BossMoguScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 
 void Battle_EnemyRunHPChange(void);
 
+/* The Whelp starts in dragon form without a human form to restore on defeat.
+ * Follow the other mine encounters and let a knockout end the battle. */
+PORT_HELPER static inline void Boss_CheckWhelpDefeat(void) {
+    if (g_Game.members[0].chr.hp == 0) {
+        g_Game.members[0].u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM;
+    }
+}
+
 #endif

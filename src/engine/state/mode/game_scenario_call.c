@@ -11,7 +11,11 @@ MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
     s8 result;
 
     saved   = SELF(Actor);
-    handler = g_ScenarioHandlers[g_ScenarioState.scenario_id]->call;
+    handler = PORT_EXPR(g_ScenarioHandlers[g_ScenarioState.scenario_id]->call,
+                        InBounds(g_ScenarioState.scenario_id, SCENARIO_COUNT) &&
+                                g_ScenarioHandlers[g_ScenarioState.scenario_id] != NULL
+                            ? g_ScenarioHandlers[g_ScenarioState.scenario_id]->call
+                            : NULL);
     result  = -1;
     if (handler != NULL) {
         result = handler(handler_arg0, handler_arg1);

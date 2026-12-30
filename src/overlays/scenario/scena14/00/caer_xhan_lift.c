@@ -87,8 +87,10 @@ MATCH void Scene_CaerXhanLiftRun(void) {
             }
             Scene_WrapLiftScroll();
             MESSAGE_START_WAIT(MSG_SCENA14_001);
-            g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
-            g_ScenarioState.sub_step                      = 0x11;
+            PORT_WHEN(InBounds(g_SceneActorSlot, ACTOR_SLOT_COUNT)) {
+                g_SpawnedActors[g_SceneActorSlot].header.mode = 2;
+            }
+            g_ScenarioState.sub_step = 0x11;
             break;
         case 17:
             Scene_WrapLiftScroll();

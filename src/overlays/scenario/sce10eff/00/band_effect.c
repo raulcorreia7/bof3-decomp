@@ -42,18 +42,25 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
     u8 i;
     u8 slot;
 
+    /* Each child signals completion once. Count absent children as finished when the pool fills. */
+    PORT(u8 missing = 9;)
+
     g_SceneBandParent = SELF(SceneBandEffect);
 
-    slot                               = Actor_FindFreeSpawned();
-    g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
-    g_SpawnedActors[slot].type         = 0x69;
-    g_SpawnedActors[slot].header.mode  = 2;
-    g_SpawnedActors[slot].header.step  = 0;
-    g_SpawnedActors[slot].sub_step     = 0;
+    slot = Actor_FindFreeSpawned();
+    PORT_WHEN(InBounds(slot, ACTOR_SLOT_COUNT)) {
+        g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[slot].type         = 0x69;
+        g_SpawnedActors[slot].header.mode  = 2;
+        g_SpawnedActors[slot].header.step  = 0;
+        g_SpawnedActors[slot].sub_step     = 0;
+        PORT(missing--;)
+    }
 
     i = 0;
     do {
-        slot                             = Actor_FindFreeSpawned();
+        slot = Actor_FindFreeSpawned();
+        BreakIfOob(slot, ACTOR_SLOT_COUNT);
         g_SpawnedActors[slot].slot_index = i;
         i++;
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
@@ -61,11 +68,13 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 1;
         g_SpawnedActors[slot].sub_step     = 0;
+        PORT(missing--;)
     } while (i < 4);
 
     i = 0;
     do {
-        slot                             = Actor_FindFreeSpawned();
+        slot = Actor_FindFreeSpawned();
+        BreakIfOob(slot, ACTOR_SLOT_COUNT);
         g_SpawnedActors[slot].slot_index = i;
         i++;
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
@@ -73,9 +82,10 @@ MATCH static void Scene_EffectBegin(void) { /* func_801D0C70 */
         g_SpawnedActors[slot].header.mode  = 2;
         g_SpawnedActors[slot].header.step  = 2;
         g_SpawnedActors[slot].sub_step     = 0;
+        PORT(missing--;)
     } while (i < 4);
 
-    SELF(SceneBandEffect)->ticker = 0;
+    SELF(SceneBandEffect)->ticker = PORT_EXPR(0, missing);
     SELF(SceneBandEffect)->mode++;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }

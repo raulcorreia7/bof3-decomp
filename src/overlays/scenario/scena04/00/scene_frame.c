@@ -714,7 +714,7 @@ MATCH void Scene_RunTowerVisit(void) {
             g_ScenarioState.sub_step = 4;
             break;
         case 4:
-            if ((g_SpawnedActors[(s8)g_ScenarioState.staged_actor_slot].header.flags & ACTOR_FLAG_IN_USE) != 0) {
+            if ((SCENE_SPAWNED_FLAGS((s8)g_ScenarioState.staged_actor_slot) & ACTOR_FLAG_IN_USE) != 0) {
                 break;
             }
             g_ScenarioState.timer    = 30;

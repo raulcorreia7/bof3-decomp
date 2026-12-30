@@ -271,6 +271,8 @@ ASSERT_OFFSET(AreaDefRow, setup, 0x00);
 ASSERT_PSX_OFFSET(AreaDefRow, quads, 0x04);
 ASSERT_PSX_SIZE(AreaDefRow, 8);
 
+#define AREA_LOAD_AT(id) (InBounds((id), AREA_COUNT) ? g_AreaLoads[(id)] : NULL)
+
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
  * pointer is an absolute address into that tail (docs/area-program.md). */
 typedef struct AreaLoad {

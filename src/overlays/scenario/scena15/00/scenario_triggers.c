@@ -71,7 +71,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             g_ScenarioState.timer    = 30;
@@ -130,7 +130,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             g_ScenarioState.sub_step = 0xD;
             break;
         case 13:
-            if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) {
                 break;
             }
             Game_BattleStartScripted(BATTLE_ENC_MYRIA);

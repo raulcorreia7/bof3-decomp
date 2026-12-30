@@ -4,6 +4,9 @@
 #include "game.h"
 #include "scenario/runtime.h"
 
+/* A failed camera or effect spawn leaves no actor for the next scene step to wait on. */
+#define SCENE_SPAWNED_FLAGS(slot) (InBounds((slot), ACTOR_SLOT_COUNT) ? g_SpawnedActors[(slot)].header.flags : 0)
+
 /* The callers pass x and y as u16; the callee compares their low bytes. */
 /* func_801A7AD8 */
 s8 Game_FindAreaTrigger(u8* entry, u8 count, u16 x, u16 y);

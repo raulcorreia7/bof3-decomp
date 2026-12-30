@@ -273,7 +273,7 @@ static void BMagic_FireWhipDrawBeamOver(void);
 
 /* func_801EF7B8 */
 MATCH static void BMagic_FireWhipSparkUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 3, step, g_Self);
 }
 
 /* func_801EF7FC */
@@ -690,7 +690,7 @@ MATCH static void BMagic_FireWhipDrawBeamGlow(void) {
 /* func_801F0D08 */
 MATCH static void BMagic_FireWhipUpdateScript(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(s_BMagicFireWhipBeamStepHandlers + 3, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(s_BMagicFireWhipBeamStepHandlers, 3, SELF(PartyMember)->header.step);
     g_Scripts = AREA_SCRIPT_TABLE;
 }
 

@@ -1014,6 +1014,10 @@ PORT_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, Ba
          *(BattleActorSlot*)&(battle).target_selector = (saved))                                      \
     PORT(Battle_SwapActorSlotsHost(&(battle), &(saved)))
 
+/* Side-wide attacks have no single selected turn. Each hit belongs to the defender
+ * whose damage is being resolved, even when a previous selection is still cached. */
+#define BATTLE_HIT_TURN PORT_EXPR(((BattleTurn*)g_Battle.active_turn), g_Battle.target_record)
+
 #define BATTLE_TARGET_STAT_RECORD(target_index, stat_index)                                                     \
     PORT_EXPR(((s8*)g_Battle.target_record + (stat_index)),                                                     \
               (((u32)(target_index) < (u32)BATTLE_PARTY_CHARACTERS_COUNT)                                       \
