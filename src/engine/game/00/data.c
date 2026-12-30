@@ -329,7 +329,9 @@ PORT(const) Callback g_ActorTypes[ACTOR_TYPE_COUNT] = {WorldMap_StepWalk,
                                            func_801D1068,
                                            func_801D13DC,
                                            func_801D1588,
-                                           func_801F70B4,
+                                           /* Zig's boat enters eight bytes before the sway body on PS1.
+                                            * The native body already loads g_Self. */
+                                           PORT_EXPR(func_801F70B4, func_801F70BC),
                                            (Callback)func_801F3E14,
                                            func_801F3F04,
                                            func_801F2D90,
