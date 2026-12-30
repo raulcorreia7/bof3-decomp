@@ -123,7 +123,7 @@ MATCH static void BMagic_ThunderBreathBoltTask(void) {
     u8           slot;
     PartyMember* battler;
 
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 2, step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 2, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         SELF(PartyMember)->param.timer++;
         BMagic_ThunderBreathBoltDraw();

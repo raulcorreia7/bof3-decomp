@@ -151,7 +151,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             }
             break;
         case 34:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) == 0) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);
@@ -216,7 +216,7 @@ MATCH void Scene_RunFactoryConsoles(void) {
             }
             break;
         case 44:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) == 0) {
                 g_ScriptVars[3] = 0;
                 g_ScriptVars[0] = 1;
                 UI_ModeSet(UI_MODE_SLOW_FADE_IN);

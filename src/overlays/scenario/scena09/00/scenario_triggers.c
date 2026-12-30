@@ -84,7 +84,7 @@ MATCH void Scene_RunAngelTower(void) {
             }
             break;
         case 7:
-            if (g_SpawnedActors[g_SceneCameraActorSlot].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_SceneCameraActorSlot) & 1) {
                 break;
             }
             g_SceneCameraActorSlot = Actor_FindFreeSpawned();

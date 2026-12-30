@@ -642,7 +642,7 @@ int main(void) {
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
-def test_frost_breath_margin_preserves_battle_rng(
+def test_frost_breath_slots_and_battle_rng(
     tmp_path: Path, host_psyq_headers: Path
 ) -> None:
     _run_c_probe(
@@ -652,12 +652,36 @@ def test_frost_breath_margin_preserves_battle_rng(
 #include <assert.h>
 #include "overlays/bmagic/magic123/03/magic123_03.h"
 
-static int calls;
+#undef g_ScratchPad
+static ScratchPad g_ScratchPad;
+#include "overlays/bmagic/magic123/03/frost_breath.c"
+
+BattleState g_Battle;
+PartyMember* g_BattleEffectBattler;
+static int calls, reserved;
+void Battle_CenterCamera(void) {
+    int i;
+    for (i = 0; i < reserved; ++i) {
+        BMAGIC_EFFECT_SLOTS[i].header.flags = BMAGIC_EFFECT_IN_USE;
+    }
+}
+void Battle_ProjectRange(void) {}
+void Battle_SetDragonBreathOffset(void) {}
+void Battle_ApplyDamageFlags(u8 mask, u16 flags) {}
+void SND_SEQueueSelection(s32 id) {}
+s32 ratan2(s32 y, s32 x) { return 0; }
 int rand(void) { ++calls; return 13; }
 
 int main(void) {
     PartyMember mote = {0};
     int x;
+
+    SELF_SET(&mote);
+    g_BattleEffectBattler = &mote;
+    for (reserved = 0; reserved <= BMAGIC_EFFECT_COUNT; reserved += BMAGIC_EFFECT_COUNT / 2) {
+        BMagic_FrostBreathStart();
+        assert(mote.param.timer == BMAGIC_EFFECT_COUNT - reserved);
+    }
 
     for (x = -32; x <= SCREEN_WIDTH + 32; ++x) {
         int jitter;
@@ -675,6 +699,7 @@ int main(void) {
 }
 """,
         host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
 
 

@@ -2688,6 +2688,9 @@ def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
     (out / "stddef.h").unlink(missing_ok=True)
     headers = _sdk_headers(sdk)
     texts = {p: host_sdk_text(p.read_text(encoding="latin-1")) for p in headers}
+    # A PsyQ voice mask is a 32-bit register even on LP64 hosts.
+    spu = sdk / "libspu.h"
+    texts[spu] = texts[spu].replace("SPU_KEYCH(x) (0x1L<<", "SPU_KEYCH(x) (1u<<")
     gpu = sdk / "libgpu.h"
     texts[gpu] = host_gpu_text(texts[gpu])
     flat_records = {p: records(t) for p, t in texts.items()}

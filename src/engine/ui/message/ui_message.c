@@ -343,6 +343,8 @@ MATCH void UI_MessageRunScript(void) {
                 } else {
                     loop             = 0;
                     CHAN_STATE(chan) = MESSAGE_STATE_END;
+                    /* Fast text may continue through an insertion, but the outer terminator ends the message. */
+                    PORT(CHAN_FLAGS(chan) &= ~FRONTEND_FLAG_NO_INPUT_WAIT;)
                 }
                 break;
             case STRING_BOXEND:

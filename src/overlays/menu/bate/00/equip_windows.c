@@ -339,20 +339,23 @@ MATCH static void Menu_ApplyEquipment(void) {
 MATCH static void Menu_BateSetEquipability(void) {
     u8 slot;
 
+    ReturnIfOob(g_UIPanelTasks[1].v.selection.cursor, EQUIP_SLOT_COUNT);
     slot = g_UIPanelTasks[0].flags;
     if (Item_GetEquipability(g_UIPanelTasks[0].v.equip.category, slot) & 0x1) {
         g_UIPanelTasks[13].flags = 0;
     } else {
         g_UIPanelTasks[13].flags = 1;
     }
-    g_BateEquipState.equipped_items[0] = g_SaveData.characters[7].equip.weapon;
-    g_BateEquipState.equipped_items[1] = g_SaveData.characters[7].equip.shield;
-    g_BateEquipState.equipped_items[2] = g_SaveData.characters[7].equip.helmet;
-    g_BateEquipState.equipped_items[3] = g_SaveData.characters[7].equip.armor;
-    g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[0];
-    /* @bug The trial set stores both accessories to the first accessory slot, so the second keeps its old value. */
-    g_BateEquipState.equipped_items[HOOK_SELECT(4, HOOK_FIX(HOOK_FIX_EQUIP_TRIAL_ACCESSORY) ? 5 : 4)] =
-        g_SaveData.characters[7].equip.accessories[1];
+    g_BateEquipState.equipped_items[EQUIP_SLOT_WEAPON] = g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.weapon;
+    g_BateEquipState.equipped_items[EQUIP_SLOT_SHIELD] = g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.shield;
+    g_BateEquipState.equipped_items[EQUIP_SLOT_HELMET] = g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.helmet;
+    g_BateEquipState.equipped_items[EQUIP_SLOT_ARMOR]  = g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.armor;
+    g_BateEquipState.equipped_items[EQUIP_SLOT_ACCESSORY_1] =
+        g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[0];
+    g_BateEquipState.equipped_items[HOOK_SELECT(EQUIP_SLOT_ACCESSORY_1, HOOK_FIX(HOOK_FIX_EQUIP_TRIAL_ACCESSORY)
+                                                                            ? EQUIP_SLOT_ACCESSORY_2
+                                                                            : EQUIP_SLOT_ACCESSORY_1)] =
+        g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[1];
     g_BateEquipState.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 

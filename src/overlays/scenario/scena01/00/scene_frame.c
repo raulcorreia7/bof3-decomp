@@ -816,7 +816,7 @@ MATCH void Scene_RunYraallAmbush(void) {
             g_ScriptVars[3]                                             = g_ScratchPad.cells.bytes[0];
             break;
         case 21:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) != 0) {
                 break;
             }
             g_ScriptVars[3]          = 0;

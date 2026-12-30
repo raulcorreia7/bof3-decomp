@@ -7254,7 +7254,8 @@ MATCH static void Fishing_DrawRank(s16 x, s16 y) {
 
     value = Fishing_TotalScore();
     index = 0;
-    while (1) {
+    /* The final icon also covers a score equal to the last threshold. */
+    while (InBounds(index + 1, ARRAY_COUNT(icons.records))) {
         if ((value & HALF_MASK) < thresholds.thresholds[index]) {
             break;
         }

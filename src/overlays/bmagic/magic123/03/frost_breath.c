@@ -70,7 +70,8 @@ MATCH static void BMagic_FrostBreathStart(void) {
                                             g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
     SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
-        slot                                   = BMagic_AllocEffect();
+        slot = BMagic_AllocEffect();
+        BreakIfOob(slot, BMAGIC_EFFECT_COUNT);
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = i & 1;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i >> 2) * 3 + 1;

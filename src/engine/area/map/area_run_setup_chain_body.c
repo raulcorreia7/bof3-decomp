@@ -11,6 +11,7 @@ MATCH u8* Area_RunSetupChainBody(u8* cursor) {
 
     keep_going = 1;
     while (keep_going) {
+        ReturnValueIfNull(cursor, NULL);
         opcode = *cursor;
         if (opcode >= AREA_SETUP_CONTROL_IF) {
             switch (opcode) {
@@ -31,7 +32,7 @@ MATCH u8* Area_RunSetupChainBody(u8* cursor) {
                 case AREA_SETUP_CONTROL_CHAIN_ELSE:
                     cursor += 1;
                     break;
-                    SAFETY_DEFAULT_STMT(cursor += 1)
+                    PORT(default : return NULL;)
             }
         } else {
             cursor = Area_RunSetupRecord(cursor);

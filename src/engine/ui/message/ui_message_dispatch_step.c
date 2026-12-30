@@ -5,7 +5,11 @@
 MATCH void UI_MessageDispatchStep(void) {
     StepHandlers16 table;
 
-    Port_ReturnIfOutOfBounds(g_UIMessageWindow.step_id - 0x80, 16U);
+    /* Without an answer handler the panel must close instead of restarting the same request. */
+    if (!InBounds(g_UIMessageWindow.step_id - 0x80, ARRAY_COUNT(table.steps))) {
+        g_UIMessageState.request = MESSAGE_NONE;
+        return;
+    }
     table = g_UIMessageStepHandlers;
     table.steps[g_UIMessageWindow.step_id - 0x80]();
 }

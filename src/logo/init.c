@@ -17,10 +17,11 @@ MATCH void Logo_Init(s32 work_base, u32 disc_lba) { /* func_801CE760 */
     D_801EB454        = 0;
     g_LogoVlcBufferA  = work_base + 0xA500;
     g_LogoVlcBufferB  = work_base + 0x10480;
-    CdReadSync(0, 0);
+    Fix_LogoWait();
     PadInit(0);
     Logo_InitDisplay();
     Logo_StartStream(disc_lba);
+    PORT(if (g_LogoNextFrame < 0) return;)
     Logo_FadeInAudio();
 }
 

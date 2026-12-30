@@ -31,12 +31,9 @@ MATCH void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
         UI_TextDrawGlyphString(label_x, (y + 39), UI_TEXT_NORMAL, (u8*)g_SaveSlotTimeColon);
         Menu_DrawExperienceLine((x + 0x14), (y + 0x12), 0, slot->bytes.level, (s32)slot->bytes.exp);
     }
-#ifdef AVOID_UB
-    UI_SpriteDrawRun(x, y, g_SaveSlotFrameSprites, slot != NULL && slot->bytes.event_flag ? UI_SPRITE_ALT_CLUT : 0);
-#else
-    /* @bug Retail reads slot->bytes.event_flag before it tests slot, so an empty slot reads address 0x14. */
-    UI_SpriteDrawRun(x, y, g_SaveSlotFrameSprites, slot->bytes.event_flag && slot ? UI_SPRITE_ALT_CLUT : 0);
-#endif
+    UI_SpriteDrawRun(x, y, g_SaveSlotFrameSprites,
+                     PORT_EXPR(slot->bytes.event_flag && slot, slot && slot->bytes.event_flag) ? UI_SPRITE_ALT_CLUT
+                                                                                               : 0);
     if (slot != NULL && slot->bytes.event_flag != 0) {
         UI_SpriteDraw((x + 50), (y + 22), MENU_SAVE_SLOT_CLEAR_MARK, 0);
     }

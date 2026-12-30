@@ -34,6 +34,16 @@
 
 #else
 
+/* Only full actor rows in the selected pool have a script slot. */
+PORT_HELPER static inline s32 Port_ActorSlot(const void* actor, const void* pool, size_t stride, u32 count,
+                                             s32 fallback) {
+    uptr bytes = (uptr)actor - (uptr)pool;
+    if (bytes >= count * stride || bytes % stride != 0) {
+        return fallback;
+    }
+    return (s32)(bytes / stride);
+}
+
 PORT_HELPER static inline int InBounds(u32 index, u32 count) {
     return index < count;
 }

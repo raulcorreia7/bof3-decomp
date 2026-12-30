@@ -54,6 +54,8 @@ enum {
 #define AREA189_SCRIPT_COUNT           1
 #define AREA189_STEP_COUNT             2
 
+#define AREA189_HEADING(direction)     (((0x12 - (direction)) & 0xF) << 8)
+
 /* The eight facing rows of the band scan: origin, column and row steps. */
 /* D_801F6108 */
 extern s8 g_AreaDesertMapScanRows[AREA189_SCAN_BYTES];

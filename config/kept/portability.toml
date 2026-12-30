@@ -7,58 +7,10 @@ count = 1
 reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
 
 [[kept]]
-file = "src/engine/party/party/party_script_walk.c"
-kind = "avoid-ub"
-count = 1
-reason = "uninitialized COORD_FRAC(to_x/to_y) read-modify-write before high-half mask clears it; no standard-C form keeps the bytes"
-
-[[kept]]
-file = "src/engine/area/map/area_move_route.c"
-kind = "avoid-ub"
-count = 1
-reason = "Area_GetActorSelectorPos copies uninitialized VECTOR.pad into *out"
-
-[[kept]]
 file = "src/engine/area/map/area_scene_draw.c"
 kind = "avoid-ub"
 count = 4
 reason = "Area_DrawGridActors reads OBJ_KEY(actor) and g_AreaCellPackets[packet_index] before bounds checks"
-
-[[kept]]
-file = "src/engine/emi/loader/emi.c"
-kind = "avoid-ub"
-count = 1
-reason = "EMI_NextEntry reads the header entry count through a pointer retail has not set yet"
-
-[[kept]]
-file = "src/engine/ui/text/ui_text_draw.c"
-kind = "avoid-ub"
-count = 2
-reason = "UI_TextDrawGlyphs and UI_TextDrawString read *str after str++ before checking the byte count, reading 1 byte past fixed-length labels"
-
-[[kept]]
-file = "src/overlays/scenario/scena11/00/scene_frame.c"
-kind = "avoid-ub"
-count = 1
-reason = "Scene_BoatSwayUpdate reads uninitialized local entity ($v0 holds g_Self from the caller)"
-
-[[kept]]
-file = "src/overlays/battle/battle/03/battle_commands.c"
-kind = "avoid-ub"
-count = 1
-reason = "Battle_TurnNextPick indexes g_BattleEnemyBattlers[target - 3] even when g_Battle.target_selector carries a non-single-target flag (0x40)"
-
-[[kept]]
-file = "src/overlays/menu/shared/SAVE_DrawSlot.inc.c"
-kind = "avoid-ub"
-count = 1
-reason = "SAVE_DrawSlot reads slot->bytes.event_flag before the NULL test of slot"
-
-[[kept]]
-file = "src/overlays/scenario/scena00/00/scene_frame.c"
-kind = "avoid-ub"
-count = 1
-reason = "Scene_DriftSteamLeft indexes g_SceneSteamDriftY[16] on the final Actor_Clear() tick (counter_09 == 64), 1 byte past the 16-byte table"
 
 [[kept]]
 file = "src/engine/sdk/SpuGetKeyStatus.c"

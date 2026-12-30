@@ -39,6 +39,7 @@ static s32 s_ws_right = 320;
 #include "platform/port.h"
 #include "hooks/safety.h"
 #include "sys/math.h"
+#include "sys/dispatch.h"
 #include "hooks/viewport.h"
 #include "hooks/mods/battle.h"
 #include "hooks/mods/party.h"
@@ -108,6 +109,18 @@ int main(void) {
     SYS_DISPATCH_CHECKED_1(atable, 3, 63, &dummy);
     assert(s_calls == 11);
     assert(s_last_arg == &dummy);
+
+    {
+        TaskBytes task = {0};
+        const VoidFn steps[5] = {NULL, NULL, handler_zero, NULL, handler_zero};
+        task.step = 3;
+        SYS_DISPATCH_TASK_FROM(steps, 1, step, &task);
+        task.step = 4;
+        SYS_DISPATCH_TASK_FROM(steps, 1, step, &task);
+        task.step = 255;
+        SYS_DISPATCH_TASK(steps, step, &task);
+        assert(s_calls == 12);
+    }
 
     /* Proportional split keeps 256/320 = 4/5 ratio across widescreen widths. */
     s_ws_left = 0;
@@ -224,13 +237,6 @@ int main(void) {
     assert(ModSafeU32(17u, 0u) == 0u);
     assert(ModSafeU32(17u, 5u) == 2u);
 
-    {
-        u32 panel_items[256];
-        assert(Port_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);
-        assert(Port_ClampPanelQuadCount(20u, &panel_items[127], panel_items, 256u) == 20u);
-        assert(Port_ClampPanelQuadCount(20u, &panel_items[250], panel_items, 256u) == 6u);
-        assert(Port_ClampPanelQuadCount(20u, &panel_items[256], panel_items, 256u) == 0u);
-    }
     {
         u32 panel_items[256];
         assert(Port_ClampPanelQuadCount(10u, &panel_items[0], panel_items, 256u) == 10u);

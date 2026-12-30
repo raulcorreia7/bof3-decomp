@@ -776,7 +776,7 @@ MATCH void Scene_RunManorEntry(void) {
             break;
         case 3:
             actor_slot_address = &g_ScriptVars[3];
-            if (g_SpawnedActors[*actor_slot_address].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*actor_slot_address) != 0) {
                 break;
             }
             *actor_slot_address = 0;

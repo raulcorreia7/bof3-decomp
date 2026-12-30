@@ -25,7 +25,6 @@ def _build_and_run_bounds(
     sdk: Path,
     *,
     extra_flags: list[str] = (),
-    run_args: list[str] = (),
 ) -> subprocess.CompletedProcess[str]:
     prelude = tmp_path / "scratch.h"
     prelude.write_text(_SCRATCH_PRELUDE, encoding="utf-8")
@@ -57,7 +56,7 @@ def _build_and_run_bounds(
     build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
     assert build.returncode == 0, build.stderr
     return subprocess.run(
-        [str(exe), *run_args], capture_output=True, text=True, check=False
+        [str(exe)], capture_output=True, text=True, check=False, timeout=15
     )
 
 
@@ -699,6 +698,11 @@ u8 g_MenuClutStripEntries[0x4C];
 u8 g_MenuClutStripPalettes[4] = {0, 1, 2, 3};
 static union { DR_MODE mode; SPRT sprite; } packet;
 u8* g_GfxPrimCursor = (u8*)&packet;
+u16 g_UITextCursorX, g_UITextCursorY, g_UITextLineStartX;
+u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
+const u8 g_NumberRowShades[TEXT_NUMBER_SHADE_BYTES] = {0};
+const u8 g_TextRowShades[TEXT_SMALL_SHADE_BYTES] = {0};
+s32 GetGraphType(void) { return 0; }
 static int modes, sprites;
 static u16 last_clut;
 
@@ -718,21 +722,23 @@ void GFX_AddPrim(u32 layer, u32 size) {
     }
 }
 
-int main(int argc, char** argv) {
-    assert(argc == 2);
-    if (argv[1][0] == 'w') {
-        CheckFade(Game_FadeDispatchWhite, ACTOR_INTERACTION_FADE_WHITE);
-    } else if (argv[1][0] == 'b') {
-        CheckFade(Game_FadeDispatchBlack, ACTOR_INTERACTION_FADE_BLACK);
-    } else {
-        Menu_DrawClutStrip(0);
-        assert(modes == 1 && sprites == 10 && last_clut == 48);
-        Menu_DrawClutStrip(3);
-        assert(modes == 2 && sprites == 20 && last_clut == 96);
-        Menu_DrawClutStrip(4);
-        Menu_DrawClutStrip(255);
-        assert(modes == 4 && sprites == 20);
-    }
+int main(void) {
+    u8 label[] = {'A', 'B'};
+    CheckFade(Game_FadeDispatchWhite, ACTOR_INTERACTION_FADE_WHITE);
+    CheckFade(Game_FadeDispatchBlack, ACTOR_INTERACTION_FADE_BLACK);
+    Menu_DrawClutStrip(0);
+    assert(modes == 1 && sprites == 10 && last_clut == 48);
+    Menu_DrawClutStrip(3);
+    assert(modes == 2 && sprites == 20 && last_clut == 96);
+    Menu_DrawClutStrip(4);
+    Menu_DrawClutStrip(255);
+    assert(modes == 4 && sprites == 20);
+    assert(UI_TextDrawGlyphs(0, 0, label) == label);
+    assert(UI_TextDrawString(0, 0, 0, 0, label) == label);
+    assert(sprites == 20);
+    assert(UI_TextDrawGlyphs(0, 2, label) == label + 2);
+    assert(UI_TextDrawString(0, 0, 0, 2, label) == label + 2);
+    assert(sprites == 24);
     return 0;
 }
 """
@@ -748,6 +754,9 @@ def test_map_command_boundaries(tmp_path: Path, host_psyq_headers: Path) -> None
 #include "engine/area/map/area_cell_tiles.c"
 
 static u32 bundle[20];
+AreaMap g_AreaMap;
+u16 g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 static int calls;
 u8 g_AreaDrawFlags = AREA_DRAW_CELL_LAYERS;
 u8 g_GfxPalettePending;
@@ -793,6 +802,15 @@ int main(void) {
     bundle[16] = 0x00010000;
     Area_BundleRunRecords();
     assert(calls == 1);
+    g_AreaMapBundle.cell_record_offset = 16;
+    bundle[17] = 0x00010200;
+    Area_CellIndex();
+    assert(g_AreaCellGrid[1][1] == 1 && g_AreaCellGrid[3][2] == 2);
+    assert(ACTOR_TURN_SLOT(&g_Actors[0]) == ACTOR_TURN_RAMP_COUNT - 1);
+    assert(ACTOR_TURN_SLOT(&g_PartyActors[2]) == 2);
+    assert(ACTOR_POOL_SLOT(&g_PartyActors[2]) == ACTOR_COUNT + 2);
+    assert(ACTOR_POOL_SLOT(g_Actors + ARRAY_COUNT(g_Actors)) == -1);
+    assert(sizeof(SPU_KEYCH(23)) == sizeof(u32));
     return 0;
 }
 """,
@@ -818,7 +836,7 @@ s32 g_LogoVlcBufferIndex, g_LogoCurrentFrame, g_LogoNextFrame;
 volatile s32 g_LogoSlicePending;
 s8 g_LogoCDFilterFile, g_LogoCDFilterChannel, g_LogoStreamLoc;
 static u32 ram[4], frame[] = {0, 0, 17};
-static int attempts;
+static int attempts, failed, missing;
 
 uptr TestAddress(unsigned long address) {
     assert(address > 0 && address < 4);
@@ -840,10 +858,12 @@ int CdControl(u8 command, u8* param, u8* result) {
 }
 int CdRead2(s32 mode) {
     attempts++;
+    if (failed) return 0;
     assert(attempts <= 2);
     return attempts == 2;
 }
 u32 StGetNext(u32** data, u32** header) {
+    if (missing) return 1;
     *data = &ram[1];
     *header = frame;
     return 0;
@@ -857,6 +877,13 @@ int main(void) {
     assert(Logo_StartStream(9) == 0);
     assert(attempts == 2 && g_LogoNextFrame == 17);
     assert(LOGO_VLC_BUFFER(1) == &ram[3]);
+    failed = 1;
+    attempts = 0;
+    assert(Logo_StartStream(9) == -1);
+    assert(attempts == LOGO_CD_ATTEMPTS && g_LogoNextFrame == -1);
+    attempts = failed = 0;
+    missing = 1;
+    assert(Logo_StartStream(9) == -1 && g_LogoNextFrame == -1);
     return 0;
 }
 """,
@@ -939,23 +966,22 @@ int main(void) {
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
 def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
-    failures = []
-    for case in ("white", "black", "menu"):
-        run = _build_and_run_bounds(
-            tmp_path,
-            f"render-bounds-{case}",
-            _RENDER_HARNESS,
-            [
-                "src/engine/state/mode/game_fade.c",
-                "src/overlays/menu/start/08/menu_equip_windows.c",
-            ],
-            host_psyq_headers,
-            extra_flags=["-fsanitize=bounds", "-fno-sanitize-recover=bounds"],
-            run_args=[case],
-        )
-        if run.returncode != 0:
-            failures.append(f"{case}: {run.stderr}")
-    assert not failures, "\n".join(failures)
+    run = _build_and_run_bounds(
+        tmp_path,
+        "render-bounds",
+        _RENDER_HARNESS,
+        [
+            "src/engine/state/mode/game_fade.c",
+            "src/overlays/menu/start/08/menu_equip_windows.c",
+            "src/engine/ui/text/ui_text_draw.c",
+        ],
+        host_psyq_headers,
+        extra_flags=[
+            "-fsanitize=address,undefined,bounds",
+            "-fno-sanitize-recover=all",
+        ],
+    )
+    assert run.returncode == 0, run.stderr
 
 
 _VP_PREFIX = r"""
@@ -1106,7 +1132,9 @@ int main(void){
 
 
 def _extract_fn(source: str, name: str) -> str:
-    start = source.index("MATCH void " + name + "(")
+    signature = f"void {name}("
+    qualifier = "MATCH static " if "MATCH static " + signature in source else "MATCH "
+    start = source.index(qualifier + signature)
     return source[start : source.index("\n}", start) + 2]
 
 
@@ -1406,6 +1434,612 @@ def test_battle_stat_mult_ptr_and_scene_setup_party_bounds(
     assert res2.returncode == 0, res2.stderr
 
 
+def test_battle_panel_groups(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "battle-panel-groups",
+        r"""
+#include <assert.h>
+#include "overlays/battle/battle/15/battle_enemy_setup.c"
+
+BattleState g_Battle;
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+static int panels;
+
+u8 UI_PanelOpenTask(u8 index, u8 panel) {
+    assert(index == 12 - panels && panel == 3);
+    panels++;
+    return 0;
+}
+
+int main(void) {
+    int i, dir;
+    g_Battle.enemy_count = BATTLE_ENEMY_SLOT_COUNT;
+    for (dir = 0; dir < BATTLE_SCROLL_DIR_COUNT; ++dir) {
+        g_Battle.scroll_dir = dir;
+        panels = 0;
+        for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+            g_BattleEnemyBattlers[i].header.flags = 1;
+            g_BattleEnemyBattlers[i].enemy_id.byte.type = i;
+        }
+        Battle_PlaceEnemyPanels();
+        assert(panels == BATTLE_ENEMY_SLOT_COUNT);
+        panels = 0;
+        for (i = 0; i < BATTLE_ENEMY_SLOT_COUNT; ++i) {
+            g_BattleEnemyBattlers[i].header.flags = 0;
+        }
+        Battle_PlaceEnemyPanels();
+        assert(!panels);
+        g_BattleEnemyBattlers[1].header.flags = 1;
+        g_BattleEnemyBattlers[1].enemy_id.byte.type = 0;
+        Battle_PlaceEnemyPanels();
+        assert(panels == 1 && g_UIPanelTasks[12].v.gauge.slot == 4);
+    }
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_script_control_records(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "script-control-records",
+        r"""
+#include <assert.h>
+#include "engine/actor/script/script_labels.c"
+u8 s_ActorScriptLengths[BYTE_VALUE_COUNT];
+#include "engine/area/map/area_setup_script.c"
+#include "engine/area/map/area_skip_setup_branch.c"
+#include "engine/area/map/area_run_setup_chain_body.c"
+#include "engine/area/map/area_skip_setup_chain_body.c"
+#include "engine/area/map/area_skip_setup_if_chain.c"
+
+s16 g_ScriptScenarioId;
+ScenarioState g_ScenarioState;
+u8 s_ScriptOpcodeLengths[SETUP_SCRIPT_OPCODE_COUNT];
+static u8 match(u8** cursor) { return **cursor == 1; }
+const ScriptOpCallback g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT] = {match};
+u8* Area_RunSetupRecord(u8* script) { assert(0); return script; }
+
+int main(void) {
+    u8 bad[] = {0xF2, 0xFF};
+    u8 invalid[] = {0xF0, 0x1F, 0, 0xFE, 0xFF};
+    u8 chain[] = {0xF4, 0, 0xF6, 1, 0xFF};
+    u8 skip[] = {0xF0, 0, 0, 0xF4, 0, 0xFF};
+    u8 nested[] = {0xF0, 0, 1, 0xF1, 0, 0, 0xF9, 7, 0xFE, 0xFD, 0xF9, 8, 0xFE, 0xFF};
+    ScriptState state = {0};
+    u8 labels[] = {0x10, ACTOR_SCRIPT_FLOW_SKIP, 7};
+    state.cursor = ACTOR_SCRIPT_LABEL_FLAG;
+    assert(Script_FindLabel(&state, 7, labels) == 0);
+    s_ActorScriptLengths[0x10] = 1;
+    assert(Script_FindLabel(&state, 7, labels) == 1);
+    Area_RunSetupRecords(bad);
+    Area_RunSetupRecords(invalid);
+    Area_RunSetupRecords(chain);
+    Area_RunSetupRecords(skip);
+    Area_RunSetupRecords(nested);
+    assert(g_ScriptScenarioId == 7);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_fairy_casino_draws(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "fairy-casino-draws",
+        r"""
+#include <assert.h>
+#include "overlays/commu/commu02/08/fairy_casino.c"
+
+Commu02Scratch g_Commu02Scratch;
+u8 g_Commu02Selection, g_Commu02Tick, g_CommuSubStep;
+u8 g_WordPhraseFirst, g_WordPhraseSecond;
+u8 g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT] = {{0, 0, 0, 9}};
+u8 g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS] = {{0, 22}};
+u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS] = {{0, 0, 255}};
+u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
+u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+SaveData g_SaveData;
+u8* g_FairyActiveActor;
+u8 g_UITextFormatBuffer[UI_TEXT_FORMAT_BUFFER_SIZE];
+static u16 messages[700];
+static int draws;
+void UI_TextDraw(s16 x, s16 y, s32 palette, u32 count, u8* text) { draws++; }
+static int calls;
+int rand(void) { assert(++calls < 1000000); return 0; }
+uptr TestAddress(unsigned long address) {
+    assert(address >= PSX_ARENA_TEXT && address - PSX_ARENA_TEXT < sizeof(messages));
+    return (uptr)messages + (address - PSX_ARENA_TEXT);
+}
+
+int main(void) {
+    unsigned used = 0;
+    int i;
+    for (i = 256; i < 260; i++) messages[i] = 1000;
+    Fairy_RollWordPhrase();
+    for (i = 0; i < 3; i++) {
+        assert(g_Commu02Scratch.words.picked[i] == i);
+    }
+    {
+        u8 actor[6] = {0};
+        g_FairyActiveActor = actor;
+        g_WordPhraseFirst = 0;
+        g_WordPhraseSecond = 255;
+        memset((u8*)&messages[500], 'A', 300);
+        Fairy_DrawWordPhrase();
+        assert(!draws);
+        messages[501] = 0;
+        Fairy_DrawWordPhrase();
+        assert(draws == 2);
+    }
+    FairyCasino_ShuffleCards();
+    for (i = 0; i < 9; i++) {
+        assert(g_Commu02Scratch.bytes[i] >= 1 && g_Commu02Scratch.bytes[i] <= 9);
+        used |= 1u << g_Commu02Scratch.bytes[i];
+    }
+    assert(used == 0x3FE);
+    g_CasinoNumbersPrizes[47][1] = 9;
+    assert(CASINO_PRIZE_FIELD(94, 1) == 9);
+    messages[496] = 1100;
+    messages[560] = 1100;
+    for (i = 550; i < 558; i++) messages[i] = 0x4141;
+    Fairy_GenerateName();
+    assert(g_Commu02Scratch.bytes[4] == 'A' && g_Commu02Scratch.bytes[5] == 0);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_disc_and_dma_failures(tmp_path: Path, host_psyq_headers: Path) -> None:
+    emi = (ROOT / "src/engine/emi/loader/emi.c").read_text()
+    run = _build_and_run_bounds(
+        tmp_path,
+        "disc-and-dma-failures",
+        r"""
+#include <assert.h>
+#include "engine/sys/boot/sys_load_exe.c"
+#include "engine/cd/drive/cd_callbacks.c"
+
+EMIStream g_EmiStream;
+EMIBank g_EmiBanks[SND_BANK_COUNT];
+u8 g_EmiVRAMType, g_EmiVRAMRow, g_EmiVRAMEntryCount, g_EmiVRAMStep;
+s32 SpuSetTransferMode(s32 mode) { assert(0); return 0; }
+void SsVabClose(s16 id) { assert(0); }
+s16 SsVabOpenHeadSticky(u8* data, s16 id, u32 addr) { assert(0); return -1; }
+"""
+        + _extract_fn(emi, "EMI_LoadCompressed")
+        + _extract_fn(emi, "EMI_LoadToVRAM")
+        + _extract_fn(emi, "EMI_VABLoadBody")
+        + r"""
+
+AreaRuntimePointers g_AreaRuntime;
+struct XF_HDR g_LogoHeader;
+static u32 sector[EMI_SECTOR_SIZE / 4], payload[EMI_SECTOR_SIZE / 4];
+static int mode, calls, frames, polls;
+
+uptr TestAddress(unsigned long address) {
+    assert(address == 0x801CE000);
+    return (uptr)payload;
+}
+CdlFILE* CdSearchFile(CdlFILE* file, char* path) {
+    file->size = 2 * EMI_SECTOR_SIZE;
+    return file;
+}
+int CdControl(u8 command, u8* param, u8* result) { return 1; }
+int CdControlB(u8 command, u8* param, u8* result) { return 1; }
+int CdPosToInt(CdlLOC* pos) { return 1; }
+CdlLOC* CdIntToPos(int lba, CdlLOC* pos) { return pos; }
+int CdRead(int count, u32* dst, int speed) {
+    calls++;
+    assert(count == 1);
+    if (mode == 0) return 0;
+    if (dst == sector) {
+        struct XF_HDR header = {0};
+        memcpy(header.key, "PS-X EXE", 8);
+        header.exec.pc0 = header.exec.t_addr = 0x801CE000;
+        header.exec.t_size = mode == 2 ? 0xFFFFF800u : EMI_SECTOR_SIZE;
+        memcpy(dst, &header, sizeof(header));
+    } else {
+        assert(dst == payload);
+    }
+    return 1;
+}
+int CdReadSync(int sync, u8* result) {
+    assert(sync == 1);
+    return mode == 1;
+}
+int VSync(int sync) { frames++; return 0; }
+static s16 ready(s16 type) {
+    ++polls;
+    if (mode == 0) return 0;
+    return mode == 1 ? -1 : polls == 3;
+}
+int main(void) {
+    u8 result[8] = {1,2,3,4,5,6,7,8};
+    g_AreaRuntime.work = (void*)sector;
+    assert(SYS_LoadExe("logo") == -1 && calls == 10 && !frames);
+    calls = 0;
+    mode = 1;
+    assert(SYS_LoadExe("logo") == -1 && calls == 10 && frames == 10 * EMI_STREAM_TIMEOUT_FRAMES);
+    assert(!Fix_DiscIdle(CdReadSync, VSync, 5));
+    calls = 0;
+    mode = 2;
+    assert(SYS_LoadExe("logo") == -1 && calls == 1);
+    calls = 0;
+    mode = 3;
+    assert(SYS_LoadExe("logo") == 0 && calls == 2);
+    CD_OnSync(CdlComplete, result);
+    assert(g_EmiStream.cd_sync_status == 1 && g_EmiStream.sync_result[7] == 8);
+    CD_OnSync(CdlDiskError, NULL);
+    assert(g_EmiStream.cd_sync_status == -1 && g_EmiStream.sync_result[7] == 0);
+    mode = 0;
+    assert(!Fix_VABReady(ready, 0));
+    mode = 1;
+    assert(!Fix_VABReady(ready, 0));
+    mode = 2;
+    polls = 0;
+    assert(Fix_VABReady(ready, 0) && polls == 3);
+
+    g_EmiStream.ring_slot = -1;
+    g_EmiStream.state = 1;
+    EMI_LoadCompressed();
+    assert(g_EmiReadStatus == 1 && !g_EmiStream.state && !g_EmiStep);
+    g_EmiStream.ring_slot = EMI_CALLBACK_SLOT_COUNT;
+    g_EmiStream.state = 1;
+    EMI_LoadToVRAM();
+    assert(g_EmiReadStatus == 1 && !g_EmiStream.state && !g_EmiStep);
+    g_EmiVABUploadBusy = 1;
+    EMI_VABLoadBody();
+    assert(g_EmiReadStatus == 2 && !g_EmiVABUploadBusy && !g_EmiStep);
+
+    g_EmiStream.ring_slot = EMI_CALLBACK_SLOT_COUNT - 1;
+    g_EmiLoadArg = 0x02030400;
+    EMI_LoadCompressed();
+    assert(g_EmiStream.ring_handlers[EMI_CALLBACK_SLOT_COUNT - 1] == g_EmiLoadArg);
+    g_EmiStep = 0;
+    EMI_LoadToVRAM();
+    assert(g_EmiStream.ring_handlers[EMI_CALLBACK_SLOT_COUNT - 1] == 0x02030000);
+    EMI_VABLoadBody();
+    assert(g_EmiRingStates[EMI_CALLBACK_SLOT_COUNT - 1] == 4 && g_EmiStep == 2);
+    return 0;
+}
+""",
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_field_event_progression(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "field-events",
+        r"""
+#include <assert.h>
+#include "overlays/area/area188/13/area188_13.h"
+#include "overlays/area/area189/13/area189_13.h"
+#include "overlays/scenario/scena11/00/scena11_00.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) { assert(address == SCRATCH_PAD); return (uptr)&scratch; }
+SaveData g_SaveData;
+GameState g_Game;
+AreaCamera g_AreaCamera;
+AreaMap g_AreaMap;
+ScrollActor g_ScrollActor;
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+Actor* g_ScriptActor;
+ScenarioState g_ScenarioState;
+MessageState g_UIMessageState;
+u8 g_ScriptVars[4], D_8014865F;
+AreaCameraMotion g_AreaCameraMotion;
+static int arrivals;
+static void sway_init(void) { SELF(Actor)->header.mode = 1; }
+const Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT] = {sway_init};
+void Area_CellRefreshGrid(void) {}
+u8* Game_SetScriptActive(void) { assert(0); return NULL; }
+void Game_RequestAreaChange(u16 area, u32 x, u32 y, u8 facing) {
+    assert(area == AREA_ID_MYRIA_STATION_AFTER_SAMPLES);
+    assert(x == (arrivals == 0 ? 0x120000 : 0x310000));
+    arrivals++;
+}
+void Area_AnswerBlackShipRoute(void);
+"""
+        + _extract_fn(
+            (ROOT / "src/overlays/area/area186/13/area186_13.c").read_text(),
+            "Area_RunLoopElevatorEvent",
+        )
+        + _extract_fn(
+            (ROOT / "src/overlays/area/area189/13/area189_13.c").read_text(),
+            "Area_DesertMapLeaderTurn",
+        )
+        + _extract_fn(
+            (ROOT / "src/overlays/scenario/scena11/00/scene_frame.c").read_text(),
+            "Scene_BoatSwayUpdate",
+        )
+        + r"""
+
+int main(void) {
+    int step, tick;
+    Actor actor = {0};
+    for (step = 0; step <= 10; step += 10) {
+        g_SaveData.scene_event.step = step;
+        g_SaveData.scene_event_timer = 2;
+        Area_RunLoopElevatorEvent();
+        assert(g_SaveData.scene_event.step == step && g_SaveData.scene_event_timer == 1);
+        g_SaveData.scene_event_timer = 0;
+        Area_RunLoopElevatorEvent();
+        assert(g_SaveData.scene_event.step == step + 1 && g_SaveData.scene_event_timer == 15);
+        for (tick = 0; tick < 15; ++tick) Area_RunLoopElevatorEvent();
+        assert(g_SaveData.scene_event.step == 0 && g_SaveData.scene_event_timer == 0);
+    }
+    assert(arrivals == 2);
+    g_ScriptActor = &actor;
+    g_UIMessageChoice = 2;
+    Area_AnswerBlackShipRoute();
+    assert(actor.args[0] == 5);
+    g_UIMessageChoice = -1;
+    Area_AnswerBlackShipRoute();
+    assert(g_UIMessageState.request == MESSAGE_NONE && !actor.args[0] && !actor.args[1]);
+    SELF_SET(&actor);
+    actor.header.mode = GAME_NONE;
+    Scene_BoatSwayUpdate();
+    assert(actor.header.mode == 1 && g_AreaCameraRefreshCount == 2);
+
+    g_Game.current = &g_Game.members[0];
+    actor.direction = 2;
+    for (step = -16; step <= 16; step += 32) {
+        actor.header.step = 4;
+        actor.param.value = step;
+        g_AreaCameraAngle.vz = (step / 16 - 16 * step) & ANGLE_MASK;
+        for (tick = 0; tick < 16 && actor.header.step == 4; ++tick) Area_DesertMapLeaderTurn();
+        assert(actor.header.step == 2 && g_AreaCameraAngle.vz == 0);
+    }
+    return 0;
+}
+""",
+        ["src/overlays/area/area188/13/area188_13.c"],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_script_and_message_end_states(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "script-end",
+        r"""
+#include <assert.h>
+#include "engine/slus/slus.h"
+#include "overlays/battle/battle/03/battle_03.h"
+
+const StepHandlers16 g_UIMessageStepHandlers = {{0}};
+"""
+        + _extract_fn(
+            (ROOT / "src/engine/ui/message/ui_message_dispatch_step.c").read_text(),
+            "UI_MessageDispatchStep",
+        )
+        + r"""
+MessageState g_UIMessageState;
+SaveData g_SaveData;
+GameState g_Game;
+BattleState g_Battle;
+PadState g_PadStates[2];
+u16 g_InputMasks[INPUT_SLOT_COUNT];
+u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
+const u8 g_CharSlot[CHAR_ID_SLOT_COUNT] = {0};
+const u8 g_UIMessageSpeedDelays[UI_MESSAGE_SPEED_COUNT] = {0};
+const MessageChoiceMotion g_UIMessageChoiceMotions[UI_MESSAGE_CHOICE_MOTION_COUNT] = {{0}};
+uptr TestAddress(unsigned long address) { assert(0); return 0; }
+void SND_SEPlay(u16 id) { assert(0); }
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+Stats g_BattleCalcStats[BATTLE_CALC_STATS_COUNT];
+Offset2S8 g_BattlePanelOffsets[COMBATANT_COUNT][BATTLE_SCROLL_DIR_COUNT];
+s8 g_BattlePanelOffsetsY[COMBATANT_COUNT * BATTLE_SCROLL_DIR_COUNT * sizeof(Offset2S8) - 1];
+void Battle_CommitCommand(s32 id) { assert(id == 0); }
+void Battle_ChooseEnemyAction(u8 slot) { assert(0); }
+static int passes, attacks;
+static u8 cancel_action(u32 event) {
+    assert(event == BOSS_EVENT_ACTION_START);
+    g_Battle.action_type = GAME_NONE;
+    return 0;
+}
+static void pass(void) { ++passes; }
+static void attack(void) { ++attacks; }
+const Callback g_BattleTurnActionSubStepHandlers[BATTLE_TURN_ACTION_SUBSTEP_COUNT] = {pass, attack};
+
+int main(void) {
+    u8 script[] = {STRING_WAIT, 'A', STRING_END, STRING_WAIT, 'B', STRING_END};
+    u8 insertion[] = {STRING_END};
+    g_UIMessageState.request = 10;
+    g_UIMessageWindow.step_id = 0x90;
+    UI_MessageDispatchStep();
+    assert(g_UIMessageState.request == MESSAGE_NONE);
+    g_UIMessageState.cursor = script;
+    UI_MessageRunScript();
+    assert(g_UIMessageState.state == MESSAGE_STATE_END && g_UIMessageState.index == 1);
+    assert(g_UIMessageState.cursor == script + 3);
+    g_UIMessageState.flags = FRONTEND_FLAG_TIMER_ACTIVE | FRONTEND_FLAG_NO_INPUT_WAIT;
+    g_UIMessageState.state = MESSAGE_STATE_RUN_SCRIPT;
+    g_UIMessageState.return_count = 2;
+    g_UIMessageState.return_cursor = script;
+    g_UIMessageState.cursor = insertion;
+    UI_MessageRunScript();
+    assert(g_UIMessageState.state == MESSAGE_STATE_END && g_UIMessageState.index == 2);
+    assert(g_UIMessageState.cursor == script + 3);
+    g_Battle.turn_count = BATTLE_TURN_SLOT_COUNT + 1;
+    memset(g_Battle.turn_order, GAME_NONE, sizeof(g_Battle.turn_order));
+    g_Battle.turn_order[0] = COMBATANT_COUNT;
+    g_Battle.turn_order[1] = 0;
+    g_Battle.target_selector = 0x40;
+    Battle_TurnNextPick();
+    assert(g_Battle.turn_cursor == 2 && g_Battle.active_actor == &g_Game.members[0]);
+    assert(!g_Battle.selected_actor);
+    Battle_TurnNextPick();
+    assert(g_Battle.phase.mode == BATTLE_MODE_ROUND_END);
+    g_Battle.phase.sub_step = BATTLE_ACTION_ATTACK;
+    Battle_RunTurnAction();
+    g_Battle.encounter = 1;
+    g_Battle.boss_event_hook = cancel_action;
+    Battle_TurnNextStart();
+    Battle_RunTurnAction();
+    assert(passes == 1 && attacks == 1);
+    return 0;
+}
+""",
+        [
+            "src/engine/ui/message/ui_message.c",
+            "src/overlays/battle/battle/03/battle_commands.c",
+        ],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
+def test_overlay_menu_transitions(tmp_path: Path, host_psyq_headers: Path) -> None:
+    overlays = ROOT / "src/overlays"
+    report = (overlays / "commu/commu05/07/fairy_scene.c").read_text()
+    fishing = overlays / "area/area030"
+    run = _build_and_run_bounds(
+        tmp_path,
+        "overlay-menus",
+        r"""
+#include <assert.h>
+#include "overlays/commu/commu05/07/commu05_07.h"
+#include "overlays/area/area030/05/area030_05.h"
+#include "overlays/area/area030/04/area030_04.h"
+#include "overlays/menu/bate/00/bate_00.h"
+#include "hooks/gameplay.h"
+#undef HOOK_FIX
+static int trial_fix;
+#define HOOK_FIX(id) (trial_fix)
+
+Commu05State g_FairyReportPages;
+s8 g_FairyReportPageIndex;
+u8 g_FairyDeathCount, g_FairyVillagePendingQueueCount, g_FairyVillageUpdateCount, g_CommuStep;
+char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LENGTH] = "%d/%d";
+SaveData g_SaveData;
+BateState g_BateEquipState;
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+PadState g_PadStates[2];
+u16 g_InputMasks[INPUT_SLOT_COUNT];
+u8 g_UITextFormatBuffer[UI_TEXT_FORMAT_BUFFER_SIZE];
+u8 s_ShopMode, s_ListCursor, s_ShopDeclined, g_FishingShopStep;
+static int score, births, sounds;
+static u16 messages[128];
+uptr TestAddress(unsigned long address) { return (uptr)messages; }
+void UI_TextDraw(s16 x, s16 y, s32 p, u32 count, u8* text) {}
+void UI_TextDrawGlyphString(s16 x, s16 y, u32 p, const u8* text) {}
+void UI_CursorDraw(u16 x, u16 y, s32 unused) {}
+void UI_ModeSet(u16 mode) { assert(mode == UI_MODE_FADE_OUT); }
+s32 INPUT_GetRepeatedButtons(s32 buttons) { return buttons; }
+void SND_SEPlay(u16 id) { ++sounds; }
+u8 Item_GetEquipability(u8 category, u8 item) { return 1; }
+void Fairy_DrawReportFrame(u16 x, u16 y) {}
+void Fairy_DrawDeathPage(s16 x, s16 y, u8 page) { assert(0); }
+void Fairy_DrawBirthPage(s16 x, s16 y, u8 page) { assert(page == 0); ++births; }
+void Fairy_DrawUpdatePage(s16 x, s16 y, u8 page) { assert(0); }
+void Fishing_DrawWindowFrame(s16 x, u16 y, s16 width, s16 height, u8 mode) {}
+void Fishing_ShopDrawTradeList(s32 all) {}
+void Fishing_ShopDrawNeeded(void) {}
+void Fishing_ShopDrawBackdrop(void) {}
+void Fishing_SetDrawMode(s32 graphic, s32 layer) {}
+SPRT* Fishing_DrawSprite(s32 icon, s32 layer, s16 x, s16 y) { return NULL; }
+s32 Fishing_TotalScore(void) { return score; }
+"""
+        + _extract_fn(report, "Fairy_CountReportPages")
+        + _extract_fn(report, "Fairy_BrowseReport")
+        + _extract_fn((fishing / "04/area030_04.c").read_text(), "Fishing_DrawRank")
+        + _extract_fn(
+            (fishing / "05/area030_05.c").read_text(), "Fishing_ShopConfirmAllInput"
+        )
+        + _extract_fn(
+            (overlays / "menu/bate/00/equip_windows.c").read_text(),
+            "Menu_BateSetEquipability",
+        )
+        + r"""
+int main(void) {
+    int i;
+    g_InputMasks[FISHING_INPUT_CAST] = 1;
+    g_InputMasks[FISHING_INPUT_CANCEL] = 2;
+    Fairy_CountReportPages();
+    Fairy_BrowseReport();
+    assert(g_CommuStep == 2 && !births);
+    g_CommuStep = 0;
+    g_FairyVillagePendingQueueCount = 1;
+    Fairy_CountReportPages();
+    Fairy_BrowseReport();
+    assert(g_CommuStep == 1 && births == 1);
+
+    s_ShopMode = 2;
+    s_ListCursor = FISHING_SHOP_CURSOR_LOCKED | 3;
+    g_PadStates[0].pressed = 3;
+    Fishing_ShopConfirmAllInput();
+    assert(s_ShopMode == 1 && s_ListCursor == 3 && sounds == 1 && !g_FishingShopStep);
+    s_ShopMode = 2;
+    s_ShopDeclined = 0;
+    g_PadStates[0].pressed = 1;
+    Fishing_ShopConfirmAllInput();
+    assert(s_ShopMode == 2 && g_FishingShopStep == 1);
+
+    for (i = 0; i < FISHING_RANK_COUNT; ++i) {
+        score = g_FishingRankThresholds.thresholds[i] - 1;
+        Fishing_DrawRank(0, 0);
+        assert(g_FishingRank == i);
+        if (i + 1 < FISHING_RANK_COUNT) {
+            ++score;
+            Fishing_DrawRank(0, 0);
+            assert(g_FishingRank == i + 1);
+        }
+    }
+    score = 65535;
+    Fishing_DrawRank(0, 0);
+    assert(g_FishingRank == FISHING_RANK_COUNT - 1);
+
+    g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[0] = 7;
+    g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[1] = 8;
+    g_UIPanelTasks[0].flags = 9;
+    g_UIPanelTasks[1].v.selection.cursor = EQUIP_SLOT_COUNT;
+    Menu_BateSetEquipability();
+    assert(g_BateEquipState.equipped_items[EQUIP_SLOT_ACCESSORY_1] == 0);
+    g_UIPanelTasks[1].v.selection.cursor = EQUIP_SLOT_WEAPON;
+    Menu_BateSetEquipability();
+    assert(g_BateEquipState.equipped_items[EQUIP_SLOT_ACCESSORY_1] == 8);
+    trial_fix = 1;
+    Menu_BateSetEquipability();
+    assert(g_BateEquipState.equipped_items[EQUIP_SLOT_ACCESSORY_1] == 7);
+    assert(g_BateEquipState.equipped_items[EQUIP_SLOT_ACCESSORY_2] == 8);
+    assert(g_BateEquipState.equipped_items[EQUIP_SLOT_WEAPON] == 9);
+    return 0;
+}
+""",
+        ["src/overlays/area/area030/04/fishing_anchors.c"],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stderr
+
+
 _VOYAGE_HARNESS = """\
 #include <assert.h>
 #include "overlays/scenario/scena11/00/scena11_00.h"
@@ -1481,11 +2115,34 @@ uptr TestAddress(unsigned long address) {
 }
 SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
 SceneBandEffect* g_SceneBandParent;
+GameState g_Game;
+SaveData g_SaveData;
+ScenarioState g_ScenarioState;
+AreaCamera g_AreaCamera;
+u8 g_SceneActiveCamSlot, g_ScriptVars[SCRIPT_VAR_COUNT];
+u32* g_SceneFlags;
+const BGMTrack g_BGMTracks[BGM_TRACK_COUNT];
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+Thread g_SysThreads[SYS_THREAD_COUNT];
+void Scene_RunMineWages(void);
+void UI_MessageStartArea(s32 id) { assert(0); }
+s32 Party_AddZenny(s32 amount, s32 skip) { assert(0); return 0; }
+void Game_RequestAreaChange(u16 area, u32 x, u32 y, u8 facing) { assert(0); }
+void Scene_OgreRoadRun(void);
+void SND_StartDecrescendo(s32 group, s16 seq, s16 vol, s32 time) { assert(0); }
+void SND_BGMFadeOut(u8 id, s32 level, s32 shape) { assert(0); }
+s32 Scene_SetupParty(u32 scene) { return 0; }
+void Game_BattleStartEncounter(s32 x, s32 y, s32 mode) { assert(mode == 0x21); }
+void Game_BattleStartScripted(u8 mode) { assert(0); }
+void Game_ClearScriptActive(void) { assert(0); }
+void SYS_SetFlag(void* bits, u32 id) { assert(0); }
 void SND_SEPlay(u16 id) { (void)id; }
 
 int main(void) {
     int available, i;
     assert(SCENE_SPAWNED_FLAGS(GAME_NONE) == 0);
+    assert(SCENE_SPAWNED_FLAGS(-1) == 0);
+    assert(SCENE_SPAWNED_FLAGS(ACTOR_SLOT_COUNT) == 0);
     for (available = 0; available <= 9; available++) {
         SpawnedActor parent = {0};
         SceneBandEffect* effect = (SceneBandEffect*)&parent;
@@ -1506,6 +2163,26 @@ int main(void) {
         Scene_EffectEnd();
         assert(parent.header.flags == 0);
     }
+    /* Ogre Road advances past three camera waits even with a full actor pool. */
+    g_ScenarioState.sub_step = 2;
+    g_ScriptVars[0] = 1;
+    for (i = 3; i <= 6; i++) {
+        Scene_OgreRoadRun();
+        assert(g_SceneActiveCamSlot == GAME_NONE && g_ScenarioState.sub_step == i);
+    }
+    assert(g_ScriptVars[0] == 4);
+
+    g_ScenarioState.sub_step = 2;
+    g_ScriptVars[3] = ACTOR_COUNT - 1;
+    Scene_RunMineWages();
+    assert(g_ScenarioState.sub_step == 2);
+    g_Actors[ACTOR_COUNT - 1].header.flags = ACTOR_FLAG_OFFSCREEN;
+    Scene_RunMineWages();
+    assert(g_ScenarioState.sub_step == 0);
+    g_ScenarioState.sub_step = 2;
+    g_ScriptVars[3] = GAME_NONE;
+    Scene_RunMineWages();
+    assert(g_ScenarioState.sub_step == 0);
     return 0;
 }
 """
@@ -1519,7 +2196,11 @@ def test_band_waits_only_for_spawned_parts(
         tmp_path,
         "band-slots",
         _BAND_HARNESS,
-        ["src/engine/actor/task/actor_spawned.c"],
+        [
+            "src/engine/actor/task/actor_spawned.c",
+            "src/overlays/scenario/scena08/00/ogre_road.c",
+            "src/overlays/scenario/scena08/00/dauna_mine_worker.c",
+        ],
         host_psyq_headers,
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )

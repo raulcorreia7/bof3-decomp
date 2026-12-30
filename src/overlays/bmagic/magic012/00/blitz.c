@@ -90,7 +90,7 @@ MATCH static void BMagic_BlitzRecoil(void) {
 
 /* func_801EF03C */
 MATCH static void BMagic_BlitzBoltUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 1, step, g_Self);
 }
 
 /* func_801EF080 */

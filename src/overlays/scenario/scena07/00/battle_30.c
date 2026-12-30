@@ -26,7 +26,7 @@ MATCH void Scene_RunGisshanBattle(void) {
             }
             break;
         case 1:
-            if (g_SpawnedActors[g_Game.members[0].param.vars].header.flags & 1) {
+            if (SCENE_SPAWNED_FLAGS(g_Game.members[0].param.vars) & 1) {
                 break;
             }
             g_ScriptVars[0] = 1;

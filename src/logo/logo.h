@@ -8,11 +8,15 @@
 #include "game.h"
 #include "sys/intr.h"
 #include "platform/platform.h"
+#include "platform/emi.h"
+#include "sys/emi.h"
 
 /* retail addresses */
 #define LOGO_WORK_BASE 0x8003B800 /* the work area Logo_Init carves at +0x2D00/+0xA500/+0x10480 */
 
 enum {
+    LOGO_POLL_LIMIT          = 0x100000, /* retail frame acquisition timeout */
+    LOGO_CD_ATTEMPTS         = 10,
     LOGO_VLC_SIZE_HALFWORDS  = 2,
     LOGO_STREAM_OFFSET_COUNT = 884,
     LOGO_CD_MIX_BYTES        = 4,

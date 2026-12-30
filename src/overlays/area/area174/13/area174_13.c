@@ -494,7 +494,7 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant0(void) {
         g_SpawnedActors[actor_slot].type         = 0x9D;
         g_SpawnedActors[actor_slot].area_slot    = 0;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
-        link                                     = g_CurrentActor - g_Actors;
+        link                                     = ACTOR_POOL_SLOT(g_CurrentActor);
         g_SpawnedActors[actor_slot].link         = link;
         g_SpawnedActors[actor_slot].screen_x     = (link & BYTE_MASK) * 24 + 12;
     }
@@ -512,7 +512,7 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
         g_SpawnedActors[actor_slot].type         = 0x9D;
         g_SpawnedActors[actor_slot].area_slot    = 1;
         g_SpawnedActors[actor_slot].screen_y     = 0xA5;
-        link                                     = g_CurrentActor - g_Actors;
+        link                                     = ACTOR_POOL_SLOT(g_CurrentActor);
         g_SpawnedActors[actor_slot].link         = link;
         g_SpawnedActors[actor_slot].screen_x     = (link & BYTE_MASK) * 24 + 12;
     }

@@ -344,17 +344,18 @@ MATCH static bool Battle_CanPayLeftGeneRow(void) {
     u8  slot_02;
 
     entry_index = g_BattleTargetCursorCol + g_BattleGeneRowBase;
+    ReturnValueIfOob(entry_index, BATTLE_TARGET_SLOT_COUNT, 0);
     if (g_BattleTargetRows[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneAPCosts[g_BattleTargetRows[entry_index].slot_00];
+    sum     = ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, g_BattleTargetRows[entry_index].slot_00, 0);
     slot_01 = g_BattleTargetRows[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += g_GeneAPCosts[slot_01];
+        sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_01, 0);
     }
     slot_02 = g_BattleTargetRows[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += g_GeneAPCosts[slot_02];
+        sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_02, 0);
     }
     return g_Game.members[g_BattleMessageSlot->slot].chr.ap >= (sum & BYTE_MASK);
 }
@@ -718,17 +719,18 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     /* battle_15.h types the pair as volatile u16; the signed non-volatile view is
      * required (a volatile 16-bit load is not emitted as lh). */
     entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + LOH(g_UIPanelTasks[19].u.battle.row_base);
+    ReturnValueIfOob(entry_index, GENE_COMBO_SLOT_COUNT, 0);
     if (g_GeneCombos[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneAPCosts[g_GeneCombos[entry_index].slot_00];
+    sum     = ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, g_GeneCombos[entry_index].slot_00, 0);
     slot_01 = g_GeneCombos[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
-        sum += g_GeneAPCosts[slot_01];
+        sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_01, 0);
     }
     slot_02 = g_GeneCombos[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
-        sum += g_GeneAPCosts[slot_02];
+        sum += ReadU8(g_GeneAPCosts, GENE_ID_COUNT + 2, slot_02, 0);
     }
     return g_Game.members[g_BattleMessageSlot->slot].chr.ap >= (sum & BYTE_MASK);
 }

@@ -1170,7 +1170,7 @@ MATCH void Scene_RunShipLaunch(void) {
             break;
         case 4: {
             u8* record_index = &g_ScriptVars[3];
-            if (g_SpawnedActors[*record_index].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*record_index) != 0) {
                 break;
             }
             *record_index            = 0;
@@ -1945,7 +1945,7 @@ MATCH void Scene_RunAmmonite(void) {
             }
             break;
         case 13:
-            if (g_SpawnedActors[g_ScriptVar3].header.flags == 0 && g_AreaCameraMoving == 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVar3) == 0 && g_AreaCameraMoving == 0) {
                 g_ScriptVars[0]          = 7;
                 g_ScenarioState.sub_step = 0xE;
             }
