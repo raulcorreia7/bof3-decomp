@@ -241,8 +241,22 @@ MATCH void Scene_ModeEnterArea(void) {
     g_ScenarioState.mode = 2;
 }
 
+/* Deck and sea events select the actor callbacks immediately after the ten voyage steps on PS1.
+ * Keep those entry points callable without relying on adjacent tables on the host. */
+PORT_HELPER static inline int Scene_RunVoyageAlias(s8 step) {
+    if (step == 11) {
+        Scene_BeginBoatArrival();
+    } else if (step == 14) {
+        Scene_CheckShisuItems();
+    } else {
+        return 0;
+    }
+    return 1;
+}
+
 /* func_801F7748 */
 MATCH void Scene_ModeRun(void) {
+    PORT(if (Scene_RunVoyageAlias(g_ScenarioState.step)) return;)
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 

@@ -95,7 +95,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             u8* claimed;
 
             claimed = &g_ScriptVars[3];
-            if (g_SpawnedActors[*claimed].header.flags == 0) {
+            if (SCENE_SPAWNED_FLAGS(*claimed) == 0) {
                 g_ScriptVars[0]          = 5;
                 *claimed                 = 0;
                 g_ScenarioState.sub_step = 8;
@@ -213,7 +213,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             u8* claimed;
 
             claimed = &g_ScriptVars[3];
-            if (g_SpawnedActors[*claimed].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*claimed) != 0) {
                 break;
             }
             *claimed = 0;
@@ -268,7 +268,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             u8* claimed;
 
             claimed = &g_ScriptVars[3];
-            if (g_SpawnedActors[*claimed].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*claimed) != 0) {
                 break;
             }
             g_ScriptVars[0]          = 3;
@@ -306,7 +306,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) != 0) {
                 break;
             }
             g_ScriptVars[3] = 0;
@@ -332,7 +332,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
             u8* claimed;
 
             claimed = &g_ScriptVars[3];
-            if (g_SpawnedActors[*claimed].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*claimed) != 0) {
                 break;
             }
             g_ScriptVars[0]          = 7;

@@ -775,7 +775,7 @@ MATCH void Scene_RunManorEntry(void) {
             break;
         case 3:
             actor_slot_address = &g_ScriptVars[3];
-            if (g_SpawnedActors[*actor_slot_address].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(*actor_slot_address) != 0) {
                 break;
             }
             *actor_slot_address = 0;
@@ -2506,6 +2506,9 @@ MATCH
 
 /* func_801FD084 */
 MATCH void Scene_DispatchManorActor(Actor* record) {
+    ReturnIfNull(record);
+    ReturnIfOob(record->callback_index, SCENA02_MANOR_ACTOR_HANDLERS_COUNT);
+    ReturnIfNull(g_SceneManorActorHandlers[record->callback_index]);
     g_SceneManorActorHandlers[record->callback_index](record, &g_Scenario2Flags);
 }
 

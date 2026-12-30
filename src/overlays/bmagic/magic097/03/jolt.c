@@ -27,7 +27,7 @@ MATCH static void BMagic_JoltStart(void) {
 
 /* func_801EEFC8 */
 MATCH static void BMagic_JoltBoltUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 1), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 1, SELF(PartyMember)->header.step);
     Battle_ProjectRange();
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
         Effect_SetActorMatrixRolled();

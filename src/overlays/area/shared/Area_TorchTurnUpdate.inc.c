@@ -33,7 +33,8 @@ MATCH void Area_SpawnSpinEffect(void) {
     }
     i = 0;
     do {
-        slot                               = Actor_FindFreeSpawned();
+        slot = Actor_FindFreeSpawned();
+        BreakIfOob(slot, ACTOR_SLOT_COUNT);
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x5C;
         g_SpawnedActors[slot].header.mode  = 3;

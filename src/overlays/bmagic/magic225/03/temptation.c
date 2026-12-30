@@ -301,7 +301,7 @@ MATCH static void BMagic_TemptationSlotUpdate(void) {
 
 /* func_801EFE50 */
 MATCH void BMagic_TemptationActorUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicTemptationActorStepHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID_FROM(g_BMagicTemptationActorStepHandlers, 1);
 }
 
 /* func_801EFEE8 */

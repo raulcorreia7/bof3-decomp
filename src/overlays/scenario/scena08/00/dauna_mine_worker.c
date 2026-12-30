@@ -18,7 +18,8 @@ MATCH void Scene_RunMineWages(void) {
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            if (g_Actors[g_ScriptVars[3]].header.flags & ACTOR_FLAG_OFFSCREEN) {
+            if (!InBounds(g_ScriptVars[3], ARRAY_COUNT(g_Actors)) ||
+                (g_Actors[g_ScriptVars[3]].header.flags & ACTOR_FLAG_OFFSCREEN)) {
                 Scene_SetupParty(2);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;

@@ -3,6 +3,9 @@
 
 /* func_801A782C */
 MATCH void Game_ScenarioUpdate(void) {
+    PORT(if (InBounds(g_ScenarioState.scenario_id, SCENARIO_COUNT) &&
+             g_ScenarioHandlers[g_ScenarioState.scenario_id] != NULL &&
+             g_ScenarioHandlers[g_ScenarioState.scenario_id]->update != NULL))
     g_ScenarioHandlers[g_ScenarioState.scenario_id]->update();
     Game_UpdateScene();
 }
@@ -11,10 +14,14 @@ MATCH void Game_ScenarioUpdate(void) {
 MATCH void Game_ScenarioDispatchRecord(Actor* record) {
     Actor* actor;
 
+    ReturnIfNull(record);
     actor = record;
     if (actor->message_id & 0x4000) {
         Scene_DispatchObject(actor);
     } else {
+        PORT(if (InBounds(g_ScenarioState.scenario_id, SCENARIO_COUNT) &&
+                 g_ScenarioHandlers[g_ScenarioState.scenario_id] != NULL &&
+                 g_ScenarioHandlers[g_ScenarioState.scenario_id]->record != NULL))
         g_ScenarioHandlers[g_ScenarioState.scenario_id]->record(actor);
     }
     actor->callback_index = GAME_NONE;

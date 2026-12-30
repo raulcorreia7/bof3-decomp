@@ -55,7 +55,7 @@ static void BMagic_DivineBreathBeamDrawDisc(void);
 
 /* func_801EEF04 */
 MATCH static void BMagic_DivineBreathBeamUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 2), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 2, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x1) == 0) {
             SELF(PartyMember)->tint.rgb.r = (RANDOM_MASK(3)) + 4;
@@ -265,14 +265,14 @@ MATCH static void BMagic_DivineBreathBurstFade(void) {
 
 /* func_801EFB48 */
 MATCH static void BMagic_DivineBreathSlotUpdate(void) {
-    SYS_DISPATCH_TASK((s_BMagicDivineBreathBeamStepHandlers + 3), mode, g_Self);
+    SYS_DISPATCH_TASK_FROM(s_BMagicDivineBreathBeamStepHandlers, 3, mode, g_Self);
 }
 
 /* func_801EFB8C */
 MATCH static void BMagic_DivineBreathMoteUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((s_BMagicDivineBreathBeamStepHandlers + 4), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(s_BMagicDivineBreathBeamStepHandlers, 4, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);

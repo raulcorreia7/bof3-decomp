@@ -25,7 +25,7 @@ MATCH void Scene_RunFrame(void) {
     s8 mode;
 
     mode = g_ScenarioMode;
-    s_SceneFrameHandlers[mode]();
+    SYS_DISPATCH_BYTE(s_SceneFrameHandlers, mode);
 }
 
 /* func_801F6CCC */
@@ -155,7 +155,7 @@ MATCH void Scene_ModeRun(void) {
     s8 state;
 
     state = g_ScenarioState.step;
-    s_SceneStateHandlers[state]();
+    SYS_DISPATCH_BYTE(s_SceneStateHandlers, state);
 }
 
 /* func_801F7180 */
@@ -704,6 +704,9 @@ MATCH static void Scene_RunMineDiscovery(void) {
 MATCH static void Scene_DispatchIntroActor(Actor* record) {
     u8 callback_index;
 
+    ReturnIfNull(record);
+    ReturnIfOob(record->callback_index, SCENA16_EVENT_HANDLERS_COUNT);
+    ReturnIfNull(s_SceneEventHandlers[record->callback_index]);
     callback_index = ((Actor*)record)->callback_index;
     s_SceneEventHandlers[callback_index](record, g_SceneFlags);
 }

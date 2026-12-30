@@ -95,7 +95,7 @@ MATCH void BMagic_InfernoEnd(void) {
 /* BMagic_InfernoScorchUpdate */
 /* func_801EF0C4 */
 MATCH static void BMagic_InfernoScorchUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 1, step, g_Self);
 }
 
 /* func_801EF108 */
@@ -145,12 +145,12 @@ MATCH static void BMagic_InfernoScorchEnd(void) {
 
 /* func_801EF3D8 */
 MATCH static void BMagic_InfernoSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), mode, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 4, mode, g_Self);
 }
 
 /* func_801EF41C */
 MATCH static void BMagic_InfernoFlameColumnUpdate(void) {
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 6, SELF(PartyMember)->header.step);
     SELF(PartyMember)->param.timer += 1;
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();

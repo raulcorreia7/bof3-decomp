@@ -30,7 +30,8 @@ MATCH void* Actor_FindExamineRecord(void) {
     s32       origin;
     s8        delta;
 
-    entry = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
+    entry = (AreaLoad*)AREA_LOAD_AT(g_GameArea.area_id);
+    ReturnValueIfNull(entry, NULL);
     index = entry->last_run;
     run   = (TileRun*)entry->tile_runs;
     Port_OnNull(run, return NULL);

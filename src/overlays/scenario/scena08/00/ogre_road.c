@@ -41,7 +41,7 @@ MATCH void Scene_OgreRoadRun(void) {
             }
             break;
         case 3:
-            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActiveCamSlot) & 1)) {
                 slot                        = Actor_FindFreeSpawned();
                 g_ScratchPad.cells.bytes[0] = slot;
                 if (slot != GAME_NONE) {
@@ -65,7 +65,7 @@ MATCH void Scene_OgreRoadRun(void) {
             }
             break;
         case 4:
-            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActiveCamSlot) & 1)) {
                 slot                 = Actor_FindFreeSpawned();
                 g_SceneActiveCamSlot = slot;
                 if (slot != GAME_NONE) {
@@ -83,7 +83,7 @@ MATCH void Scene_OgreRoadRun(void) {
             }
             break;
         case 5:
-            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActiveCamSlot) & 1)) {
                 g_ScenarioState.sub_step = 6;
                 g_ScriptVars[0]++;
             }

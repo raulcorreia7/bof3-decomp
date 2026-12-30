@@ -77,7 +77,7 @@ MATCH static void BMagic_LeechPowerShellTask(void) {
         }
     }
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 2), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE_FROM(g_BMagicEffectModeHandlers, 2, SELF(PartyMember)->header.step);
 
     if (g_BattleEffectBattler->param.timer != 0xFF) {
         BMagic_LeechPowerMatrix();

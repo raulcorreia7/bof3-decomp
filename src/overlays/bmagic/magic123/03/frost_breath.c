@@ -70,7 +70,8 @@ MATCH static void BMagic_FrostBreathStart(void) {
                                             g_ScratchPad.cells.halves[6] - g_ScratchPad.cells.halves[4]);
     SELF(PartyMember)->param.timer = 0;
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
-        slot                                   = BMagic_AllocEffect();
+        slot = BMagic_AllocEffect();
+        BreakIfOob(slot, BMAGIC_EFFECT_COUNT);
         owner                                  = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = i & 1;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = (i >> 2) * 3 + 1;
@@ -211,7 +212,8 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
     u16      phase;
 
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->timer;
-    g_ScratchPad.cells.halves[7] = (SELF(PartyMember)->timer << 1) + RANDOM_MASK(7);
+    g_ScratchPad.cells.halves[7] =
+        (SELF(PartyMember)->timer << 1) + PORT_EXPR(RANDOM_MASK(7), BMagic_FrostBreathRingJitter(SELF(PartyMember)));
     for (i = 0; i < 6; i++) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);

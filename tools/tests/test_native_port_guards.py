@@ -378,6 +378,10 @@ def test_battle_pick_formation_target_bounds(
 
 _RANDOM_TARGET_OV15 = """\
 #include <assert.h>
+#include "overlays/battle/battle/15/battle_15.h"
+static ScratchPad scratch;
+#undef g_ScratchPad
+#define g_ScratchPad scratch
 #include "overlays/battle/battle/15/battle_actions.c"
 
 static unsigned int s_blocked_mask;
@@ -398,6 +402,41 @@ GameState g_Game;
 volatile Ability g_Abilities[ABILITY_COUNT];
 u16 D_800B50EC[2][7];
 Weapon g_Weapons[WEAPON_COUNT];
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+EnemyBattler* g_BattleCurrentEnemy;
+BattleEffect g_BattleEffects[BATTLE_EFFECT_COUNT];
+Offset2S8 g_BattlePanelOffsets[COMBATANT_COUNT][BATTLE_SCROLL_DIR_COUNT];
+
+u32 Battle_AllocEffect(BattleEffectMode mode, u32 type) {
+    assert(mode == BATTLE_EFFECT_MODE_BATTLER && type == 3);
+    return 0;
+}
+
+static void check_side_hits(void) {
+    PartyMember* member = &g_Game.members[0];
+    EnemyBattler* enemy = &g_BattleEnemyBattlers[0];
+
+    /* A side-wide opening attack has no previous single target. */
+    g_Battle.active_battler = enemy->slot = BATTLE_PARTY_CHARACTERS_COUNT;
+    g_Battle.target_selector = BATTLE_TARGET_PARTY_SIDE;
+    g_Battle.target_record = &member->u.turn;
+    g_Game.current = member;
+    SELF_SET(member);
+    enemy->hit_sound_id = 4;
+    Battle_StartHitEffect();
+    assert(g_BattleEffects[0].detail.sound == 4);
+
+    /* A previous selection must not override this defender's guard. */
+    g_Battle.active_battler = 0;
+    g_Battle.target_selector = BATTLE_TARGET_ENEMY_SIDE;
+    g_Battle.active_turn = &member->u.turn;
+    g_Battle.target_record = &enemy->turn;
+    g_BattleCurrentEnemy = enemy;
+    SELF_SET(enemy);
+    enemy->turn.damage_flags.value = BATTLER_DAMAGE_DEFENDING;
+    Battle_StartHitEffect();
+    assert(g_BattleEffects[0].detail.sound == 7);
+}
 
 u32 Battle_TargetNext(u32 slot) { return slot; }
 void Battle_PickTopLevelEnemy(void) {}
@@ -448,6 +487,7 @@ int main(void) {
     assert(Battle_PickRandomLivingSlot() == 1 && s_rng_calls == 1);
     s_rng_calls = 0;
     assert(Battle_PickRandomEnemySlot() == 5 && s_rng_calls == 1);
+    check_side_hits();
     return 0;
 }
 """
@@ -548,7 +588,7 @@ int main(void) {
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
-def test_battle_random_target_zero_count_guards(
+def test_battle_random_and_side_targets(
     tmp_path: Path, host_psyq_headers: Path
 ) -> None:
     hit_src = ["src/overlays/battle/battle/15/battle_hit_results.c"]
@@ -568,6 +608,98 @@ def test_battle_random_target_zero_count_guards(
         host_psyq_headers,
         sources=hit_src,
         extra_flags=flags,
+    )
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
+def test_whelp_knockout_without_human_form(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    _run_c_probe(
+        tmp_path,
+        "whelp",
+        """\
+#include <assert.h>
+#include "overlays/boss/boss001/13/boss001_13.c"
+
+BattleState g_Battle;
+GameState g_Game;
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
+
+int main(void) {
+    g_Game.members[0].chr.hp = 1;
+    Boss_RunBattleEvent(BOSS_EVENT_BATTLE_RESET);
+    Boss_RunBattleEvent(BOSS_EVENT_TICK);
+    assert(g_Game.members[0].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM);
+    g_Game.members[0].chr.hp = 0;
+    Boss_RunBattleEvent(BOSS_EVENT_TICK);
+    assert(!(g_Game.members[0].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM));
+    return 0;
+}
+""",
+        host_psyq_headers,
+    )
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="no host GCC")
+def test_frost_breath_slots_and_battle_rng(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    _run_c_probe(
+        tmp_path,
+        "frost-breath",
+        """\
+#include <assert.h>
+#include "overlays/bmagic/magic123/03/magic123_03.h"
+
+#undef g_ScratchPad
+static ScratchPad g_ScratchPad;
+#include "overlays/bmagic/magic123/03/frost_breath.c"
+
+BattleState g_Battle;
+PartyMember* g_BattleEffectBattler;
+static int calls, reserved;
+void Battle_CenterCamera(void) {
+    int i;
+    for (i = 0; i < reserved; ++i) {
+        BMAGIC_EFFECT_SLOTS[i].header.flags = BMAGIC_EFFECT_IN_USE;
+    }
+}
+void Battle_ProjectRange(void) {}
+void Battle_SetDragonBreathOffset(void) {}
+void Battle_ApplyDamageFlags(u8 mask, u16 flags) {}
+void SND_SEQueueSelection(s32 id) {}
+s32 ratan2(s32 y, s32 x) { return 0; }
+int rand(void) { ++calls; return 13; }
+
+int main(void) {
+    PartyMember mote = {0};
+    int x;
+
+    SELF_SET(&mote);
+    g_BattleEffectBattler = &mote;
+    for (reserved = 0; reserved <= BMAGIC_EFFECT_COUNT; reserved += BMAGIC_EFFECT_COUNT / 2) {
+        BMagic_FrostBreathStart();
+        assert(mote.param.timer == BMAGIC_EFFECT_COUNT - reserved);
+    }
+
+    for (x = -32; x <= SCREEN_WIDTH + 32; ++x) {
+        int jitter;
+        mote.screen_x.signed_value = x;
+        calls = 0;
+        jitter = BMagic_FrostBreathRingJitter(&mote);
+        assert(jitter >= 0 && jitter <= 7);
+        if (x > 0 && x < SCREEN_WIDTH) {
+            assert(calls == 1 && jitter == 5);
+        } else {
+            assert(calls == 0);
+        }
+    }
+    return 0;
+}
+""",
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
 
 

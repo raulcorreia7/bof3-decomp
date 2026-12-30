@@ -94,9 +94,10 @@
     }
 
 /* Switch to battle magic scripts, dispatch the step table, queue grid actor while running, and restore area scripts. */
-#define BMAGIC_DISPATCH_SCRIPT_GRID(table)                                             \
+#define BMAGIC_DISPATCH_SCRIPT_GRID(table) BMAGIC_DISPATCH_SCRIPT_GRID_FROM(table, 0)
+#define BMAGIC_DISPATCH_SCRIPT_GRID_FROM(table, first)                                 \
     g_Scripts = BMAGIC_SCRIPT_TABLE;                                                   \
-    SYS_DISPATCH_BYTE(table, SELF(PartyMember)->header.step);                          \
+    SYS_DISPATCH_BYTE_FROM(table, first, SELF(PartyMember)->header.step);              \
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) { \
         Area_AddGridActor();                                                           \
     }                                                                                  \

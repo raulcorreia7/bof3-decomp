@@ -683,7 +683,7 @@ MATCH void Scene_RunColonyPortal(void) {
             }
             break;
         case 13:
-            if (!(g_SpawnedActors[g_SceneActorSlot].header.flags & 1) && g_GameRequest != GAME_REQUEST_MESSAGE) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActorSlot) & 1) && g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_SetFlag(g_SceneFlags, 9);
                 Game_RequestAreaChange(AREA_ID_COLONY_OUTSIDE, TO_COORD_HALF(63), TO_COORD(94), 0x88);
                 g_SaveData.snd_bgm_id    = 0x5C;
