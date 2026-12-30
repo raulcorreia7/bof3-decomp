@@ -76,6 +76,61 @@ int main(void) {
 }
 """
 
+REEL = r"""
+#include "overlays/area/area030/04/area030_04.c"
+
+static int calls;
+static u16 cue;
+void SND_SEPlay(u16 id) {
+    calls++;
+    cue = id;
+}
+
+static void StepReel(u16 held) {
+    g_PadStates[0].pressed = held & ~g_PadStates[0].held;
+    g_PadStates[0].held = held;
+    if (SELF(FishingState)->mode_index == FISHING_SCENE_WAIT) {
+        Fishing_WaitInput();
+    } else {
+        Fishing_HookedReel();
+    }
+}
+
+int main(void) {
+    static FishingState state;
+    static FishingRod rod;
+    static FishingTarget lure;
+    static u8 end[] = {0x80};
+    int mode, i;
+
+    SELF_SET(&state);
+    for (i = 0; i < FISHING_TECH_PATTERN_COUNT; i++) g_FishingTechPatterns[i].frames = end;
+    g_FishingRodRow = &rod;
+    g_FishingLureRow = &lure;
+    rod.cursor_fast_return_speed = 2;
+    for (mode = FISHING_SCENE_WAIT; mode <= FISHING_SCENE_HOOKED; mode++) {
+        state.mode_index = mode;
+        calls = 0;
+        StepReel(PADRdown);
+        if (calls != 1 || cue != EMI_SE_ID(SND_BANK_AREA, 2)) return 1;
+        StepReel(PADRdown | PADLdown);
+        if (mode == FISHING_SCENE_HOOKED && g_SpawnedActors[5].selection != 2) return 2;
+        for (i = 0; i < 12; i++) StepReel(PADRdown | PADLdown);
+        StepReel(PADRdown);
+        if (calls != 1) return 3;
+        StepReel(0);
+        if (calls != 2 || cue != EMI_SE_ID(SND_BANK_AREA, 3)) return 4;
+        StepReel(PADLdown);
+        if (calls != 3 || cue != EMI_SE_ID(SND_BANK_AREA, 5)) return 5;
+        StepReel(0);
+    }
+    StepReel(PADRdown | PADLleft);
+    if (cue != EMI_SE_ID(SND_BANK_AREA, 2)) return 6;
+    StepReel(PADLleft);
+    return cue != EMI_SE_ID(SND_BANK_AREA, 3);
+}
+"""
+
 TRADE = r"""
 #include "overlays/area/area030/05/area030_05.c"
 
@@ -117,6 +172,13 @@ STUBS = {
         "SND_SEPlay Script_AnimStepLoop",
         "g_Actors g_FishingHookedFish g_FishingNewRecord g_SaveData g_SpawnedActors",
     ),
+    REEL: (
+        "Area_HeightSample Script_Request Script_AnimStepLoop SND_SeqStop SND_BGMPlay",
+        "g_Actors g_FishingHookedFish g_SpawnedActors g_FishingLureRow g_FishingRodRow "
+        "g_PadStates g_FishingReelState g_FishingReelPrevState g_FishingReelCounter g_FrameCount "
+        "g_AreaCamera g_AreaCameraMotion g_FishingTechSteps "
+        "g_FishingTechTimers g_FishingTechPressed g_FishingTechPrevPressed g_FishingTechPatterns",
+    ),
     TRADE: (
         "Fishing_DrawSprite Fishing_DrawWindowFill Fishing_DrawWindowFrame Fishing_SetDrawMode Game_ReadCommand "
         "INPUT_GetRepeatedButtons Item_Add Item_Count Item_GetIcon Item_GetRecord Item_Remove SND_SEPlay "
@@ -136,7 +198,7 @@ STUBS = {
     reason="requires GCC and ELF section GC",
 )
 @pytest.mark.parametrize(
-    "probe", list(STUBS), ids=["woodchop", "dish", "catch", "trade", "fairy"]
+    "probe", list(STUBS), ids=["woodchop", "dish", "catch", "reel", "trade", "fairy"]
 )
 def test_minigame_hook_sites(tmp_path: Path, probe: str) -> None:
     sdk = emit_host_psyq_headers(ROOT, tmp_path / "psyq")

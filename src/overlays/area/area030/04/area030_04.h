@@ -1165,6 +1165,18 @@ void Fishing_WaitCueFlags(void);
 /* func_801E023C */
 void Fishing_CueClear(void);
 
+/* Winding and the short rod pull share both voices. Keep the winding loop while Cross
+ * is held, even during a fast pull. The hooked rod timer can outlast the button. */
+FIX_HELPER static inline void Fishing_UpdateReelSound(void) {
+    if (g_PadStates[0].held & PADRdown) {
+        if (g_FishingReelState == FISHING_REEL_FAST) {
+            g_FishingReelState = FISHING_REEL_SLOW;
+        }
+    } else if (SELF(FishingState)->mode_index == FISHING_SCENE_HOOKED && g_FishingReelState == FISHING_REEL_SLOW) {
+        g_FishingReelState = FISHING_REEL_IDLE;
+    }
+}
+
 /* When the AREA030 state byte is 3, arm the selection cue and advance the
  * sub-state, then run the shared world update. */
 static inline void Fishing_AdvanceSubState(u8 sub_state) {

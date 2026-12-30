@@ -5706,6 +5706,7 @@ MATCH void Fishing_ResumeWhenWindowIdle(void) {
 /* Queues a mode-specific cue when the current local mode changed. */
 /* func_801DDD4C */
 MATCH static void Fishing_ReelPlaySE(void) {
+    PORT(Fishing_UpdateReelSound();)
     if (g_FishingReelState != g_FishingReelPrevState) {
         switch (g_FishingReelState) {
             case FISHING_REEL_IDLE:
