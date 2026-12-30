@@ -5,6 +5,10 @@
 #include "match/match.h"
 #include "game/records.h"
 
+/* If a host RNG stalls during a rejection draw, try each legal choice in turn. */
+#define FAIRY_DRAW(tries, draw, first, count)                                         \
+    PORT_EXPR(draw, ((tries)++ < BYTE_MASK ? (draw) : (first) + ((tries) % (count))))
+
 #define FAIRY_JOB_COUNT            60
 #define FAIRY_JOB_STRIDE           0x8
 #define FAIRY_NAME_LENGTH          5

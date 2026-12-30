@@ -21,6 +21,7 @@ MATCH u8* Area_SkipSetupIfChain(u8* script) {
     while (active != 0u) {
         /* FAKE: keep the dead script[1] copy live across the call in s1. */
         FAKE_USE(param);
+        ReturnValueIfNull(cursor, NULL);
         opcode = *cursor;
         if (opcode >= 0xF0u) {
             switch (opcode - 0xF0u) {
@@ -42,7 +43,7 @@ MATCH u8* Area_SkipSetupIfChain(u8* script) {
                 case 0xA:
                     cursor = Area_SkipSetupBranch(cursor);
                     break;
-                    SAFETY_DEFAULT_STMT(cursor += 1)
+                    PORT(default : return NULL;)
             }
         } else {
             cursor += s_ScriptOpcodeLengths[opcode >> 4];

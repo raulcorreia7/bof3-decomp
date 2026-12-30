@@ -304,7 +304,7 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 
 /* func_801EFF40 */
 MATCH static void BMagic_HolocaustSlotUpdate(void) {
-    SYS_DISPATCH_TASK((s_BMagicHolocaustBeamStepHandlers + 4), mode, g_Self);
+    SYS_DISPATCH_TASK_FROM(s_BMagicHolocaustBeamStepHandlers, 4, mode, g_Self);
 }
 
 /* func_801EFF84 */

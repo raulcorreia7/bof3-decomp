@@ -26,6 +26,8 @@ MATCH void Area_RunLoopElevatorEvent(void) {
     u16 count;
     s8* step = &g_SaveData.scene_event.step;
 
+    /* A resumed lift with no ticks left completes its current leg this frame. */
+    PORT(if (g_SaveData.scene_event_timer == 0) g_SaveData.scene_event_timer = 1;)
     switch (*step) {
         case 0:
             if (g_AreaCameraY == 0x4400) {

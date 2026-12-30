@@ -291,7 +291,7 @@ MATCH void Scene_RunBeaconLight(void) {
             }
             break;
         case 13:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) != 0) {
                 break;
             }
             slot                        = Actor_FindFreeSpawned();
@@ -308,7 +308,7 @@ MATCH void Scene_RunBeaconLight(void) {
             }
             break;
         case 14:
-            if (g_SpawnedActors[g_ScriptVars[3]].header.flags != 0) {
+            if (SCENE_SPAWNED_FLAGS(g_ScriptVars[3]) != 0) {
                 break;
             }
             g_ScriptVars[0]          = 0x2F;

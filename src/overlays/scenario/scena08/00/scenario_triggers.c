@@ -208,7 +208,7 @@ MATCH void Scene_RunHouseMemory(void) {
             }
             break;
         case 14:
-            if (!(g_SpawnedActors[g_SceneActiveCamSlot].header.flags & 1)) {
+            if (!(SCENE_SPAWNED_FLAGS(g_SceneActiveCamSlot) & 1)) {
                 g_GameFlags |= 0x20;
                 g_ScriptVars[0]        = g_ScriptVars[0] + 1;
                 g_SceneReunionOrder[0] = g_SaveData.party.order[PARTY_ORDER_BATTLE][0];
@@ -466,7 +466,7 @@ MATCH void Scene_RunSynCity(void) {
             }
             break;
         case 12:
-            if ((g_SpawnedActors[g_SceneActiveCamSlot].header.flags & ACTOR_FLAG_IN_USE) == 0) {
+            if ((SCENE_SPAWNED_FLAGS(g_SceneActiveCamSlot) & ACTOR_FLAG_IN_USE) == 0) {
                 Game_ClearScriptActive();
                 SYS_SetFlag(g_SceneFlags, 0x14);
                 g_ScenarioState.step     = 0;

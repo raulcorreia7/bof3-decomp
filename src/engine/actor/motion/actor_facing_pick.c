@@ -157,7 +157,8 @@ MATCH void Actor_StartSlopeTurnRamp(Actor* actor, u8 facing) {
     s32    slope;
     s32    shifted;
 
-    n       = actor - g_PartyActors;
+    PORT(facing &= FACING_MASK;)
+    n       = ACTOR_TURN_SLOT(actor);
     work    = SELF(Actor);
     angle_x = work->angle.x;
     angle_y = work->angle.y;

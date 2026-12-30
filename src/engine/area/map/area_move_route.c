@@ -140,12 +140,12 @@ MATCH static void Area_ClearRouteStep(void) {
 
 /* func_801ABF30 */
 MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) {
-    Actor* work;
-    Actor* current;
-    VECTOR buf;
-    u8     i;
-    u8     count;
-    u8     key;
+    Actor*     work;
+    Actor*     current;
+    VECTOR buf PORT(= {0});
+    u8         i;
+    u8         count;
+    u8         key;
 
     SAVE_SLOT = SELF(Actor);
     key       = sel;
@@ -175,10 +175,6 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     buf.vx += current->pos.x.fixed;
     buf.vy += current->pos.y.fixed;
     buf.vz += (s16)COORD_INT(current->pos.z);
-#ifdef AVOID_UB
-    /* Retail leaves buf.pad uninitialized before copying the whole VECTOR to *out. */
-    buf.pad = 0;
-#endif
     SELF_SET(SAVE_SLOT);
     *out = buf;
     return out;

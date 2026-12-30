@@ -51,6 +51,8 @@ MATCH void Fairy_RollType8Labels(void) {
     s32 i;
     s32 value;
     s16 candidate;
+    PORT(u32 tries;)
+    PORT(u32 reductions;)
 
     memcpy(caps, g_FairyFortuneLabelCaps, sizeof(caps));
 
@@ -62,13 +64,15 @@ MATCH void Fairy_RollType8Labels(void) {
 
     for (row = 0; row < 3; row++) {
         count = 0;
+        PORT(tries = 0;)
         while (count < 3) {
-            value = RANDOM_MASK(0x1F);
+            value = FAIRY_DRAW(tries, RANDOM_MASK(0x1F), 0, caps[row] + 1);
+            PORT(reductions = 0;)
             while (1) {
                 if (caps[row] >= (u8)value) {
                     break;
                 }
-                value -= RANDOM_MASK(0xF);
+                value -= FAIRY_DRAW(reductions, RANDOM_MASK(0xF), 1, 1);
             }
             candidate = (value & BYTE_MASK) + 0x9B;
             for (i = 0; i < 3; i++) {

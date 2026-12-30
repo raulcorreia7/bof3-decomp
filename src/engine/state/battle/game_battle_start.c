@@ -273,6 +273,7 @@ MATCH static void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
         s32    slot  = party_slot & BYTE_MASK;
         s32    row   = (base * 3) + slot;
 
+        ReturnIfOob(row, ARRAY_COUNT(g_FormationPartyOffsets));
         actor->pos.x.fixed = x + g_FormationPartyOffsets[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
         actor->pos.y.fixed = y + g_FormationPartyOffsets[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
     } else {
@@ -280,6 +281,7 @@ MATCH static void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
         s32    row   = (base * 3) + slot;
         Actor* actor = SELF(Actor);
 
+        ReturnIfOob(row, ARRAY_COUNT(g_FormationPartyOffsets));
         actor->pos.x.fixed = x - g_FormationPartyOffsets[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
         actor->pos.y.fixed = y + g_FormationPartyOffsets[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
     }
@@ -497,7 +499,10 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
     u8* record;
 
     (void)HOOK_EVENT(HOOK_BATTLE_BEFORE, scroll_mode & BYTE_MASK);
-    mode                = s_BattleEncounters[scroll_mode & BYTE_MASK].scroll_dir;
+    ReturnIfOob(scroll_mode & BYTE_MASK, BATTLE_ENC_COUNT);
+    ReturnIfOob(g_Game.party_size, AREA_FORMATION_PARTY_COUNT + 1);
+    mode = s_BattleEncounters[scroll_mode & BYTE_MASK].scroll_dir;
+    ReturnIfOob(mode, CAMERA_DIR_COUNT);
     g_EncounterOriginX  = origin_x;
     g_EncounterOriginY  = origin_y;
     g_Battle.scroll_dir = mode;
@@ -518,6 +523,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
                     break;
             }
             type &= BYTE_MASK;
+            PORT(type = SafeIndex(type, AREA_FORMATION_PARTY_COUNT, count);)
             Game_BattleSetEncounterSpot(g_EncounterOriginX, g_EncounterOriginY, type);
             type <<= 3;
             ((FormationPos*)((u8*)g_AreaEncounterPlacement.party + type))->x.fixed = SELF(Actor)->pos.x.fixed;

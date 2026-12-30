@@ -38,6 +38,11 @@ MATCH void Fairy_BrowseReport(void) {
     remaining = g_FairyReportPageIndex;
     page      = 0;
     while (1) {
+        /* An empty report has no page to display or dismiss. */
+        if (!InBounds(page, FAIRY_REPORT_LIST_COUNT)) {
+            g_CommuStep += 1;
+            return;
+        }
         count = g_FairyReportPages.pages[page];
         if (remaining < count) {
             break;

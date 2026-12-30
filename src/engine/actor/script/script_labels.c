@@ -12,6 +12,7 @@ MATCH u16 Script_FindLabel(ScriptState* state, u8 wanted_id, ScriptStream base) 
     s32          opcode;
     PORT(u32 port_steps__ = 0;)
 
+    ReturnValueIfNull(base, 0);
     cursor = state->cursor;
     if (!(cursor & ACTOR_SCRIPT_LABEL_FLAG)) {
         return cursor;
@@ -40,6 +41,7 @@ loop:
         PORT(if (s_ActorScriptLengths[opcode & BYTE_MASK] == 0) return 0;)
         offset += s_ActorScriptLengths[opcode & BYTE_MASK];
     }
+    ReturnValueIfOob(offset, HALF_MASK, 0);
     if (base[(u16)offset] != ACTOR_SCRIPT_FLOW_SKIP || base[(u16)offset + 1] != wanted_id) {
         goto loop;
     }
@@ -52,7 +54,9 @@ done:
 
 /* func_801AC9D0 */
 MATCH void Script_TintLightenDispatch(void) {
-    Callback handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->vars[1]];
+    Callback handler;
+    ReturnIfOob(SELF(Actor)->vars[1], SCRIPT_TINT_STEP_COUNT);
+    handler = g_ScriptTintLightenStepHandlers[SELF(Actor)->vars[1]];
     handler();
 }
 
@@ -110,7 +114,9 @@ MATCH void Script_TintLightenStep(void) {
 
 /* func_801ACBC4 */
 MATCH void Script_TintDarkenDispatch(void) {
-    Callback handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->vars[1]];
+    Callback handler;
+    ReturnIfOob(SELF(Actor)->vars[1], SCRIPT_TINT_STEP_COUNT);
+    handler = g_ScriptTintDarkenStepHandlers[SELF(Actor)->vars[1]];
     handler();
 }
 

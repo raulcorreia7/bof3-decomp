@@ -65,7 +65,7 @@ MATCH static void BMagic_DragonBreathStart(void) {
 
 /* func_801EEEAC */
 MATCH static void BMagic_UpdateDragonBreath(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 1, step, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
             SELF(PartyMember)->tint.rgb.r = RANDOM_MASK(1);

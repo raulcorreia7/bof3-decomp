@@ -95,7 +95,7 @@ MATCH void BMagic_InfernoEnd(void) {
 /* BMagic_InfernoScorchUpdate */
 /* func_801EF0C4 */
 MATCH static void BMagic_InfernoScorchUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 1, step, g_Self);
 }
 
 /* func_801EF108 */
@@ -145,7 +145,7 @@ MATCH static void BMagic_InfernoScorchEnd(void) {
 
 /* func_801EF3D8 */
 MATCH static void BMagic_InfernoSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 4), mode, g_Self);
+    SYS_DISPATCH_TASK_FROM(g_BMagicEffectModeHandlers, 4, mode, g_Self);
 }
 
 /* func_801EF41C */

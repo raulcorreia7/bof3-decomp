@@ -157,6 +157,12 @@ extern u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COU
 #else
   #define CASINO_NUMBERS_PRIZES g_CasinoNumbersPrizes
 #endif
+
+/* The prize selection is a byte offset into rows of (item, category). */
+#define CASINO_PRIZE_FIELD(offset, field)                                        \
+    PORT_EXPR(CASINO_NUMBERS_PRIZES[0][(offset) + (field)],                      \
+              CASINO_NUMBERS_PRIZES[(offset) / CASINO_PRIZE_FIELD_COUNT][field])
+
 /* D_801DAD60 */
 extern u8 g_CasinoBlankGuess[CASINO_LABEL_LENGTH];
 /* D_801DAD64 */
