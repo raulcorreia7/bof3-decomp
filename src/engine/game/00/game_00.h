@@ -1010,6 +1010,7 @@ void  func_801F6F48(void);
 void  func_801F6F68(void);
 void  func_801F707C(void);
 void  func_801F70B4(void);
+void  func_801F70BC(void);
 void  func_801F70F0(void);
 void  func_801F7174(void);
 void  func_801F7198(void);
