@@ -3006,3 +3006,360 @@ def test_wasm_call_indirect_dispatch_safety(
         [str(exe)], capture_output=True, text=True, check=False, timeout=15
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+_FAIRY_REPORT_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include <string.h>
+#include "overlays/commu/commu05/07/fairy_scene.c"
+
+static ScratchPad s_scratch;
+static u8 s_text_arena[0x4000];
+uptr TestAddress(unsigned long address) {
+    if (address == SCRATCH_PAD) {
+        return (uptr)&s_scratch;
+    }
+    return (uptr)s_text_arena;
+}
+
+SaveData g_SaveData;
+FairyVillageUpdate g_FairyVillageUpdates[FAIRY_VILLAGE_UPDATE_COUNT];
+u8 g_FairyVillageUpdateCount;
+u8 g_TextVariables[16][0x20];
+
+static int s_draw_calls;
+void UI_TextDraw(s16 x, s16 y, s32 palette, u32 byte_count, u8* text) {
+    (void)x; (void)y; (void)palette; (void)byte_count; (void)text;
+    s_draw_calls++;
+}
+
+int main(void) {
+    memcpy(g_SaveData.fairy_saved_names[FAIRY_JOB_COUNT - 1], "FAIRY", FAIRY_NAME_LENGTH);
+    g_FairyVillageUpdateCount = 2;
+    g_FairyVillageUpdates[0].type = 200;
+    g_FairyVillageUpdates[0].fairy = 200;
+    g_FairyVillageUpdates[1].type = 1;
+    g_FairyVillageUpdates[1].fairy = FAIRY_JOB_COUNT - 1;
+
+    Fairy_DrawUpdatePage(0x28, 0x28, 0);
+    assert(s_draw_calls == 3);
+    assert(memcmp(g_TextVariables[0], "FAIRY\\0", 6) == 0);
+    return 0;
+}
+"""
+
+_SOUND_BGM_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include "engine/sound/sound.c"
+
+static ScratchPad s_scratch;
+uptr TestAddress(unsigned long address) {
+    (void)address;
+    return (uptr)&s_scratch;
+}
+
+SaveData g_SaveData;
+const BGMTrack g_BGMTracks[BGM_TRACK_COUNT] = {{0x123, 0, 0}};
+s8 g_SelectionEffectVoices[SND_SLOT_COUNT] = {0, -1, -1, -1, -1, -1, -1};
+u16 g_SndBGMCueLevel;
+u16 g_SndBGMVolumeA;
+u16 g_SndBGMVolumeB;
+u16 D_8018B418;
+u16 D_8018B41A;
+
+static int s_emi_loads;
+static int s_sep_stops;
+void EMI_ArchiveLoad(u32 id) { (void)id; s_emi_loads++; }
+void SsSepStop(s16 sep, s16 seq) { (void)sep; (void)seq; s_sep_stops++; }
+void SsSepSetVol(s16 sep, s16 seq, s16 l, s16 r) { (void)sep; (void)seq; (void)l; (void)r; }
+void SsSepPlay(s16 sep, s16 seq, char mode, s16 loops) { (void)sep; (void)seq; (void)mode; (void)loops; }
+void SsSepSetCrescendo(s16 sep, s16 seq, s16 vol, s32 time) { (void)sep; (void)seq; (void)vol; (void)time; }
+void SsSepSetDecrescendo(s16 sep, s16 seq, s16 vol, s32 time) { (void)sep; (void)seq; (void)vol; (void)time; }
+s32 csqrt(s32 x) { (void)x; return 0; }
+
+int main(void) {
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    assert(SND_BGMRequest(BGM_NONE) == 0);
+    assert(s_emi_loads == 0);
+    SND_BGMPlay(BGM_NONE, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+    SND_BGMFadeOut(BGM_NONE, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+    SND_SeqStop(0xFF, 0);
+    assert(s_sep_stops == 0);
+
+    assert(SND_BGMRequest(0) == 1);
+    assert(s_emi_loads == 1);
+    SND_SeqStop(0, 0);
+    assert(s_sep_stops == 1);
+    return 0;
+}
+"""
+
+_FAIRY_BGM_NONE_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include "overlays/commu/commu00/00/fairy_events.c"
+
+static ScratchPad s_scratch;
+uptr TestAddress(unsigned long address) {
+    (void)address;
+    return (uptr)&s_scratch;
+}
+
+SaveData g_SaveData;
+GameState g_Game;
+GameAreaState g_GameArea;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+const BGMTrack g_BGMTracks[BGM_TRACK_COUNT] = {{0x123, 0, 0}};
+u8* g_FairyActiveActor;
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+ShopStock g_GameShopStock[SHOP_COUNT];
+u8 g_TextVariables[16][0x20];
+u8 g_FairyDeathCount;
+u8 g_FairyVillagePendingQueueCount;
+u8 g_FairyVillageUpdateCount;
+u8 g_GfxPalettePending;
+u8 g_CommuStep;
+u8 g_CommuSubStep;
+u8 g_CommuSubSubStep;
+u8 g_CommuExitFlag;
+u8 g_CommuChoicePrimary;
+u8 g_CommuChoiceSecondary;
+u8 g_EmiStreamFlags;
+MessageState g_UIMessageState;
+volatile u8 g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
+u16 g_FairyFortuneMessages[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
+const FairyGift g_FairyGifts[FAIRY_GIFT_COUNT] = {{0}};
+const FairyRewardRoll g_FairyExploreRewardRolls[FAIRY_EXPLORE_TRIP_COUNT] = {{0}};
+const char g_FairyRecordFormat[FAIRY_VILLAGE_FMT_SIZE] = "%d";
+
+static int s_seq_stops;
+static int s_xa_starts;
+void SND_SeqStop(s32 group, s16 sequence) { (void)group; (void)sequence; s_seq_stops++; }
+void SND_XAStartStream(s32 id, s32 mode) { (void)id; (void)mode; s_xa_starts++; }
+u8 SND_XAIsIdle(void) { return 1; }
+void SND_BGMPlay(s32 id, s32 level, s32 shape) { (void)id; (void)level; (void)shape; }
+void UI_MessageStartArea(s32 id) { (void)id; }
+void Script_DispatchSelector(u8 dir) { (void)dir; }
+
+int main(void) {
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    g_SaveData.scene_event.step = 0;
+    Fairy_RunFarewellStream();
+    assert(s_seq_stops == 0);
+    assert(s_xa_starts == 1);
+    assert(g_SaveData.scene_event.step == 1);
+    return 0;
+}
+"""
+
+_CASINO_BGM_NONE_UBSAN = """\
+#include <assert.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "overlays/commu/commu02/08/fairy_casino.c"
+
+static ScratchPad s_scratch;
+uptr TestAddress(unsigned long address) {
+    (void)address;
+    return (uptr)&s_scratch;
+}
+
+SaveData g_SaveData;
+GameAreaState g_GameArea;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+const BGMTrack g_BGMTracks[BGM_TRACK_COUNT] = {{0x123, 0, 0}};
+Commu02Scratch g_Commu02Scratch;
+u8 g_Commu02SavedBGM;
+u8 g_CommuSubStep;
+u8 g_CommuStep;
+u8 g_Commu02Selection;
+s8 g_Commu02ChoiceCursor;
+u8 g_AreaDrawFlags;
+u8 g_TextVariables[16][0x20];
+char g_CasinoFormatInt[CASINO_FMT_SHORT_LENGTH] = "%d";
+u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT];
+u8 g_Fairies[FAIRY_ROSTER_COUNT][FAIRY_ROSTER_ENTRY_BYTES];
+u8 g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LENGTH];
+
+static int s_seq_stops;
+static int s_bgm_requests;
+void SND_SeqStop(s32 group, s16 sequence) { (void)group; (void)sequence; s_seq_stops++; }
+bool SND_BGMRequest(s32 bgm_id) { (void)bgm_id; s_bgm_requests++; return 0; }
+void SND_BGMPlay(s32 id, s32 level, s32 shape) { (void)id; (void)level; (void)shape; }
+s32 EMI_IsReady(void) { return 1; }
+void SYS_ThreadWait(u16 ticks) { (void)ticks; }
+void UI_ModeSet(u16 mode) { (void)mode; }
+void UI_MessageStartArea(s32 id) { (void)id; }
+u8* Item_GetRecord(s32 cat, s32 id) { (void)cat; (void)id; return g_TextVariables[2]; }
+
+int main(void) {
+    g_SaveData.snd_bgm_id = BGM_NONE;
+    g_CommuSubStep = 0;
+    FairyCasino_StartBGM();
+    FairyCasino_NumbersStartBGM();
+    g_SysThreads[2].state = 0;
+    Fairy_StartWordPhraseBGM();
+    Fairy_RestoreWordPhraseBGM();
+    assert(s_seq_stops == 0);
+    assert(s_bgm_requests == 4);
+    return 0;
+}
+"""
+
+_FISHING_DIV_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include "overlays/area/area030/04/area030_04.c"
+
+static ScratchPad s_scratch;
+uptr TestAddress(unsigned long address) {
+    (void)address;
+    return (uptr)&s_scratch;
+}
+
+u8 g_FishingPullPatterns[FISHING_PULL_PATTERN_BYTES];
+FishingSpecies g_FishingSpecies;
+
+void Area_AddGridActor(void) {
+    SELF(Actor)->screen_depth = -20;
+}
+
+int main(void) {
+    Actor actor = {0};
+
+    COORD_INT(actor.pos.z) = -10;
+    SELF_SET(&actor);
+    Fishing_ActorDrawScaled();
+    assert(actor.scale.x == 0 && actor.scale.y == 0);
+
+    assert(Fishing_GetPullOdds(0) == g_FishingPullPatterns);
+    assert(Fishing_GetPullOdds(255) == g_FishingPullPatterns);
+    assert(Fishing_GetPullOdds(1) == g_FishingSpecies.rows[0].pull_odds);
+    return 0;
+}
+"""
+
+_RESTORE_FORM_NULL_PALETTE_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include "engine/gfx/palette/gfx_palette_load.c"
+#include "overlays/battle/battle/03/battle_screen_effects.c"
+
+static ScratchPad s_scratch;
+static u8 s_palette_arena[0x8000];
+static u8 s_palette_work[0x8000];
+uptr TestAddress(unsigned long address) {
+    if (address == SCRATCH_PAD) {
+        return (uptr)&s_scratch;
+    }
+    if (address == PSX_ARENA_PALETTE_WORK) {
+        return (uptr)s_palette_work;
+    }
+    return (uptr)s_palette_arena;
+}
+
+GameState g_Game;
+SaveData g_SaveData;
+BattleState g_Battle;
+PartyMember* g_BattleEffectBattler;
+PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
+BattleEffect g_BattleEffects[BATTLE_EFFECT_COUNT];
+AreaEncounterPlacement g_AreaEncounterPlacement;
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+u8 g_GfxPalettePending;
+u16 g_BattleSavedFormAP;
+u16 g_BattleSavedFormStatus;
+s32 g_BattleSavedFormDamageFlags;
+u32 g_BattleSavedFormActionFlags;
+u8 g_BattlePartyGaugePanelX[BATTLE_PARTY_GAUGE_PANEL_COUNT] = {0, 1, 2, 3};
+
+s32 EMI_IsReady(void) { return 1; }
+void GFX_PaletteFreeFadeTarget(void* target) { (void)target; }
+u32 Battle_AllocEffect(BattleEffectMode mode, u32 kind) { (void)mode; (void)kind; return 0; }
+s16 Area_HeightSample(s32 x, s32 y) { (void)x; (void)y; return 0; }
+void Battle_RebuildPartyStats(void) {}
+void Battle_RescaleStats(u8 slot) { (void)slot; }
+void Script_Select(u8 idx) { (void)idx; }
+void Battle_StartStatusFade(u32 status) { (void)status; }
+void GFX_PaletteUploadRows(void) {}
+
+typedef struct DummySpriteSection {
+    CharacterSpritesSection header;
+    u32 offsets[2];
+    u16 colors[32];
+} DummySpriteSection;
+
+int main(void) {
+    DummySpriteSection sec = {0};
+    PartyMember effect = {0};
+
+    /* 1. GFX_PaletteLoad with NULL dest, NULL SELF, or NULL sprite_section must not SIGSEGV. */
+    g_GfxPalettePending = 0;
+    SELF_SET(NULL);
+    GFX_PaletteLoad(s_palette_arena, 0);
+    assert(g_GfxPalettePending == 0);
+    SELF_SET(&g_Game.members[0]);
+    ((Actor*)&g_Game.members[0])->sprite_section = NULL;
+    GFX_PaletteLoad(s_palette_arena, 0);
+    GFX_PaletteLoad(NULL, 0);
+    assert(g_GfxPalettePending == 0);
+
+    /* 2. Battle_RebuildFormBattler & Battle_StartFormRestore with all-zero s_BattleBattlerTemplates
+     * (direct #217 Restore Form cast without prior Accession) must preserve sprite_section and not SIGSEGV. */
+    sec.header.palette_offset = (u32)offsetof(DummySpriteSection, offsets);
+    sec.offsets[0] = (u32)(offsetof(DummySpriteSection, colors) - offsetof(DummySpriteSection, offsets));
+    g_Game.members[0].slot = 0;
+    g_Game.members[0].facing = 1;
+    g_Game.members[0].chr.character_id = CHAR_ID_WHELP;
+    ((Actor*)&g_Game.members[0])->sprite_section = &sec;
+    g_BattleEffectBattler = &g_Game.members[0];
+
+    effect.header.mode = 3;
+    SELF_SET(&effect);
+    Battle_RebuildFormBattler();
+    assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
+    assert(g_GfxPalettePending == 1);
+    assert(effect.header.mode == 4);
+
+    g_GfxPalettePending = 0;
+    effect.header.mode = 0;
+    SELF_SET(&effect);
+    Battle_StartFormRestore();
+    assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
+    assert(g_GfxPalettePending == 1);
+    assert(effect.header.mode == 1);
+    return 0;
+}
+"""
+
+
+def test_fairy_village_bgm_and_fishing_bounds(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    cases = [
+        ("fairy-report-ubsan", _FAIRY_REPORT_UBSAN),
+        ("sound-bgm-ubsan", _SOUND_BGM_UBSAN),
+        ("fairy-bgm-none-ubsan", _FAIRY_BGM_NONE_UBSAN),
+        ("casino-bgm-none-ubsan", _CASINO_BGM_NONE_UBSAN),
+        ("fishing-div-ubsan", _FISHING_DIV_UBSAN),
+        ("restore-form-null-palette-ubsan", _RESTORE_FORM_NULL_PALETTE_UBSAN),
+    ]
+    for name, source in cases:
+        run = _build_and_run_bounds(
+            tmp_path,
+            name,
+            source,
+            [],
+            host_psyq_headers,
+            extra_flags=[
+                "-no-pie",
+                "-fsanitize=address,undefined",
+                "-fno-sanitize-recover=all",
+                "-Wl,--unresolved-symbols=ignore-in-object-files",
+            ],
+        )
+        assert run.returncode == 0, f"{name}: {run.stdout}{run.stderr}"
