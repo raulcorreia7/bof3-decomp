@@ -63,9 +63,10 @@ Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_SelectFrameHan
 /* D_801F6D78 */
 PORT(const) Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {(Callback)Scene_ModeIdle};
 /* D_801F6D7C */
-SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4)  = {
-    (SceneActorCallback)Scene_ActorIdleSlot0,
-};
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0)};
 
 /* D_801F6D80 */
 PORT(const)

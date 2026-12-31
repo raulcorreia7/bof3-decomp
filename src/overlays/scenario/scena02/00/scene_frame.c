@@ -2997,22 +2997,49 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_RunGuardBribe,        (Callback)Scene_RunWalletEvent,
     (Callback)Scene_RunManorAlarm,        (Callback)Scene_RunManorRest};
 /* D_801FE304 */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_BeginManorShop);
+SCENE_ACTOR_THUNK_0(Scene_BeginWoodsShop);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot3);
+SCENE_ACTOR_THUNK_0(Scene_BeginWallClimb);
+SCENE_ACTOR_THUNK_0(Scene_BeginSideClimb);
+SCENE_ACTOR_THUNK_0(Scene_FlagFirstSwitch);
+SCENE_ACTOR_THUNK_0(Scene_FlagSecondSwitch);
+SCENE_ACTOR_THUNK_0(Scene_MarkGuardSignal);
+SCENE_ACTOR_THUNK_0(Scene_MarkManorHall);
+SCENE_ACTOR_THUNK_0(Scene_MarkManorVault);
+SCENE_ACTOR_THUNK_0(Scene_BeginGuardCapture);
+SCENE_ACTOR_THUNK_0(Scene_BeginWoodsRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginWoodsSleep);
+SCENE_ACTOR_THUNK_0(Scene_EnterCourtyardGate);
+SCENE_ACTOR_THUNK_0(Scene_ManorCutsceneBegin);
+SCENE_ACTOR_THUNK_0(Scene_OpenRoofHatch);
+SCENE_ACTOR_THUNK_0(Scene_BeginFarmReturn);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot18);
+SCENE_ACTOR_THUNK_0(Scene_BeginManorCamp);
+SCENE_ACTOR_THUNK_0(Scene_OpenManorShop);
+SCENE_ACTOR_THUNK_0(Scene_BeginManorZenny);
+SCENE_ACTOR_THUNK_0(Scene_ReturnManorWallet);
+SCENE_ACTOR_THUNK_0(Scene_TakeManorWallet);
+SCENE_ACTOR_THUNK_0(Scene_MarkAlarmCleared);
+SCENE_ACTOR_THUNK_0(Scene_DistractManorGuard);
+SCENE_ACTOR_THUNK_0(Scene_BeginManorRest);
+
 SceneActorCallback g_SceneManorActorHandlers[SCENA02_MANOR_ACTOR_HANDLERS_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ActorIdleSlot0,     (SceneActorCallback)Scene_BeginManorShop,
-    (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ActorIdleSlot3,
-    (SceneActorCallback)Scene_BeginWallClimb,     (SceneActorCallback)Scene_BeginSideClimb,
-    (SceneActorCallback)Scene_FlagFirstSwitch,    (SceneActorCallback)Scene_FlagSecondSwitch,
-    (SceneActorCallback)Scene_MarkGuardSignal,    (SceneActorCallback)Scene_MarkManorHall,
-    (SceneActorCallback)Scene_MarkManorVault,     (SceneActorCallback)Scene_BeginGuardCapture,
-    (SceneActorCallback)Scene_BeginWoodsRest,     (SceneActorCallback)Scene_BeginWoodsSleep,
-    (SceneActorCallback)Scene_EnterCourtyardGate, (SceneActorCallback)Scene_ManorCutsceneBegin,
-    (SceneActorCallback)Scene_OpenRoofHatch,      (SceneActorCallback)Scene_BeginFarmReturn,
-    (SceneActorCallback)Scene_ActorIdleSlot18,    (SceneActorCallback)Scene_BeginManorCamp,
-    (SceneActorCallback)Scene_OpenManorShop,      (SceneActorCallback)Scene_BeginManorZenny,
-    (SceneActorCallback)Scene_ReturnManorWallet,  (SceneActorCallback)Scene_TakeManorWallet,
-    (SceneActorCallback)Scene_MarkAlarmCleared,   (SceneActorCallback)Scene_DistractManorGuard,
-    (SceneActorCallback)Scene_BeginManorRest,
-};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),     SCENE_ACTOR_BIND(Scene_BeginManorShop),
+    SCENE_ACTOR_BIND(Scene_BeginWoodsShop),     SCENE_ACTOR_BIND(Scene_ActorIdleSlot3),
+    SCENE_ACTOR_BIND(Scene_BeginWallClimb),     SCENE_ACTOR_BIND(Scene_BeginSideClimb),
+    SCENE_ACTOR_BIND(Scene_FlagFirstSwitch),    SCENE_ACTOR_BIND(Scene_FlagSecondSwitch),
+    SCENE_ACTOR_BIND(Scene_MarkGuardSignal),    SCENE_ACTOR_BIND(Scene_MarkManorHall),
+    SCENE_ACTOR_BIND(Scene_MarkManorVault),     SCENE_ACTOR_BIND(Scene_BeginGuardCapture),
+    SCENE_ACTOR_BIND(Scene_BeginWoodsRest),     SCENE_ACTOR_BIND(Scene_BeginWoodsSleep),
+    SCENE_ACTOR_BIND(Scene_EnterCourtyardGate), SCENE_ACTOR_BIND(Scene_ManorCutsceneBegin),
+    SCENE_ACTOR_BIND(Scene_OpenRoofHatch),      SCENE_ACTOR_BIND(Scene_BeginFarmReturn),
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot18),    SCENE_ACTOR_BIND(Scene_BeginManorCamp),
+    SCENE_ACTOR_BIND(Scene_OpenManorShop),      SCENE_ACTOR_BIND(Scene_BeginManorZenny),
+    SCENE_ACTOR_BIND(Scene_ReturnManorWallet),  SCENE_ACTOR_BIND(Scene_TakeManorWallet),
+    SCENE_ACTOR_BIND(Scene_MarkAlarmCleared),   SCENE_ACTOR_BIND(Scene_DistractManorGuard),
+    SCENE_ACTOR_BIND(Scene_BeginManorRest)};
 
 /* D_801FE370 */
 PORT(const)

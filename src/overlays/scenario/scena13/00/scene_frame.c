@@ -786,12 +786,14 @@ u8 g_SceneCampNightSpawns[SCENA13_CAMP_NIGHT_SPAWNS_COUNT] = {
     0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};
 
 /* D_801FBFB8 */
+SCENE_ACTOR_THUNK_1(Scene_AdvanceActor, Actor*);
+SCENE_ACTOR_THUNK_0(Scene_BeginColonyTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginDragnierReunion);
+SCENE_ACTOR_THUNK_0(Scene_BeginElderEvent);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_AdvanceActor,
-    (SceneActorCallback)(void (*)(void))Scene_BeginColonyTalk,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDragnierReunion,
-    (SceneActorCallback)(void (*)(void))Scene_BeginElderEvent,
-};
+    SCENE_ACTOR_BIND(Scene_AdvanceActor), SCENE_ACTOR_BIND(Scene_BeginColonyTalk),
+    SCENE_ACTOR_BIND(Scene_BeginDragnierReunion), SCENE_ACTOR_BIND(Scene_BeginElderEvent)};
 
 /* D_801FBFC8 */
 PORT(const)

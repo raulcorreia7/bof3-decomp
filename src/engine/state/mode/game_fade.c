@@ -3,7 +3,7 @@
 #include "platform/port.h"
 
 /* func_801A3594 */
-MATCH void Game_FadeDispatchWhite(void) {
+MATCH void Game_FadeDispatchWhite(void* actor) {
     Port_GuardFadeStep(SELF(Actor)->vars[1], ARRAY_COUNT(g_GameFadeWhiteStepHandlers), g_CurrentActor->fade_slot,
                        ARRAY_COUNT(g_PaletteFades),
                        g_CurrentActor->fade_slot < ARRAY_COUNT(g_PaletteFades) &&
@@ -48,7 +48,7 @@ MATCH void Game_FadeWhiteUpdate(void) {
 }
 
 /* func_801A37D4 */
-MATCH void Game_FadeDispatchBlack(void) {
+MATCH void Game_FadeDispatchBlack(void* actor) {
     Port_GuardFadeStep(SELF(Actor)->vars[1], ARRAY_COUNT(g_GameFadeBlackStepHandlers), g_CurrentActor->fade_slot,
                        ARRAY_COUNT(g_PaletteFades),
                        g_CurrentActor->fade_slot < ARRAY_COUNT(g_PaletteFades) &&

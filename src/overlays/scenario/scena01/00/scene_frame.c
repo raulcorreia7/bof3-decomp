@@ -866,25 +866,35 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdleSlot19,   (Callback)Scene_ShowHouseWarning,
     (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning, (Callback)Scene_RunCabinRest};
 /* D_801FE308 */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_BeginCubsScene);
+SCENE_ACTOR_THUNK_0(Scene_BeginCabinRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginNightRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginCabinShop);
+SCENE_ACTOR_THUNK_0(Scene_BeginHouseShop);
+SCENE_ACTOR_THUNK_1(Scene_StartMcneilTalk, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_PromptMcneilTalk, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_StartGuardTalk, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_ResumeGuardTalk, Actor*);
+SCENE_ACTOR_THUNK_0(Scene_SelectConfirmChoice);
+SCENE_ACTOR_THUNK_0(Scene_SelectSecondChoice);
+SCENE_ACTOR_THUNK_0(Scene_SelectThirdChoice);
+SCENE_ACTOR_THUNK_0(Scene_SelectFourthChoice);
+SCENE_ACTOR_THUNK_0(Scene_EnterInnerCave);
+SCENE_ACTOR_THUNK_0(Scene_BeginHouseRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginShopRest);
+SCENE_ACTOR_THUNK_0(Scene_DepartToFarm);
+
 SceneActorCallback g_SceneWoodsActorHandlers[SCENA01_WOODS_ACTOR_HANDLERS_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginNightRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinShop,
-    (SceneActorCallback)(void (*)(void))Scene_BeginHouseShop,
-    (SceneActorCallback)(void (*)(void))Scene_StartMcneilTalk,
-    (SceneActorCallback)(void (*)(void))Scene_PromptMcneilTalk,
-    (SceneActorCallback)(void (*)(void))Scene_StartGuardTalk,
-    (SceneActorCallback)(void (*)(void))Scene_ResumeGuardTalk,
-    (SceneActorCallback)(void (*)(void))Scene_SelectConfirmChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectSecondChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectThirdChoice,
-    (SceneActorCallback)(void (*)(void))Scene_SelectFourthChoice,
-    (SceneActorCallback)(void (*)(void))Scene_EnterInnerCave,
-    (SceneActorCallback)(void (*)(void))Scene_BeginHouseRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShopRest,
-    (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),      SCENE_ACTOR_BIND(Scene_BeginCubsScene),
+    SCENE_ACTOR_BIND(Scene_BeginCabinRest),      SCENE_ACTOR_BIND(Scene_BeginNightRest),
+    SCENE_ACTOR_BIND(Scene_BeginCabinShop),      SCENE_ACTOR_BIND(Scene_BeginHouseShop),
+    SCENE_ACTOR_BIND(Scene_StartMcneilTalk),     SCENE_ACTOR_BIND(Scene_PromptMcneilTalk),
+    SCENE_ACTOR_BIND(Scene_StartGuardTalk),      SCENE_ACTOR_BIND(Scene_ResumeGuardTalk),
+    SCENE_ACTOR_BIND(Scene_SelectConfirmChoice), SCENE_ACTOR_BIND(Scene_SelectSecondChoice),
+    SCENE_ACTOR_BIND(Scene_SelectThirdChoice),   SCENE_ACTOR_BIND(Scene_SelectFourthChoice),
+    SCENE_ACTOR_BIND(Scene_EnterInnerCave),      SCENE_ACTOR_BIND(Scene_BeginHouseRest),
+    SCENE_ACTOR_BIND(Scene_BeginShopRest),       SCENE_ACTOR_BIND(Scene_DepartToFarm)};
 /* D_801FE350 */
 u8 g_SceneWoodsCellTriggers[SCENA01_WOODS_CELL_TRIGGERS_COUNT] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08,
                                                                              0x32, 0x16, 0x07, 0x02, 0x00, 0x00};

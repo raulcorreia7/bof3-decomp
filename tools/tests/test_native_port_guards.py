@@ -1139,7 +1139,6 @@ def test_native_call_types(host_psyq_headers: Path) -> None:
         "src/engine/actor/task/actor_turn_random.c",
         "src/engine/area/map/area_scroll_route.c",
         "src/engine/state/mode/game_action_requests.c",
-        "src/engine/state/mode/game_action_requests.c",
         "src/engine/ui/message/ui_message_rows.c",
         "src/overlays/area/area052/13/area052_13.c",
         "src/overlays/area/area067/14/area067_14.c",
@@ -1163,6 +1162,241 @@ def test_native_call_types(host_psyq_headers: Path) -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr
+
+    if _has_tool("clang"):
+        strict_sources = [
+            "src/engine/actor/ops/script_ops_flow.c",
+            "src/engine/area/action/area_action_run.c",
+            "src/engine/state/mode/game_fade.c",
+            "src/overlays/area/area095/13/area095_13.c",
+            "src/overlays/area/area096/13/area096_13.c",
+            "src/overlays/area/area104/14/area_load.c",
+            "src/overlays/area/area121/14/area_load.c",
+            "src/overlays/bmagic/magic116/03/utmost_attack.c",
+            "src/overlays/bmagic/magic150/03/eye_beam.c",
+            "src/overlays/scenario/scena00/00/scenario_triggers.c",
+            "src/overlays/scenario/scena01/00/scene_frame.c",
+            "src/overlays/scenario/scena02/00/scene_frame.c",
+            "src/overlays/scenario/scena03/00/scene_frame_handlers.c",
+            "src/overlays/scenario/scena04/00/scene_frame.c",
+            "src/overlays/scenario/scena05/00/contest_outer.c",
+            "src/overlays/scenario/scena06/00/rhapala_dock.c",
+            "src/overlays/scenario/scena07/00/scene_frame.c",
+            "src/overlays/scenario/scena09/00/scene_frame.c",
+            "src/overlays/scenario/scena10/00/scena10_00.c",
+            "src/overlays/scenario/scena11/00/scene_frame.c",
+            "src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c",
+            "src/overlays/scenario/scena13/00/scene_frame.c",
+            "src/overlays/scenario/scena14/00/scene_frame.c",
+            "src/overlays/scenario/scena15/00/scene_frame_handlers.c",
+            "src/overlays/scenario/scena16/00/scene_setup.c",
+            "src/overlays/scenario/scena17/00/overlay_data_2.c",
+            "src/overlays/scenario/scena18/00/scena18_00.c",
+            "src/overlays/scenario/scena19/00/scena19_00.c",
+        ]
+        clang_base = [
+            "clang",
+            "-fsyntax-only",
+            "-std=gnu90",
+            "-DTARGET_PSX=0",
+            "-DLANGUAGE_C",
+            "-D_LANGUAGE_C",
+            "-funsigned-char",
+            "-Isrc",
+            "-Iinclude",
+            "-isystem",
+            str(host_psyq_headers),
+            "-Wcast-function-type",
+            "-Wcast-function-type-strict",
+        ]
+        for src in strict_sources:
+            unit_dir = str((ROOT / src).parent)
+            res = subprocess.run(
+                [*clang_base, f"-I{unit_dir}", src],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+            assert res.returncode == 0, f"{src}:\n{res.stderr}"
+            bad = [
+                line
+                for line in res.stderr.splitlines()
+                if "cast-function-type" in line
+                and "include/area/map.h:" not in line
+                and "to 's8 (*)(void)'" not in line
+                and "from 's32 (*)(void)' (aka 'int (*)(void)') to 'void (*)(void)'"
+                not in line
+                and "FallingSpark *" not in line
+                and "scena07/00/scene_frame.c:60:" not in line
+            ]
+            assert not bad, f"{src}:\n" + "\n".join(bad)
+
+
+def test_direct_address_calls_match_target_wasm_abi() -> None:
+    """Every direct cross-overlay func_XXXXXXXX call must match its target overlay's wasm32 ABI."""
+    from harness import cparse
+
+    def _abi(ty: str) -> str:
+        t = " ".join(ty.replace("const", "").replace("volatile", "").split())
+        if not t or t == "void":
+            return "void"
+        if "*" in t:
+            return "i32"
+        if t in ("u64", "s64"):
+            return "i64"
+        return "i32"
+
+    def _wsig(ret: str, params: list[str]) -> tuple[str, tuple[str, ...]]:
+        return (_abi(ret), tuple(_abi(p) for p in params if p and p != "void"))
+
+    sym_by_addr: dict[str, list[tuple[str, str]]] = {}
+    for toml_path in sorted((ROOT / "config/symbols").glob("*.toml")):
+        img = toml_path.stem.replace("+", "/")
+        txt = toml_path.read_text(errors="replace")
+        for m in re.finditer(
+            r'^(\w+)\s*=\s*\{[^}]*addr\s*=\s*0x([0-9A-Fa-f]+)[^}]*type\s*=\s*"func"',
+            txt,
+            re.M,
+        ):
+            sym_by_addr.setdefault(m.group(2).upper(), []).append((img, m.group(1)))
+
+    def _img_src_dir(img: str) -> Path | None:
+        parts = img.split("/")
+        if img in ("emi/etc/game/00", "exe/slus_004_22"):
+            return ROOT / "src/engine"
+        if len(parts) == 4 and parts[0] == "emi":
+            cat, name, seg = parts[1], parts[2], parts[3]
+            if cat.startswith("world"):
+                return ROOT / "src/overlays/area" / name / seg
+            if cat == "etc":
+                for sub in ("menu", "commu"):
+                    cand = ROOT / "src/overlays" / sub / name / seg
+                    if cand.is_dir():
+                        return cand
+                return ROOT / "src/overlays" / name / seg
+            return ROOT / "src/overlays" / cat / name / seg
+        return None
+
+    tree_cache: dict[str, cparse.Tree] = {}
+
+    def _target_sig(img: str, sym: str) -> tuple[str, list[str]] | None:
+        d = _img_src_dir(img)
+        if d is None or not d.is_dir():
+            return None
+        key = str(d)
+        if key not in tree_cache:
+            texts = {str(p): p.read_text(errors="replace") for p in d.rglob("*.c")}
+            for f in list(texts):
+                for inc in re.findall(r'#include\s+"([^"]+\.inc\.c)"', texts[f]):
+                    for base in (Path(f).parent, ROOT / "src", ROOT / "include"):
+                        c = base / inc
+                        if c.is_file():
+                            texts[str(c)] = c.read_text(errors="replace")
+                            break
+            tree_cache[key] = cparse.Tree(texts)
+        defs = [x for x in tree_cache[key].decls.get(sym, ()) if x.kind == "def"]
+        if not defs:
+            return None
+        return (defs[0].ret, [t for t, _ in defs[0].params])
+
+    map_h = (ROOT / "include/area/map.h").read_text()
+    area_ids = {k: int(v) for k, v in re.findall(r"(AREA_ID_\w+)\s*=\s*(\d+)", map_h)}
+    game_h = (ROOT / "src/engine/game/00/game_00.h").read_text()
+    game_decls: dict[str, tuple[str, list[str]]] = {}
+    for m in re.finditer(
+        r"^\s*([A-Za-z_][\w\s*]*?)\b(func_[0-9A-F]{8})\s*\(([^;]*)\)\s*;", game_h, re.M
+    ):
+        ret = " ".join(m.group(1).split())
+        rp = m.group(3).strip()
+        ps = [] if rp in ("", "void") else [p.strip() for p in rp.split(",")]
+        pt = [
+            " ".join(p.split()[:-1])
+            if len(p.split()) > 1 and not p.split()[-1].endswith("*")
+            else p
+            for p in ps
+        ]
+        game_decls[m.group(2)] = (ret, pt)
+
+    failures: list[str] = []
+
+    for rel in (
+        "src/engine/area/map/area_run_cell_hook.c",
+        "src/engine/state/scene/scene_return_point.c",
+        "src/engine/actor/task/actor_toss.c",
+    ):
+        cur_areas: list[tuple[str, int]] = []
+        for line in (ROOT / rel).read_text().splitlines():
+            cm = re.search(r"case\s+(AREA_ID_\w+|0x[0-9A-Fa-f]+|\d+)\s*:", line)
+            if cm:
+                tok = cm.group(1)
+                aid = area_ids[tok] if tok.startswith("AREA_ID_") else int(tok, 0)
+                cur_areas.append((tok, aid))
+                continue
+            em = re.search(r"area_id\)\s*==\s*(AREA_ID_\w+)", line)
+            if em:
+                cur_areas = [(em.group(1), area_ids[em.group(1)])]
+                continue
+            fm = re.search(r"\b(func_([0-9A-F]{8}))\s*\(", line)
+            if fm and cur_areas:
+                fn, addr = fm.group(1), fm.group(2)
+                decl = game_decls.get(fn)
+                assert decl is not None, f"{rel}: missing game_00.h decl for {fn}"
+                cws = _wsig(*decl)
+                for tok, aid in cur_areas:
+                    for img, sym in sym_by_addr.get(addr, ()):
+                        if f"/area{aid:03d}/" not in img:
+                            continue
+                        tsig = _target_sig(img, sym)
+                        if tsig is not None and _wsig(*tsig) != cws:
+                            failures.append(
+                                f"{rel} ({tok}): {fn} {decl} != {img}:{sym} {tsig}"
+                            )
+                cur_areas = []
+
+    fixed_checks = [
+        ("src/engine/game/00/game_00.h", "func_801D0C18", "emi/etc/sisyou/00"),
+        (
+            "src/overlays/bmagic/magic116/03/magic116_03.h",
+            "func_801AFE18",
+            "emi/etc/game/00",
+        ),
+        (
+            "src/overlays/bmagic/magic150/03/magic150_03.h",
+            "func_801AFE18",
+            "emi/etc/game/00",
+        ),
+        ("src/shared/etc.h", "func_801D0D80", "emi/etc/shisu/00"),
+        ("src/engine/game/00/game_00.h", "func_801D7AD0", "emi/etc/bate/00"),
+        ("src/engine/game/00/game_00.h", "func_801D5634", "emi/etc/bate/00"),
+        ("src/engine/game/00/game_00.h", "func_801D50E8", "emi/etc/bate/00"),
+    ]
+    for hdr, fn, target_img in fixed_checks:
+        addr = fn[5:]
+        m = re.search(
+            rf"^\s*([A-Za-z_][\w\s*]*?)\b{fn}\s*\(([^;]*)\)\s*;",
+            (ROOT / hdr).read_text(),
+            re.M,
+        )
+        assert m is not None, f"{hdr}: missing decl for {fn}"
+        ret = " ".join(m.group(1).split())
+        rp = m.group(2).strip()
+        ps = [] if rp in ("", "void") else [p.strip() for p in rp.split(",")]
+        pt = [
+            " ".join(p.split()[:-1])
+            if len(p.split()) > 1 and not p.split()[-1].endswith("*")
+            else p
+            for p in ps
+        ]
+        cws = _wsig(ret, pt)
+        for img, sym in sym_by_addr.get(addr, ()):
+            if img != target_img:
+                continue
+            tsig = _target_sig(img, sym)
+            if tsig is not None and _wsig(*tsig) != cws:
+                failures.append(f"{hdr}: {fn} {ret}({pt}) != {img}:{sym} {tsig}")
+
+    assert not failures, "\n".join(failures)
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")

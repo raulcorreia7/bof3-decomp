@@ -639,16 +639,20 @@ u16 g_EdenIntroMessages[SCENA14_EDEN_INTRO_MESSAGES_COUNT] = {2, 3, 4, 5};
 u16 g_EdenReplyMessages[SCENA14_EDEN_REPLY_MESSAGES_COUNT] = {6, 7, 8, 9};
 
 /* D_801FC468 */
+SCENE_ACTOR_THUNK_0(Scene_TalkNinaCamp);
+SCENE_ACTOR_THUNK_0(Scene_TalkReiCamp);
+SCENE_ACTOR_THUNK_0(Scene_TalkGarrCamp);
+SCENE_ACTOR_THUNK_0(Scene_TalkMomoCamp);
+SCENE_ACTOR_THUNK_0(Scene_TalkPecoCamp);
+SCENE_ACTOR_THUNK_0(Scene_BeginStationScroll);
+SCENE_ACTOR_THUNK_1(Scene_BeginCardKeyB, void*);
+SCENE_ACTOR_THUNK_1(Scene_BeginCardKeyA, void*);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_TalkNinaCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkReiCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkGarrCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkMomoCamp,
-    (SceneActorCallback)(void (*)(void))Scene_TalkPecoCamp,
-    (SceneActorCallback)(void (*)(void))Scene_BeginStationScroll,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCardKeyB,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCardKeyA,
-};
+    SCENE_ACTOR_BIND(Scene_TalkNinaCamp),  SCENE_ACTOR_BIND(Scene_TalkReiCamp),
+    SCENE_ACTOR_BIND(Scene_TalkGarrCamp),  SCENE_ACTOR_BIND(Scene_TalkMomoCamp),
+    SCENE_ACTOR_BIND(Scene_TalkPecoCamp),  SCENE_ACTOR_BIND(Scene_BeginStationScroll),
+    SCENE_ACTOR_BIND(Scene_BeginCardKeyB), SCENE_ACTOR_BIND(Scene_BeginCardKeyA)};
 
 /* D_801FC488 */
 PORT(const)

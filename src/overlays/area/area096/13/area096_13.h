@@ -29,7 +29,7 @@ void Area_RewindCursorForSpawnedActor(void);
 void Area_MountGlausSpawnBoulder(void);
 /* func_801F32FC */
 void Area_StepToGround(void);
-void Area_StartDirectionalScript(Actor* actor);
+void Area_StartDirectionalScript(void);
 void Area_TurnAtCell(void);
 void Area_ToggleCellCode(void);
 void Area_FlipStoredActorFacingX(void);
