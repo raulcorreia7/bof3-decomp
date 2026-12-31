@@ -1056,7 +1056,47 @@ s32 RotTransPers3(SVECTOR*a,SVECTOR*b,SVECTOR*c,s32*x,s32*y,s32*z,s32*p,s32*f){(
 s32 RotTransPers4(SVECTOR*a,SVECTOR*b,SVECTOR*c,SVECTOR*d,s32*x,s32*y,s32*z,s32*w,s32*p,s32*f){(void)d;projected(w);return RotTransPers3(a,b,c,x,y,z,p,f);}
 """
 
-_VP_SUFFIX = r"""static int draw(int kind,int x,int y){
+_VP_SUFFIX = r"""
+u8 g_GfxPalettePending;
+void SetDrawMove(DR_MOVE* p, RECT* r, int x, int y) {}
+static void check_records(void) {
+    POLY_FT4 buffer[8];
+    ScenePart parts[10] = {0};
+    u8 sprite[32] = {0};
+    u32 palette[] = {3 << 16, 0, 0};
+    u32 moves[] = {3 << 16, 0, 0, 0};
+    g_GfxPrimCursor = (u8*)buffer;
+    sprite[9] = 1;
+    sprite[11] = 1;
+    Area_SceneDrawSprite(sprite, 128, 128);
+    sprite[8] = 1;
+    Area_SceneDrawSprite(sprite, 128, 128);
+    Area_AnimateClut((u8*)palette);
+    palette[0] |= 1;
+    Area_AnimateClut((u8*)palette);
+    Area_QueueMoveRect(moves);
+    assert(!g_GfxPalettePending && packets == 0);
+
+    /* Three thresholds span two words. The last frame must fit in the part list. */
+    g_FrameCount = 2;
+    parts[0].head.count = 10;
+    parts[5].pick.extra = 3;
+    parts[5].pick.limit[0] = 1;
+    parts[5].pick.limit[1] = 2;
+    parts[6].raw = 2;
+    Area_DrawPartAnimation(parts, 128, 128);
+    parts[5].pick.table = 3;
+    Area_DrawPartAnimation(parts, 128, 128);
+    parts[6].raw = 3;
+    parts[0].head.count = 9;
+    Area_DrawPartAnimation(parts, 128, 128);
+    assert(packets == 0);
+    parts[0].head.count = 10;
+    Area_DrawPartAnimation(parts, 128, 128);
+    assert(packets == 1);
+    g_FrameCount = 0;
+}
+static int draw(int kind,int x,int y){
  POLY_FT4 buffer[8];ScenePart parts[6];u8 object[4]={0};u8 sprite[32]={0};
  memset((u8*)buffer,0,sizeof(buffer));memset((u8*)parts,0,sizeof(parts));parts[0].head.count=6;
  g_GfxPrimCursor=(u8*)buffer;packets=0;sx=x;sy=y;object[3]=1;
@@ -1072,6 +1112,7 @@ _VP_SUFFIX = r"""static int draw(int kind,int x,int y){
 int main(void){
  int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:4096;
+ check_records();
  left=-120;
  assert(!VIEWPORT_SCROLLED_PAST(0,-120));
  assert(VIEWPORT_SCROLLED_PAST(1,-64)==!DECOMP_FEATURE_WIDESCREEN);
@@ -1208,25 +1249,40 @@ def test_area_part_packets(
     tmp_path: Path, host_psyq_headers: Path, widescreen: int
 ) -> None:
     cells = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
-    sprites = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
-    records = sprites[
-        sprites.index("typedef struct AreaSceneSpriteRecord {") : sprites.index(
+    records = cells[
+        cells.index("typedef struct AreaSceneSpriteRecord {") : cells.index(
             "/* Draws one sprite of a scene record"
         )
     ]
+    records += (
+        next(
+            line
+            for line in cells.splitlines()
+            if line.startswith("#define MOVE_ENTRY_PAD_BYTES")
+        )
+        + "\n"
+    )
+    for name in ("AreaBundleRecordWord", "MoveEntry"):
+        end = f"}} {name};"
+        records += cells[
+            cells.index(f"typedef union {name} {{") : cells.index(end) + len(end)
+        ]
     functions = "\n".join(
         _extract_fn(cells, name)
-        for name in ("Area_DrawPartQuads", "Area_DrawQuad", "Area_DrawCellSpritePairs")
+        for name in (
+            "Area_DrawPartQuads",
+            "Area_DrawQuad",
+            "Area_DrawCellSpritePairs",
+            "Area_DrawPartAnimation",
+            "Area_AnimateClut",
+            "Area_QueueMoveRect",
+            "Area_SceneDrawSprite",
+        )
     )
     _run_vp_probe(
         tmp_path,
         "parts",
-        _VP_PREFIX
-        + records
-        + functions
-        + "\n"
-        + _extract_fn(sprites, "Area_SceneDrawSprite")
-        + _VP_SUFFIX,
+        _VP_PREFIX + records + functions + "\n" + _VP_SUFFIX,
         host_psyq_headers,
         widescreen,
     )
