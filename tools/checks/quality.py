@@ -326,7 +326,7 @@ SITE_PATTERNS = {
     "volatile": r"\b(?:volatile|FAKE_VOLATILE(?:_PTR)?|FAKE_DECL_\w+_VOLATILE)\b",
     "fences": r"\bFAKE_(?:BARRIER|ORDER_FENCE|CLOBBER)\b",
     "dummy": r"\bFAKE_STACK_PADS\b|^\s*(?:volatile\s+)?\w+[\t *]+(?:unused|dummy)\w*\s*(?=[;=\[])",
-    "call_views": rf"\bFAKE_(?:CALL_\w+|NO_PROTO|OMIT_PROTO)\b|{CALL_CAST}",
+    "call_views": rf"\b(?:FAKE_(?:CALL_\w+|NO_PROTO|OMIT_PROTO)|HOOK_PROTO)\b|{CALL_CAST}",
     "call_casts": CALL_CAST,
     "avoid_ub": avoid_ub_guards,
     "aliases": r"\bFAKE_(?:ALIAS_DECL|EXTERN_VIEW|VIEW_REF)\b",
