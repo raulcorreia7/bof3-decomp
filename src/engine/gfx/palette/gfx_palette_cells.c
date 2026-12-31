@@ -205,9 +205,8 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     id = ((Actor*)slot->owner)->script_record;
     ReturnIfOob(id, GAME_NONE);
     if (id != slot->last_script_record) {
-        entry = ((PaletteAnimationStep**)slot->source_table)[id];
-        ReturnIfNull(entry);
-        slot->current_entry      = entry;
+        ReturnIfNull(((PaletteAnimationStep**)slot->source_table)[id]);
+        slot->current_entry      = ((PaletteAnimationStep**)slot->source_table)[id];
         slot->frames_left        = slot->current_entry->frames;
         slot->last_script_record = ((Actor*)slot->owner)->script_record;
     }
