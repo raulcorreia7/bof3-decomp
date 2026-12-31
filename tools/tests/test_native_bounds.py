@@ -1067,7 +1067,8 @@ _VP_PREFIX = r"""
 #include <string.h>
 static int left, right=320, sx, sy=120, packets;
 static unsigned char scratch[2048];
-#define PSX_ADDR(addr) ((uptr)(scratch + ((addr)-0x1f800000u)))
+static unsigned int bundle[16];
+#define PSX_ADDR(addr) ((addr) >= 0x1f800000u && (addr) < 0x1f800800u ? (uptr)scratch + ((addr)-0x1f800000u) : (uptr)bundle + ((addr)-MAP_BUNDLE_BASE))
 #define HOOK_VIEWPORT_LEFT() (left)
 #define HOOK_VIEWPORT_RIGHT() (right)
 #include "engine/slus/slus.h"
@@ -1102,6 +1103,11 @@ s32 RotTransPers4(SVECTOR*a,SVECTOR*b,SVECTOR*c,SVECTOR*d,s32*x,s32*y,s32*z,s32*
 """
 
 _VP_SUFFIX = r"""
+AreaCameraMotion g_AreaCameraMotion;
+AreaMap g_AreaMap;
+POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][GFX_BUFFER_COUNT];
+u8 g_GfxBufferIndex;
+s32 Area_CellGetId(s32 x, s32 y) { return 0; }
 u8 g_GfxPalettePending;
 void SetDrawMove(DR_MOVE* p, RECT* r, int x, int y) {}
 static void check_records(void) {
@@ -1110,6 +1116,20 @@ static void check_records(void) {
     u8 sprite[32] = {0};
     u32 palette[] = {3 << 16, 0, 0};
     u32 moves[] = {3 << 16, 0, 0, 0};
+    AreaPatchWord patch[4] = {0};
+    g_AreaMapBundle.width = g_AreaMapBundle.height = 1;
+    patch[0].header.count = 3;
+    patch[1].head.type = AREA_PART_PATCH_CELL;
+    patch[1].head.column = 1;
+    patch[3].word = 123;
+    Area_ApplyCellPatches((u8*)patch);
+    patch[1].head.column = 0;
+    patch[0].header.count = 2;
+    Area_ApplyCellPatches((u8*)patch);
+    assert(!g_AreaCameraRefreshCount);
+    patch[0].header.count = 3;
+    Area_ApplyCellPatches((u8*)patch);
+    assert(g_AreaCameraRefreshCount == 2 && bundle[AREA_MAP_BUNDLE_SIZE / 4] == 123);
     g_GfxPrimCursor = (u8*)buffer;
     sprite[9] = 1;
     sprite[11] = 1;
@@ -1307,7 +1327,7 @@ def test_area_part_packets(
         )
         + "\n"
     )
-    for name in ("AreaBundleRecordWord", "MoveEntry"):
+    for name in ("AreaPatchWord", "AreaBundleRecordWord", "MoveEntry"):
         end = f"}} {name};"
         records += cells[
             cells.index(f"typedef union {name} {{") : cells.index(end) + len(end)
@@ -1315,6 +1335,7 @@ def test_area_part_packets(
     functions = "\n".join(
         _extract_fn(cells, name)
         for name in (
+            "Area_ApplyCellPatches",
             "Area_DrawPartQuads",
             "Area_DrawQuad",
             "Area_DrawCellSpritePairs",

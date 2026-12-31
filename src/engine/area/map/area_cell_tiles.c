@@ -1103,8 +1103,11 @@ MATCH void Area_ApplyCellPatches(u8* record) {
         word   = entry->word;
         column = entry->head.column;
         row    = word & BYTE_MASK;
+        PORT(if (!GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) return;)
+        ReturnIfOob(i + 1, count);
         switch (word >> 24) {
             case AREA_PART_PATCH_TILE:
+                ReturnIfOob(i + cond + 1, count);
                 dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
                 slot  = dest + ((word >> 16) & 0xF);
                 *slot = entry[cond + 1].word;
@@ -1113,14 +1116,19 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 type = (entry->word >> 20) & 0xF;
                 id   = Area_CellGetId(column, row);
                 if (id != 0) {
+                    ReturnIfOob((entry - list) + cond + 1, count);
+                    ReturnIfOob(id, DECOMP_CELL_STORAGE);
+                    ReturnIfOob(g_GfxBufferIndex, GFX_BUFFER_COUNT);
                     switch (type) {
                         case 0:
                             prim = &g_AreaCellPrims[id][g_GfxBufferIndex];
                             break;
                         case 1:
+                            ReturnIfOob(g_AreaCellPrims[id][1].pad2, DECOMP_CELL_STORAGE);
                             prim = &g_AreaCellPrims[g_AreaCellPrims[id][1].pad2][g_GfxBufferIndex];
                             break;
                         default:
+                            ReturnIfOob(g_AreaCellPrims[id][1].pad1, DECOMP_CELL_STORAGE);
                             prim = &g_AreaCellPrims[g_AreaCellPrims[id][1].pad1][g_GfxBufferIndex];
                             break;
                     }
@@ -1129,6 +1137,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
+                ReturnIfOob(i + cond + 1, count);
                 cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
                 slot                     = (u32*)(column * 4 + (uptr)cells);
                 *slot                    = entry[cond + 1].word;
@@ -1136,6 +1145,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 3;
                 break;
             default:
+                ReturnIfNull(g_AreaCellCodes);
                 *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> ShiftMask((cond * 16));
                 i += 2;
                 break;
@@ -1340,7 +1350,7 @@ MATCH void Area_BundleRunOpcodes(void) {
     while (Port_ReadLE32(record) != 0) {
         ReturnIfZero(((AreaMapListHeader*)record)->size);
         BreakIfOob(((AreaMapListHeader*)record)->opcode & BUNDLE_OPCODE_MASK, BUNDLE_OPCODE_COUNT);
-        g_BundleOpcodes[record[3] & BUNDLE_OPCODE_MASK](record);
+        SYS_DISPATCH_CHECKED_1(g_BundleOpcodes, BUNDLE_OPCODE_COUNT, record[3] & BUNDLE_OPCODE_MASK, record);
         record += record[2] * 4;
     }
     Area_PaletteCycle();
@@ -1537,6 +1547,7 @@ MATCH void Area_CellWriteRecord(u8* cell) {
     u32* src;
     u32* dest;
 
+    PORT(if (!GridInBounds(cell[1], cell[0], AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height)) return;)
     src  = (u32*)(cell + 4);
     dest = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
     if (g_AreaSceneScriptActive == 0) {
@@ -1555,7 +1566,8 @@ MATCH void Area_BundleRunRecords(void) {
         while (record->word != 0) {
             ReturnIfZero(record->header.size);
             BreakIfOob(record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, BUNDLE_RECORD_OPCODE_COUNT);
-            g_BundleRecordOpcodes[record->header.opcode & BUNDLE_RECORD_OPCODE_MASK]((u8*)record);
+            SYS_DISPATCH_CHECKED_1(g_BundleRecordOpcodes, BUNDLE_RECORD_OPCODE_COUNT,
+                                   record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, (u8*)record);
             record += record->header.size;
         }
     }
