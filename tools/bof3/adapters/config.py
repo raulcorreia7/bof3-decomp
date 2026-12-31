@@ -40,6 +40,14 @@ def split_tables(text: str) -> dict[str, str]:
     }
 
 
+def put_symbols(root: Path, text: str) -> None:
+    """Write ``text`` as the symbol tables of the tree at ``root``, one file per image."""
+    for image, table in split_tables(text).items():
+        path = root / table_file(image)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(table, encoding="utf-8")
+
+
 def symbol_edits(root: Path, text: str) -> dict[Path, str]:
     """The files whose content differs from the symbol tables `text`."""
     edits = {}

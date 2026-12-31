@@ -1,2 +1,0 @@
-contiguous-globals:emi/etc/sisyou/00:g_MenuMasterBannerLock:4
-contiguous-globals:emi/scenario/scena08/00:g_SceneSavedFacing:3

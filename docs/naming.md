@@ -2,8 +2,7 @@
 
 How symbols, types, locals, and members are named in the game's words. Every name needs retail
 evidence ([conventions: evidence](conventions.md#evidence)); without evidence, keep the address name
-(`func_<ADDR>`, `D_<ADDR>`, `unk_<OFF>`). Folder tag enforcement lives in `config/naming_tags.toml`;
-rejected words, acronyms, address names, and alias macros are enforced by `tools/checks/names.py`.
+(`func_<ADDR>`, `D_<ADDR>`, `unk_<OFF>`).
 
 ## Register
 

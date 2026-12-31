@@ -7,7 +7,7 @@ from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from bof3.core.cache import file_memo
+from bof3.core.io import file_memo
 from bof3.link.symbols import splat_map, splat_owners
 from bof3.resolve.layout import ReviewedLayout, parse_splat_layout
 from bof3.resolve.manifests import TargetManifest

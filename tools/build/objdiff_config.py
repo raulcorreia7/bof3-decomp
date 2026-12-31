@@ -49,7 +49,6 @@ from bof3.status.claims import (
     marked_names,
     source_text,
 )
-from checks import quality
 
 #: The source and split-assembly folders, and the report the status site reads.
 SRC = "src"
@@ -1080,7 +1079,6 @@ def report(root: Path | None, build_dir: Path) -> int:
     for unit in data.get("units", []):
         if unit["name"] in sdk_info:
             unit.setdefault("metadata", {})["sdk"] = sdk_info[unit["name"]]
-    data["quality"] = quality.totals(quality.scan(quality.work_files(base)))
     data["images"] = _image_counts(
         list(load_target_manifests(base)), list(data.get("units", []))
     )
