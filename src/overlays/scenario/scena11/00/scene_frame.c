@@ -296,16 +296,31 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdleSlot7,  Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};
 
 /* D_801FAF24 */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_BeginBoatArrival);
+SCENE_ACTOR_THUNK_0(Scene_ShisuIngredientsBegin);
+SCENE_ACTOR_THUNK_0(Scene_CafeBegin);
+SCENE_ACTOR_THUNK_0(Scene_CheckShisuItems);
+SCENE_ACTOR_THUNK_0(Scene_BeginParchShisu);
+SCENE_ACTOR_THUNK_0(Scene_BeginIdleWait);
+SCENE_ACTOR_THUNK_0(Scene_BeginVoyageTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginVoyageEnd);
+SCENE_ACTOR_THUNK_0(Scene_StartHarborEvent);
+SCENE_ACTOR_THUNK_0(Scene_StartDeckEvent);
+SCENE_ACTOR_THUNK_0(Scene_ResetDeckEvent);
+SCENE_ACTOR_THUNK_0(Scene_StartSeaEvent);
+SCENE_ACTOR_THUNK_0(Scene_ResumeSeaEvent);
+SCENE_ACTOR_THUNK_0(Scene_RetryCafeGame);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ActorIdleSlot0,        (SceneActorCallback)Scene_BeginBoatArrival,
-    (SceneActorCallback)Scene_ShisuIngredientsBegin, (SceneActorCallback)Scene_CafeBegin,
-    (SceneActorCallback)Scene_CheckShisuItems,       (SceneActorCallback)Scene_BeginParchShisu,
-    (SceneActorCallback)Scene_BeginIdleWait,         (SceneActorCallback)Scene_BeginVoyageTalk,
-    (SceneActorCallback)Scene_BeginVoyageEnd,        (SceneActorCallback)Scene_StartHarborEvent,
-    (SceneActorCallback)Scene_StartDeckEvent,        (SceneActorCallback)Scene_ResetDeckEvent,
-    (SceneActorCallback)Scene_StartSeaEvent,         (SceneActorCallback)Scene_ResumeSeaEvent,
-    (SceneActorCallback)Scene_RetryCafeGame,
-};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),        SCENE_ACTOR_BIND(Scene_BeginBoatArrival),
+    SCENE_ACTOR_BIND(Scene_ShisuIngredientsBegin), SCENE_ACTOR_BIND(Scene_CafeBegin),
+    SCENE_ACTOR_BIND(Scene_CheckShisuItems),       SCENE_ACTOR_BIND(Scene_BeginParchShisu),
+    SCENE_ACTOR_BIND(Scene_BeginIdleWait),         SCENE_ACTOR_BIND(Scene_BeginVoyageTalk),
+    SCENE_ACTOR_BIND(Scene_BeginVoyageEnd),        SCENE_ACTOR_BIND(Scene_StartHarborEvent),
+    SCENE_ACTOR_BIND(Scene_StartDeckEvent),        SCENE_ACTOR_BIND(Scene_ResetDeckEvent),
+    SCENE_ACTOR_BIND(Scene_StartSeaEvent),         SCENE_ACTOR_BIND(Scene_ResumeSeaEvent),
+    SCENE_ACTOR_BIND(Scene_RetryCafeGame)};
 
 /* D_801FAF60 */
 PORT(const)

@@ -2839,3 +2839,170 @@ def test_ending_roll_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
         extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+_CALL_INDIRECT_UBSAN = """\
+#include <assert.h>
+#include <stddef.h>
+#include <stdlib.h>
+#include "engine/game/00/game_00.h"
+#include "match/scene.h"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) {
+    assert(address == SCRATCH_PAD);
+    return (uptr)&scratch;
+}
+
+static int s_area_script_calls;
+static int s_area_action_calls;
+static int s_fade_white_calls;
+static int s_fade_black_calls;
+static int s_scene_0_calls;
+static int s_scene_1_calls;
+static int s_scene_2_calls;
+static Actor* s_last_actor;
+
+static void TestAreaScript(void) { s_area_script_calls++; }
+static void TestAreaAction(void) { s_area_action_calls++; }
+static void TestFadeWhiteStep(void) { s_fade_white_calls++; }
+static void TestFadeBlackStep(void) { s_fade_black_calls++; }
+
+static void TestScene0(void) { s_scene_0_calls++; }
+static void TestScene1(Actor* a) { s_scene_1_calls++; s_last_actor = a; }
+static s32  TestScene2(void* a, void* f) { (void)f; s_scene_2_calls++; s_last_actor = (Actor*)a; return 1; }
+
+SCENE_ACTOR_THUNK_0(TestScene0);
+SCENE_ACTOR_THUNK_1(TestScene1, Actor*);
+SCENE_ACTOR_THUNK_2(TestScene2, void*);
+
+static SceneActorCallback s_TestSceneTable[3] = {
+    SCENE_ACTOR_BIND(TestScene0),
+    SCENE_ACTOR_BIND(TestScene1),
+    SCENE_ACTOR_BIND(TestScene2),
+};
+
+GameState g_Game;
+GameAreaState g_GameArea;
+SaveData g_SaveData;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+Actor* g_CurrentActor;
+Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
+SpawnedActor g_SpawnedActors[ACTOR_SLOT_COUNT];
+u8 g_TextVariables[16][0x20];
+char g_AreaActionFindFormat[AREA_ACTION_FIND_FORMAT_SIZE];
+AreaRuntimePointers g_AreaRuntime;
+PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
+static Callback s_area_scripts[2] = {TestAreaScript, NULL};
+static AreaLoad s_area_load;
+#undef g_AreaLoads
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {&s_area_load};
+
+PORT(const) Callback g_AreaActions[AREA_ACTION_COUNT] = {
+    TestAreaAction, TestAreaAction, TestAreaAction, TestAreaAction, TestAreaAction,
+    TestAreaAction, TestAreaAction, TestAreaAction, TestAreaAction, TestAreaAction,
+    TestAreaAction,
+};
+PORT(const) Callback g_GameFadeWhiteStepHandlers[GAME_FADE_WHITE_STEP_COUNT] = {
+    TestFadeWhiteStep, TestFadeWhiteStep,
+};
+PORT(const) Callback g_GameFadeBlackStepHandlers[GAME_FADE_BLACK_STEP_COUNT] = {
+    TestFadeBlackStep, TestFadeBlackStep,
+};
+
+void UI_MessageRequest(s32 id) { (void)id; }
+void GFX_PaletteFreeFade(u8 slot) { (void)slot; }
+s32 GFX_PaletteAllocFade(void* target, s32 r, s32 g, s32 b, s32 step) {
+    (void)target; (void)r; (void)g; (void)b; (void)step;
+    return 0;
+}
+void Script_DispatchSelector(u8 selector) { (void)selector; }
+void Actor_SpawnSceneActor(s8 actor_slot) { (void)actor_slot; }
+s32 Party_AddZenny(s32 amount, s32 skip_earned) { (void)amount; (void)skip_earned; return 0; }
+void Actor_SpawnToss(u8 source_slot) { (void)source_slot; }
+
+#include "engine/area/action/area_action_run.c"
+#include "engine/state/mode/game_fade.c"
+
+int main(void) {
+    Actor actor = {0};
+    ScriptState state = {0};
+    u8 stream[4] = {0, 0, 0, 0};
+    ActorModeCallback fade_white = Game_FadeDispatchWhite;
+    ActorModeCallback fade_black = Game_FadeDispatchBlack;
+    u32 flags[4] = {0};
+
+    s_area_load.area_scripts = s_area_scripts;
+    g_GameArea.area_id = 0;
+    g_CurrentActor = &actor;
+    SELF_SET((u8*)&actor);
+
+    /* 1. Script_CallArea calls void(void) area script without function-type UB. */
+    Script_CallArea(&s_area_load, &state, stream);
+    assert(s_area_script_calls == 1);
+
+    /* 2. AreaAction_Run calls both area_scripts and g_AreaActions without UB. */
+    GAME_WORK_AREA_PTR->action_index = 0;
+    AreaAction_Run(0);
+    assert(s_area_script_calls == 2);
+    GAME_WORK_AREA_PTR->action_index = 127;
+    AreaAction_Run(0);
+    assert(s_area_action_calls == 1);
+
+    /* 3. ActorModeCallback dispatch of Game_FadeDispatchWhite/Black without UB. */
+    fade_white(&actor);
+    fade_black(&actor);
+    assert(s_fade_white_calls == 1 && s_fade_black_calls == 1);
+
+    /* 4. Scenario actor thunks adapt 0-arg, 1-arg(Actor*), and 2-arg(s32) cleanly. */
+    s_TestSceneTable[0](&actor, flags);
+    s_TestSceneTable[1](&actor, flags);
+    assert(s_last_actor == &actor);
+    s_last_actor = NULL;
+    s_TestSceneTable[2](&actor, flags);
+    assert(s_scene_0_calls == 1 && s_scene_1_calls == 1 && s_scene_2_calls == 1);
+    assert(s_last_actor == &actor);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("clang"), reason="requires host clang")
+def test_wasm_call_indirect_dispatch_safety(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    prelude = tmp_path / "scratch.h"
+    prelude.write_text(_SCRATCH_PRELUDE, encoding="utf-8")
+    harness = tmp_path / "call-indirect-ubsan.c"
+    harness.write_text(_CALL_INDIRECT_UBSAN, encoding="utf-8")
+    exe = tmp_path / "call-indirect-ubsan"
+    cmd = [
+        "clang",
+        "-std=gnu90",
+        "-DTARGET_PSX=0",
+        "-D_LANGUAGE_C",
+        "-DLANGUAGE_C",
+        "-funsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-fsanitize=function,address,undefined",
+        "-fno-sanitize-recover=all",
+        "-Wcast-function-type",
+        "-Wcast-function-type-strict",
+        "-Isrc",
+        "-Iinclude",
+        "-isystem",
+        str(host_psyq_headers),
+        "-include",
+        str(prelude),
+        str(harness),
+        "-o",
+        str(exe),
+    ]
+    build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+    assert build.returncode == 0, build.stderr
+    run = subprocess.run(
+        [str(exe)], capture_output=True, text=True, check=False, timeout=15
+    )
+    assert run.returncode == 0, run.stdout + run.stderr

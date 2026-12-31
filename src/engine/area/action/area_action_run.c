@@ -10,20 +10,20 @@ PORT_HELPER static inline int AreaAction_HasScripts(void) {
 
 /* func_801ACE10 */
 MATCH void AreaAction_Run(s32 step_index) {
-    volatile Actor*    work;
-    s32                index;
-    AreaActionCallback handler;
+    volatile Actor* work;
+    s32             index;
+    Callback        handler;
 
     work  = GAME_WORK_AREA_PTR;
     index = work->action_index & 0x7F;
     if (index != 127) {
         ReturnIfZero(AreaAction_HasScripts());
-        handler = ((AreaActionCallback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
+        handler = ((Callback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
     } else {
         handler = g_AreaActions[(s16)step_index];
     }
     ReturnIfNull(handler);
-    handler(step_index, index);
+    PORT_EXPR(((AreaActionCallback)handler)(step_index, index), handler());
 }
 
 /* func_801ACE9C */

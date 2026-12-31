@@ -1521,12 +1521,16 @@ u8 g_SceneRubbleRecords[SCENA07_RUBBLE_RECORDS_COUNT] ALIGNED(4) = {
 u8 g_SceneRubbleDelays[SCENA07_RUBBLE_DELAYS_COUNT] ALIGNED(4) = {0x00, 0x00, 0x00, 0x10, 0x10, 0x10, 0x20, 0x20,
                                                                   0x30, 0x30, 0x40, 0x40, 0x50, 0x50, 0x00, 0x00};
 /* D_801FDF8C */
+SCENE_ACTOR_THUNK_1(Scene_TriggerUrkanTalk, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_GrantGuildLetter, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_TriggerTowerDoor, Actor*);
+SCENE_ACTOR_THUNK_0(Scene_BeginLoanWeapon);
+SCENE_ACTOR_THUNK_0(Scene_BeginLoanArmor);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_TriggerUrkanTalk,
-    (SceneActorCallback)(void (*)(void))Scene_GrantGuildLetter,
-    (SceneActorCallback)(void (*)(void))Scene_TriggerTowerDoor,
-    (SceneActorCallback)(void (*)(void))Scene_BeginLoanWeapon,
-    (SceneActorCallback)(void (*)(void))Scene_BeginLoanArmor};
+    SCENE_ACTOR_BIND(Scene_TriggerUrkanTalk), SCENE_ACTOR_BIND(Scene_GrantGuildLetter),
+    SCENE_ACTOR_BIND(Scene_TriggerTowerDoor), SCENE_ACTOR_BIND(Scene_BeginLoanWeapon),
+    SCENE_ACTOR_BIND(Scene_BeginLoanArmor)};
 /* D_801FDFA0 */
 u8       g_ScenePositions[SCENA07_POSITIONS_COUNT] ALIGNED(4) = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
 /* D_801FDFA8 */

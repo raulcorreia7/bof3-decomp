@@ -735,7 +735,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F4FA4 */
-MATCH s32 Area_ReturnZero(void) {
+MATCH s32 Area_ReturnZero(s32 entry_x, s32 entry_y) {
     return 0;
 }
 

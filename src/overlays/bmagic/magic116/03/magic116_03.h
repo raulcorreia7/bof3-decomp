@@ -39,7 +39,7 @@ ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 
 extern BMagicStreakSegment g_BMagicUtmostAttackStreaks[BMAGIC_UTMOST_ATTACK_STREAK_COUNT];
 
-void func_801AFE18(void);
+void* func_801AFE18(void*);
 
 void BMagic_UtmostAttackStart(void);
 void BMagic_UtmostAttackWaitCaster(void);

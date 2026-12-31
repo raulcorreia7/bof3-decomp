@@ -128,7 +128,7 @@ extern ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT];
 #endif
 extern AreaHooks g_AreaHooks;
 /* D_801C890C */
-extern PORT(const) AreaActionCallback g_AreaActions[AREA_ACTION_COUNT];
+extern PORT(const) Callback g_AreaActions[AREA_ACTION_COUNT];
 extern ShopStock g_GameShopStock[SHOP_COUNT];
 #if HOOK_TABLE_BASE_ENABLED
   #define g_GameShopStock ((ShopStock*)HOOK_TABLE_BASE(shops, (g_GameShopStock)))

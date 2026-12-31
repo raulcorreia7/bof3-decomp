@@ -494,25 +494,34 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdleSlot14,     (Callback)Scene_ModeIdleSlot15,   (Callback)Scene_RunPlantCamp,
     (Callback)Scene_RunWyndiaEscape,    (Callback)Scene_RunRhapalaGate};
 /* D_801FE430 */
-u8                 g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT] ALIGNED(4)    = {0x00, 0x01, 0x00, 0xFF};
+u8 g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT] ALIGNED(4) = {0x00, 0x01, 0x00, 0xFF};
 /* D_801FE434 */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_BeginPlantTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginPlantPrompt);
+SCENE_ACTOR_THUNK_0(Scene_BeginPlantSwitch);
+SCENE_ACTOR_THUNK_0(Scene_BeginCastleTalk);
+SCENE_ACTOR_THUNK_0(Scene_SkipCastleTalk);
+SCENE_ACTOR_THUNK_0(Scene_ClearTriggerActor);
+SCENE_ACTOR_THUNK_0(Scene_UnlockSecondConsole);
+SCENE_ACTOR_THUNK_0(Scene_BeginFactoryRest);
+SCENE_ACTOR_THUNK_0(Scene_UnlockThirdConsole);
+SCENE_ACTOR_THUNK_0(Scene_MarkFactoryEvent);
+SCENE_ACTOR_THUNK_0(Scene_UnlockFourthConsole);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot12);
+SCENE_ACTOR_THUNK_0(Scene_BeginWyndiaIntro);
+SCENE_ACTOR_THUNK_0(Scene_BeginCastleArrival);
+SCENE_ACTOR_THUNK_0(Scene_BeginCastleMeeting);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-    (SceneActorCallback)(void (*)(void))Scene_BeginPlantTalk,
-    (SceneActorCallback)(void (*)(void))Scene_BeginPlantPrompt,
-    (SceneActorCallback)(void (*)(void))Scene_BeginPlantSwitch,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCastleTalk,
-    (SceneActorCallback)(void (*)(void))Scene_SkipCastleTalk,
-    (SceneActorCallback)(void (*)(void))Scene_ClearTriggerActor,
-    (SceneActorCallback)(void (*)(void))Scene_UnlockSecondConsole,
-    (SceneActorCallback)(void (*)(void))Scene_BeginFactoryRest,
-    (SceneActorCallback)(void (*)(void))Scene_UnlockThirdConsole,
-    (SceneActorCallback)(void (*)(void))Scene_MarkFactoryEvent,
-    (SceneActorCallback)(void (*)(void))Scene_UnlockFourthConsole,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot12,
-    (SceneActorCallback)(void (*)(void))Scene_BeginWyndiaIntro,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCastleArrival,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCastleMeeting};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),     SCENE_ACTOR_BIND(Scene_BeginPlantTalk),
+    SCENE_ACTOR_BIND(Scene_BeginPlantPrompt),   SCENE_ACTOR_BIND(Scene_BeginPlantSwitch),
+    SCENE_ACTOR_BIND(Scene_BeginCastleTalk),    SCENE_ACTOR_BIND(Scene_SkipCastleTalk),
+    SCENE_ACTOR_BIND(Scene_ClearTriggerActor),  SCENE_ACTOR_BIND(Scene_UnlockSecondConsole),
+    SCENE_ACTOR_BIND(Scene_BeginFactoryRest),   SCENE_ACTOR_BIND(Scene_UnlockThirdConsole),
+    SCENE_ACTOR_BIND(Scene_MarkFactoryEvent),   SCENE_ACTOR_BIND(Scene_UnlockFourthConsole),
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot12),    SCENE_ACTOR_BIND(Scene_BeginWyndiaIntro),
+    SCENE_ACTOR_BIND(Scene_BeginCastleArrival), SCENE_ACTOR_BIND(Scene_BeginCastleMeeting)};
 /* D_801FE474 */
 u8 g_SceneTriggerCells[SCENA09_TRIGGER_CELLS_COUNT] ALIGNED(4) = {
     0x75, 0x55, 0x2E, 0x07, 0x01, 0x75, 0x55, 0x2B, 0x07, 0x01, 0x75, 0x52, 0x30, 0x07, 0x01, 0x75, 0x52, 0x29,

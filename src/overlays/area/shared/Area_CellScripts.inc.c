@@ -1,6 +1,6 @@
 /* Selects the actor script for the current direction; verify both area images. */
 /* func_801F33E0 (area096), func_801F3450 (area095) */
-MATCH void Area_StartDirectionalScript(Actor* actor) {
+MATCH void Area_StartDirectionalScript(void) {
     u8 direction;
 
     g_ScriptState->move_mode = 1;
@@ -28,11 +28,11 @@ MATCH void Area_TurnAtCell(void) {
         switch ((u16)(COORD_INT(actor->pos.x) - 0x40)) {
             case 0:
                 actor->direction = FACING_RIGHT;
-                Area_StartDirectionalScript(actor);
+                Area_StartDirectionalScript();
                 return;
             case 2:
                 actor->direction = FACING_LEFT;
-                Area_StartDirectionalScript(actor);
+                Area_StartDirectionalScript();
                 return;
         }
     }

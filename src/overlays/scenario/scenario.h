@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "hooks/safety.h"
+#include "match/scene.h"
 #include "scenario/runtime.h"
 
 /* A failed camera or effect spawn leaves no actor for the next scene step to wait on. */
