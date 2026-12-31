@@ -1457,8 +1457,8 @@ int main(void) {
     assert(BIT(shift) == min_s32);
     shift = 35u;
     assert(BIT(shift) == 8);
-    assert(Port_ShlI32(-5, 3u) == -40);
-    assert(Port_ShlI32(-1, 31u) == min_s32);
+    assert(Shl32(-5, 3u) == -40);
+    assert(Shl32(-1, 31u) == min_s32);
     return 0;
 }
 """

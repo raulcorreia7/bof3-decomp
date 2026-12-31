@@ -57,42 +57,43 @@ int main(void) {
     /* Grid bounds and u8 read/write checks. */
     u8 codes[4 * 3];
     memset(codes, 0x11, sizeof(codes));
-    assert(Port_GridInBounds(0, 0, 4, 3) == 1);
-    assert(Port_GridInBounds(3, 2, 4, 3) == 1);
-    assert(Port_GridInBounds(-1, 0, 4, 3) == 0);
-    assert(Port_GridInBounds(0, -1, 4, 3) == 0);
-    assert(Port_GridInBounds(4, 0, 4, 3) == 0);
-    assert(Port_GridInBounds(0, 3, 4, 3) == 0);
-    assert(Port_GridInBounds(0, 0, 0, 3) == 0);
-    assert(Port_GridReadU8(NULL, 0, 0, 4, 3) == 0);
-    assert(Port_GridReadU8(codes, -1, 0, 4, 3) == 0);
-    assert(Port_GridReadU8(codes, 4, 0, 4, 3) == 0);
-    assert(Port_GridReadU8(codes, 0, 3, 4, 3) == 0);
-    Port_GridWriteU8(NULL, 0, 0, 4, 3, 0x22);
-    Port_GridWriteU8(codes, -1, 0, 4, 3, 0x22);
-    Port_GridWriteU8(codes, 4, 2, 4, 3, 0x22);
-    Port_GridWriteU8(codes, 2, 3, 4, 3, 0x22);
-    Port_GridWriteU8(codes, 2, 1, 4, 3, 0x5A);
-    assert(Port_GridReadU8(codes, 2, 1, 4, 3) == 0x5A);
-    assert(Port_GridReadU8(codes, 0, 0, 4, 3) == 0x11);
+    assert(GridInBounds(0, 0, 4, 3) == 1);
+    assert(GridInBounds(3, 2, 4, 3) == 1);
+    assert(GridInBounds(-1, 0, 4, 3) == 0);
+    assert(GridInBounds(0, -1, 4, 3) == 0);
+    assert(GridInBounds(4, 0, 4, 3) == 0);
+    assert(GridInBounds(0, 3, 4, 3) == 0);
+    assert(GridInBounds(0, 0, 0, 3) == 0);
+    assert(GridReadU8(NULL, 0, 0, 4, 3) == 0);
+    assert(GridReadU8(codes, -1, 0, 4, 3) == 0);
+    assert(GridReadU8(codes, 4, 0, 4, 3) == 0);
+    assert(GridReadU8(codes, 0, 3, 4, 3) == 0);
+    GridWriteU8(NULL, 0, 0, 4, 3, 0x22);
+    GridWriteU8(codes, -1, 0, 4, 3, 0x22);
+    GridWriteU8(codes, 4, 2, 4, 3, 0x22);
+    GridWriteU8(codes, 2, 3, 4, 3, 0x22);
+    GridWriteU8(codes, 2, 1, 4, 3, 0x5A);
+    assert(GridReadU8(codes, 2, 1, 4, 3) == 0x5A);
+    assert(GridReadU8(codes, 0, 0, 4, 3) == 0x11);
 
     /* Generic bounds and u8 table read checks. */
     const u8 char_slots[CHAR_ID_SLOT_COUNT] = {0, 1, 2, 3, 4, 5, 6, 0, 1, 0, 7, 0};
-    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 5, 0u) == 5);
-    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 12, 0u) == 0);
-    assert(Port_ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 0xFF, 0u) == 0);
-    assert(Port_ReadU8(NULL, CHAR_ID_SLOT_COUNT, 1, 0u) == 0);
+    assert(ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 5, 0u) == 5);
+    assert(ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 12, 0u) == 0);
+    assert(ReadU8(char_slots, CHAR_ID_SLOT_COUNT, 0xFF, 0u) == 0);
+    assert(ReadU8(NULL, CHAR_ID_SLOT_COUNT, 1, 0u) == 0);
 
     const u8 actor_sel[8] = {32, 32, 50, 30, 31, 33, 34, 35};
-    assert(Port_InBounds(0, 8) == 1);
-    assert(Port_InBounds(7, 8) == 1);
-    assert(Port_InBounds(8, 8) == 0);
-    assert(Port_InBounds(0xFF, 8) == 0);
-    assert(Port_ActorSlotValid(7, 8) == 1);
-    assert(Port_ActorSlotValid(8, 8) == 0);
-    assert(Port_ReadU8(actor_sel, 8, 2, 0u) == 50);
-    assert(Port_ReadU8(actor_sel, 8, 8, 9u) == 9);
-    assert(Port_ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
+    assert(InBounds(0, 8) == 1);
+    assert(InBounds(7, 8) == 1);
+    assert(InBounds(8, 8) == 0);
+    assert(InBounds(0xFF, 8) == 0);
+    assert(SafeIndex(2, 4, 3) == 2);
+    assert(SafeIndex(9, 4, 3) == 3);
+    assert(SafeIndex(-1, 4, 0) == 0);
+    assert(ReadU8(actor_sel, 8, 2, 0u) == 50);
+    assert(ReadU8(actor_sel, 8, 8, 9u) == 9);
+    assert(ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
 
     /* Checked indirect dispatch tables. */
     const VoidFn vtable[4] = {handler_zero, NULL, handler_zero, NULL};
@@ -138,30 +139,22 @@ int main(void) {
     assert(Port_UnsignedToS16(40000u) == 32767);
     assert(Port_UnsignedToS16(18000u) == 18000);
     assert(Port_UnsignedToS16(0x80000000u) == 32767);
-    assert(Port_UnsignedToS16(Port_SubSatU16(0u, 1u)) == 0);
-    assert(Port_UnsignedToS16(Port_SubSatU16(1u, 1u)) == 0);
-    assert(Port_UnsignedToS16(Port_SubSatU16(0xFFFFu == 0xFFFFu ? 0u : 0xFFFFu, 1u)) == 0);
-    assert(Port_UnsignedToS16(Port_SubSatU16(40000u, 1u)) == 32767);
-    assert(Port_UnsignedToS16(Port_SubSatU16(32768u, 1u)) == 32767);
-    assert(Port_UnsignedToS16(Port_SubSatU16(18001u, 1u)) == 18000);
-    assert(Port_ClampS16(-5, 0, 32767) == 0);
-    assert(Port_ClampS16(0, 0, 32767) == 0);
-    assert(Port_ClampS16(50000, 0, 32767) == 32767);
-    assert(Port_ClampS16(1234, 0, 32767) == 1234);
+    assert(Port_UnsignedToS16(SubSatU16(0u, 1u)) == 0);
+    assert(Port_UnsignedToS16(SubSatU16(1u, 1u)) == 0);
+    assert(Port_UnsignedToS16(SubSatU16(40000u, 1u)) == 32767);
+    assert(Port_UnsignedToS16(SubSatU16(32768u, 1u)) == 32767);
+    assert(Port_UnsignedToS16(SubSatU16(18001u, 1u)) == 18000);
+    assert(ClampS16(-5, 0, 32767) == 0);
+    assert(ClampS16(0, 0, 32767) == 0);
+    assert(ClampS16(50000, 0, 32767) == 32767);
+    assert(ClampS16(1234, 0, 32767) == 1234);
 
-    /* Generic index fallback, sprite slot facade, and delegated wrappers. */
+    /* Invalid sprite slots fall back to the party slot. */
     assert(Port_PartySpriteSlot(0, 2) == 0);
     assert(Port_PartySpriteSlot(2, 0) == 2);
     assert(Port_PartySpriteSlot(3, 1) == 1);
     assert(Port_PartySpriteSlot(3, 9) == 0);
     assert(Port_PartySpriteSlot(-1, 2) == 2);
-    assert(Port_WorldMapRegionIndex(2, 4) == 2u);
-    assert(Port_WorldMapRegionIndex(9, 4) == 0u);
-    assert(Port_PartyActorSlot(2, 3) == 2);
-    assert(Port_PartyActorSlot(-1, 3) == 0);
-    assert(Port_TurnRampSlot(2, 4) == 2);
-    assert(Port_TurnRampSlot(9, 4) == 3);
-    assert(Port_TurnRampSlotU32(9u, 4u) == 3u);
 
     /* Deferred drain and order-changed facades. */
     assert(Port_DeferDrainApply() == 1);
@@ -179,18 +172,18 @@ int main(void) {
     }
 
     /* Saturating arithmetic and ratio scaling primitives. */
-    assert(Port_SubSatU16(10, 4) == 6);
-    assert(Port_SubSatU16(4, 10) == 0);
-    assert(Port_SubSatU16(0, 1) == 0);
+    assert(SubSatU16(10, 4) == 6);
+    assert(SubSatU16(4, 10) == 0);
+    assert(SubSatU16(0, 1) == 0);
 
-    assert(Port_SubSatU32(1000u, 250u) == 750u);
-    assert(Port_SubSatU32(250u, 1000u) == 0u);
-    assert(Port_MulSatU32(250u, 3u) == 750u);
-    assert(Port_MulSatU32(0x10000000u, 32u) == 0xFFFFFFFFu);
-    assert(Port_SubSatU32(1000u, Port_MulSatU32(250u, 3u)) == 250u);
-    assert(Port_SubSatU32(1000u, Port_MulSatU32(500u, 3u)) == 0u);
-    assert(Port_SubSatU32(1000u, Port_MulSatU32(0x10000000u, 32u)) == 0u);
-    assert(Port_SubSatU32(0xFFFFFFFFu, Port_MulSatU32(0x10000000u, 32u)) == 0u);
+    assert(SubSatU32(1000u, 250u) == 750u);
+    assert(SubSatU32(250u, 1000u) == 0u);
+    assert(MulSatU32(250u, 3u) == 750u);
+    assert(MulSatU32(0x10000000u, 32u) == 0xFFFFFFFFu);
+    assert(SubSatU32(1000u, MulSatU32(250u, 3u)) == 250u);
+    assert(SubSatU32(1000u, MulSatU32(500u, 3u)) == 0u);
+    assert(SubSatU32(1000u, MulSatU32(0x10000000u, 32u)) == 0u);
+    assert(SubSatU32(0xFFFFFFFFu, MulSatU32(0x10000000u, 32u)) == 0u);
 
     assert(Port_NegUnsignedToS16(0) == 0);
     assert(Port_NegUnsignedToS16(0xFFFFu) == 0);
@@ -201,20 +194,20 @@ int main(void) {
     assert(Port_LoopInBounds(98, 255, 99) == 1);
     assert(Port_LoopInBounds(99, 255, 99) == 0);
 
-    assert(Port_ClampS16(40000, -32767, 32767) == 32767);
-    assert(Port_ClampS16(-40000, -32767, 32767) == -32767);
-    assert(Port_ClampS16(-123, -32767, 32767) == -123);
+    assert(ClampS16(40000, -32767, 32767) == 32767);
+    assert(ClampS16(-40000, -32767, 32767) == -32767);
+    assert(ClampS16(-123, -32767, 32767) == -123);
 
-    assert(Port_AddSatU32(100u, 50, 999u) == 150u);
-    assert(Port_AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
-    assert(Port_AddSatU32(100u, -200, 999u) == 0u);
-    assert(Port_AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
+    assert(AddSatU32(100u, 50, 999u) == 150u);
+    assert(AddSatU32(0xFFFFFF00u, 1000, 9999999u) == 9999999u);
+    assert(AddSatU32(100u, -200, 999u) == 0u);
+    assert(AddSatU32(0xFFFFFFFFu, 100, 0xFFFFFFFFu) == 0xFFFFFFFFu);
 
-    assert(Port_LerpRatioU32(50u, 100u, 200u, 57u) == 0u);
-    assert(Port_LerpRatioU32(250u, 100u, 200u, 57u) == 57u);
-    assert(Port_LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
-    assert(Port_LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
-    assert(Port_LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
+    assert(LerpRatioU32(50u, 100u, 200u, 57u) == 0u);
+    assert(LerpRatioU32(250u, 100u, 200u, 57u) == 57u);
+    assert(LerpRatioU32(150u, 200u, 200u, 57u) == 0u);
+    assert(LerpRatioU32(150u, 100u, 200u, 57u) == 28u);
+    assert(LerpRatioU32(0x80000000u, 0x10000000u, 0xF0000000u, 57u) == 28u);
 
     /* Shared safe_math primitives and panel quad clamping. */
     assert(Shl32(-682, 16) == -44695552);

@@ -7,7 +7,7 @@
 /* Runs the toss mode of the current type 0x32 actor. */
 /* func_8019ADA4 */
 MATCH void Actor_TossRun(void) {
-    g_ActorTossModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorTossModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019ADE8 */
@@ -95,7 +95,7 @@ MATCH void Actor_ClearSelf(void) {
 
 /* func_8019B10C */
 MATCH void Actor_AnimOnceUpdate(void) {
-    g_ActorAnimOnceModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorAnimOnceModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019B150 */
@@ -183,7 +183,7 @@ typedef enum ActorRockBlockState {
 /* Runs the mode of the current type 0x17 rock actor. */
 /* func_8019B364 */
 MATCH void Actor_RockUpdate(void) {
-    g_ActorRockModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorRockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019B3A8 */
@@ -775,7 +775,7 @@ MATCH s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EX
 
 /* func_8019C620 */
 MATCH void Actor_ProjectileUpdate(void) {
-    g_ActorProjectileModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorProjectileModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019C664 */
@@ -923,7 +923,7 @@ static void Actor_BlockClaimCells(void);
 /* Runs the mode of the current block actor. */
 /* func_8019CB94 */
 MATCH void Actor_BlockUpdate(void) {
-    g_ActorBlockModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorBlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019CBD8 */
@@ -1440,12 +1440,12 @@ MATCH void Actor_ShatterRunDust(void) {
 
 /* func_8019DDCC */
 MATCH void Actor_DebrisUpdate(void) {
-    g_ActorDebrisModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorDebrisModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019DE10 */
 MATCH void Actor_DebrisBurstUpdate(void) {
-    g_ActorDebrisBurstStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_ActorDebrisBurstStepHandlers, SELF(Actor)->header.step);
 }
 
 /* K&R call keeps a0 undisturbed; the callee ignores its mode argument. */
@@ -1589,7 +1589,7 @@ MATCH void Actor_DebrisPieceFly(void) {
 
 /* func_8019E264 */
 MATCH void Actor_DebrisHopUpdate(void) {
-    g_ActorDebrisHopStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_ActorDebrisHopStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_8019E2A8 */
@@ -1640,7 +1640,7 @@ MATCH void Actor_DebrisHopFall(void) {
 
 /* func_8019E424 */
 MATCH void Actor_DebrisRainUpdate(void) {
-    g_ActorDebrisRainStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_ActorDebrisRainStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_8019E468 */
@@ -1734,7 +1734,7 @@ MATCH void Actor_DebrisRainPieceFall(void) {
 
 /* func_8019E780 */
 MATCH void Actor_DebrisFallUpdate(void) {
-    g_ActorDebrisFallStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_ActorDebrisFallStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_8019E7C4 */
@@ -1783,8 +1783,7 @@ MATCH void Actor_DebrisFallDrop(void) {
 
 /* func_8019E918 */
 MATCH void Actor_DebrisDriftRun(void) {
-    Callback handler = g_ActorDebrisDriftStepHandlers[SELF(Actor)->header.step];
-    handler();
+    SYS_DISPATCH_BYTE(g_ActorDebrisDriftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_8019E95C */
@@ -1839,7 +1838,7 @@ static u8 Actor_FacingCheckHit(void);
 
 /* func_8019EAF4 */
 MATCH void Actor_FacingCheckRun(void) {
-    g_ActorFacingCheckModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorFacingCheckModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019EB38 */
@@ -2015,7 +2014,7 @@ static void Actor_DrawValueDigits(s16 x, s16 y, u8 unused, u8 palette);
 
 /* func_8019F2CC */
 MATCH void Actor_ValuePopupRun(void) {
-    g_ActorValuePopupModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorValuePopupModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019F310 */
@@ -2213,7 +2212,7 @@ MATCH void Actor_ResumePartyFromLift(void) {
 
 /* func_8019F98C */
 MATCH void Actor_DispatchTaskMode(void) {
-    g_TaskModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_TaskModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019F9D0 */

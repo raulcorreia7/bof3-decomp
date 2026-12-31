@@ -265,7 +265,7 @@ MATCH void UI_MessageDispatchState(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageStateStepHandlers;
-    SYS_DISPATCH_CHECKED(handlers.steps, 8U, g_UIMessageState.state);
+    SYS_DISPATCH_BYTE(handlers.steps, g_UIMessageState.state);
 }
 
 /* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
@@ -455,11 +455,12 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[Port_ClampS32(
-                            g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2)];
+                        chan[MS_DELTA(flags, count)] =
+                            g_UIMessageSpeedDelays[ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2)];
                     } else {
-                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays
-                            [Port_ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) + 1];
+                        chan[MS_DELTA(flags, count)] =
+                            g_UIMessageSpeedDelays[ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) +
+                                                   1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
                         chan[MS_DELTA(flags, count)] = 3;
@@ -501,7 +502,7 @@ MATCH void UI_MessageTickChoiceTimer(void) {
 MATCH void UI_MessageUpdateEnd(void) {
     Callback table[UI_MESSAGE_END_STEP_COUNT] = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_END_STEP_COUNT, g_UIMessageState.step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.step);
 }
 
 /* On a pad press or an advance or latch request, moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
@@ -542,7 +543,7 @@ MATCH void UI_MessageConfirmWhenClosed(void) {
 MATCH void UI_MessageUpdatePage(void) {
     Callback table[UI_MESSAGE_PAGE_STEP_COUNT] = {UI_MessageWaitInput, UI_MessagePhaseEnd};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_PAGE_STEP_COUNT, g_UIMessageState.step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.step);
 }
 
 /* Draws the wait marker and steps on at a pad press or an advance request. */
@@ -599,7 +600,7 @@ MATCH void UI_MessageRunChoice(void) {
     StepHandlers8 handlers;
 
     handlers = g_UIMessageChoiceStateStepHandlers;
-    SYS_DISPATCH_CHECKED(handlers.steps, 8U, g_UIMessageState.step);
+    SYS_DISPATCH_BYTE(handlers.steps, g_UIMessageState.step);
 }
 
 /* Opens the choice panel, starts the message panel closing and steps on. */
@@ -749,7 +750,7 @@ MATCH void UI_MessageUpdateScrollChoice(void) {
     StepHandlers6 handlers;
 
     handlers = g_UIMessageScrollStateStepHandlers;
-    SYS_DISPATCH_CHECKED(handlers.steps, 6U, g_UIMessageState.step);
+    SYS_DISPATCH_BYTE(handlers.steps, g_UIMessageState.step);
 }
 
 /* Closes the front-end panel. */
@@ -814,9 +815,8 @@ MATCH void UI_MessageScrollChoice(void) {
 /* Runs the step handler of g_UIMessageWindow.step_id (the area table below 0x80, else UI_MessageDispatchStep) and starts the choice panel closing. */
 /* func_80151710 */
 MATCH void UI_MessageUpdateStepCloseChoice(void) {
-    u32                   step_id;
-    u8                    next_step;
-    PORT(const) Callback* handlers;
+    u32 step_id;
+    u8  next_step;
 
     HOOK_UPDATE(HOOK_DIALOGUE_CHOICE, g_UIMessageWindow.selection_index, g_UIMessageWindow.step_id,
                 g_UIMessageWindow.last_row);
@@ -862,7 +862,7 @@ MATCH void UI_MessageResumeScript(void) {
 MATCH void UI_MessageUpdateBoxEnd(void) {
     Callback table[UI_MESSAGE_BOX_END_STEP_COUNT] = {UI_MessageTickBoxEnd, UI_MessageConfirmWhenClosed};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_BOX_END_STEP_COUNT, g_UIMessageState.step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.step);
 }
 
 /* Counts g_UIMessageStateTimer down, then moves the message panel and the step on and sets FRONTEND_FLAG_SELECTION. */
@@ -894,7 +894,7 @@ MATCH void UI_MessageDispatchChoiceMode(void) {
     ModeHandlers6 handlers;
 
     handlers = g_UIMessageChoiceModeHandlers;
-    SYS_DISPATCH_CHECKED(handlers.modes, 6U, g_UIMessageState.choice_mode);
+    SYS_DISPATCH_BYTE(handlers.modes, g_UIMessageState.choice_mode);
 }
 
 /* The choice mode with no effect. */
@@ -909,7 +909,7 @@ MATCH void UI_MessageChoiceIdle(void) {
 MATCH void UI_MessageUpdateChoice(void) {
     Callback table[UI_MESSAGE_CHOICE_STEP_COUNT] = {UI_MessageNextChoice, UI_MessagePrevChoice};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_CHOICE_STEP_COUNT, g_UIMessageState.choice_step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.choice_step);
     if (g_UIMessageState.choice_timer != 0xFFFFu) {
         g_UIMessageState.choice_timer -= 1;
     }
@@ -960,7 +960,7 @@ enum {
 MATCH void UI_MessageChoiceRampUpdate(void) {
     Callback table[UI_MESSAGE_RAMP_STEP_COUNT] = {UI_MessageChoiceRampBegin, UI_MessageChoiceRampStep};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_RAMP_STEP_COUNT, g_UIMessageState.choice_step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.choice_step);
     if (g_UIMessageState.choice_timer != CHOICE_TIMER_DISABLED) {
         g_UIMessageState.choice_timer -= 1;
     }
@@ -1066,7 +1066,7 @@ MATCH void UI_MessageChoiceBob(void) {
 MATCH void UI_MessageChoiceShiftUpdate(void) {
     Callback table[UI_MESSAGE_SHIFT_STEP_COUNT] = {UI_MessageChoiceShiftBegin, UI_MessageChoiceShiftStep};
 
-    SYS_DISPATCH_CHECKED(table, UI_MESSAGE_SHIFT_STEP_COUNT, g_UIMessageState.choice_step);
+    SYS_DISPATCH_BYTE(table, g_UIMessageState.choice_step);
 }
 
 /* Shifts the cue counter left by four, copies the choice timer beside it and moves to the shift step. */

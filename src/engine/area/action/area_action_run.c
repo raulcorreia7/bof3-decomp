@@ -38,7 +38,7 @@ MATCH void AreaAction_UpdateSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionStepHandlers;
-    table.steps[actor->vars[1]]();
+    SYS_DISPATCH_BYTE(table.steps, actor->vars[1]);
 }
 
 #include "engine/area/action/AreaAction_Roll.inc.c"
@@ -129,7 +129,7 @@ MATCH void AreaAction_UpdateReact(void) {
     Actor*   actor                               = SELF(Actor);
     Callback handlers[AREA_ACTION_HANDLER_COUNT] = {AreaAction_React, AreaAction_End};
 
-    handlers[actor->vars[1]]();
+    SYS_DISPATCH_BYTE(handlers, actor->vars[1]);
 }
 
 /* func_801AD3B4 */
@@ -160,5 +160,5 @@ MATCH void AreaAction_UpdateAltSteps(void) {
 
     actor = SELF(Actor);
     table = g_AreaActionAltStepHandlers;
-    table.steps[actor->vars[1]]();
+    SYS_DISPATCH_BYTE(table.steps, actor->vars[1]);
 }

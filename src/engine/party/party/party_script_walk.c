@@ -15,7 +15,7 @@ static bool Party_IsLedgeFacingMatch(s32 command);
 /* Runs the handler of the actor's current step in mode 2. */
 /* func_801B69C0 */
 MATCH void Party_UpdateMoveStep(void) {
-    g_PartyMoveStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_PartyMoveStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Runs the script walk sub-step, then advances the actor's animation. */
@@ -24,7 +24,7 @@ MATCH void Party_ScriptWalkUpdate(void) {
     Actor* work;
 
     g_Game.current->status.field.flags.unsigned_value |= 4;
-    g_PartyScriptWalkStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyScriptWalkStepHandlers, SELF(Actor)->vars[0]);
     work = SELF(Actor);
     if ((work->option_flags & ACTOR_OPT_WAIT_STREAM) == 0) {
         if (work->header.flags & ACTOR_FLAG_STEP_MOVE) {
@@ -228,7 +228,7 @@ MATCH void Party_AttachRun(void) {
 /* Runs the fade-in sub-step the actor's unk_03 selects. */
 /* func_801B726C */
 MATCH void Party_FadeInUpdate(void) {
-    g_PartyFadeInStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyFadeInStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Shows the actor at the faded-out tint and begins fading it in. */
@@ -256,7 +256,7 @@ MATCH void Party_FadeInWait(void) {
 /* Runs the jump sub-step the actor's unk_03 selects. */
 /* func_801B73B0 */
 MATCH void Party_JumpUpdate(void) {
-    g_PartyJumpStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyJumpStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Starts the jump animation for the actor's facing. */
@@ -376,14 +376,13 @@ MATCH void Party_JumpLand(void) {
 /* func_801B78B4 */
 MATCH void Party_LadderTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 3;
-    g_PartyLadderTransits[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyLadderTransits, SELF(Actor)->vars[0]);
 }
 
 /* Runs the up-ladder sub-step the actor's unk_04 selects. */
 /* func_801B790C */
 MATCH void Party_LadderUpRun(void) {
-    Callback handler = g_PartyLadderUpStepHandlers[SELF(Actor)->vars[1]];
-    handler();
+    SYS_DISPATCH_BYTE(g_PartyLadderUpStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* Grabs the ladder and starts the climb. */
@@ -474,7 +473,7 @@ MATCH void Party_LadderUpExit(void) {
 /* Runs the down-ladder sub-step the actor's unk_04 selects. */
 /* func_801B7D00 */
 MATCH void Party_LadderDownUpdate(void) {
-    g_PartyLadderDownStepHandlers[SELF(Actor)->vars[1]]();
+    SYS_DISPATCH_BYTE(g_PartyLadderDownStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* Starts the approach to the ladder top and marks the area entry active. */
@@ -616,7 +615,7 @@ MATCH void Party_LadderWaitFadeIn(void) {
 /* func_801B8234 */
 MATCH void Party_WalkTransitUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 2;
-    g_PartyWalkTransitStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyWalkTransitStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Marks the area entry active and starts the walk animation. */
@@ -728,7 +727,7 @@ static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 prob
 MATCH void Party_CellWalkUpdate(void) {
     /* INFERRED: g_Game.current is an untyped work record in this TU. Offset 0x12B is a u8 flag (also written by Area_ClimbDismountExit). Promotion to a named field needs a proven struct owner/layout from callers, strides, and field accesses. */
     g_Game.current->u.field.mode.unsigned_value = 5;
-    g_PartyCellWalkStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyCellWalkStepHandlers, SELF(Actor)->vars[0]);
     Script_AnimStepLoop();
 }
 
@@ -988,7 +987,7 @@ MATCH static bool Party_IsAtLedgeEdge(void) {
 /* func_801B9048 */
 MATCH void Party_FallThroughUpdate(void) {
     g_Game.current->u.field.mode.unsigned_value = 6;
-    g_PartyFallThroughStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyFallThroughStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Plays the fall sound and requests the area link of the cell. */
@@ -1028,7 +1027,7 @@ MATCH void Party_FallThroughSpin(void) {
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
 /* func_801B91CC */
 MATCH void Party_FloorDamageRun(void) {
-    g_PartyFloorDamageStepHandlers[SELF(Actor)->vars[0]]();
+    SYS_DISPATCH_BYTE(g_PartyFloorDamageStepHandlers, SELF(Actor)->vars[0]);
 }
 
 /* Applies the floor damage, knocks the actor back a step and starts the blink. */
@@ -1062,7 +1061,7 @@ MATCH void Party_FloorDamageStart(void) {
     SELF(Actor)->direction = saved ^ 0x4;
     mode                   = Party_GetWalkType();
     if (mode == 1 || mode == 3) {
-        if ((Port_ShlI32(Area_GetActorFacingStepX(), 24)) != 0) {
+        if ((Shl32(Area_GetActorFacingStepX(), 24)) != 0) {
             SELF(Actor)->timer = 0;
             Actor_ClearVelocity();
         } else {
@@ -1126,7 +1125,7 @@ MATCH s32 Party_GetWalkType(void) {
     return result & BYTE_MASK;
 }
 
-#define STEP_TILE_X(n) (Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.x) + (n), 0x10) >> 1)
+#define STEP_TILE_X(n) (Shl32((s16)COORD_INT(SELF(Actor)->pos.x) + (n), 0x10) >> 1)
 #define PAD_FLAG       g_ScratchPad.cells.bytes[0]
 #define PAD_A          g_ScratchPad.cells.bytes[8]
 #define PAD_B          g_ScratchPad.cells.bytes[9]
@@ -1196,15 +1195,14 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                         }
                     }
                     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                        height = Area_HeightReadStep(STEP_TILE_X(x), Port_ShlI32(y, 0x10), FACING_RIGHT);
+                        height = Area_HeightReadStep(STEP_TILE_X(x), Shl32(y, 0x10), FACING_RIGHT);
                         if (PAD_FLAG != 0 && height >= 0x41) {
                             Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                             return 1;
                         }
                         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
-                            height = Area_HeightReadStep(Port_ShlI32(x, 0x10),
-                                                         Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.y) + y, 0x10) >> 1,
-                                                         FACING_UP);
+                            height = Area_HeightReadStep(
+                                Shl32(x, 0x10), Shl32((s16)COORD_INT(SELF(Actor)->pos.y) + y, 0x10) >> 1, FACING_UP);
                             if (PAD_FLAG != 0 && height >= 0x41) {
                                 Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                                 return 1;
@@ -1300,8 +1298,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
         if ((PAD_A & AREA_CELL_TYPE_MASK) == AREA_CELL_EXIT) {
             return Party_MapSpecialCellAction(8) & BYTE_MASK;
         }
-        height = Area_HeightReadStep(Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.x) * 2 + 1, 0x10) >> 1,
-                                     Port_ShlI32(y_arg, 0x10), FACING_UP);
+        height = Area_HeightReadStep(Shl32((s16)COORD_INT(SELF(Actor)->pos.x) * 2 + 1, 0x10) >> 1, Shl32(y_arg, 0x10),
+                                     FACING_UP);
         if (PAD_FLAG != 0 && height >= 0x41) {
             WDIR = 7;
             return 1;
@@ -1342,8 +1340,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     if ((PAD_A & AREA_CELL_TYPE_MASK) == AREA_CELL_EXIT) {
         return Party_MapSpecialCellAction(8) & BYTE_MASK;
     }
-    height = Area_HeightReadStep(Port_ShlI32(x, 0x10),
-                                 Port_ShlI32((s16)COORD_INT(SELF(Actor)->pos.y) * 2 + 1, 0x10) >> 1, FACING_UP);
+    height =
+        Area_HeightReadStep(Shl32(x, 0x10), Shl32((s16)COORD_INT(SELF(Actor)->pos.y) * 2 + 1, 0x10) >> 1, FACING_UP);
     if (PAD_FLAG != 0 && height >= 0x41) {
         WDIR = 1;
         return 1;
@@ -2032,7 +2030,7 @@ MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     s32 step_height;
 
     step_height = Area_HeightReadStep(x, y, SELF(Actor)->direction);
-    if (g_ScratchPad.cells.bytes[0] != 0 && Port_ShlI32(step_height, 0x10) > 0x400000) {
+    if (g_ScratchPad.cells.bytes[0] != 0 && Shl32(step_height, 0x10) > 0x400000) {
         return 1;
     }
     return 0;

@@ -304,7 +304,7 @@ MATCH void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
     u32        mask;
     u8         ot;
 
-    if (Port_ShlI32(Area_TestCondition(parts->head.id), 24) == 0) {
+    if (Shl32(Area_TestCondition(parts->head.id), 24) == 0) {
         return;
     }
     shift_x = (shift_x - 0x80) * 128;
@@ -361,7 +361,7 @@ MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     s32        i;
     s32        mode;
 
-    if (Port_ShlI32(Area_TestCondition(parts->head.id), 24) == 0) {
+    if (Shl32(Area_TestCondition(parts->head.id), 24) == 0) {
         return;
     }
     shift_x = (shift_x - 0x80) * 128;
@@ -420,7 +420,7 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
     s32       coordinate;
     s32       signed_coordinate;
 
-    if (Port_ShlI32(Area_TestCondition(part_list[0].head.id), 24) == 0) {
+    if (Shl32(Area_TestCondition(part_list[0].head.id), 24) == 0) {
         return;
     }
     setVector(&pos, ((x - 0x80) * 128) + part_list[1].vertex.x * 2, ((y - 0x80) * 128) + part_list[1].vertex.y * 2,
@@ -520,13 +520,13 @@ MATCH void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) 
     s32                depth;
     s32                flag;
 
-    if (Port_ShlI32(Area_TestCondition(((GroundSpriteRecord*)record)->condition), 24) == 0) {
+    if (Shl32(Area_TestCondition(((GroundSpriteRecord*)record)->condition), 24) == 0) {
         return;
     }
     setVector(g_ScratchPadVectors, ((origin_x - 0x80) * 128) + ((GroundSpriteRecord*)record)->dx * 2,
               ((origin_y - 0x80) * 128) + ((GroundSpriteRecord*)record)->dy * 2,
-              -Area_HeightSample(Port_ShlI32(g_ScratchPadVectors->vx + AREA_CELL_ORIGIN, 9),
-                                 Port_ShlI32(g_ScratchPadVectors->vy + AREA_CELL_ORIGIN, 9)) /
+              -Area_HeightSample(Shl32(g_ScratchPadVectors->vx + AREA_CELL_ORIGIN, 9),
+                                 Shl32(g_ScratchPadVectors->vy + AREA_CELL_ORIGIN, 9)) /
                   2);
     z = RotTransPers(g_ScratchPadVectors, (s32*)SPAD_SCREEN_U16, &depth, &flag);
     if (VIEWPORT_SCENE_CULL_X(SPAD_SCREEN_U16[0])) {
@@ -584,22 +584,22 @@ MATCH static s32 BMagic_QuakeSampleWave(s32 x, s32 y) {
         return 0;
     }
     if (((col | row) & 1) == 0) {
-        return -Port_ShlI32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1] +
-                                g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1],
-                            19) >>
+        return -Shl32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1] +
+                          g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1],
+                      19) >>
                16;
     } else if ((col & 1) && !(row & 1)) {
-        return -Port_ShlI32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
-                                g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1],
-                            19) >>
+        return -Shl32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
+                          g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1],
+                      19) >>
                16;
     } else if (!(col & 1) && (row & 1)) {
-        return -Port_ShlI32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
-                                g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1],
-                            19) >>
+        return -Shl32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
+                          g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1],
+                      19) >>
                16;
     } else {
-        return -Port_ShlI32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1], 20) >> 16;
+        return -Shl32(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1], 20) >> 16;
     }
 }
 

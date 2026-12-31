@@ -818,6 +818,7 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
     n = 1;
     if (parts->head.count != 1) {
         do {
+            ReturnIfOob(n + QUAD_VERTEX_COUNT, parts->head.count);
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
@@ -827,11 +828,14 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
             }
             RotTransPers4(&verts[1], &verts[2], &verts[3], &verts[0], (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                           (s32*)&prim->x0, &depth, &flag);
-            i    = 0;
-            skip = Port_SafeModU32(g_FrameCount, parts[n].pick.table);
+            i = 0;
+            ReturnIfZero(parts[n].pick.table);
+            PORT(if (n + ((parts[n].pick.extra + 5) >> 2) + parts[n].pick.extra > parts->head.count) return;)
+            skip = g_FrameCount % parts[n].pick.table;
             run  = &parts[n];
         scan:
-            if ((s32)skip >= *(i + run->pick.limit)) {
+            ReturnIfOob(i, run->pick.extra);
+            if ((s32)skip >= PORT_EXPR(*(i + run->pick.limit), ((const u8*)parts)[n * sizeof(ScenePart) + 2 + i])) {
                 i++;
                 goto scan;
             }
@@ -1100,8 +1104,11 @@ MATCH void Area_ApplyCellPatches(u8* record) {
         word   = entry->word;
         column = entry->head.column;
         row    = word & BYTE_MASK;
+        PORT(if (!GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) return;)
+        ReturnIfOob(i + 1, count);
         switch (word >> 24) {
             case AREA_PART_PATCH_TILE:
+                ReturnIfOob(i + cond + 1, count);
                 dest  = &AREA_MAP_TILES[*(AREA_MAP_GRID + column + row * AREA_MAP_BUNDLE->width)];
                 slot  = dest + ((word >> 16) & 0xF);
                 *slot = entry[cond + 1].word;
@@ -1110,14 +1117,19 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 type = (entry->word >> 20) & 0xF;
                 id   = Area_CellGetId(column, row);
                 if (id != 0) {
+                    ReturnIfOob((entry - list) + cond + 1, count);
+                    ReturnIfOob(id, DECOMP_CELL_STORAGE);
+                    ReturnIfOob(g_GfxBufferIndex, GFX_BUFFER_COUNT);
                     switch (type) {
                         case 0:
                             prim = &g_AreaCellPrims[id][g_GfxBufferIndex];
                             break;
                         case 1:
+                            ReturnIfOob(g_AreaCellPrims[id][1].pad2, DECOMP_CELL_STORAGE);
                             prim = &g_AreaCellPrims[g_AreaCellPrims[id][1].pad2][g_GfxBufferIndex];
                             break;
                         default:
+                            ReturnIfOob(g_AreaCellPrims[id][1].pad1, DECOMP_CELL_STORAGE);
                             prim = &g_AreaCellPrims[g_AreaCellPrims[id][1].pad1][g_GfxBufferIndex];
                             break;
                     }
@@ -1126,18 +1138,16 @@ MATCH void Area_ApplyCellPatches(u8* record) {
                 i += 2;
                 break;
             case AREA_PART_PATCH_CELL:
-                if (GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
-                    cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
-                    slot                     = (u32*)(column * 4 + (uptr)cells);
-                    *slot                    = entry[cond + 1].word;
-                    g_AreaCameraRefreshCount = 2;
-                }
+                ReturnIfOob(i + cond + 1, count);
+                cells                    = (u32*)AREA_MAP_CELLS + row * g_AreaMapBundle.width;
+                slot                     = (u32*)(column * 4 + (uptr)cells);
+                *slot                    = entry[cond + 1].word;
+                g_AreaCameraRefreshCount = 2;
                 i += 3;
                 break;
             default:
-                if (GridInBounds(column, row, g_AreaMapBundle.width, g_AreaMapBundle.height)) {
-                    *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> ShiftMask((cond * 16));
-                }
+                ReturnIfNull(g_AreaCellCodes);
+                *(g_AreaCellCodes + column + row * g_AreaMapBundle.width) = entry[1].word >> ShiftMask((cond * 16));
                 i += 2;
                 break;
         }
@@ -1224,6 +1234,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
     ReturnIfZero(record[8]);
     n = g_FrameCount % record[8];
     while (1) {
+        ReturnIfOob(i, record[9]);
         if (n < record[0xA + i]) {
             break;
         }
@@ -1378,12 +1389,14 @@ MATCH void Area_PaletteCycle(void) {
         FAKE_OPAQUE(tag);
         if (type == tag) {
             ReturnIfZero(header & BYTE_MASK);
-            select = Port_SafeModU32(g_FrameCount, header & BYTE_MASK) + 1;
+            select = (g_FrameCount % (header & BYTE_MASK)) + 1;
             src    = record + 1;
             do {
                 PORT(if (src - record >= ((header >> 16) & BYTE_MASK)) return;)
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
+            ReturnIfOob((entry >> 4) & BYTE_MASK, AREA_PALETTE_ROWS);
+            ReturnIfOob((entry >> 16) & BYTE_MASK, AREA_PALETTE_ROWS);
             i    = 0;
             dest = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 4) & BYTE_MASK) << 9) + ((entry & 0xF) << 5));
             src  = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
@@ -1541,6 +1554,7 @@ MATCH void Area_CellWriteRecord(u8* cell) {
     u32* src;
     u32* dest;
 
+    PORT(if (!GridInBounds(cell[1], cell[0], AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height)) return;)
     src  = (u32*)(cell + 4);
     dest = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
     if (g_AreaSceneScriptActive == 0) {
@@ -1559,7 +1573,8 @@ MATCH void Area_BundleRunRecords(void) {
         while (record->word != 0) {
             ReturnIfZero(record->header.size);
             BreakIfOob(record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, BUNDLE_RECORD_OPCODE_COUNT);
-            g_BundleRecordOpcodes[record->header.opcode & BUNDLE_RECORD_OPCODE_MASK]((u8*)record);
+            SYS_DISPATCH_CHECKED_1(g_BundleRecordOpcodes, BUNDLE_RECORD_OPCODE_COUNT,
+                                   record->header.opcode & BUNDLE_RECORD_OPCODE_MASK, (u8*)record);
             record += record->header.size;
         }
     }
@@ -1577,16 +1592,23 @@ MATCH void Area_AnimateClut(u8* palette_list) {
     u32                   entry;
     u32                   base;
     AreaBundleRecordWord* ptr;
+    PORT(AreaBundleRecordWord * end;)
 
     ptr = (AreaBundleRecordWord*)palette_list;
-    id  = Port_SafeModU32(g_FrameCount, ptr->u16_val) + 1;
+    ReturnIfZero(ptr->u16_val);
+    ReturnIfOob(2, ptr->header.size);
+    PORT(end = ptr + ptr->header.size;)
+    id = (g_FrameCount % ptr->u16_val) + 1;
     ptr += 1;
     if ((Shl32(Area_TestCondition(ptr->s16_val), 24)) != 0) {
         base = AREA_PALETTE_WORK;
         for (;;) {
+            PORT(if (ptr + 1 >= end) return;)
             ptr += 1;
             entry = ptr->word;
             if (id == (entry >> 24)) {
+                ReturnIfOob((entry >> 4) & BYTE_MASK, AREA_PALETTE_ROWS);
+                ReturnIfOob((entry >> 16) & BYTE_MASK, AREA_PALETTE_ROWS);
                 count = 0;
                 dest  = MEM_PTR(s32, (((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
                 src   = MEM_PTR(s32, (((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));
@@ -1674,8 +1696,10 @@ MATCH void Area_QueueMoveRect(void* obj) {
     s16        x_part;
     u8*        base;
     u32        index;
+    PORT(u8 words = ((AreaMapListHeader*)obj)->size;)
 
     base = obj;
+    ReturnIfOob(1, words);
     if ((Shl32(Area_TestCondition(*(s16*)(base + 4)), 0x18)) != 0) {
         dividend = g_FrameCount;
         divisor  = base[0] + 1;
@@ -1683,6 +1707,7 @@ MATCH void Area_QueueMoveRect(void* obj) {
         index    = 2;
         /* The constant-true loop test and the doubled break reproduce the retail scan branch layout. */
         for (; 2 != 0; index += 2) {
+            ReturnIfOob(index + 1, words);
             entry = (MoveEntry*)(base + (index << 2));
             if (entry->bytes.index >= (s32)rem) {
                 if (entry->bytes.index) {

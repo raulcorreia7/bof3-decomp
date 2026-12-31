@@ -321,10 +321,10 @@ MATCH void Area_Update(void) {
 
     if (SELF(Actor)->direction != 0) {
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
-            Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
+            Shl32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) | 0x40;
     } else {
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx =
-            Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;
+            Shl32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) | 0x40;
     }
 
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
@@ -337,35 +337,35 @@ MATCH void Area_Update(void) {
             bias    = scale[i];
             product = SELF(Actor)->screen_y * bias;
             offset  = product + 0x40;
-            corner  = Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7);
+            corner  = Shl32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F, 7);
             corner += offset;
             g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = corner;
             bias                                                  = scale[i];
             product                                               = SELF(Actor)->screen_y * bias;
             offset                                                = product - 0x40;
-            corner = Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7);
+            corner                                                = Shl32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7);
             corner += offset;
             g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = corner;
         } else {
             bias    = scale[i];
             product = SELF(Actor)->screen_y * bias;
             offset  = product + 0x40;
-            corner  = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F, 7);
+            corner  = Shl32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x7F, 7);
             corner += offset;
             g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = corner;
             bias                                                  = scale[i];
             product                                               = SELF(Actor)->screen_y * bias;
             offset                                                = product - 0x40;
-            corner = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7);
+            corner                                                = Shl32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7);
             corner += offset;
             g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = corner;
         }
-        x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
-        y                         = Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9);
+        x                         = Shl32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+        y                         = Shl32(g_ScratchPadVectors[0].vy + 0x4000, 9);
         g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
         g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
-        x1                        = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
-        y1                        = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
+        x1                        = Shl32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+        y1                        = Shl32(g_ScratchPadVectors[1].vy + 0x4000, 9);
         g_ScratchPadVectors[1].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
         g_ScratchPadVectors[3].vz = -Area_HeightSample(x1, y1) / 2 - (u16)COORD_INT(SELF(Actor)->pos.z);
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
@@ -517,12 +517,12 @@ MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = -0x3880 - (i << 4);
         g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = -0x3880;
         if (sample_height != 0) {
-            y                         = Port_ShlI32((s16)(-0x3880 - (i << 4)) + 0x4000, 9);
-            x                         = Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9);
+            y                         = Shl32((s16)(-0x3880 - (i << 4)) + 0x4000, 9);
+            x                         = Shl32(g_ScratchPadVectors[0].vx + 0x4000, 9);
             g_ScratchPadVectors[0].vz = -Area_HeightSample(x, y) / 2;
             g_ScratchPadVectors[2].vz = -Area_HeightSample(x, y) / 2 + (i == 0 ? 0x180 : 0);
-            x                         = Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9);
-            y                         = Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9);
+            x                         = Shl32(g_ScratchPadVectors[1].vx + 0x4000, 9);
+            y                         = Shl32(g_ScratchPadVectors[1].vy + 0x4000, 9);
             g_ScratchPadVectors[1].vz = -Area_HeightSample(x, y) / 2;
             g_ScratchPadVectors[3].vz = -Area_HeightSample(x, y) / 2 + (i == 0 ? 0x180 : 0);
         } else {

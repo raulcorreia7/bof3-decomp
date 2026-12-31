@@ -361,10 +361,8 @@ MATCH void SND_SEPlay(u16 se_id) {
     (void)HOOK_EVENT(HOOK_SE_PLAY, se_id);
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
-    ReturnIfOob(g_SndSEBank, SND_BANK_COUNT);
     ReturnIfOob(g_SndSERecord, SND_SE_BANK_RECORD_COUNT);
-    ReturnIfNull(g_SndSEReaders[g_SndSEBank]);
-    g_SndSEReaders[EMI_SE_ID_BANK(se_id)]();
+    SYS_DISPATCH_BYTE(g_SndSEReaders, EMI_SE_ID_BANK(se_id));
 
     if (g_SndSEUseVolume == 0x80) {
         switch (g_SndSELayers) {

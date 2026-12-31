@@ -1,6 +1,7 @@
 /* The actor route move and the walk steps around it. */
 #include "engine/game/00/game_00.h"
 #include "platform/port.h"
+#include "hooks/safety.h"
 
 /* AreaLoad omits the row count. Each point is three s16s, excluding final word padding. */
 PORT_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
@@ -70,6 +71,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
     s32 pos_y;
     s16 result;
 
+    ReturnIfOob(route & BYTE_MASK, FACING_COUNT);
     masked = route & BYTE_MASK;
     slot   = route & BYTE_MASK;
     rate   = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, sub->move_mode, 0);
@@ -210,7 +212,12 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     MATRIX  matrix;
     s32     flags;
     u16     world;
+    PORT(AreaLoad* area = (AreaLoad*)SAFETY_AREA_LOAD(g_AreaLoads, g_GameArea.area_id);)
 
+    ReturnIfNull(out);
+    PORT(out[0] = out[1] = out[2] = 0;)
+    ReturnIfNull(area);
+    ReturnIfNull(area->route_points);
     PushMatrix();
     setVector(&rot, SELF(Actor)->angle.x, SELF(Actor)->angle.y, SELF(Actor)->angle.z);
     RotMatrix(&rot, &matrix);
@@ -226,9 +233,9 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
               Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
-    out[0] = Port_ShlI32(trans.vx, 9);
-    out[1] = Port_ShlI32(trans.vy, 9);
-    out[2] = -Port_ShlI32(trans.vz, 1);
+    out[0] = Shl32(trans.vx, 9);
+    out[1] = Shl32(trans.vy, 9);
+    out[2] = -Shl32(trans.vz, 1);
     PopMatrix();
 }
 
@@ -261,10 +268,10 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
         g_CurrentActor->walk_dest_x =
             SELF(Actor)->pos.x.fixed +
-            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
+            Shl32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
         g_CurrentActor->walk_dest_y =
             SELF(Actor)->pos.y.fixed +
-            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
+            Shl32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->args[0] = step_x >> ShiftMask(distance & BYTE_MASK);
             SELF(Actor)->args[1] = step_y >> ShiftMask(distance & BYTE_MASK);
@@ -285,7 +292,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
-        slot  = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
+        slot  = ((u32)(ACTOR_TURN_SLOT(g_CurrentActor) * 8)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) ||
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);

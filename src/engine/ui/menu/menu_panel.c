@@ -46,7 +46,7 @@ MATCH u8 UI_PanelOpenTask(u8 panel_index, u8 panel) {
     u32 index;
 
     index = panel_index & BYTE_MASK;
-    ReturnValueIfOob(index, MENU_PANEL_COUNT, 0xFF);
+    ReturnValueIfOob(index, MENU_PANEL_COUNT, GAME_NONE);
     if (g_UIPanelTasks[index].active == 0) {
         g_UIPanelTasks[index].active = 1;
         g_UIPanelTasks[index].panel  = panel;
@@ -103,7 +103,7 @@ MATCH void UI_MessageUpdatePanel(void) {
     ModeHandlers3 table;
 
     table = g_UIMessagePanelModeHandlers;
-    SYS_DISPATCH_CHECKED(table.modes, 3U, g_UIPanelCurrent->mode);
+    SYS_DISPATCH_BYTE(table.modes, g_UIPanelCurrent->mode);
 }
 
 /* Dispatches through a stack copy of the five-entry table using the menu panel task's state byte at +3. */
@@ -112,7 +112,7 @@ MATCH void UI_MessageUpdateWindow(void) {
     StepHandlers5 table;
 
     table = g_UIMessageWindowStepHandlers;
-    SYS_DISPATCH_CHECKED(table.steps, 5U, g_UIPanelCurrent->state);
+    SYS_DISPATCH_BYTE(table.steps, g_UIPanelCurrent->state);
 }
 
 /* Latches the pending flags into the panel flag byte, arms the two half-centres and 12.4 slide targets from the flag-keyed centre tables, clears both remaining distances, steps the panel state and derives each per-frame step as a fifth of its centre. */
@@ -253,7 +253,7 @@ MATCH void UI_MessageShrinkPanel(void) {
     task           = (MenuPanelTask*)g_UIPanelCurrent;
     task->u.grow.w = (task->u.grow.w - task->u.grow.width_delta);
     task->pos.vx   = (task->pos.vx + (s16)task->u.grow.width_delta / 2);
-    if (Port_ShlI32(task->u.grow.w, 16) < 0) {
+    if (Shl32(task->u.grow.w, 16) < 0) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
@@ -285,7 +285,7 @@ MATCH void UI_MessageShrinkPanel(void) {
     task           = (MenuPanelTask*)g_UIPanelCurrent;
     task->u.grow.h = (task->u.grow.h - task->u.grow.height_delta);
     task->pos.vy   = (task->pos.vy + (s16)task->u.grow.height_delta / 2);
-    if (Port_ShlI32(task->u.grow.h, 16) < 0) {
+    if (Shl32(task->u.grow.h, 16) < 0) {
         switch (task->mode) {
             case 0:
                 if (task->flags & 0x2) {
@@ -342,7 +342,7 @@ MATCH void UI_MessageUpdateChoicePanel(void) {
     StepHandlers5 table;
 
     table = g_UIMessageChoiceStepHandlers;
-    SYS_DISPATCH_CHECKED(table.steps, 5U, g_UIPanelCurrent->state);
+    SYS_DISPATCH_BYTE(table.steps, g_UIPanelCurrent->state);
 }
 
 /* Calls UI_MessageLayoutChoicePanel, then increments the panel task's state byte. */
@@ -371,7 +371,7 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
     StepHandlers5 table;
 
     table = g_UIMessagePresetStepHandlers;
-    SYS_DISPATCH_CHECKED(table.steps, 5U, g_UIPanelCurrent->state);
+    SYS_DISPATCH_BYTE(table.steps, g_UIPanelCurrent->state);
 }
 
 /* Sets the menu panel's position from the g_UIPresetPanelOrigins lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
