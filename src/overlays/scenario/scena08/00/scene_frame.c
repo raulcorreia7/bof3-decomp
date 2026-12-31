@@ -1476,11 +1476,13 @@ u8 g_SceneReunionRecords[SCENA08_REUNION_RECORDS_COUNT] ALIGNED(4) = {
     0x61, 0x02, 0x03, 0x03, 0x00, 0x2F, 0x05, 0x20, 0x04, 0x02, 0x00, 0x48, 0x00, 0x03, 0x02, 0x01,
     0x65, 0x04, 0x03, 0x03, 0x00, 0x07, 0x00, 0x0B, 0x04, 0x02, 0x00, 0x40, 0x00, 0x00, 0x01, 0x02};
 /* D_801FE9C0 */
+SCENE_ACTOR_THUNK_0(Scene_BeginMcNeilTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginMcNeilRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginSynCity);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)Scene_BeginMcNeilTalk,
-    (SceneActorCallback)Scene_BeginMcNeilRest,
-    (SceneActorCallback)Scene_BeginSynCity,
-};
+    SCENE_ACTOR_BIND(Scene_BeginMcNeilTalk), SCENE_ACTOR_BIND(Scene_BeginMcNeilRest),
+    SCENE_ACTOR_BIND(Scene_BeginSynCity)};
 
 /* D_801FE9CC */
 PORT(const)

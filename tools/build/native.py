@@ -1286,7 +1286,7 @@ def native_unit_rows(
     ] + extra
 
 
-_EMIT_DIGEST_VERSION = "v5"
+_EMIT_DIGEST_VERSION = "v6"
 
 
 def _emit_inputs_digest(
@@ -2123,6 +2123,10 @@ def emit(
     scene_addresses.difference_update(
         a for a, _ in w.functions.get("emi/etc/game/00", ())
     )
+    callback_addresses = _callback_addresses(root)
+    callback_addresses.difference_update(
+        a for a, _ in w.functions.get("emi/etc/game/00", ())
+    )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -2452,6 +2456,7 @@ def emit(
             state_chunks=state_chunks,
             ptr_chunks=ptr_chunks,
             scene_addresses=scene_addresses,
+            callback_addresses=callback_addresses,
         ),
     )
     write_if_changed(out / "sources.tsv", "".join(listing))
@@ -2767,6 +2772,20 @@ def _scene_addresses(root: Path) -> set[int]:
     return {
         int(addr, 16)
         for addr in re.findall(r"\bSCENE_HANDLER\s*\(\s*func_([0-9A-F]{8})\s*\)", text)
+    }
+
+
+def _callback_addresses(root: Path) -> set[int]:
+    """Return addresses used as void(void) callbacks where another caller uses a different prototype."""
+    path = root / "src/engine/game/00/data.c"
+    if not path.is_file():
+        return set()
+    text = _text(path).replace("\\\n", "")
+    return {
+        int(addr, 16)
+        for addr in re.findall(
+            r"\bCALLBACK_HANDLER\s*\(\s*func_([0-9A-F]{8})\s*\)", text
+        )
     }
 
 
@@ -3850,6 +3869,7 @@ def slots_text(
     state_chunks: dict[str, list[tuple[str, int]]] | None = None,
     ptr_chunks: dict[str, list[tuple[str, int]]] | None = None,
     scene_addresses: set[int] | None = None,
+    callback_addresses: set[int] | None = None,
 ) -> str:
     """Return the slot runtime: per image its exports, mutable state/pointer metadata, slots, and lookup.
 
@@ -4411,6 +4431,20 @@ def slots_text(
             lines += [
                 f"void native_scene_func_{addr:08X}(void* actor, void* flags) {{",
                 f'    native_slot_scene(0x{addr:08X}u, "func_{addr:08X}", actor, flags);',
+                "}",
+                "",
+            ]
+    if callback_addresses:
+        lines += [
+            "static void native_slot_callback(unsigned long addr, const char* name) {",
+            '    native_slot_find(addr, name, "emi/etc/game/00")();',
+            "}",
+            "",
+        ]
+        for addr in sorted(callback_addresses):
+            lines += [
+                f"void native_callback_func_{addr:08X}(void) {{",
+                f'    native_slot_callback(0x{addr:08X}u, "func_{addr:08X}");',
                 "}",
                 "",
             ]

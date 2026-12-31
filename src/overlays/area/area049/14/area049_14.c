@@ -144,7 +144,7 @@ MATCH static void Area_MoveEventFlag2To3(void) {
 void Area_MoveEventFlag2To3(void); /* extern */
 
 /* func_801F2CC0 */
-MATCH static s32 Area_TestEntryTrigger(s32 entry_x) {
+MATCH static s32 Area_TestEntryTrigger(s32 entry_x, s32 entry_y) {
     if ((entry_x == TO_COORD(77) + COORD_HALF) && (g_GameArea.cell_type == 0)) {
         Area_MoveEventFlag2To3();
     }

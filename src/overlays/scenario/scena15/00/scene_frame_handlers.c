@@ -23,19 +23,22 @@ u8 g_MyriaPartySpawns[SCENA15_MYRIA_PARTY_SPAWNS_COUNT] = {
 s8 g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT] = {0, 1, 0, -1};
 
 /* D_801FE6EC */
+SCENE_ACTOR_THUNK_1(Scene_ShowEntityMessage, Actor*);
+SCENE_ACTOR_THUNK_0(Scene_BeginDaunaVision);
+SCENE_ACTOR_THUNK_1(Scene_TalkReiRoom, void*);
+SCENE_ACTOR_THUNK_1(Scene_TalkGarrRoom, void*);
+SCENE_ACTOR_THUNK_1(Scene_TalkNinaRoom, void*);
+SCENE_ACTOR_THUNK_1(Scene_TalkMomoRoom, void*);
+SCENE_ACTOR_THUNK_1(Scene_TalkPecoRoom, void*);
+SCENE_ACTOR_THUNK_1(Scene_AdvanceActorScript, void*);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-    (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-    (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-    (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-    (SceneActorCallback)(void (*)(void))Scene_ShowEntityMessage,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDaunaVision,
-    (SceneActorCallback)(void (*)(void))Scene_TalkReiRoom,
-    (SceneActorCallback)(void (*)(void))Scene_TalkGarrRoom,
-    (SceneActorCallback)(void (*)(void))Scene_TalkNinaRoom,
-    (SceneActorCallback)(void (*)(void))Scene_TalkMomoRoom,
-    (SceneActorCallback)(void (*)(void))Scene_TalkPecoRoom,
-    (SceneActorCallback)(void (*)(void))Scene_AdvanceActorScript};
+    SCENE_ACTOR_BIND(Scene_ShowEntityMessage), SCENE_ACTOR_BIND(Scene_ShowEntityMessage),
+    SCENE_ACTOR_BIND(Scene_ShowEntityMessage), SCENE_ACTOR_BIND(Scene_ShowEntityMessage),
+    SCENE_ACTOR_BIND(Scene_ShowEntityMessage), SCENE_ACTOR_BIND(Scene_BeginDaunaVision),
+    SCENE_ACTOR_BIND(Scene_TalkReiRoom),       SCENE_ACTOR_BIND(Scene_TalkGarrRoom),
+    SCENE_ACTOR_BIND(Scene_TalkNinaRoom),      SCENE_ACTOR_BIND(Scene_TalkMomoRoom),
+    SCENE_ACTOR_BIND(Scene_TalkPecoRoom),      SCENE_ACTOR_BIND(Scene_AdvanceActorScript)};
 /* D_801FE71C */
 u8 g_CampCharacterIds[SCENA15_CAMP_CHARACTER_IDS_COUNT] ALIGNED(4) = {0x08, 0x04, 0x02, 0x05, 0x06, 0x0A, 0x0A, 0x0A};
 /* D_801FE724 */

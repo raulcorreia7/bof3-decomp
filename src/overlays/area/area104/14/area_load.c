@@ -1,4 +1,5 @@
 #include "area104_14.h"
+#include "match/scene.h"
 
 #define AREA104_EXITS_BYTES                60
 #define AREA104_SETUP_STREAM_BYTES         68
@@ -83,10 +84,12 @@ WorldMapMarker g_AreaTidalCavesHUDMarkers[AREA104_TIDAL_CAVES_HUD_MARKERS_COUNT]
     {4,   18, 0}
 };
 
+CALLBACK_THUNK_1_ZERO(Area_TidalCavesWalkLeaderByPad);
+
 /* D_801F6B10 */
 PORT(const)
 Callback g_AreaTidalCavesWalkStepHandlers[AREA104_TIDAL_CAVES_WALK_STEP_HANDLERS_COUNT] = {
-    (Callback)Area_TidalCavesWalkLeaderByPad, Area_TidalCavesStepLeaderMove};
+    CALLBACK_THUNK_BIND(Area_TidalCavesWalkLeaderByPad), Area_TidalCavesStepLeaderMove};
 
 /* D_801F6B18 */
 PORT(const)

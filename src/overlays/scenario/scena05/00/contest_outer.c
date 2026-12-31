@@ -466,16 +466,22 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_RunArenaPan,      Scene_ShowArenaClosed};
 
 /* D_801FD644 */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_BeginArenaPan);
+SCENE_ACTOR_THUNK_0(Scene_BeginPlantRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginContestWait);
+SCENE_ACTOR_THUNK_0(Scene_BeginPartnerSwap);
+SCENE_ACTOR_THUNK_0(Scene_ContestFirstFightBegin);
+SCENE_ACTOR_THUNK_0(Scene_EmitaiFightBegin);
+SCENE_ACTOR_THUNK_0(Scene_BeginGarrMatch);
+SCENE_ACTOR_THUNK_0(Scene_PromptPartnerSwap);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-    (SceneActorCallback)(void (*)(void))Scene_BeginArenaPan,
-    (SceneActorCallback)(void (*)(void))Scene_BeginPlantRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginContestWait,
-    (SceneActorCallback)(void (*)(void))Scene_BeginPartnerSwap,
-    (SceneActorCallback)(void (*)(void))Scene_ContestFirstFightBegin,
-    (SceneActorCallback)(void (*)(void))Scene_EmitaiFightBegin,
-    (SceneActorCallback)(void (*)(void))Scene_BeginGarrMatch,
-    (SceneActorCallback)(void (*)(void))Scene_PromptPartnerSwap};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),   SCENE_ACTOR_BIND(Scene_BeginArenaPan),
+    SCENE_ACTOR_BIND(Scene_BeginPlantRest),   SCENE_ACTOR_BIND(Scene_BeginContestWait),
+    SCENE_ACTOR_BIND(Scene_BeginPartnerSwap), SCENE_ACTOR_BIND(Scene_ContestFirstFightBegin),
+    SCENE_ACTOR_BIND(Scene_EmitaiFightBegin), SCENE_ACTOR_BIND(Scene_BeginGarrMatch),
+    SCENE_ACTOR_BIND(Scene_PromptPartnerSwap)};
 /* D_801FD668 */
 u8 g_SceneDumpCellTriggers[SCENA05_DUMP_CELL_TRIGGERS_COUNT] ALIGNED(4)          = {0x34, 0x84, 0x10, 0x07, 0x02, 0x34,
                                                                                     0x84, 0x13, 0x07, 0x02, 0x00, 0x00};

@@ -74,9 +74,10 @@ Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_SelectFrameHan
 /* D_801F6DDC */
 PORT(const) Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {(Callback)Scene_DebugSpawnActor};
 /* D_801F6DE0 */
-SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4)  = {
-    (SceneActorCallback)Scene_ActorIdleSlot0,
-};
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0)};
 
 /* D_801F6DE4 */
 PORT(const)
