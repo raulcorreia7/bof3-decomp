@@ -27,6 +27,11 @@ you change it.
   repack your edits into the disc.
 - [Subsystems](docs/subsystems.md): which `src/` folder owns battle, field, menus, and the rest.
 
+## Previews
+
+- [BOF3 Previews workbench](https://raulcorreia7.github.io/bof3-previews/): live before/after previews for the remaster work and ports.
+- No preview image is committed in this repository.
+
 ## Requirements
 
 Linux `x86_64` (or WSL2), Python 3.12+, `uv`, a C compiler, CMake 3.24+, and your own US disc.
@@ -35,19 +40,20 @@ list.
 
 ## Developers
 
-With your US disc (the `.cue` and both `.bin` tracks) in `inputs/external/`:
+Clone, then place your US disc (the `.cue` and both `.bin` tracks) in `inputs/external/`:
 
 ```sh
-git clone https://github.com/raulcorreia7/bof3-decomp.git && cd bof3-decomp
+git clone https://github.com/raulcorreia7/bof3-decomp.git
+cd bof3-decomp
 make doctor   # list missing host tools
 make setup    # install the toolchain, extract the disc, configure CMake + Ninja
 make check    # build all 428 images and compare each with retail
 make gate     # every check a push needs
 ```
 
-No disc? `tools/setup.sh --dev --no-payloads --no-sdk` then `make test` covers docs, tools, and
-portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
-`exe/slus_004_22@0x8014AA04`.
+No disc? Clone the repository, run `tools/setup.sh --dev --no-payloads --no-sdk`, then run
+`make test` to cover docs, tools, and portable-C work. Functions are addressed as
+`TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`.
 
 - [Build and verify](docs/build.md): requirements, every `make` target, and the two build modes.
 - [Layout](docs/layout.md) and [units](docs/units.md): one `.c` file is one retail object, and where
