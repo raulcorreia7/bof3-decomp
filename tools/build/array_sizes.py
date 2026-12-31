@@ -1,4 +1,4 @@
-"""Require named array bounds in game C sources, tracking outstanding conversions."""
+"""Require named array bounds in game C sources."""
 
 import re
 import sys
@@ -10,7 +10,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bof3.core.paths import ROOT
 from harness import cparse
 
-BASELINE = Path(__file__).with_name("array_sizes_exempt.txt")
 # Match declarations at statement boundaries, including members, parameters,
 # arrays of function pointers and the project's alias declaration wrapper.
 DECL = re.compile(
@@ -52,12 +51,9 @@ def main() -> int:
     if sys.argv[1:] == ["--list"]:
         print("\n".join(sorted(sites.elements())))
         return 0
-    baseline = Counter(BASELINE.read_text().splitlines())
-    for site in sorted((sites - baseline).elements()):
+    for site in sorted(sites.elements()):
         print(f"{site}: use a named array bound")
-    for site in sorted((baseline - sites).elements()):
-        print(f"{site}: remove stale array size exemption")
-    return int(sites != baseline)
+    return int(bool(sites))
 
 
 if __name__ == "__main__":

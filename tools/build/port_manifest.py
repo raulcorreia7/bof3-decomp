@@ -28,8 +28,8 @@ if _TOOLS not in sys.path:
 from bof3.core.io import repo_layout, write_atomic
 from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
+from bof3.resolve.manifests import load_target_manifests
 from bof3.resolve.module_id import extract_module_id
-from bof3.resolve.registry import load_target_manifests
 from build.emit_images import (
     CODE_TYPES,
     FUNC_NAME,

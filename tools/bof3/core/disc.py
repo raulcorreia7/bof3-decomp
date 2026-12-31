@@ -9,7 +9,7 @@ import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
-from bof3.core.hashing import file_digest
+from bof3.core.io import file_digest
 from bof3.errors import MissingInputError
 
 MANIFEST = "config/disc.toml"

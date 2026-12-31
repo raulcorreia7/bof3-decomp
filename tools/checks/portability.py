@@ -26,12 +26,47 @@ if _TOOLS not in sys.path:
 import re
 import tomllib
 from collections import Counter
+from collections.abc import Iterator
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 from checks.include_layers import INCLUDE_RE, resolve_include
-from checks.quality import literal_args
 from harness.cparse import avoid_ub_guards, mask
+
+_CALL_RE = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+_BARE_INT_RE = re.compile(r"^-?(?:0[xX][0-9A-Fa-f]+|[0-9]+)[uUlL]*$")
+_NOT_CALLS = frozenset({"if", "while", "for", "switch", "return", "sizeof"})
+
+
+def _call_args(body: str) -> Iterator[tuple[str, list[str]]]:
+    for found in _CALL_RE.finditer(body):
+        if found[1] in _NOT_CALLS:
+            continue
+        args, depth, start = [], 1, found.end()
+        for at in range(start, len(body)):
+            ch = body[at]
+            if ch in "([{":
+                depth += 1
+            elif ch in ")]}":
+                depth -= 1
+            if depth == 0 or (depth == 1 and ch == ","):
+                args.append(body[start:at].strip())
+                start = at + 1
+            if depth == 0:
+                break
+        else:
+            continue
+        yield found[1], args
+
+
+def literal_args(body: str, roles: dict[str, tuple[int, ...]]) -> int:
+    return sum(
+        bool(_BARE_INT_RE.fullmatch(args[pos]))
+        for callee, args in _call_args(body)
+        for pos in roles.get(callee, ())
+        if pos < len(args)
+    )
+
 
 # The native ordering-table tag can be wider than one PlayStation word.
 PACKET_SIZE_ARGS = {

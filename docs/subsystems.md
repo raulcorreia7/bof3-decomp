@@ -1,6 +1,6 @@
 # Subsystems
 
-Which part of `src/` does which job, which records and headers it owns, and how much readability debt it holds. The path rules are in [layout](layout.md). The metrics are defined by `tools/checks/quality.py` (see its module docstring); `tools/README.md` lists the commands.
+Which part of `src/` does which job and which records and headers it owns. The path rules are in [layout](layout.md); `tools/README.md` lists the commands.
 
 ## Map
 
@@ -39,41 +39,3 @@ The Menu row's `shop` folder keeps the disc name SHOP.EMI, which is not only the
 the town screens a field actor or `Scene_RunInn` opens: buying and selling (`Shop_`), the inn with its save screen
 (`SAVE_`), inoculations, the party swap and skill ink. Its panels (`Menu_`) are shared with the START, BATE and
 SHISU overlays.
-
-## Debt
-
-`tools/checks/quality.py --markdown --update` rewrites the table, and the quality gate rejects a stale table; run it before committing a change that moves a count (or in its own pull request when refreshing a stale table). `addr` counts matched functions still named `func_<ADDR>`; `names` counts `D_` and `unk_` tokens and `FIELD(...)` offset accesses in matched bodies.
-
-<!-- quality:begin (tools/checks/quality.py --markdown) -->
-
-| Subsystem        | Matched functions | `addr` | `names` | `casts` | `harmful` | `twins` | `pasted` |
-| ---------------- | ----------------: | -----: | ------: | ------: | --------: | ------: | -------: |
-| System           |                40 |      0 |       0 |       1 |         5 |       0 |        0 |
-| Input            |                 1 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Disc             |                11 |      0 |       0 |       0 |         0 |       0 |        0 |
-| EMI              |                29 |      0 |       6 |       0 |         2 |       0 |        0 |
-| Graphics         |                49 |      0 |       0 |       0 |         6 |       0 |        0 |
-| Sound            |                57 |      0 |      15 |       7 |         4 |       0 |        0 |
-| SDK              |                 6 |      0 |       3 |       0 |         0 |       0 |        0 |
-| Actor            |               228 |      0 |       1 |      25 |        12 |       0 |        0 |
-| Area engine      |               239 |      0 |       0 |      37 |        25 |       0 |        0 |
-| Camera           |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
-| World map        |                10 |      0 |       0 |       0 |         0 |       0 |        0 |
-| UI               |               137 |      0 |       0 |       7 |         6 |       0 |        0 |
-| Party            |               161 |      0 |       1 |       2 |        10 |       0 |        0 |
-| Game state       |               172 |      0 |       7 |      19 |         5 |       0 |        0 |
-| Engine images    |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Logo             |                12 |      0 |       1 |       0 |         0 |       0 |        0 |
-| Shared bodies    |                27 |      0 |       1 |       0 |         0 |       0 |        0 |
-| Area             |              2836 |      0 |       9 |       9 |        29 |       0 |        0 |
-| Battle           |               963 |      0 |       6 |      13 |        45 |       0 |        0 |
-| Battle magic     |              1881 |      0 |       8 |       1 |         1 |       0 |        0 |
-| Boss             |               698 |      0 |      10 |       3 |         0 |       0 |        0 |
-| Fairy Village    |               274 |      0 |       0 |       2 |         3 |       0 |        0 |
-| Menu             |               724 |      0 |      37 |      19 |        24 |       0 |        0 |
-| Player character |               251 |      0 |       0 |       0 |         1 |       0 |        0 |
-| Scenario         |              1277 |      0 |      17 |       2 |         1 |       0 |        0 |
-| Title            |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Total            |             10123 |      0 |     122 |     147 |       179 |       0 |        0 |
-
-<!-- quality:end -->

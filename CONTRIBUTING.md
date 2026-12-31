@@ -28,13 +28,12 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 
 ## Workflow
 
-1. **Pick a target.** Browse open issues or run `tools/checks/quality.py --queue` to find
-   readability debt. Check [naming](docs/naming.md) and [conventions](docs/conventions.md) before
-   inventing names or types.
-2. **Make the change.** Rename symbols via `tools/build/symbol.py rename` so symbol rows,
-   breadcrumbs, and references update together. If you add or move a `.c` unit or header, re-run
-   `cmake -G Ninja -B build/cmake -S .`. If you change symbol names or struct aliases, regenerate
-   `exports/port_manifest.json` with `.venv/bin/python tools/build/port_manifest.py`.
+1. **Pick a target.** Browse open issues and check [naming](docs/naming.md) and
+   [conventions](docs/conventions.md) before inventing names or types.
+2. **Make the change.** If you add or move a `.c` unit or header, re-run
+   `cmake -G Ninja -B build/cmake -S .`. If you change symbol names, struct aliases, or encounter
+   tables, regenerate `exports/port_manifest.json` with `.venv/bin/python tools/build/port_manifest.py`
+   or `exports/encounter_table.json` with `.venv/bin/python tools/build/encounter_table.py`.
 3. **Verify and gate.** Run `make check-<image>` (with `/` written as `+`) during iteration.
    Commit the changes before running `make format CHECK=1`, `make check-fast` and the full gate.
    Use `make gate` for `main` and `tools/pre_push.sh origin/enhanced` for `enhanced`.
