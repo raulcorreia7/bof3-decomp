@@ -127,3 +127,13 @@ Commit changes first (the gate compares commits), then run checks from
 - Companion public repos: `bof3-classic` (`main`), `bof3-enhanced` (`enhanced`), `bof3-modpacks`,
   `bof3-mods`, `bof3-downloads`, `bof3-tools`, `bof3-player`, `bof3-wiki`, `bof3-status`,
   `bof3-previews`. Start lookup at [docs/README.md](docs/README.md) and [llms.txt](llms.txt).
+
+## Previewing changes and PR previews
+
+Decomp verifies parity with `make check-fast` and `make check` (with a local US disc for full
+matches). Visual PR evidence lives in [bof3-previews](https://raulcorreia7.github.io/bof3-previews/)
+as pure data (`site.json`, `public/previews/catalog.json`, and track manifests for share, Open
+Graph, and reproduction) with zero code edits; the canonical fleet flow runs local previews with
+`make preview` or `bof3 studio`. CI publishes a PR preview summary and artifact; run
+`make preview-pr PR=<N>` to reproduce that bundle locally. Keep previews free of retail data,
+disc images, private repository names, runner names, and local paths.
