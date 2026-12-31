@@ -34,7 +34,7 @@ MATCH void UI_ModeDispatchLocal(void) {
     UIModeLocalHandlers table;
 
     table = g_UIModeLocals;
-    table.handlers[g_UIModeLocal]();
+    SYS_DISPATCH_BYTE(table.handlers, g_UIModeLocal);
 }
 
 const UIModeLocalHandlers g_UIModeLocals = {

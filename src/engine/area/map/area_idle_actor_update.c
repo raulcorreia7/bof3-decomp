@@ -338,7 +338,7 @@ MATCH void Area_FollowerPersonalAction(void) {
     if ((g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_MENU_ACTIVE | AREA_WALK_TRANSITION)) || flag) {
         g_Game.current->u.field.mode.unsigned_value = 0;
     } else {
-        g_PersonalActionHandlers[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        SYS_DISPATCH_BYTE(g_PersonalActionHandlers, g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK);
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

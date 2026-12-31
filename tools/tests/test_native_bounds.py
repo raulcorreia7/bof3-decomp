@@ -1966,6 +1966,10 @@ def test_script_and_message_end_states(tmp_path: Path, host_psyq_headers: Path) 
 #include "overlays/battle/battle/03/battle_03.h"
 
 const StepHandlers16 g_UIMessageStepHandlers = {{0}};
+const StepHandlers8 g_UIMessageStateStepHandlers = {{UI_MessageRunScript}};
+GameAreaState g_GameArea;
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {0};
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
 """
         + _extract_fn(
             (ROOT / "src/engine/ui/message/ui_message_dispatch_step.c").read_text(),
@@ -2004,11 +2008,21 @@ int main(void) {
     u8 script[] = {STRING_WAIT, 'A', STRING_END, STRING_WAIT, 'B', STRING_END};
     u8 insertion[] = {STRING_END};
     g_UIMessageState.request = 10;
+    g_UIMessageState.state = 8;
+    UI_MessageDispatchState();
+    g_UIMessageState.state = 1;
+    UI_MessageDispatchState();
+    g_UIMessageState.state = 0;
+    UI_MessageDispatchAnswerStep();
+    assert(g_UIPanelTasks[1].state == 3);
+    g_GameArea.area_id = AREA_COUNT;
+    UI_MessageUpdateStepCloseChoice();
+    g_UIMessageState.step = 0;
     g_UIMessageWindow.step_id = 0x90;
     UI_MessageDispatchStep();
     assert(g_UIMessageState.request == MESSAGE_NONE);
     g_UIMessageState.cursor = script;
-    UI_MessageRunScript();
+    UI_MessageDispatchState();
     assert(g_UIMessageState.state == MESSAGE_STATE_END && g_UIMessageState.index == 1);
     assert(g_UIMessageState.cursor == script + 3);
     g_UIMessageState.flags = FRONTEND_FLAG_TIMER_ACTIVE | FRONTEND_FLAG_NO_INPUT_WAIT;
