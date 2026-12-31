@@ -1390,6 +1390,8 @@ MATCH void Area_PaletteCycle(void) {
                 PORT(if (src - record >= ((header >> 16) & BYTE_MASK)) return;)
                 entry = *src++;
             } while ((s32)(entry >> 24) < select);
+            ReturnIfOob((entry >> 4) & BYTE_MASK, AREA_PALETTE_ROWS);
+            ReturnIfOob((entry >> 16) & BYTE_MASK, AREA_PALETTE_ROWS);
             i    = 0;
             dest = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 4) & BYTE_MASK) << 9) + ((entry & 0xF) << 5));
             src  = (u32*)((u8*)g_GraphicsPaletteDest + (((entry >> 16) & BYTE_MASK) << 9) + ((entry >> 7) & 0x1E0));
@@ -1600,6 +1602,8 @@ MATCH void Area_AnimateClut(u8* palette_list) {
             ptr += 1;
             entry = ptr->word;
             if (id == (entry >> 24)) {
+                ReturnIfOob((entry >> 4) & BYTE_MASK, AREA_PALETTE_ROWS);
+                ReturnIfOob((entry >> 16) & BYTE_MASK, AREA_PALETTE_ROWS);
                 count = 0;
                 dest  = MEM_PTR(s32, (((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
                 src   = MEM_PTR(s32, (((entry >> 16) & BYTE_MASK) << 9) + (((entry >> 7) & 0x1E0) + base));

@@ -1067,13 +1067,21 @@ _VP_PREFIX = r"""
 #include <string.h>
 static int left, right=320, sx, sy=120, packets;
 static unsigned char scratch[2048];
-static unsigned int bundle[16];
-#define PSX_ADDR(addr) ((addr) >= 0x1f800000u && (addr) < 0x1f800800u ? (uptr)scratch + ((addr)-0x1f800000u) : (uptr)bundle + ((addr)-MAP_BUNDLE_BASE))
+#include <stdint.h>
+static uintptr_t TestAddress(unsigned long address);
+#define PSX_ADDR(addr) TestAddress(addr)
 #define HOOK_VIEWPORT_LEFT() (left)
 #define HOOK_VIEWPORT_RIGHT() (right)
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
 #include <inline_c.h>
+static u32 bundle[16], bank[sizeof(PaletteBank) / sizeof(u32)];
+static uintptr_t TestAddress(unsigned long address) {
+    if (address - SCRATCH_PAD < sizeof(scratch)) return (uptr)scratch + (address - SCRATCH_PAD);
+    if (address - AREA_PALETTE_WORK < sizeof(bank)) return (uptr)bank + (address - AREA_PALETTE_WORK);
+    assert(address - MAP_BUNDLE_BASE < sizeof(bundle));
+    return (uptr)bundle + (address - MAP_BUNDLE_BASE);
+}
 #undef gte_stsxy
 #undef gte_stsxy2
 #undef gte_stsxy3
@@ -1139,8 +1147,17 @@ static void check_records(void) {
     Area_AnimateClut((u8*)palette);
     palette[0] |= 1;
     Area_AnimateClut((u8*)palette);
+    palette[2] = (1u << 24) | (AREA_PALETTE_ROWS << 16);
+    Area_AnimateClut((u8*)palette);
+    palette[2] = (1u << 24) | (AREA_PALETTE_ROWS << 4);
+    Area_AnimateClut((u8*)palette);
     Area_QueueMoveRect(moves);
     assert(!g_GfxPalettePending && packets == 0);
+
+    bank[8] = 123;
+    palette[2] = (1u << 24) | (1u << 12);
+    Area_AnimateClut((u8*)palette);
+    assert(g_GfxPalettePending && bank[0] == 123);
 
     /* Three thresholds span two words. The last frame must fit in the part list. */
     g_FrameCount = 2;
