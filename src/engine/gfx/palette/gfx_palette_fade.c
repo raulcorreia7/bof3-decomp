@@ -12,6 +12,7 @@ MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fa
     u8  saved_byte;
     u8  palette_type;
 
+    ReturnValueIfNull(owner, GAME_NONE);
     slot_flags = fade_flags * 2 + 0x41;
     flagged    = slot_flags | 0x80;
 
@@ -22,8 +23,12 @@ MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fa
                 ((PALETTE_OWNER(owner)->flags & 0x4) == 0)) {
                 g_PaletteFades[slot].flags = flagged;
             }
-            fade_index                       = slot & BYTE_MASK;
-            g_PaletteFades[slot].cell_index  = GFX_PaletteMarkCells(PALETTE_OWNER(owner)->palette_type, fade_index, 1);
+            fade_index                      = slot & BYTE_MASK;
+            g_PaletteFades[slot].cell_index = GFX_PaletteMarkCells(PALETTE_OWNER(owner)->palette_type, fade_index, 1);
+            if (!InBounds(g_PaletteFades[slot].cell_index, GAME_NONE)) {
+                g_PaletteFades[slot].flags = 0;
+                return GAME_NONE;
+            }
             saved_byte                       = PALETTE_OWNER(owner)->saved_byte;
             g_PaletteFades[slot].saved_byte  = saved_byte;
             palette_type                     = PALETTE_OWNER(owner)->palette_type;
@@ -47,6 +52,7 @@ MATCH void GFX_PaletteFreeFade(u8 index) {
     if ((g_PaletteFades[index].flags & PALETTE_FADE_ACTIVE) == 0u) {
         return;
     }
+    ReturnIfNull(g_PaletteFades[index].target);
     if ((g_PaletteFades[index].flags & 0x80u) != 0u) {
         g_PaletteFades[index].target->flags &= 0xFBu;
     }

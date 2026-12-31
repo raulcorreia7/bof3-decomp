@@ -677,7 +677,9 @@ _RENDER_HARNESS = """\
 #include "engine/game/00/game_00.h"
 
 static ScratchPad scratch;
+static PaletteBank colors;
 uptr TestAddress(unsigned long address) {
+    if (address == AREA_PALETTE_WORK) return (uptr)colors;
     assert(address == SCRATCH_PAD);
     return (uptr)&scratch;
 }
@@ -685,16 +687,22 @@ uptr TestAddress(unsigned long address) {
 static Actor actor, other;
 Actor* g_CurrentActor = &actor;
 PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
+GraphicsPaletteAnimation g_PaletteAnimations[PALETTE_ANIMATION_COUNT];
+u8 g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
+u8 g_GfxPalettePending;
+u8 s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT] = {1, 16};
+u8 s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT] = {16};
+u8 s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT] = {1, 16};
+u8 s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT] = {16};
+u8 s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT] = {16};
 static int calls;
 static void Start(void) { calls += 1; }
 static void Update(void) { calls += 2; }
 PORT(const) Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
 PORT(const) Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
-
-void GFX_PaletteFreeFade(u8 slot) {
-    assert(g_PaletteFades[slot].target == PALETTE_OWNER(&actor));
-    g_PaletteFades[slot].flags = 0;
-}
 
 static void CheckFade(Callback dispatch, u8 flag) {
     static const u8 invalid_steps[] = {2, 255};
@@ -756,6 +764,40 @@ void GFX_AddPrim(u32 layer, u32 size) {
 
 int main(void) {
     u8 label[] = {'A', 'B'};
+    PaletteAnimationStep frame = {1, 2, 1, 2};
+    PaletteAnimationStep* frames[] = {&frame, NULL};
+    SELF_SET(&actor);
+    assert(GFX_PaletteAllocFade(&actor, 0, 0, 0, 0) == GAME_NONE);
+    assert(!g_PaletteFades[0].flags);
+    g_PaletteCells[0][0] = GAME_NONE;
+    assert(GFX_PaletteAllocFade(&actor, 0, 0, 0, 0) == 0);
+    GFX_PaletteFreeFade(0);
+    assert(g_PaletteCells[0][0] == GAME_NONE);
+    g_PaletteFades[0].flags = g_PaletteFades[1].flags = PALETTE_FADE_ACTIVE;
+    g_PaletteFades[1].target = PALETTE_OWNER(&actor);
+    g_PaletteFades[0].table_index = 7;
+    g_PaletteFades[1].table_index = 255;
+    Actor_PaletteFadesApply();
+    assert(!g_GfxPalettePending);
+    g_PaletteFades[1].table_index = 0;
+    Actor_PaletteFadesApply();
+    assert(g_GfxPalettePending);
+    g_GfxPalettePending = 0;
+    actor.palette_8bit = 7;
+    GFX_PaletteUploadRows();
+    actor.palette_8bit = 255;
+    GFX_PaletteUploadRows();
+    assert(!g_GfxPalettePending);
+    actor.script_record = GAME_NONE;
+    assert(GFX_PaletteStartAnimation((u8*)&actor, (u8*)frames) == 0);
+    GFX_PaletteStepAnimation(0);
+    actor.script_record = 1;
+    GFX_PaletteStepAnimation(0);
+    assert(!g_GfxPalettePending);
+    actor.palette_8bit = actor.script_record = 0;
+    colors[0][2] = 123;
+    GFX_PaletteStepAnimation(0);
+    assert(colors[0][1] == 123 && g_GfxPalettePending);
     CheckFade(Game_FadeDispatchWhite, ACTOR_INTERACTION_FADE_WHITE);
     CheckFade(Game_FadeDispatchBlack, ACTOR_INTERACTION_FADE_BLACK);
     Menu_DrawClutStrip(0);
@@ -1004,6 +1046,9 @@ def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
         _RENDER_HARNESS,
         [
             "src/engine/state/mode/game_fade.c",
+            "src/engine/actor/task/actor_spawned.c",
+            "src/engine/gfx/palette/gfx_palette_cells.c",
+            "src/engine/gfx/palette/gfx_palette_fade.c",
             "src/overlays/menu/start/08/menu_equip_windows.c",
             "src/engine/ui/text/ui_text_draw.c",
         ],
@@ -1013,7 +1058,7 @@ def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
             "-fno-sanitize-recover=all",
         ],
     )
-    assert run.returncode == 0, run.stderr
+    assert run.returncode == 0, run.stdout + run.stderr
 
 
 _VP_PREFIX = r"""
