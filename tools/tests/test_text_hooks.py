@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 from bof3.core.paths import ROOT
+from bof3.status.claims import marked_names
 from build.native import emit_host_psyq_headers
-from checks.names import tag_mismatches
 
 PROBE = r"""
 #include <assert.h>
@@ -145,11 +145,10 @@ def test_only_draw_adapters_use_the_hook_tag() -> None:
     adapters = set(
         re.findall(r"^[ \t]*#\s*define\s+(HOOK_\w+)\(.*?\)\s+UI_\w+\(", header, re.M)
     )
-    definitions = set()
-    for path in (ROOT / folder).glob("*.c"):
-        definitions.update(
-            tag_mismatches(
-                path.read_text(), str(path.relative_to(ROOT)), {folder: {"UI"}}
-            )
-        )
+    definitions = {
+        name
+        for path in (ROOT / folder).glob("*.c")
+        for name in marked_names(path.read_text())
+        if not name.startswith("UI_")
+    }
     assert definitions == adapters

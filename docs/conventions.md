@@ -1,9 +1,8 @@
 # Coding conventions
 
 Rules for evidence, types, values, storage, SDK usage, and comments that are not mechanically
-enforced by `make gate`. Formatting (`format.sh`), C89/enums/K&R/raw addresses (`check_tree.sh`),
-linkage (`linkage.py`), prototypes (`prototypes.py`), header order (`order.py`), and breadcrumbs
-(`crumbs.py`) are checked automatically.
+enforced by `make gate`. Formatting (`format.sh`), C89/enums/K&R/raw addresses/signatures
+(`check_tree.sh`), and linkage (`linkage.py`) are checked automatically.
 
 ## Evidence
 

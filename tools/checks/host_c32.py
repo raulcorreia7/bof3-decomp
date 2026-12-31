@@ -25,11 +25,12 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
+import tomllib
+
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 from build.native import emit_host_psyq_headers
 from harness.direct import DirectCache, compiler_deps, linemarker_deps, make_watch
-from harness.kept_toml import entries
 
 HOST_PSYQ_DIR = ROOT / "build" / "host-psyq"
 
@@ -361,8 +362,24 @@ def family(path: str) -> str:
     return m[1] if m else "other"
 
 
+def _kept_entries(
+    text: str, path: str, required: tuple[str, ...]
+) -> tuple[list[dict], list[str]]:
+    good: list[dict] = []
+    bad: list[str] = []
+    for entry in tomllib.loads(text).get("kept", []):
+        missing = [k for k in required if k != "reason" and k not in entry]
+        if missing:
+            bad.append(f"{path}: entry without {', '.join(missing)}: {entry}")
+        elif not str(entry.get("reason", "")).strip():
+            bad.append(f"{path}: no reason: {entry}")
+        else:
+            good.append(entry)
+    return good, bad
+
+
 def kept_rows(text: str) -> tuple[dict[Site, str], list[str]]:
-    rows, bad = entries(text, KEPT, ("file", "kind", "reason"))
+    rows, bad = _kept_entries(text, KEPT, ("file", "kind", "reason"))
     return {
         (r["file"], r.get("name", "-"), r["kind"]): r["reason"].strip() for r in rows
     }, bad

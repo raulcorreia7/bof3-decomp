@@ -1,8 +1,8 @@
 # Layout
 
-Structural rules that are not mechanically checked by `make gate`. Header order (`order.py`),
-linkage (`linkage.py`), include layers and format-header purity (`include_layers.py`,
-`config/include_layers.toml`), and header guards (`check_tree.sh`) are enforced automatically.
+Structural rules that are not mechanically checked by `make gate`. Linkage (`linkage.py`),
+include layers and format-header purity (`include_layers.py`, `config/include_layers.toml`), and
+header guards (`check_tree.sh`) are enforced automatically.
 
 ## Shared code (`.inc.c`)
 

@@ -25,9 +25,21 @@ logs=build/pre-push
 mkdir -p "$logs"
 rm -f "$logs"/*.rc "$logs"/*.log
 
+newest_base_ref() {
+	_ref=
+	_head=$(git rev-parse --verify --quiet HEAD)
+	for _candidate in refs/remotes/public/main refs/remotes/origin/main main; do
+		_commit=$(git rev-parse --verify --quiet "$_candidate^{commit}") || continue
+		if [ "$_commit" = "$_head" ] && { [ "$_candidate" != main ] || [ -n "$_ref" ]; }; then continue; fi
+		if [ -z "$_ref" ] || git merge-base --is-ancestor "$_ref" "$_candidate"; then
+			_ref=$_candidate
+		fi
+	done
+	printf '%s\n' "$_ref"
+}
+
 ref=${1:-}
 if [ -z "$ref" ]; then
-	. tools/lib/baseref.sh
 	ref=$(newest_base_ref)
 fi
 [ -n "$ref" ] || { echo "pre-push: no public/main or origin/main to compare with" >&2; exit 1; }

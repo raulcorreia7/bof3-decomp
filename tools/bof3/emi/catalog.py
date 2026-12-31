@@ -8,8 +8,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from bof3.core.hashing import file_digest
-from bof3.core.io import read_json
+from bof3.core.io import file_digest, read_json
 from bof3.core.paths import BUILD
 from bof3.resolve import load_target_manifests, normalize_target_id
 

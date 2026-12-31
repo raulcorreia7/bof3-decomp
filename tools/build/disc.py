@@ -26,10 +26,10 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
-from bof3.adapters.cli import bof3_cli_override, run_main
 from bof3.core import disc, disc_image
 from bof3.core.paths import ROOT
 from bof3.emi import archive
+from bof3.errors import bof3_cli_override, run_main
 
 SERIAL = re.compile(r"cdrom:\\?([A-Z]{4})_(\d{3})\.(\d{2})", re.I)
 REGIONS = {

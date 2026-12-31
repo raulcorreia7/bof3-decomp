@@ -5,9 +5,6 @@
 #   tools/match.sh <target>@<address>       tools/match.sh exe/slus_004_22@0x8015C9CC
 #   tools/match.sh --diff <target>@<address>   also print the whole function side by side
 #                                              (retail | candidate, "!" marks a differing line)
-#   tools/match.sh --report <target>@<address>   the verdict plus one report: frame and instruction
-#                                              counts, first divergence, differences by kind, the
-#                                              register map, helpers in the body
 #
 # <function> is a symbol name, an address (8015C9CC, 0x8015C9CC) or func_<ADDR>.
 #
@@ -36,10 +33,9 @@ die() {
 	exit 2
 }
 
-show='' report=''
+show=''
 case "${1:-}" in
 --diff) show=1; shift ;;
---report) report=1; shift ;;
 esac
 case $# in
 1) case $1 in
@@ -116,40 +112,11 @@ if [ -n "${MATCH_SRC:-}" ]; then
 	[ -f "$MATCH_SRC" ] || die "no file MATCH_SRC=$MATCH_SRC"
 	src=$MATCH_SRC
 fi
-if grep -Eq "^NON_MATCHING[^(]*[ *]$fname\(" "$src"; then
-	cand=draft+${obj#src+}
-	draft=1
-else
-	draft=
-fi
 log=$(mktemp "${TMPDIR:-/tmp}/match.XXXXXX")
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/match.XXXXXX")
 trap 'rm -rf "$log" "$tmp"' EXIT
-# A row is scored as the matching build lays out its unit: this draft as C, every other draft
-# of the file as its INCLUDE_ASM branch, so their sizes cannot move this function.
-only=
-if [ -n "$draft" ] && [ "$(grep -cE '^NON_MATCHING[^(]*[ *][A-Za-z_][A-Za-z0-9_]*\(' "$src")" -gt 1 ]; then
-	only=$tmp/${src##*/}
-	awk -v keep="$fname" '
-		function flush(  i, own) {
-			own = 0
-			for (i = 1; i <= nd; i++) if (d[i] ~ ("^NON_MATCHING[^(]*[ *]" keep "\\(")) own = 1
-			other = 0
-			for (i = 1; i <= nd; i++) if (d[i] ~ /^NON_MATCHING[^(]*[ *][A-Za-z_][A-Za-z0-9_]*\(/) other = 1
-			if (own || !other) { for (i = 1; i <= nd; i++) print d[i]; for (i = 1; i <= ne; i++) print e[i]; return }
-			for (i = 1; i <= nd; i++) print ""
-			for (i = 1; i <= ne; i++) print (i == 1 || i == ne) ? "" : e[i]
-		}
-		blk == 0 && /^[ \t]*#[ \t]*ifdef NON_MATCHING[ \t]*$/ { blk = 1; depth = 0; nd = 1; ne = 0; d[1] = $0; next }
-		blk == 0 { print; next }
-		/^[ \t]*#[ \t]*if/ { depth++ }
-		depth == 0 && blk == 1 && /^[ \t]*#[ \t]*else/ { blk = 2; e[++ne] = $0; next }
-		depth == 0 && /^[ \t]*#[ \t]*endif/ { if (blk == 1) d[++nd] = $0; else e[++ne] = $0; flush(); blk = 0; next }
-		/^[ \t]*#[ \t]*endif/ { depth-- }
-		{ if (blk == 1) d[++nd] = $0; else e[++ne] = $0 }' "$src" >"$only"
-fi
-if [ -n "${MATCH_SRC:-}" ] || [ -n "$only" ]; then
-	[ -n "$only" ] || only=$(realpath "$src")
+if [ -n "${MATCH_SRC:-}" ]; then
+	only=$(realpath "$src")
 	# The unit's recorded command on another source, into a private object: no tree file changes.
 	co=$tmp/cand.o
 	cmd=$(ninja -C "$B" -t commands "$cand" | tail -n 1 | sed 's/ -MMD -MP -MF [^ ]*//')
@@ -163,10 +130,7 @@ else
 	co=$B/$cand
 fi
 if [ ! -s "$co" ]; then
-	# A draft object is empty when the draft does not compile; run its command to show why.
-	[ -n "$only" ] || cmd=$(ninja -C "$B" -t commands "$cand" | tail -n 1)
-	(cd "$B" && sh -c "$(printf %s "$cmd" | sed 's/ --empty-on-failure//')") 2>&1 | sed -n '1,10p' >&2 || :
-	die "the draft in $src does not compile (error above). Fix it and run again."
+	die "the object $co is empty; rebuild $cand to see compiler errors."
 fi
 
 # --- Candidate bytes -------------------------------------------------------------------
@@ -176,7 +140,7 @@ fi
 # `<name>.NON_MATCHING` alias, so its presence proves the object still holds the retail assembly
 # whatever the build graph says about the object's inputs.
 if awk -v n="$fname.NON_MATCHING" '$NF == n { found = 1 } END { exit !found }' "$tmp/nm.txt"; then
-	die "$fname in $src is still INCLUDE_ASM$([ -z "$draft" ] || printf ' (the draft does not replace it)'): the object holds the retail assembly, not your C."
+	die "$fname in $src is still INCLUDE_ASM: the object holds the retail assembly, not your C."
 fi
 # shellcheck disable=SC2046 # the output is a few fields to split
 set -- $(awk -v n="$fname" '$NF == n && $(NF - 1) ~ /^[Tt]$/ && NF == 4 { print $1, $2; exit }' "$tmp/nm.txt")
@@ -372,24 +336,17 @@ side_by_side() { # whole function, one row per instruction; "!" marks rows whose
 		}' "$tmp/r.txt" "$tmp/c.txt"
 }
 
-finish() { # <exit code> <status>: with --report, the report after the verdict
-	if [ -n "$report" ]; then
-		side_by_side >/dev/null
-		PYTHONPATH=tools .venv/bin/python -m bof3.report "$2" "$tmp/r.txt" "$tmp/c.txt" "$src" "$fname" "$target@0x$addr" || :
-	fi
-	exit "$1"
-}
 want=$(printf '%s' "$target@0x$addr $fname")
 scope=".text only, relocations resolved against the symbol maps; check-$flat is the gate"
 if [ "$coff" -ne "$rel" ]; then
 	[ -z "$show" ] || side_by_side
 	printf 'differs: %s starts at +0x%X in the candidate, retail +0x%X: code before it in the unit has another size\n' "$fname" "$coff" "$rel"
-	finish 1 "offset differs"
+	exit 1
 fi
 if cmp -s "$tmp/retail.bin" "$tmp/cand.bin"; then
 	printf 'match: %s, %d bytes (%s)\n' "$want" "$size" "$scope"
 	[ -z "$show" ] || side_by_side
-	finish 0 match
+	exit 0
 fi
 [ -z "$show" ] || side_by_side
 n=$(cmp "$tmp/retail.bin" "$tmp/cand.bin" 2>/dev/null | awk '/differ: /{ sub(/,.*/, "", $5); print $5 }' || :)
@@ -406,4 +363,4 @@ else
 fi
 [ "$csize" -eq "$size" ] || printf '  size: candidate 0x%X, retail 0x%X\n' "$csize" "$size"
 printf '  (%s)\n' "$scope"
-finish 1 differs
+exit 1
