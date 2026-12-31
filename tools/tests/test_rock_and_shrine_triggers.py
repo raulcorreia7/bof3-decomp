@@ -83,6 +83,7 @@ static s32 Area_CellGetCode(s32 x, s32 y) {
     return s_cell_code;
 }
 
+#include "platform/port.h"
 #include "hooks/mods.h"
 
 static s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
