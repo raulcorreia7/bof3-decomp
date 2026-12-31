@@ -11,7 +11,7 @@ from typing import Any
 
 import yaml
 
-from bof3.core.cache import file_memo
+from bof3.core.io import file_memo
 from bof3.resolve.ids import source_folder
 from harness import psx_exe
 

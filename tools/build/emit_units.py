@@ -23,7 +23,7 @@ if _TOOLS not in sys.path:
 from bof3.core.io import repo_layout, write_atomic
 from bof3.resolve.ids import asm_dir
 from bof3.resolve.layout import read_splat, source_stem
-from bof3.resolve.registry import load_target_manifests
+from bof3.resolve.manifests import load_target_manifests
 
 
 def rows(root: Path) -> list[tuple[str, str, str | None]]:

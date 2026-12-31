@@ -17,7 +17,7 @@ from bof3.adapters.config import (
     splat_targets,
     symbol_files,
 )
-from bof3.core.cache import file_memo
+from bof3.core.io import file_memo
 from bof3.core.paths import BUILD
 from bof3.symbols import SPLIT, Entry, LinkError, overlaps, table_entries
 

@@ -2,15 +2,51 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import tempfile
 import unicodedata
+from collections.abc import Callable, Hashable, Iterable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, TypeGuard
 
 from bof3.core.paths import ROOT
+
+_FILE_MEMO: dict[tuple, Any] = {}
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_digest(path: Path, algorithm: str) -> str:
+    """The hex digest of the file at ``path``."""
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, algorithm).hexdigest()
+
+
+def file_stamp(path: Path) -> tuple[int, int] | None:
+    """``(mtime_ns, size)`` of ``path``, or None when it is missing."""
+    try:
+        stat = path.stat()
+    except OSError:
+        return None
+    return (stat.st_mtime_ns, stat.st_size)
+
+
+def file_memo[T](
+    kind: str, paths: Iterable[Path], extra: Hashable, compute: Callable[[], T]
+) -> T:
+    """Process-local memo of ``compute()`` keyed on ``kind``, ``extra`` and the stamp of ``paths``."""
+    paths = tuple(paths)
+    key = (kind, extra, tuple((str(p), file_stamp(p)) for p in paths))
+    try:
+        return _FILE_MEMO[key]
+    except KeyError:
+        value = _FILE_MEMO[key] = compute()
+        return value
 
 
 @dataclass(frozen=True)

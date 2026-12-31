@@ -53,7 +53,6 @@ git merge origin/main
    - `.venv/bin/python tools/build/port_manifest.py`
 3. Verify the full gate on the merged branch:
    - `make format`
-   - `make gate` (428/428 PS1 SHA-1 checks, `native-smoke`, `quality.py`, `portability.py`, and
-     tool tests)
+   - `make gate` (428/428 PS1 SHA-1 checks, `native-smoke`, `portability.py`, and tool tests)
 4. Push the merge branch and open a PR targeting `enhanced` with the `ci` label, wait for CI to
    pass, and merge it.

@@ -33,7 +33,7 @@ from bof3.core.io import repo_layout
 from bof3.link.inputs import write_if_changed
 from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
-from bof3.resolve.registry import load_target_manifests
+from bof3.resolve.manifests import load_target_manifests
 
 IMPORTED = re.compile(r"^(\w+) = 0x([0-9A-F]+);", re.MULTILINE)
 FUNC_NAME = re.compile(r"^func_([0-9A-F]{8})$")

@@ -1066,8 +1066,8 @@ def world(
 ) -> World:
     """Read the rows, each image's address range and (from ``emit_images`` headers) its functions."""
     from bof3.resolve.layout import read_splat
+    from bof3.resolve.manifests import load_target_manifests
     from bof3.resolve.module_id import extract_module_id
-    from bof3.resolve.registry import load_target_manifests
 
     tables = load(root)
     manifests = load_target_manifests(root)
@@ -1225,7 +1225,7 @@ def namespaces(root: Path, w: World) -> dict[str, dict[str, str]]:
 def c_spans(root: Path, image: str) -> list[tuple[int, int]]:
     """Return the ``[start, end)`` address spans of an image's layout that its C defines (or code)."""
     from bof3.resolve.layout import read_splat
-    from bof3.resolve.registry import load_target_manifests
+    from bof3.resolve.manifests import load_target_manifests
 
     rows = layout_rows(read_splat(root / load_target_manifests(root)[image].splat)[1])
     return [
@@ -2653,7 +2653,23 @@ def ps1_sizes(
     """Return the PS1 size of each type the SDK barrel declares (Clang for mipsel); empty without Clang."""
     if not clang or not names:
         return {}
-    from bof3.symbols.sizes import FLAGS
+    ps1_flags = (
+        "--target=mipsel-unknown-elf",
+        "-fsyntax-only",
+        "-fno-spell-checking",
+        "-ferror-limit=0",
+        "-w",
+        "-std=gnu89",
+        "-funsigned-char",
+        "-DTARGET_PSX=1",
+        "-DM2CTX",
+        "-DLANGUAGE_C",
+        "-D_LANGUAGE_C",
+        "-Isrc",
+        "-Iinclude",
+        "-isystem",
+        "include/platform/psx/psyq",
+    )
 
     scratch.mkdir(parents=True, exist_ok=True)
     probe = scratch / "sdk_sizes.c"
@@ -2667,7 +2683,7 @@ def ps1_sizes(
     ]
     probe.write_text("\n".join(lines) + "\n", encoding="utf-8")
     run = subprocess.run(
-        [clang, *FLAGS, str(probe)],
+        [clang, *ps1_flags, str(probe)],
         cwd=root,
         capture_output=True,
         text=True,
@@ -3286,7 +3302,7 @@ def data_inventory(
 ) -> dict[str, list[DataObj]]:
     """Return, per image, its ``DataObj`` records in address order (for SLUS, only .rodata/.data)."""
     from bof3.resolve.layout import read_splat
-    from bof3.resolve.registry import load_target_manifests
+    from bof3.resolve.manifests import load_target_manifests
 
     manifests = load_target_manifests(root)
     out: dict[str, list[DataObj]] = {}

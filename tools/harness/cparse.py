@@ -374,8 +374,23 @@ class Tree:
         return seen
 
 
+def _ret_abi_kind(ret: str) -> str:
+    r = ret.strip()
+    if r == "void":
+        return "void"
+    if "*" in r:
+        return "ptr"
+    return "val"
+
+
+def _param_arity(d: Decl) -> int | None:
+    if d.unspecified or any(t == "..." for t, _ in d.params):
+        return None
+    return len([t for t, _ in d.params if t != "void"])
+
+
 def signature_rows(tree: Tree) -> list[Problem]:
-    """Return prototypes that disagree with their owning definition."""
+    """Return prototypes that disagree with their owning definition or cross-overlay ABI."""
     views = tree.views()
     visible: dict[str, set[str]] = {}
     rows: list[Problem] = []
@@ -383,18 +398,35 @@ def signature_rows(tree: Tree) -> list[Problem]:
         defs = [d for d in found if d.kind == "def"]
         if not defs:
             continue
+        ret_kinds = {_ret_abi_kind(d.ret) for d in defs}
+        arities = {_param_arity(d) for d in defs}
         for p in (d for d in found if d.kind == "proto"):
+            if _kept(tree, p):
+                continue
             if p.file not in visible:
                 visible[p.file] = set().union(*views[p.file])
             sees = visible[p.file]
             owners = [d for d in defs if _owns(d, p, sees)]
-            if (
-                not owners
-                or any(_same_signature(d, p) for d in owners)
-                or _kept(tree, p)
-            ):
-                continue
-            owner = owners[0]
+            if owners:
+                if any(_same_signature(d, p) for d in owners):
+                    continue
+                owner = owners[0]
+            else:
+                abi_mismatch = False
+                if len(ret_kinds) == 1 and _ret_abi_kind(p.ret) != next(
+                    iter(ret_kinds)
+                ):
+                    abi_mismatch = True
+                elif (
+                    (p_ar := _param_arity(p)) is not None
+                    and len(arities) == 1
+                    and (want_ar := next(iter(arities))) is not None
+                    and p_ar != want_ar
+                ):
+                    abi_mismatch = True
+                if not abi_mismatch:
+                    continue
+                owner = defs[0]
             rows.append(
                 Problem(
                     "signature_differs",

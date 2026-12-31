@@ -18,11 +18,11 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
-from bof3.adapters.cli import bof3_cli_override, run_main
 from bof3.core import disc, disc_image
 from bof3.core.paths import BUILD, ROOT
 from bof3.emi import archive
 from bof3.emi.catalog import materialize_reviewed_targets
+from bof3.errors import bof3_cli_override, run_main
 from bof3.resolve import load_target_manifests
 
 MEDIA = ROOT / "inputs/external"

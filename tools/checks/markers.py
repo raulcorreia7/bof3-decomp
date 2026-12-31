@@ -31,8 +31,32 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
-from bof3.adapters.git import ls_files
-from checks.names import added_lines
+from bof3.adapters.git import git, ls_files
+
+
+def added_lines(ref: str):
+    """Yield (path, line, text) for each line a change adds under include/ or src/."""
+    diff = git("diff", "-U0", f"{ref}...HEAD", "--", "include", "src", check=False)
+    moved = {
+        row[1:].strip()
+        for row in diff.splitlines()
+        if row.startswith("-") and not row.startswith("---")
+    }
+    path, line = "", 0
+    for row in diff.splitlines():
+        if row.startswith("+++ b/"):
+            path = row[6:]
+        elif row.startswith("@@"):
+            m = re.search(r"\+(\d+)", row)
+            line = int(m.group(1)) if m else 0
+        elif row.startswith("+") and not row.startswith("+++"):
+            text = row[1:]
+            if text.strip() not in moved:
+                yield path, line, text
+            line += 1
+        elif row.startswith(" "):
+            line += 1
+
 
 MARKERS = ("MATCH", "NON_MATCHING")
 TOKEN = re.compile(

@@ -27,7 +27,7 @@ if _TOOLS not in sys.path:
 from bof3.core.paths import ROOT
 from bof3.link.symbols import Entry, load
 from bof3.resolve.layout import read_splat
-from bof3.resolve.registry import load_target_manifests
+from bof3.resolve.manifests import load_target_manifests
 from build.emit_images import layout_rows
 from build.native import _is_sdk_data, is_fixed_arena_addr
 
