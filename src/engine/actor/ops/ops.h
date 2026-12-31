@@ -184,9 +184,9 @@ typedef void (*AreaScriptCallback)(void* area);
 
 static inline void Script_CallArea(AreaLoad* area, ScriptState* state, ScriptStream base) {
     PORT_WHEN(area != NULL && area->area_scripts != NULL) {
-        AreaScriptCallback callback = ((AreaScriptCallback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)];
+        Callback callback = ((Callback*)area->area_scripts)[SCRIPT_ARG8(base, state, 1)];
         PORT_WHEN(callback != NULL) {
-            callback(area);
+            PORT_EXPR(((AreaScriptCallback)callback)(area), callback());
         }
     }
 }

@@ -329,9 +329,9 @@ MATCH static void Scene_StepShatterSamples(void) {
 
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
 /* D_801FCA84 */
-static SceneActorCallback s_SceneActorDispatch[SCENA00_ACTOR_DISPATCH_COUNT] = {
-    (SceneActorCallback)Scene_ActorIdleSlot0,
-};
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+
+static SceneActorCallback s_SceneActorDispatch[SCENA00_ACTOR_DISPATCH_COUNT] = {SCENE_ACTOR_BIND(Scene_ActorIdleSlot0)};
 
 /* D_801FCA88 */
 PORT(const)
@@ -347,6 +347,9 @@ MATCH void Scene_DispatchActor(Actor* entity) {
     SceneActorCallback handler;
     u8                 index;
 
+    ReturnIfNull(entity);
+    ReturnIfOob(entity->callback_index, SCENA00_ACTOR_DISPATCH_COUNT);
+    ReturnIfNull(s_SceneActorDispatch[entity->callback_index]);
     index   = entity->callback_index;
     handler = s_SceneActorDispatch[index];
     handler(entity, g_SceneFlags);

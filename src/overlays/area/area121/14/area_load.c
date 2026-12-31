@@ -1,4 +1,5 @@
 #include "area121_14.h"
+#include "match/scene.h"
 
 /* D_801F64E8 */
 WorldMapPoint g_AreaSteelBeachMapCellActors[AREA121_CELL_ACTOR_COUNT] ALIGNED(4) = {
@@ -178,10 +179,12 @@ PORT(const)
 Callback g_AreaSteelBeachMapCellActorModeHandlers[AREA121_CELL_ACTOR_MODE_COUNT] = {Area_StartCellActor,
                                                                                     Area_StepStreamSetDrawMode};
 
+CALLBACK_THUNK_1_ZERO(Area_SteelBeachWalkLeaderByPad);
+
 /* D_801F689C */
 PORT(const)
-Callback g_AreaStepGaugeStepHandlers[AREA121_STEP_GAUGE_STEP_COUNT] = {(Callback)Area_SteelBeachWalkLeaderByPad,
-                                                                       Area_SteelBeachStepLeaderMove};
+Callback g_AreaStepGaugeStepHandlers[AREA121_STEP_GAUGE_STEP_COUNT] = {
+    CALLBACK_THUNK_BIND(Area_SteelBeachWalkLeaderByPad), Area_SteelBeachStepLeaderMove};
 
 /* D_801F68A4 */
 PORT(const)

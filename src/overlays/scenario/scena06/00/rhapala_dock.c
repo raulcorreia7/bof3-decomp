@@ -617,33 +617,44 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_RunBeaconLight, Scene_RunBeydGearLoot, Scene_RunCheckpoint};
 
 /* D_801FE42C */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_WyndiaCastleBegin);
+SCENE_ACTOR_THUNK_0(Scene_BeginWyndiaCourt);
+SCENE_ACTOR_THUNK_0(Scene_BeginCourtWalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginCourtLook);
+SCENE_ACTOR_THUNK_0(Scene_MarkDockVisited);
+SCENE_ACTOR_THUNK_0(Scene_BeginDockArrival);
+SCENE_ACTOR_THUNK_0(Scene_BeginDockWarn);
+SCENE_ACTOR_THUNK_0(Scene_BeginShisuDock);
+SCENE_ACTOR_THUNK_0(Scene_BeginDockPay);
+SCENE_ACTOR_THUNK_0(Scene_BeginBeydReward);
+SCENE_ACTOR_THUNK_0(Scene_BeginLighthouseTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginWeaponLoot);
+SCENE_ACTOR_THUNK_0(Scene_BeginArmorLoot);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-    (SceneActorCallback)(void (*)(void))Scene_WyndiaCastleBegin,
-    (SceneActorCallback)(void (*)(void))Scene_BeginWyndiaCourt,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCourtWalk,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCourtLook,
-    (SceneActorCallback)(void (*)(void))Scene_MarkDockVisited,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDockArrival,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDockWarn,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShisuDock,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDockPay,
-    (SceneActorCallback)(void (*)(void))Scene_BeginBeydReward,
-    (SceneActorCallback)(void (*)(void))Scene_BeginLighthouseTalk,
-    (SceneActorCallback)(void (*)(void))Scene_BeginWeaponLoot,
-    (SceneActorCallback)(void (*)(void))Scene_BeginArmorLoot};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),   SCENE_ACTOR_BIND(Scene_WyndiaCastleBegin),
+    SCENE_ACTOR_BIND(Scene_BeginWyndiaCourt), SCENE_ACTOR_BIND(Scene_BeginCourtWalk),
+    SCENE_ACTOR_BIND(Scene_BeginCourtLook),   SCENE_ACTOR_BIND(Scene_MarkDockVisited),
+    SCENE_ACTOR_BIND(Scene_BeginDockArrival), SCENE_ACTOR_BIND(Scene_BeginDockWarn),
+    SCENE_ACTOR_BIND(Scene_BeginShisuDock),   SCENE_ACTOR_BIND(Scene_BeginDockPay),
+    SCENE_ACTOR_BIND(Scene_BeginBeydReward),  SCENE_ACTOR_BIND(Scene_BeginLighthouseTalk),
+    SCENE_ACTOR_BIND(Scene_BeginWeaponLoot),  SCENE_ACTOR_BIND(Scene_BeginArmorLoot)};
 /* D_801FE464 */
 u8 g_SceneBeydStats[SCENA06_BEYD_STATS_COUNT] ALIGNED(4) = {0x32, 0x32, 0x1E, 0x18, 0x00, 0x0C, 0x00, 0x00};
 /* D_801FE46C */
 ActorMovementCallback g_SceneJumpCallbacks[SCENA06_JUMP_CALLBACKS_COUNT] ALIGNED(4) = {
     Scene_InitJumpMove, Scene_FlyJumpMove, Scene_LandJumpMove};
 /* D_801FE478 */
-u8 g_SceneRhapalaCells[SCENA06_RHAPALA_CELLS_COUNT] ALIGNED(4)          = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E,
-                                                                           0x34, 0x01, 0x02, 0x4D, 0x5D, 0x2E, 0x01,
-                                                                           0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
+u8 g_SceneRhapalaCells[SCENA06_RHAPALA_CELLS_COUNT] ALIGNED(4) = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E,
+                                                                  0x34, 0x01, 0x02, 0x4D, 0x5D, 0x2E, 0x01,
+                                                                  0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
+
+SCENE_HOOK_THUNK_0(Scene_RhapalaHookIdle);
+
 s8 (*g_SceneRhapalaHooks[SCENA06_RHAPALA_HOOKS_COUNT])(void) ALIGNED(4) = {
     (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,
-    (s8 (*)(void))(void (*)(void))Scene_RhapalaHookIdle,
+    SCENE_HOOK_BIND(Scene_RhapalaHookIdle),
     (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,
     (s8 (*)(void))(void (*)(void))Scene_TriggerBeacon,
 };

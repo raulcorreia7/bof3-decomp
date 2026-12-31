@@ -767,9 +767,9 @@ static PORT(const) Callback s_SceneStateHandlers[SCENA16_STATE_HANDLERS_COUNT] =
 };
 
 /* D_801F856C */
-static SceneEventCallback s_SceneEventHandlers[SCENA16_EVENT_HANDLERS_COUNT] = {
-    (SceneEventCallback)(Callback)Scene_CheckNever,
-};
+SCENE_EVENT_THUNK_0(Scene_CheckNever);
+
+static SceneEventCallback s_SceneEventHandlers[SCENA16_EVENT_HANDLERS_COUNT] = {SCENE_EVENT_BIND(Scene_CheckNever)};
 
 /* D_801F8570 */
 PORT(const)

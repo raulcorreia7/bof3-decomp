@@ -2,6 +2,7 @@
 #define SCENARIO_FAMILY_H
 
 #include "game.h"
+#include "match/scene.h"
 #include "scenario/runtime.h"
 
 /* A failed camera or effect spawn leaves no actor for the next scene step to wait on. */

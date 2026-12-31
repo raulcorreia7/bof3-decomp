@@ -2798,21 +2798,31 @@ u8  g_SceneDockCharIds[SCENA10_DOCK_CHAR_IDS_COUNT]      = {0x08, 0x05, 0x02};
 u16 g_SceneDockMessages[SCENA10_DOCK_MESSAGES_COUNT]     = {0x0010, 0x0011, 0x0012};
 
 /* D_801FE97C */
+SCENE_ACTOR_THUNK_0(Scene_SetupDockParty);
+SCENE_ACTOR_THUNK_0(Scene_SetupPartsParty);
+SCENE_ACTOR_THUNK_0(Scene_BeginDeisMeeting);
+SCENE_ACTOR_THUNK_0(Scene_BeginDockBriefing);
+SCENE_ACTOR_THUNK_1(Scene_UnlockPartsHunt, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_PickUpItem, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_BeginShipLaunch, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_BeginShipReturn, Actor*);
+SCENE_ACTOR_THUNK_1(Scene_AdvanceVoyageStep, Actor*);
+SCENE_ACTOR_THUNK_0(Scene_MarkVoyageFlag);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_SetupDockParty,
-    (SceneActorCallback)(void (*)(void))Scene_SetupPartsParty,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDeisMeeting,
-    (SceneActorCallback)(void (*)(void))Scene_BeginDockBriefing,
-    (SceneActorCallback)(void (*)(void))Scene_UnlockPartsHunt,
-    (SceneActorCallback)(void (*)(void))Scene_PickUpItem,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShipLaunch,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShipReturn,
-    (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
-    (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag,
+    SCENE_ACTOR_BIND(Scene_SetupDockParty),
+    SCENE_ACTOR_BIND(Scene_SetupPartsParty),
+    SCENE_ACTOR_BIND(Scene_BeginDeisMeeting),
+    SCENE_ACTOR_BIND(Scene_BeginDockBriefing),
+    SCENE_ACTOR_BIND(Scene_UnlockPartsHunt),
+    SCENE_ACTOR_BIND(Scene_PickUpItem),
+    SCENE_ACTOR_BIND(Scene_BeginShipLaunch),
+    SCENE_ACTOR_BIND(Scene_BeginShipReturn),
+    SCENE_ACTOR_BIND(Scene_AdvanceVoyageStep),
+    SCENE_ACTOR_BIND(Scene_MarkVoyageFlag),
     NULL,
     Scene_BeginCaveTrigger,
-    Scene_BeginGaistTalk,
-};
+    Scene_BeginGaistTalk};
 
 /* D_801FE9B0 */
 PORT(const)

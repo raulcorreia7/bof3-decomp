@@ -1372,8 +1372,10 @@ s8 g_SceneBlastTremors[SCENA04_BLAST_TREMORS_COUNT]   = {0, 1, 0, -1};
 s8 g_SceneRocketTremors[SCENA04_ROCKET_TREMORS_COUNT] = {0, 1, 0, -1};
 
 /* D_801FA224 */
+SCENE_ACTOR_THUNK_2(Scene_MarkTowerIntro, void*);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_MarkTowerIntro};
+    SCENE_ACTOR_BIND(Scene_MarkTowerIntro)};
 /* D_801FA228 */
 u8       g_ScenePositions[SCENA04_POSITIONS_COUNT] ALIGNED(4) = {0x30, 0x83, 0x06, 0x05, 0x02, 0x00, 0x00, 0x00};
 /* D_801FA230 */

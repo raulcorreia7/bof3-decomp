@@ -36,22 +36,31 @@ Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_RunBoostGame, Scene_RunShipLaunch, Scene_RunShipDeck,    Scene_RunShipCabins, Scene_RunAmmonite};
 
 /* D_801FD1EC */
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot0);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot1);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot2);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot3);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot4);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot5);
+SCENE_ACTOR_THUNK_0(Scene_BeginShipEvent);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot7);
+SCENE_ACTOR_THUNK_0(Scene_ActorIdleSlot8);
+SCENE_ACTOR_THUNK_0(Scene_BeginShipBoarding);
+SCENE_ACTOR_THUNK_0(Scene_CheckBoostCount);
+SCENE_ACTOR_THUNK_0(Scene_ShowBoostCounter);
+SCENE_ACTOR_THUNK_0(Scene_BeginCabinRest);
+SCENE_ACTOR_THUNK_0(Scene_BeginCabinTalk);
+SCENE_ACTOR_THUNK_0(Scene_BeginShipTalk);
+
 SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot1,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot2,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot3,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot4,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot5,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShipEvent,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot7,
-    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot8,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShipBoarding,
-    (SceneActorCallback)(void (*)(void))Scene_CheckBoostCount,
-    (SceneActorCallback)(void (*)(void))Scene_ShowBoostCounter,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
-    (SceneActorCallback)(void (*)(void))Scene_BeginCabinTalk,
-    (SceneActorCallback)(void (*)(void))Scene_BeginShipTalk};
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot0),  SCENE_ACTOR_BIND(Scene_ActorIdleSlot1),
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot2),  SCENE_ACTOR_BIND(Scene_ActorIdleSlot3),
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot4),  SCENE_ACTOR_BIND(Scene_ActorIdleSlot5),
+    SCENE_ACTOR_BIND(Scene_BeginShipEvent),  SCENE_ACTOR_BIND(Scene_ActorIdleSlot7),
+    SCENE_ACTOR_BIND(Scene_ActorIdleSlot8),  SCENE_ACTOR_BIND(Scene_BeginShipBoarding),
+    SCENE_ACTOR_BIND(Scene_CheckBoostCount), SCENE_ACTOR_BIND(Scene_ShowBoostCounter),
+    SCENE_ACTOR_BIND(Scene_BeginCabinRest),  SCENE_ACTOR_BIND(Scene_BeginCabinTalk),
+    SCENE_ACTOR_BIND(Scene_BeginShipTalk)};
 /* D_801FD228 */
 u8 g_SceneTriggerCells[SCENA12_TRIGGER_CELLS_COUNT] ALIGNED(4) = {0x88, 0x09, 0x59, 0x87, 0x02, 0x88, 0x09,
                                                                   0x5A, 0x87, 0x02, 0x88, 0x09, 0x5B, 0x87,

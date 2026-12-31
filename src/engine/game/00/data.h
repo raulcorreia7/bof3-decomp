@@ -122,7 +122,7 @@ extern PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT];
 extern AreaHooks         g_AreaHooks;
 /* D_801C890C */
-extern PORT(const) AreaActionCallback g_AreaActions[AREA_ACTION_COUNT];
+extern PORT(const) Callback g_AreaActions[AREA_ACTION_COUNT];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[UI_SPRITE_896_COUNT];

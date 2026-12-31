@@ -91,11 +91,11 @@ void Game_AbilityMenuUpdateFrame(void);
 /* func_80199418 */
 void Game_ShisuUpdateFrame(void);
 /* func_801A3594 */
-void Game_FadeDispatchWhite(void);
+void Game_FadeDispatchWhite(void* actor);
 /* func_801A35D8 */
 void Game_FadeStartWhite(void);
 /* func_801A37D4 */
-void Game_FadeDispatchBlack(void);
+void Game_FadeDispatchBlack(void* actor);
 /* func_801A3818 */
 void Game_FadeStartBlack(void);
 /* func_801A8CB4 */

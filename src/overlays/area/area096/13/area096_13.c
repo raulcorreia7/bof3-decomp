@@ -277,7 +277,7 @@ Callback g_AreaAreaScripts[AREA096_AREA_SCRIPTS_COUNT] = {
     Area_RewindCursorForSpawnedActor,
     Area_MountGlausSpawnBoulder,
     Area_StepToGround,
-    (Callback)Area_StartDirectionalScript,
+    Area_StartDirectionalScript,
     Area_TurnAtCell,
     Area_ToggleCellCode,
     Area_FlipStoredActorFacingX,
