@@ -873,6 +873,8 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
     POLY_FT4* record;
     s32       bit;
 
+    ReturnIfOob(index, DECOMP_CELL_STORAGE);
+    ReturnIfOob(g_GfxBufferIndex, GFX_BUFFER_COUNT);
     for (bit = 1; bit < 8; bit <<= 1) {
         if (!(mask & bit)) {
             continue;
@@ -884,9 +886,11 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
                 record = &g_AreaCellPrims[index][g_GfxBufferIndex];
                 break;
             case AREA_CELL_LAYER_MID:
+                ReturnIfOob(g_AreaCellPrims[index][1].pad2, DECOMP_CELL_STORAGE);
                 record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad2][g_GfxBufferIndex];
                 break;
             default:
+                ReturnIfOob(g_AreaCellPrims[index][1].pad1, DECOMP_CELL_STORAGE);
                 record = &g_AreaCellPrims[g_AreaCellPrims[index][1].pad1][g_GfxBufferIndex];
                 break;
         }
@@ -920,6 +924,7 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         v   = verts;
         rec = &parts[1];
         do {
+            BreakIfOob(n + 7, parts->head.count);
             mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, AREA_TPAGE_X, AREA_TPAGE_Y);
             GFX_ADD_DITHERED_DRAW_MODE(g_AreaDrawMode, mode);
             prim = GFX_CURSOR(POLY_G4);
@@ -979,12 +984,14 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     if ((Shl32(Area_TestCondition(part_list[0].head.id), 24)) == 0) {
         return;
     }
+    ReturnIfOob(2, part_list[0].head.count);
     setVector(&pos, (Shl32(x - 0x80, 0x7)) + part_list[1].vertex.x * 2,
               (Shl32(y - 0x80, 7)) + part_list[1].vertex.y * 2, part_list[1].raw);
     scale = (g_FrameCount & 0xFFF) * 4;
     setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * scale, (part_list[2].raw >> 0xA & 0x3FF) * scale,
               (part_list[2].raw & 0x3FF) * scale);
     for (part_word_offset = 3; part_word_offset != (part_list[0].head.count); part_word_offset += 6) {
+        BreakIfOob(part_word_offset + 5, part_list[0].head.count);
         PushMatrix();
         setVector(&part_rotation, (rot.vx + (((part_list[part_word_offset].raw) >> 0x12) & 0xFFC)) & ANGLE_MASK,
                   (rot.vy + (((part_list[part_word_offset].raw) >> 8) & 0xFFC)) & ANGLE_MASK,
