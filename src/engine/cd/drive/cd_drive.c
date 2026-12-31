@@ -8,7 +8,7 @@ MATCH void CD_Update(void) {
 
     Fix_RequireEmi(InBounds(g_EmiStream.cd_state, CD_STATE_COUNT), 1);
     memcpy(callbacks, g_CDStateHandlers, sizeof(callbacks));
-    SYS_DISPATCH_CHECKED(callbacks, CD_STATE_COUNT, g_EmiStream.cd_state);
+    SYS_DISPATCH_BYTE(callbacks, g_EmiStream.cd_state);
 }
 
 /* Returns without observable side effects. */

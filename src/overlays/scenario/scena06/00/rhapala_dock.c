@@ -637,8 +637,7 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
 u8 g_SceneBeydStats[SCENA06_BEYD_STATS_COUNT] ALIGNED(4) = {0x32, 0x32, 0x1E, 0x18, 0x00, 0x0C, 0x00, 0x00};
 /* D_801FE46C */
 ActorMovementCallback g_SceneJumpCallbacks[SCENA06_JUMP_CALLBACKS_COUNT] ALIGNED(4) = {
-    (ActorMovementCallback)(void (*)(void))Scene_InitJumpMove, (ActorMovementCallback)(void (*)(void))Scene_FlyJumpMove,
-    (ActorMovementCallback)(void (*)(void))Scene_LandJumpMove};
+    Scene_InitJumpMove, Scene_FlyJumpMove, Scene_LandJumpMove};
 /* D_801FE478 */
 u8 g_SceneRhapalaCells[SCENA06_RHAPALA_CELLS_COUNT] ALIGNED(4)          = {0x4D, 0x5D, 0x34, 0x01, 0x02, 0x4D, 0x5E,
                                                                            0x34, 0x01, 0x02, 0x4D, 0x5D, 0x2E, 0x01,

@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 /* func_801A4AA8 */
 MATCH void Actor_ResetMotion(void) {

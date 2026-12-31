@@ -279,8 +279,9 @@ MATCH void Area_AnswerBlackShipRoute(void) {
     g_UIMessageState.request = MESSAGE_NONE;
     ReturnIfNull(work);
     /* The last route is the no-travel answer. */
-    Port_OnOutOfBounds(g_UIMessageChoice, AREA188_ROUTE_CHOICE_COUNT,
-                       g_UIMessageChoice = AREA188_ROUTE_CHOICE_COUNT - 1);
+    if (!InBounds(g_UIMessageChoice, AREA188_ROUTE_CHOICE_COUNT)) {
+        g_UIMessageChoice = AREA188_ROUTE_CHOICE_COUNT - 1;
+    }
     work->args[0] = g_BlackShipRouteChoiceArgs[g_UIMessageChoice][0];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the second row. */
     work->args[1] = g_BlackShipRouteChoiceArgs[g_UIMessageChoice][1];

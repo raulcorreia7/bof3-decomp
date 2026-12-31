@@ -108,7 +108,7 @@ MATCH static void Area_RelayUpdateGateCells(void) {
             for (y = g_AreaRelayPortalGateSpans[COORD_INT(SELF(Actor)->pos.x)].y0;
                  y < g_AreaRelayPortalGateSpans[COORD_INT(SELF(Actor)->pos.x)].y_end; y++) {
                 shade = g_AreaRelayPortalGateShades[flag][n++];
-                value = Port_ShlI32(shade, 24) | Port_ShlI32(shade, 16) | Port_ShlI32(shade, 8) | shade;
+                value = Shl32(shade, 24) | Shl32(shade, 16) | Shl32(shade, 8) | shade;
                 /* FAKE: integer cell address; cells[y * width + x] folds both terms into one shift. */
                 ((AreaCellCorners*)((u8*)AREA_MAP_CELLS + (y * AREA_MAP_BUNDLE->width << 2) + (x << 2)))->word = value;
             }
@@ -143,8 +143,8 @@ MATCH static void Area_RelayDrawGate(void) {
             prim = (POLY_FT4*)g_GfxPrimCursor;
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
-            COORD_INT(x) = Port_ShlI32((quad->cell.packed >> 24) - 0x80, 7) + 0x40;
-            COORD_INT(y) = Port_ShlI32(((quad->cell.packed >> 16) & 0xFF) - 0x80, 7) + 0x40;
+            COORD_INT(x) = Shl32((quad->cell.packed >> 24) - 0x80, 7) + 0x40;
+            COORD_INT(y) = Shl32(((quad->cell.packed >> 16) & 0xFF) - 0x80, 7) + 0x40;
             for (corner = 0; corner < 4; corner++) {
                 g_ScratchPadVectors[corner].vx =
                     COORD_INT(x) -

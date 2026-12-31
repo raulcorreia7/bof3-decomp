@@ -346,14 +346,14 @@ MATCH static void Area_ContestSparkEmit(void) {
     angle  = RANDOM_MASK(ANGLE_MASK);
     spread = RANDOM_MASK(0x1FF) - 0x100;
 
-    s_AreaContestSparkCursor->pos.x.fixed = SELF(Actor)->pos.x.fixed + Port_ShlI32(rcos(angle), 8);
-    s_AreaContestSparkCursor->pos.y.fixed = SELF(Actor)->pos.y.fixed + Port_ShlI32(rsin(angle), 8);
+    s_AreaContestSparkCursor->pos.x.fixed = SELF(Actor)->pos.x.fixed + Shl32(rcos(angle), 8);
+    s_AreaContestSparkCursor->pos.y.fixed = SELF(Actor)->pos.y.fixed + Shl32(rsin(angle), 8);
     s_AreaContestSparkCursor->pos.z.fixed =
         TO_COORD(Area_HeightSample(s_AreaContestSparkCursor->pos.x.fixed, s_AreaContestSparkCursor->pos.y.fixed));
 
     turn                                 = angle + spread + ANGLE_180;
-    s_AreaContestSparkCursor->velocity_x = Port_ShlI32(rcos(turn), 4);
-    s_AreaContestSparkCursor->velocity_y = Port_ShlI32(rsin(turn), 4);
+    s_AreaContestSparkCursor->velocity_x = Shl32(rcos(turn), 4);
+    s_AreaContestSparkCursor->velocity_y = Shl32(rsin(turn), 4);
     s_AreaContestSparkCursor->velocity_z = 0;
 
     /* The eight spark colours follow the handler table in the image's data blob. */

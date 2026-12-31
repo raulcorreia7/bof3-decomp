@@ -89,12 +89,13 @@ MATCH void Actor_PaletteFadesApply(void) {
     for (i = 0; i < PALETTE_FADE_COUNT; i++) {
         fade = &g_PaletteFades[i];
         if (fade->flags & PALETTE_FADE_ACTIVE) {
-            Port_OnZeroEntry(s_PaletteFadeDivisors, fade->table_index, ARRAY_COUNT(s_PaletteFadeDivisors), continue);
-            divisor   = s_PaletteFadeDivisors[fade->table_index];
+            divisor = ReadU8(s_PaletteFadeDivisors, PALETTE_FADE_TYPE_COUNT, fade->table_index, 0);
+            PORT(if (!divisor || !fade->target) continue;)
             src_bank  = fade->saved_byte / divisor;
             src_cell  = fade->saved_byte % divisor;
             dest_bank = fade->cell_index / divisor;
             dest_cell = fade->cell_index % divisor;
+            PORT(if (src_bank >= AREA_PALETTE_ROWS || dest_bank >= AREA_PALETTE_ROWS) continue;)
             scale     = s_PaletteFadeScales[fade->table_index];
             src_cell  = scale * src_cell;
             dest_cell = scale * dest_cell;

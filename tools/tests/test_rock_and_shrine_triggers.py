@@ -72,13 +72,6 @@ static s32       s_cell_code;
 #define AREA_MAP_GRID_ROW(y) (&s_grid[(y) * 4])
 #define SELF(t)          (&s_rock)
 
-static inline u16 Port_MapGridCell(const u16* grid, s32 x, s32 y, s32 w, s32 h) {
-    if (x < 0 || y < 0 || x >= w || y >= h) {
-        return 0;
-    }
-    return grid[x + y * w];
-}
-
 static s16 Area_HeightSample(s32 x, s32 y) {
     s_last_hx = x;
     s_last_hy = y;
@@ -90,6 +83,7 @@ static s32 Area_CellGetCode(s32 x, s32 y) {
     return s_cell_code;
 }
 
+#include "platform/port.h"
 #include "hooks/mods.h"
 
 static s32 Actor_RockIsCellBlocked(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
@@ -160,12 +154,13 @@ def test_rock_and_shrine_matching_identity() -> None:
 #define HOOK_ROCK_CELL_DEF 1
 #include "platform/config.h"
 #include "match/match.h"
+#include "platform/port.h"
 #include "hooks/mods.h"
-s32 Actor_RockIsCellBlocked HOOK_PROTO((s32 raw_x, s32 raw_y));
-void UI_WindowDrawPanelBox HOOK_PROTO((s16 x, s16 y, u8 w, u8 h));
+s32 Actor_RockIsCellBlocked FAKE_OMIT_PROTO((s32 raw_x, s32 raw_y));
+void UI_WindowDrawPanelBox FAKE_OMIT_PROTO((s16 x, s16 y, u8 w, u8 h));
 s32 def(s32 raw_x, s32 raw_y HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS) {
     if (HOOK_ROCK_CELL_EMPTY(raw_x, raw_y)) { return 1; }
-    return HOOK_ROCK_CELL_BLOCKED_Y(raw_y, stale_a3) + HOOK_SELECT(stale_a2, raw_x);
+    return HOOK_ROCK_CELL_BLOCKED_Y(raw_y, stale_a3);
 }
 """
     proc = subprocess.run(

@@ -1,5 +1,5 @@
 #include "area111_13.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 #define AREA111_SETUP_STREAM_BYTES 408
 #define AREA111_SCRIPT_COUNT       4
@@ -71,11 +71,10 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
     Camera_SetMatrix(&camera);
     pos = position;
-    setVector(&point, pos[0], pos[1] + (((s16)radius1 * rcos(0)) >> 4),
-              pos[2] + Port_ShlI32((s16)radius1 * rsin(0), 4));
+    setVector(&point, pos[0], pos[1] + (((s16)radius1 * rcos(0)) >> 4), pos[2] + Shl32((s16)radius1 * rsin(0), 4));
     Camera_ProjectPoint((s32*)&point, &inner);
     point.vy = pos[1] + (((s16)radius2 * rcos(0)) >> 4);
-    point.vz = pos[2] + Port_ShlI32((s16)radius2 * rsin(0), 4);
+    point.vz = pos[2] + Shl32((s16)radius2 * rsin(0), 4);
     Camera_ProjectPoint((s32*)&point, &outer);
     turn = 0;
 
@@ -93,10 +92,10 @@ MATCH static void Area_RingGrowDraw(void* position, s32 radius1, s32 radius2) {
         turn += ONE / 32;
         angle = turn;
         setVector(&point, pos[0], pos[1] + (((s16)radius1 * rcos(angle)) >> 4),
-                  pos[2] + Port_ShlI32((s16)radius1 * rsin(angle), 4));
+                  pos[2] + Shl32((s16)radius1 * rsin(angle), 4));
         Camera_ProjectPoint((s32*)&point, &inner);
         point.vy = pos[1] + (((s16)radius2 * rcos(angle)) >> 4);
-        point.vz = pos[2] + Port_ShlI32((s16)radius2 * rsin(angle), 4);
+        point.vz = pos[2] + Shl32((s16)radius2 * rsin(angle), 4);
         Camera_ProjectPoint((s32*)&point, &outer);
         prim->x2 = inner.vx;
         prim->y2 = inner.vy;
@@ -280,14 +279,14 @@ MATCH void Area_RelayPlatformSetMemberBit(void) {
     Actor* state;
 
     state           = SELF(Actor);
-    g_ScriptVars[3] = Port_ShlI32(0x10, ShiftMask(state->args[0]));
+    g_ScriptVars[3] = Shl32(0x10, ShiftMask(state->args[0]));
 }
 
 /* func_801F3790 */
 MATCH void Area_RelayPlatformWaitMemberBit(void) {
     u32 slot = SafeIndex(((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3, PARTY_ACTOR_COUNT + 1, PARTY_ACTOR_COUNT);
 
-    if (g_ScriptVars[3] != Port_ShlI32(16, slot)) {
+    if (g_ScriptVars[3] != Shl32(16, slot)) {
         g_ScriptState->cursor -= 2;
     }
 }
@@ -418,8 +417,8 @@ MATCH void Area_RelayPlatformSlideToTarget(void) {
     target_y.fixed = g_PartyActors[SafeIndex(SELF(Actor)->args[0], PARTY_ACTOR_COUNT, 0u)].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
-    COORD_INT(target_x) += Port_ShlI32(g_FacingCellSteps[facing].x, 1);
-    COORD_INT(target_y) += Port_ShlI32(g_FacingCellSteps[facing].y, 1);
+    COORD_INT(target_x) += Shl32(g_FacingCellSteps[facing].x, 1);
+    COORD_INT(target_y) += Shl32(g_FacingCellSteps[facing].y, 1);
     dx = target_x.fixed - SELF(Actor)->pos.x.fixed;
     dy = target_y.fixed - SELF(Actor)->pos.y.fixed;
     dz = Area_HeightSample(target_x.fixed, target_y.fixed) - COORD_INT(SELF(Actor)->pos.z);

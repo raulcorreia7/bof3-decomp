@@ -29,6 +29,7 @@
   #define ReturnValueIfNull(ptr, ret)       ((void)0)
   #define ReturnIfOob(idx, limit)           ((void)0)
   #define ReturnIfZero(value)               ((void)0)
+  #define ReturnValueIfZero(value, ret)     ((void)0)
   #define BreakIfOob(idx, limit)            ((void)0)
   #define ReturnValueIfOob(idx, limit, ret) ((void)0)
 
@@ -100,6 +101,13 @@ PORT_HELPER static inline void GridWriteU8(u8* grid, s32 x, s32 y, s32 width, s3
           if ((value) == 0) { \
               return;         \
           }                   \
+      } while (0)
+
+  #define ReturnValueIfZero(value, ret) \
+      do {                              \
+          if ((value) == 0) {           \
+              return (ret);             \
+          }                             \
       } while (0)
 
   #define BreakIfOob(idx, limit)       \

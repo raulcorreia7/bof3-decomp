@@ -72,6 +72,18 @@ uptr TestAddress(unsigned long address) {
 }
 
 static Actor actor;
+static int depth;
+void PushMatrix(void) { depth++; }
+void PopMatrix(void) { depth--; }
+MATRIX* RotMatrix(SVECTOR* v, MATRIX* m) { return m; }
+MATRIX* TransMatrix(MATRIX* m, VECTOR* v) { return m; }
+void SetRotMatrix(MATRIX* m) {}
+void SetTransMatrix(MATRIX* m) {}
+void RotTrans(SVECTOR* v, VECTOR* out, s32* flags) {
+    assert(depth == 1);
+    out->vx = v->vx; out->vy = v->vy; out->vz = v->vz;
+}
+
 static AreaLoad empty_area;
 static AreaLoad valid_area;
 static PartyMember current_member;
@@ -138,6 +150,8 @@ s32 Area_TestCellCodeAhead(u8 code) {
 int main(void) {
     TileRun run;
     ScriptState message = {0};
+    s32 offset[3] = {1, 2, 3};
+    u8 point[] = {1, 0, 0xFF, 0xFF, 2, 0};
     u8 callback = 7;
     u8* lists[] = {&callback};
 
@@ -171,6 +185,14 @@ int main(void) {
     COORD_FRAC(actor.pos.y) = 0;
     actor.voice_flags.scene_flag = 0;
 
+    g_GameArea.request_flags = AREA_LOAD_FLAG_WORLD_MAP;
+    s_RouteStepScratch[ROUTE_STEP_SCRATCH_COUNT - 1] = 1;
+    Actor_RequestRoute(ROUTE_STEP_SCRATCH_COUNT / 2 - 1);
+    assert(actor.mirror == 1);
+    Actor_RequestRoute(ROUTE_STEP_SCRATCH_COUNT / 2);
+    assert(actor.mirror == 1);
+    g_GameArea.request_flags = 0;
+
     empty_area.tile_runs = NULL;
     empty_area.last_run = 0;
     g_GameArea.area_id = 0;
@@ -189,6 +211,13 @@ int main(void) {
     valid_area.tile_runs = (u8*)&run;
     valid_area.last_run = 0;
     g_GameArea.area_id = 1;
+    actor.direction = FACING_COUNT;
+    assert(Actor_FindExamineRecord() == NULL);
+    Area_GetRoutePointOffset(offset, 0);
+    assert(offset[0] == 0 && offset[1] == 0 && offset[2] == 0);
+    valid_area.route_points = point;
+    Area_GetRoutePointOffset(offset, 255);
+    assert(depth == 0 && offset[0] == 512 && offset[1] == -512 && offset[2] == -4);
     actor.direction = 3;
     actor.header.mode = 2;
     actor.header.step = 5;
@@ -223,6 +252,8 @@ int main(void) {
     assert(Actor_FindExamineRecord() == NULL);
     g_GameArea.area_id = AREA_COUNT;
     assert(Actor_FindExamineRecord() == NULL);
+    Area_GetRoutePointOffset(offset, 1);
+    assert(depth == 0 && offset[0] == 0 && offset[1] == 0 && offset[2] == 0);
     g_GameArea.area_id = 0;
     g_GameRequest = GAME_REQUEST_IDLE;
     actor.header.step = 0;
@@ -309,6 +340,7 @@ def test_actor_find_examine_record_and_callers(
             "src/engine/state/mode/game_area_change.c",
         ],
         host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stdout + run.stderr
 
@@ -645,7 +677,9 @@ _RENDER_HARNESS = """\
 #include "engine/game/00/game_00.h"
 
 static ScratchPad scratch;
+static PaletteBank colors;
 uptr TestAddress(unsigned long address) {
+    if (address == AREA_PALETTE_WORK) return (uptr)colors;
     assert(address == SCRATCH_PAD);
     return (uptr)&scratch;
 }
@@ -653,16 +687,22 @@ uptr TestAddress(unsigned long address) {
 static Actor actor, other;
 Actor* g_CurrentActor = &actor;
 PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
+GraphicsPaletteAnimation g_PaletteAnimations[PALETTE_ANIMATION_COUNT];
+u8 g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
+u8 g_GfxPalettePending;
+u8 s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT] = {1, 16};
+u8 s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT] = {16};
+u8 s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT] = {1, 16};
+u8 s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT] = {16};
+u8 s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT] = {16, 1};
+u8 s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT] = {16};
 static int calls;
 static void Start(void) { calls += 1; }
 static void Update(void) { calls += 2; }
 PORT(const) Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
 PORT(const) Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
-
-void GFX_PaletteFreeFade(u8 slot) {
-    assert(g_PaletteFades[slot].target == PALETTE_OWNER(&actor));
-    g_PaletteFades[slot].flags = 0;
-}
 
 static void CheckFade(Callback dispatch, u8 flag) {
     static const u8 invalid_steps[] = {2, 255};
@@ -724,6 +764,40 @@ void GFX_AddPrim(u32 layer, u32 size) {
 
 int main(void) {
     u8 label[] = {'A', 'B'};
+    PaletteAnimationStep frame = {1, 2, 1, 2};
+    PaletteAnimationStep* frames[] = {&frame, NULL};
+    SELF_SET(&actor);
+    assert(GFX_PaletteAllocFade(&actor, 0, 0, 0, 0) == GAME_NONE);
+    assert(!g_PaletteFades[0].flags);
+    g_PaletteCells[0][0] = GAME_NONE;
+    assert(GFX_PaletteAllocFade(&actor, 0, 0, 0, 0) == 0);
+    GFX_PaletteFreeFade(0);
+    assert(g_PaletteCells[0][0] == GAME_NONE);
+    g_PaletteFades[0].flags = g_PaletteFades[1].flags = PALETTE_FADE_ACTIVE;
+    g_PaletteFades[1].target = PALETTE_OWNER(&actor);
+    g_PaletteFades[0].table_index = 7;
+    g_PaletteFades[1].table_index = 255;
+    Actor_PaletteFadesApply();
+    assert(!g_GfxPalettePending);
+    g_PaletteFades[1].table_index = 0;
+    Actor_PaletteFadesApply();
+    assert(g_GfxPalettePending);
+    g_GfxPalettePending = 0;
+    actor.palette_8bit = 7;
+    GFX_PaletteUploadRows();
+    actor.palette_8bit = 255;
+    GFX_PaletteUploadRows();
+    assert(!g_GfxPalettePending);
+    actor.script_record = GAME_NONE;
+    assert(GFX_PaletteStartAnimation((u8*)&actor, (u8*)frames) == 0);
+    GFX_PaletteStepAnimation(0);
+    actor.script_record = 1;
+    GFX_PaletteStepAnimation(0);
+    assert(!g_GfxPalettePending);
+    actor.palette_8bit = actor.script_record = 0;
+    colors[0][2] = 123;
+    GFX_PaletteStepAnimation(0);
+    assert(colors[0][1] == 123 && g_GfxPalettePending);
     CheckFade(Game_FadeDispatchWhite, ACTOR_INTERACTION_FADE_WHITE);
     CheckFade(Game_FadeDispatchBlack, ACTOR_INTERACTION_FADE_BLACK);
     Menu_DrawClutStrip(0);
@@ -972,6 +1046,9 @@ def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
         _RENDER_HARNESS,
         [
             "src/engine/state/mode/game_fade.c",
+            "src/engine/actor/task/actor_spawned.c",
+            "src/engine/gfx/palette/gfx_palette_cells.c",
+            "src/engine/gfx/palette/gfx_palette_fade.c",
             "src/overlays/menu/start/08/menu_equip_windows.c",
             "src/engine/ui/text/ui_text_draw.c",
         ],
@@ -981,7 +1058,7 @@ def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
             "-fno-sanitize-recover=all",
         ],
     )
-    assert run.returncode == 0, run.stderr
+    assert run.returncode == 0, run.stdout + run.stderr
 
 
 _VP_PREFIX = r"""
@@ -990,12 +1067,21 @@ _VP_PREFIX = r"""
 #include <string.h>
 static int left, right=320, sx, sy=120, packets;
 static unsigned char scratch[2048];
-#define PSX_ADDR(addr) ((uptr)(scratch + ((addr)-0x1f800000u)))
+#include <stdint.h>
+static uintptr_t TestAddress(unsigned long address);
+#define PSX_ADDR(addr) TestAddress(addr)
 #define HOOK_VIEWPORT_LEFT() (left)
 #define HOOK_VIEWPORT_RIGHT() (right)
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
 #include <inline_c.h>
+static u32 bundle[16], bank[sizeof(PaletteBank) / sizeof(u32)];
+static uintptr_t TestAddress(unsigned long address) {
+    if (address - SCRATCH_PAD < sizeof(scratch)) return (uptr)scratch + (address - SCRATCH_PAD);
+    if (address - AREA_PALETTE_WORK < sizeof(bank)) return (uptr)bank + (address - AREA_PALETTE_WORK);
+    assert(address - MAP_BUNDLE_BASE < sizeof(bundle));
+    return (uptr)bundle + (address - MAP_BUNDLE_BASE);
+}
 #undef gte_stsxy
 #undef gte_stsxy2
 #undef gte_stsxy3
@@ -1013,7 +1099,19 @@ const u8 g_SpriteCellPartCounts[12]={1};
 const u8 g_SpriteCellTopV[20]={0},g_SpriteCellBottomV[20]={0};
 const u8 g_SpriteCellLeftU[12]={0},g_SpriteCellRightU[12]={0},g_SpriteCellCluts[12]={0};
 void SetPolyFT4(POLY_FT4*p){p->code=0x2c;}
+void SetPolyF4(POLY_F4*p){p->code=0x28;}
+void SetPolyG4(POLY_G4*p){p->code=0x38;}
+void SetDrawMode(DR_MODE*p,int dfe,int dtd,int tpage,RECT*tw){(void)p;(void)dfe;(void)dtd;(void)tpage;(void)tw;}
+void SetSemiTrans(void*p,int abe){(void)p;(void)abe;}
 void SetShadeTex(void*p,int tge){(void)p;(void)tge;}
+void PushMatrix(void){}
+void PopMatrix(void){}
+AreaCamera g_AreaCamera;
+MATRIX* RotMatrix(SVECTOR*r,MATRIX*m){(void)r;return m;}
+MATRIX* MulMatrix2(MATRIX*a,MATRIX*b){(void)a;return b;}
+void SetRotMatrix(MATRIX*m){(void)m;}
+void SetTransMatrix(MATRIX*m){(void)m;}
+void RotTrans(SVECTOR*v,VECTOR*o,s32*f){(void)v;o->vx=o->vy=o->vz=0;*f=0;}
 int GetGraphType(void){return 0;}
 s8 Area_TestCondition(s32 request){(void)request;return 1;}
 void Area_ApplyTileToQuad(u32 word,POLY_FT4 *prim,s32 mode){(void)word;(void)prim;(void)mode;}
@@ -1024,7 +1122,116 @@ s32 RotTransPers3(SVECTOR*a,SVECTOR*b,SVECTOR*c,s32*x,s32*y,s32*z,s32*p,s32*f){(
 s32 RotTransPers4(SVECTOR*a,SVECTOR*b,SVECTOR*c,SVECTOR*d,s32*x,s32*y,s32*z,s32*w,s32*p,s32*f){(void)d;projected(w);return RotTransPers3(a,b,c,x,y,z,p,f);}
 """
 
-_VP_SUFFIX = r"""static int draw(int kind,int x,int y){
+_VP_SUFFIX = r"""
+AreaCameraMotion g_AreaCameraMotion;
+AreaMap g_AreaMap;
+POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][GFX_BUFFER_COUNT];
+u8 g_GfxBufferIndex;
+s32 Area_CellGetId(s32 x, s32 y) { return 0; }
+u8 g_GfxPalettePending;
+void SetDrawMove(DR_MOVE* p, RECT* r, int x, int y) {}
+static void check_records(void) {
+    POLY_FT4 buffer[8];
+    ScenePart parts[10] = {0};
+    u8 sprite[32] = {0};
+    u32 palette[] = {3 << 16, 0, 0};
+    u32 moves[] = {3 << 16, 0, 0, 0};
+    AreaPatchWord patch[4] = {0};
+    g_AreaMapBundle.width = g_AreaMapBundle.height = 1;
+    patch[0].header.count = 3;
+    patch[1].head.type = AREA_PART_PATCH_CELL;
+    patch[1].head.column = 1;
+    patch[3].word = 123;
+    Area_ApplyCellPatches((u8*)patch);
+    patch[1].head.column = 0;
+    patch[0].header.count = 2;
+    Area_ApplyCellPatches((u8*)patch);
+    assert(!g_AreaCameraRefreshCount);
+    patch[0].header.count = 3;
+    Area_ApplyCellPatches((u8*)patch);
+    assert(g_AreaCameraRefreshCount == 2 && bundle[AREA_MAP_BUNDLE_SIZE / 4] == 123);
+    g_GfxPrimCursor = (u8*)buffer;
+    sprite[9] = 1;
+    sprite[11] = 1;
+    Area_SceneDrawSprite(sprite, 128, 128);
+    sprite[8] = 1;
+    Area_SceneDrawSprite(sprite, 128, 128);
+    Area_AnimateClut((u8*)palette);
+    palette[0] |= 1;
+    Area_AnimateClut((u8*)palette);
+    palette[2] = (1u << 24) | (AREA_PALETTE_ROWS << 16);
+    Area_AnimateClut((u8*)palette);
+    palette[2] = (1u << 24) | (AREA_PALETTE_ROWS << 4);
+    Area_AnimateClut((u8*)palette);
+    Area_QueueMoveRect(moves);
+    assert(!g_GfxPalettePending && packets == 0);
+
+    bank[8] = 123;
+    palette[2] = (1u << 24) | (1u << 12);
+    Area_AnimateClut((u8*)palette);
+    assert(g_GfxPalettePending && bank[0] == 123);
+
+    /* Three thresholds span two words. The last frame must fit in the part list. */
+    g_FrameCount = 2;
+    parts[0].head.count = 10;
+    parts[5].pick.extra = 3;
+    parts[5].pick.limit[0] = 1;
+    parts[5].pick.limit[1] = 2;
+    parts[6].raw = 2;
+    Area_DrawPartAnimation(parts, 128, 128);
+    parts[5].pick.table = 3;
+    Area_DrawPartAnimation(parts, 128, 128);
+    parts[6].raw = 3;
+    parts[0].head.count = 9;
+    Area_DrawPartAnimation(parts, 128, 128);
+    assert(packets == 0);
+    parts[0].head.count = 10;
+    Area_DrawPartAnimation(parts, 128, 128);
+    assert(packets == 1);
+    g_FrameCount = 0;
+
+    /* Cell quad, Gouraud quad, and 3D part list bounds. */
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    g_GfxBufferIndex = GFX_BUFFER_COUNT;
+    Area_CellDrawQuad(1, 0);
+    g_GfxBufferIndex = 0;
+    Area_CellDrawQuad(1, DECOMP_CELL_STORAGE);
+    g_AreaCellPrims[1][1].pad2 = DECOMP_CELL_STORAGE;
+    Area_CellDrawQuad(2, 1);
+    g_AreaCellPrims[1][1].pad1 = DECOMP_CELL_STORAGE;
+    Area_CellDrawQuad(4, 1);
+    assert(packets == 0);
+    g_AreaCellPrims[1][1].pad2 = 2;
+    g_AreaCellPrims[1][1].pad1 = 3;
+    Area_CellDrawQuad(7, 1);
+    assert(packets == 3);
+
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 0;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    parts[0].head.count = 5;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    assert(packets == 2); /* Trailing layer draw mode only. */
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 9;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    assert(packets == 3); /* Dithered draw mode + quad + trailing draw mode. */
+
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 2;
+    Area_DrawParts(parts, 128, 128);
+    parts[0].head.count = 5;
+    Area_DrawParts(parts, 128, 128);
+    assert(packets == 0);
+    parts[0].head.count = 9;
+    Area_DrawParts(parts, 128, 128);
+    assert(packets == 1);
+}
+static int draw(int kind,int x,int y){
  POLY_FT4 buffer[8];ScenePart parts[6];u8 object[4]={0};u8 sprite[32]={0};
  memset((u8*)buffer,0,sizeof(buffer));memset((u8*)parts,0,sizeof(parts));parts[0].head.count=6;
  g_GfxPrimCursor=(u8*)buffer;packets=0;sx=x;sy=y;object[3]=1;
@@ -1040,6 +1247,7 @@ _VP_SUFFIX = r"""static int draw(int kind,int x,int y){
 int main(void){
  int kind,pad,native_pad,ws_pad,x,expected,margin;int pads[4]={99,59,80,60};
  int capacity=PSX_ABI?1024:4096;
+ check_records();
  left=-120;
  assert(!VIEWPORT_SCROLLED_PAST(0,-120));
  assert(VIEWPORT_SCROLLED_PAST(1,-64)==!DECOMP_FEATURE_WIDESCREEN);
@@ -1176,25 +1384,44 @@ def test_area_part_packets(
     tmp_path: Path, host_psyq_headers: Path, widescreen: int
 ) -> None:
     cells = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
-    sprites = (ROOT / "src/engine/area/map/area_cell_tiles.c").read_text()
-    records = sprites[
-        sprites.index("typedef struct AreaSceneSpriteRecord {") : sprites.index(
+    records = cells[
+        cells.index("typedef struct AreaSceneSpriteRecord {") : cells.index(
             "/* Draws one sprite of a scene record"
         )
     ]
+    records += (
+        next(
+            line
+            for line in cells.splitlines()
+            if line.startswith("#define MOVE_ENTRY_PAD_BYTES")
+        )
+        + "\n"
+    )
+    for name in ("AreaPatchWord", "AreaBundleRecordWord", "MoveEntry"):
+        end = f"}} {name};"
+        records += cells[
+            cells.index(f"typedef union {name} {{") : cells.index(end) + len(end)
+        ]
     functions = "\n".join(
         _extract_fn(cells, name)
-        for name in ("Area_DrawPartQuads", "Area_DrawQuad", "Area_DrawCellSpritePairs")
+        for name in (
+            "Area_ApplyCellPatches",
+            "Area_CellDrawQuad",
+            "Area_DrawGouraudQuads",
+            "Area_DrawParts",
+            "Area_DrawPartQuads",
+            "Area_DrawQuad",
+            "Area_DrawCellSpritePairs",
+            "Area_DrawPartAnimation",
+            "Area_AnimateClut",
+            "Area_QueueMoveRect",
+            "Area_SceneDrawSprite",
+        )
     )
     _run_vp_probe(
         tmp_path,
         "parts",
-        _VP_PREFIX
-        + records
-        + functions
-        + "\n"
-        + _extract_fn(sprites, "Area_SceneDrawSprite")
-        + _VP_SUFFIX,
+        _VP_PREFIX + records + functions + "\n" + _VP_SUFFIX,
         host_psyq_headers,
         widescreen,
     )
@@ -1833,6 +2060,10 @@ def test_script_and_message_end_states(tmp_path: Path, host_psyq_headers: Path) 
 #include "overlays/battle/battle/03/battle_03.h"
 
 const StepHandlers16 g_UIMessageStepHandlers = {{0}};
+const StepHandlers8 g_UIMessageStateStepHandlers = {{UI_MessageRunScript}};
+GameAreaState g_GameArea;
+AreaLoad* const g_AreaLoads[AREA_COUNT] = {0};
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
 """
         + _extract_fn(
             (ROOT / "src/engine/ui/message/ui_message_dispatch_step.c").read_text(),
@@ -1871,11 +2102,21 @@ int main(void) {
     u8 script[] = {STRING_WAIT, 'A', STRING_END, STRING_WAIT, 'B', STRING_END};
     u8 insertion[] = {STRING_END};
     g_UIMessageState.request = 10;
+    g_UIMessageState.state = 8;
+    UI_MessageDispatchState();
+    g_UIMessageState.state = 1;
+    UI_MessageDispatchState();
+    g_UIMessageState.state = 0;
+    UI_MessageDispatchAnswerStep();
+    assert(g_UIPanelTasks[1].state == 3);
+    g_GameArea.area_id = AREA_COUNT;
+    UI_MessageUpdateStepCloseChoice();
+    g_UIMessageState.step = 0;
     g_UIMessageWindow.step_id = 0x90;
     UI_MessageDispatchStep();
     assert(g_UIMessageState.request == MESSAGE_NONE);
     g_UIMessageState.cursor = script;
-    UI_MessageRunScript();
+    UI_MessageDispatchState();
     assert(g_UIMessageState.state == MESSAGE_STATE_END && g_UIMessageState.index == 1);
     assert(g_UIMessageState.cursor == script + 3);
     g_UIMessageState.flags = FRONTEND_FLAG_TIMER_ACTIVE | FRONTEND_FLAG_NO_INPUT_WAIT;
@@ -2265,6 +2506,100 @@ def test_scenario_row_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
             "src/engine/state/mode/game_scenario_update.c",
             "src/engine/state/scene/scene_run_scenario.c",
             "src/overlays/scenario/scena01/00/scenario_triggers.c",
+        ],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+
+_ROUTE_MOTION = """\
+#include <assert.h>
+#include "overlays/scenario/scena06/00/scenario_triggers.c"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) { assert(address == SCRATCH_PAD); return (uptr)&scratch; }
+AreaCamera g_AreaCamera;
+AreaCameraMotion g_AreaCameraMotion;
+ScrollActor g_ScrollActor;
+Vec3S32 g_CameraOrbitOrigin, g_CameraOrbitStep;
+s32 g_CameraAngleStepFrames;
+const u8 g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT] = {0, 1, 2, 4, 8, 16};
+const Offset2 g_FacingOffsets[FACING_COUNT] = {[FACING_RIGHT] = {2048, 0}};
+s16 Area_HeightSample(s32 x, s32 y) { return 0; }
+s32 Area_HeightGet(s32 x, s32 y, u8 mode) { assert(mode < FACING_COUNT); return 0; }
+void Actor_ApplyVelocity(void) {}
+u32 Script_Request(u8 index) { return 0; }
+
+static int calls;
+static void climb(void) { calls++; }
+const Callback g_PartyLadderUpStepHandlers[PARTY_LADDER_UP_STEP_COUNT] = {climb};
+const Callback g_PartyLadderDownStepHandlers[PARTY_LADDER_DOWN_STEP_COUNT] = {climb};
+
+int main(void) {
+    Actor actor = {0};
+    Actor entry = {0};
+    ScriptState* route = &g_ScrollActor.script_state;
+    SELF_SET(&actor);
+
+    route->move_mode = 5;
+    assert(Camera_StepAngle(45, 2));
+    route->move_mode = 255;
+    assert(Camera_StepAngle(45, 2));
+    assert(!Camera_StepAngle(45, 2));
+    assert(g_AreaCamera.angle.vz == 512);
+    assert(!Camera_StepAngle(90, 1));
+    assert(g_AreaCamera.angle.vz == 1024);
+    route->move_mode = 3;
+    assert(!Camera_StepAngle(45, -1));
+    assert(g_AreaCamera.angle.vz == 512);
+
+    route->steps = 2;
+    Area_SetFacingOffsetX(FACING_RIGHT);
+    assert(g_PartyX == 65536 && g_AreaCameraSpeed == 32);
+    Area_SetFacingOffsetX(FACING_COUNT);
+    route->move_mode = 255;
+    Area_SetFacingOffsetX(FACING_RIGHT);
+    assert(g_PartyX == 65536);
+    route->move_mode = 3;
+    Area_MoveActorRoute(route, FACING_COUNT);
+    assert(actor.timer == 0);
+    Area_MoveActorRoute(route, FACING_RIGHT);
+    assert(actor.timer == 4 && actor.vel.x == 8192);
+
+    Party_LadderUpRun();
+    Party_LadderDownUpdate();
+    actor.vars[1] = 255;
+    Party_LadderUpRun();
+    Party_LadderDownUpdate();
+    assert(calls == 2);
+    assert(!Scene_StepJumpMove(&entry, 0, 0, 0, 0, GAME_NONE, 0));
+    actor.vars[1] = 0;
+    assert(!Scene_StepJumpMove(NULL, 0, 0, 0, 0, GAME_NONE, 0));
+    entry.vars[1] = 5;
+    assert(Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 1 && actor.counter == 1);
+    assert(Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 2);
+    assert(!Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 0);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires host gcc")
+def test_route_motion(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "route-motion",
+        _ROUTE_MOTION,
+        [
+            "src/engine/camera/camera_turn.c",
+            "src/engine/area/map/area_scroll_start.c",
+            "src/engine/area/map/area_move_route.c",
+            "src/engine/party/party/party_script_walk.c",
+            "src/overlays/scenario/scena06/00/rhapala_dock.c",
         ],
         host_psyq_headers,
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],

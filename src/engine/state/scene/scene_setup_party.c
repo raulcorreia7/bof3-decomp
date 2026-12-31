@@ -1,6 +1,6 @@
 /* The scene party setup. */
-#include "common/bounds.h"
-#include "common/safe_math.h"
+#include "platform/bounds.h"
+#include "platform/safe_math.h"
 #include "engine/game/00/game_00.h"
 #include "platform/port.h"
 #include "sys/exe.h"

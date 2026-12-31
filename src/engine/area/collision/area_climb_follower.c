@@ -5,7 +5,7 @@
 /* Runs the follower's ladder step that header.step selects. */
 /* func_801BD7F8 */
 MATCH void Area_ClimbFollower(void) {
-    g_AreaClimbFollowerStepHandlers[SELF(Actor)->header.step]();
+    SYS_DISPATCH_BYTE(g_AreaClimbFollowerStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801BD83C */

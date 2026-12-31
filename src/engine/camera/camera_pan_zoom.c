@@ -6,7 +6,7 @@
 /* Runs the pan mode of the current type 0x31 actor, then asks for two camera refreshes. */
 /* func_8019AC34 */
 MATCH void Camera_PanZoomUpdate(void) {
-    g_CameraZoomPanModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_CameraZoomPanModeHandlers, SELF(Actor)->header.mode);
     g_AreaCameraRefreshCount = 2;
 }
 
