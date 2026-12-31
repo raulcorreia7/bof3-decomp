@@ -602,7 +602,7 @@ MATCH static void Area_LighthouseTrailPush(void) {
     slot        = AREA_LIGHTHOUSE_TRAIL->slots;
     slot->pos.x = SELF(Actor)->pos.x.fixed;
     slot->pos.y = SELF(Actor)->pos.y.fixed;
-    slot->pos.z = SELF(Actor)->pos.z.fixed + Port_ShlI32(rsin((u16) ~(g_FrameCount << 7)), 10);
+    slot->pos.z = SELF(Actor)->pos.z.fixed + Shl32(rsin((u16) ~(g_FrameCount << 7)), 10);
     slot->angle = g_AreaLighthouseTrailAngle;
     if (g_AreaLighthouseTrailSpinActive != 0) {
         g_AreaLighthouseTrailAngle += 0x40;
@@ -613,8 +613,8 @@ MATCH static void Area_LighthouseTrailPush(void) {
 
     i = 0;
     do {
-        cos = Port_ShlI32(rcos(slot->angle), 3);
-        sin = Port_ShlI32(rsin(slot->angle), 11);
+        cos = Shl32(rcos(slot->angle), 3);
+        sin = Shl32(rsin(slot->angle), 11);
         setVector(&slot->edges[0], slot->pos.x, slot->pos.y + cos, slot->pos.z + sin);
         setVector(&slot->edges[1], slot->pos.x, slot->pos.y - cos, slot->pos.z - sin);
         i++;

@@ -177,8 +177,8 @@ MATCH static void Area_TowerDrawBridgeQuads(s32 depth, s32 color) {
          * three-half-cell inset, which has no name in the tree. */
         vectors[0].vx = vectors[2].vx = (g_AreaMomoTowerOutsideQuadCells[i].x << 7) - 0x40C0;
         vectors[0].vy = vectors[1].vy = (g_AreaMomoTowerOutsideQuadCells[i].y << 7) - 0x40C0;
-        vectors[1].vx = vectors[3].vx = Port_ShlI32(g_AreaMomoTowerOutsideQuadCells[i].x - 0x80, 7) | AREA_CELL_HALF;
-        vectors[2].vy = vectors[3].vy = Port_ShlI32(g_AreaMomoTowerOutsideQuadCells[i].y - 0x80, 7) | AREA_CELL_HALF;
+        vectors[1].vx = vectors[3].vx = Shl32(g_AreaMomoTowerOutsideQuadCells[i].x - 0x80, 7) | AREA_CELL_HALF;
+        vectors[2].vy = vectors[3].vy = Shl32(g_AreaMomoTowerOutsideQuadCells[i].y - 0x80, 7) | AREA_CELL_HALF;
         vectors[0].vz = vectors[1].vz = vectors[2].vz = vectors[3].vz = depth;
         RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1,
                       (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);

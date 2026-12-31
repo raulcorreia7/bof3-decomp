@@ -232,9 +232,9 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
               Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               Port_ReadLE16(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
     RotTrans(&rot, &trans, &flags);
-    out[0] = Port_ShlI32(trans.vx, 9);
-    out[1] = Port_ShlI32(trans.vy, 9);
-    out[2] = -Port_ShlI32(trans.vz, 1);
+    out[0] = Shl32(trans.vx, 9);
+    out[1] = Shl32(trans.vy, 9);
+    out[2] = -Shl32(trans.vz, 1);
     PopMatrix();
 }
 
@@ -267,10 +267,10 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     if ((SELF(Actor)->args[0] + SELF(Actor)->args[1]) == 0) {
         g_CurrentActor->walk_dest_x =
             SELF(Actor)->pos.x.fixed +
-            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
+            Shl32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].x, 1) * (distance & BYTE_MASK);
         g_CurrentActor->walk_dest_y =
             SELF(Actor)->pos.y.fixed +
-            Port_ShlI32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
+            Shl32(g_FacingStepOffsets[SELF(Actor)->direction & 0x7].y, 1) * (distance & BYTE_MASK);
         if ((ease_in & BYTE_MASK) != 0) {
             SELF(Actor)->args[0] = step_x >> ShiftMask(distance & BYTE_MASK);
             SELF(Actor)->args[1] = step_y >> ShiftMask(distance & BYTE_MASK);

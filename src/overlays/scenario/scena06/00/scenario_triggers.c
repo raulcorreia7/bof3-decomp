@@ -271,7 +271,7 @@ MATCH s8 Scene_FlyJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
-            Port_OnZeroSpeedScale(g_RouteSpeedScale, ((Actor*)entry)->vars[1], ROUTE_SPEED_SCALE_COUNT, {
+            Port_OnZeroEntry(g_RouteSpeedScale, ((Actor*)entry)->vars[1], ROUTE_SPEED_SCALE_COUNT, {
                 Actor_ApplyVelocity();
                 SELF(Actor)->vars[1] = 2;
                 return 1;

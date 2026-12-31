@@ -205,13 +205,13 @@ MATCH static void Master_Enroll(void) {
     u8* edp;
 
     if (g_MenuMasterBannerLock != 0) {
-        Port_ReturnIfOutOfBounds(g_SceneEventState.selection, ARRAY_COUNT(s_MenuMasterMessageIds));
+        ReturnIfOob(g_SceneEventState.selection, ARRAY_COUNT(s_MenuMasterMessageIds));
         MESSAGE_START_WAIT((s16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_FAREWELL));
         g_MenuMasterStep    = MASTER_STEP_APPLY_MODE;
         g_MenuMasterSubStep = 0;
     } else {
-        Port_ReturnIfOutOfBounds(g_MenuMasterCursor, BATTLE_PARTY_CHARACTERS_COUNT);
-        Port_ReturnIfOutOfBounds(g_SceneEventState.selection, ARRAY_COUNT(s_MenuMasterStats));
+        ReturnIfOob(g_MenuMasterCursor, BATTLE_PARTY_CHARACTERS_COUNT);
+        ReturnIfOob(g_SceneEventState.selection, ARRAY_COUNT(s_MenuMasterStats));
         i = 0;
         do {
             /* FAKE: shift form avoids the phantom stack slot * 0x140 allocates. */

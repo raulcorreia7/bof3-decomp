@@ -251,12 +251,12 @@ void Area_ScrollUpdateWalk(void);
 void Area_SetWalkVelocity(void);
 
 /* Tests a scene-part visibility condition and converts cell coordinates into centered 128-unit world offsets. */
-#define AREA_CHECK_PARTS_ORIGIN(parts, ox, oy)                          \
-    if ((Port_ShlI32(Area_TestCondition((parts)->head.id), 24)) == 0) { \
-        return;                                                         \
-    }                                                                   \
-    (ox) = Port_ShlI32((ox) - 0x80, 7);                                 \
-    (oy) = Port_ShlI32((oy) - 0x80, 7)
+#define AREA_CHECK_PARTS_ORIGIN(parts, ox, oy)                    \
+    if ((Shl32(Area_TestCondition((parts)->head.id), 24)) == 0) { \
+        return;                                                   \
+    }                                                             \
+    (ox) = Shl32((ox) - 0x80, 7);                                 \
+    (oy) = Shl32((oy) - 0x80, 7)
 
 /* Decrement the actor timer and run Actor_MovementUpdate until it reaches zero, then invoke on_expire. */
 static inline void Area_StepActorTimer(Actor* work, Callback on_expire) {

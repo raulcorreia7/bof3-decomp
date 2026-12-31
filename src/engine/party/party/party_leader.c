@@ -158,7 +158,7 @@ MATCH void Party_LeaderWalk(void) {
         return;
         {
         case_0:
-            if ((Port_ShlI32(Area_GetActorFacingStepX(), 0x18)) != 0) {
+            if ((Shl32(Area_GetActorFacingStepX(), 0x18)) != 0) {
                 g_Game.current->u.field.mode.value = 0;
                 Actor_RequestRoute(SELF(Actor)->direction);
                 goto next_step;

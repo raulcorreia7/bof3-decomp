@@ -154,7 +154,7 @@ MATCH void Scene_BeamUpdate(void) {
     SELF(Actor)->pos.x.fixed = g_PartyActors[1].pos.x.fixed + to.vx;
     SELF(Actor)->pos.y.fixed = g_PartyActors[1].pos.y.fixed + to.vy;
     SELF(Actor)->pos.z.fixed = g_PartyActors[1].pos.z.fixed + to.vz;
-    SELF(Actor)->vel.x       = g_PartyActors[1].pos.x.fixed + to.vx - Port_ShlI32((s16)SELF(Actor)->screen_x, 15);
+    SELF(Actor)->vel.x       = g_PartyActors[1].pos.x.fixed + to.vx - Shl32((s16)SELF(Actor)->screen_x, 15);
     SELF(Actor)->vel.y       = g_PartyActors[1].pos.y.fixed + to.vy;
     SELF(Actor)->vel.z       = g_PartyActors[1].pos.z.fixed + to.vz;
     Scene_DrawBeamLine(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->vel.x, 0x40);

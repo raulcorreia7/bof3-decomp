@@ -128,7 +128,7 @@ MATCH void Party_FollowerWalk(void) {
                     }
                     return;
                 case_a:
-                    if ((Port_ShlI32(Area_GetActorFacingStepX(), 0x18)) != 0) {
+                    if ((Shl32(Area_GetActorFacingStepX(), 0x18)) != 0) {
                         Script_Request(SELF(Actor)->direction);
                         temp7              = SELF(Actor);
                         temp7->header.step = 0;

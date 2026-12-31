@@ -24,7 +24,7 @@ MATCH void Actor_Clear(void) {
 
 /* func_801960C0 */
 MATCH void Actor_Free(u8 record_index) {
-    Port_ReturnIfOutOfBounds(record_index, ACTOR_SLOT_COUNT);
+    ReturnIfOob(record_index, ACTOR_SLOT_COUNT);
     Port_ZeroBytes(&g_SpawnedActors[record_index], sizeof(g_SpawnedActors[record_index]));
     g_SpawnedActors[record_index].header.flags = 0;
     g_SpawnedActors[record_index].header.mode  = 0;

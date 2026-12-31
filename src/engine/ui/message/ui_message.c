@@ -431,11 +431,12 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[Port_ClampS32(
-                            g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2)];
+                        chan[MS_DELTA(flags, count)] =
+                            g_UIMessageSpeedDelays[ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2)];
                     } else {
-                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays
-                            [Port_ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) + 1];
+                        chan[MS_DELTA(flags, count)] =
+                            g_UIMessageSpeedDelays[ClampS32(g_SaveData.message_speed, 0, UI_MESSAGE_SPEED_COUNT - 2) +
+                                                   1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
                         chan[MS_DELTA(flags, count)] = 3;
