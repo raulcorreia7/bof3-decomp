@@ -288,8 +288,12 @@ AREA_NAMES: tuple[str, ...] = (
 # Per-encounter canonical arena, party, and target metadata derived from scenario triggers
 # and verified against retail PSX_ARENA_ENCOUNTER records.
 # Tuple layout:
-#   (area_id, label, tier, origin_x, origin_y, camera_yaw, scroll_mode_override,
+#   (area_id, label, tier, origin_x, origin_y, camera_offset_y, scroll_mode_override,
 #    era, party_members, recommended_level, enemies, notes)
+# Note: camera_offset_y is a signed s16 preview-staging vertical view-matrix translation
+# offset (g_AreaCameraOffsetY / g_AreaCameraMotion.offset_y, applied as
+# g_CameraMatrix.t[1] = trans.vy + g_AreaCameraOffsetY in
+# src/engine/camera/camera_update.c:Camera_Update), not a camera rotation angle.
 SCRIPTED_ENCOUNTER_SPECS: dict[int, tuple] = {
     1: (
         24,
@@ -1131,7 +1135,7 @@ ABILITY_SHOWCASE_OVERRIDES: dict[int, dict[str, object]] = {
         "canonical_encounter_id": 28,
         "fallback_open_encounter_id": 47,
         "target_side": "party",
-        "notes": "Enemy-only Gazer beam (Lighthouse Inside, area 77, origin 46.0/6.0 yaw 229). BMagic_EyeBeamStart offsets origin by (+0x14000, 0, +0x2C0<<16) from target.party->pos and sweeps +X; tight indoor rooms such as area 2 clip the beam off-screen.",
+        "notes": "Enemy-only Gazer beam (Lighthouse Inside, area 77, origin 46.0/6.0 camera_offset_y 229). BMagic_EyeBeamStart offsets origin by (+0x14000, 0, +0x2C0<<16) from target.party->pos and sweeps +X; tight indoor rooms such as area 2 clip the beam off-screen.",
     },
     151: {
         "source": "dragon",
@@ -1582,6 +1586,70 @@ def _find_party_archive_slot(
     raise RuntimeError(f"No g_PartyArchiveMembers slot contains party {members}")
 
 
+def _parse_camera_defaults(root: Path) -> dict[str, object]:
+    """Parse retail default g_AreaCameraAngle and verify g_AreaCameraOffsetY formula."""
+    math_h = _strip_comments((root / "include/sys/math.h").read_text(encoding="utf-8"))
+    one_m = re.search(r"#\s*define\s+ONE\s+(\d+)\b", math_h)
+    one = int(one_m.group(1), 0) if one_m else 4096
+    angle_consts: dict[str, int] = {
+        "ONE": one,
+        "ANGLE_45": one // 8,
+        "ANGLE_90": one // 4,
+        "ANGLE_180": one // 2,
+        "ANGLE_270": (one * 3) // 4,
+    }
+
+    def eval_angle(tok: str) -> int:
+        token = tok.strip()
+        if token in angle_consts:
+            return angle_consts[token]
+        return int(token, 0)
+
+    cell_c = _strip_comments(
+        (root / "src/engine/area/map/area_cell.c").read_text(encoding="utf-8")
+    )
+    m_vec = re.search(
+        r"setVector\s*\(\s*&g_AreaCameraAngle\s*,\s*([^,]+),\s*([^,]+),\s*([^)]+)\)",
+        cell_c,
+    )
+    if not m_vec:
+        raise RuntimeError(
+            "Could not parse setVector(&g_AreaCameraAngle, ...) in area_cell.c"
+        )
+    vx, vy, vz = (eval_angle(m_vec.group(i)) for i in (1, 2, 3))
+
+    cam_c = _strip_comments(
+        (root / "src/engine/camera/camera_update.c").read_text(encoding="utf-8")
+    )
+    formula = "g_CameraMatrix.t[1] = trans.vy + g_AreaCameraOffsetY"
+    if not re.search(
+        r"g_CameraMatrix\.t\[1\]\s*=\s*trans\.vy\s*\+\s*g_AreaCameraOffsetY\s*;",
+        cam_c,
+    ):
+        raise RuntimeError(
+            "Could not verify g_AreaCameraOffsetY translation formula in camera_update.c"
+        )
+
+    return {
+        "angle": {
+            "source": "src/engine/area/map/area_cell.c:Area_InitMapRenderer",
+            "units": "psx_4096_per_turn",
+            "vx": vx,
+            "vy": vy,
+            "vz": vz,
+        },
+        "camera_offset_y": {
+            "c_symbol": "g_AreaCameraOffsetY",
+            "field": "g_AreaCameraMotion.offset_y",
+            "formula": formula,
+            "retail_default": 0,
+            "source": "src/engine/camera/camera_update.c:Camera_Update",
+            "type": "s16",
+            "units": "psx_view_matrix_y",
+        },
+    }
+
+
 def build_encounter_table(root: Path | None = None) -> dict[str, object]:
     root = Path(root) if root is not None else Path(repo_layout().root)
     iso_paths = _parse_disc_iso_paths(root)
@@ -1613,7 +1681,7 @@ def build_encounter_table(root: Path | None = None) -> dict[str, object]:
             tier,
             origin_x,
             origin_y,
-            camera_yaw,
+            camera_offset_y,
             scroll_mode_override,
             era,
             members,
@@ -1646,7 +1714,7 @@ def build_encounter_table(root: Path | None = None) -> dict[str, object]:
                     "boss_archive_id": boss_archive_id,
                     "boss_emi_path": boss_emi_path,
                     "boss_slot": boss_slot,
-                    "camera_yaw": camera_yaw,
+                    "camera_offset_y": camera_offset_y,
                     "enemy_group": enemy_group,
                     "option_flags": option_flags,
                     "options": options,
@@ -1711,15 +1779,18 @@ def build_encounter_table(root: Path | None = None) -> dict[str, object]:
     ]
 
     abilities = _parse_abilities(root, iso_paths)
+    camera_defaults = _parse_camera_defaults(root)
 
     return {
         "abilities": abilities,
         "areas": areas,
         "boss_roster": list(BOSS_ROSTER),
+        "camera_defaults": camera_defaults,
         "encounters": encounters,
         "party_archives": party_archives,
         "provenance": {
             "preview_staging_defaults": [
+                "encounters[*].battle_arena.camera_offset_y",
                 "encounters[*].party",
                 "encounters[*].target.default_enemy_slot",
                 "abilities[*].canonical_encounter_id",
@@ -1727,8 +1798,9 @@ def build_encounter_table(root: Path | None = None) -> dict[str, object]:
                 "abilities[*].fallback_open_encounter_id",
             ],
             "retail_decomp_tables": [
+                "camera_defaults",
                 "encounters[*].field_area",
-                "encounters[*].battle_arena",
+                "encounters[*].battle_arena (except camera_offset_y)",
                 "boss_roster",
                 "party_archives",
                 "areas",

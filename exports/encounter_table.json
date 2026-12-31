@@ -3196,7 +3196,7 @@
       "fallback_open_encounter_id": 47,
       "id": 150,
       "name": "Eye Beam",
-      "notes": "Enemy-only Gazer beam (Lighthouse Inside, area 77, origin 46.0/6.0 yaw 229). BMagic_EyeBeamStart offsets origin by (+0x14000, 0, +0x2C0<<16) from target.party->pos and sweeps +X; tight indoor rooms such as area 2 clip the beam off-screen.",
+      "notes": "Enemy-only Gazer beam (Lighthouse Inside, area 77, origin 46.0/6.0 camera_offset_y 229). BMagic_EyeBeamStart offsets origin by (+0x14000, 0, +0x2C0<<16) from target.party->pos and sweeps +X; tight indoor rooms such as area 2 clip the beam off-screen.",
       "source": "enemy_only",
       "target_flags": "ABILITY_TARGET_ONE_ENEMY_UNK_3",
       "target_scope": "single_enemy",
@@ -6358,13 +6358,31 @@
     54,
     55
   ],
+  "camera_defaults": {
+    "angle": {
+      "source": "src/engine/area/map/area_cell.c:Area_InitMapRenderer",
+      "units": "psx_4096_per_turn",
+      "vx": -682,
+      "vy": 0,
+      "vz": 512
+    },
+    "camera_offset_y": {
+      "c_symbol": "g_AreaCameraOffsetY",
+      "field": "g_AreaCameraMotion.offset_y",
+      "formula": "g_CameraMatrix.t[1] = trans.vy + g_AreaCameraOffsetY",
+      "retail_default": 0,
+      "source": "src/engine/camera/camera_update.c:Camera_Update",
+      "type": "s16",
+      "units": "psx_view_matrix_y"
+    }
+  },
   "encounters": [
     {
       "battle_arena": {
         "boss_archive_id": 435,
         "boss_emi_path": "BIN/BOSS/BOSS001.EMI",
         "boss_slot": 4,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 4,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6427,7 +6445,7 @@
         "boss_archive_id": 436,
         "boss_emi_path": "BIN/BOSS/BOSS002.EMI",
         "boss_slot": 1,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6491,7 +6509,7 @@
         "boss_archive_id": 436,
         "boss_emi_path": "BIN/BOSS/BOSS002.EMI",
         "boss_slot": 1,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6555,7 +6573,7 @@
         "boss_archive_id": 437,
         "boss_emi_path": "BIN/BOSS/BOSS004.EMI",
         "boss_slot": 2,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6616,7 +6634,7 @@
         "boss_archive_id": 437,
         "boss_emi_path": "BIN/BOSS/BOSS004.EMI",
         "boss_slot": 2,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6677,7 +6695,7 @@
         "boss_archive_id": 437,
         "boss_emi_path": "BIN/BOSS/BOSS004.EMI",
         "boss_slot": 2,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 5,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6738,7 +6756,7 @@
         "boss_archive_id": 438,
         "boss_emi_path": "BIN/BOSS/BOSS007.EMI",
         "boss_slot": 3,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6800,7 +6818,7 @@
         "boss_archive_id": 439,
         "boss_emi_path": "BIN/BOSS/BOSS008.EMI",
         "boss_slot": 5,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6863,7 +6881,7 @@
         "boss_archive_id": 439,
         "boss_emi_path": "BIN/BOSS/BOSS008.EMI",
         "boss_slot": 5,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6926,7 +6944,7 @@
         "boss_archive_id": 439,
         "boss_emi_path": "BIN/BOSS/BOSS008.EMI",
         "boss_slot": 5,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 5,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -6989,7 +7007,7 @@
         "boss_archive_id": 439,
         "boss_emi_path": "BIN/BOSS/BOSS008.EMI",
         "boss_slot": 5,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 4,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7053,7 +7071,7 @@
         "boss_archive_id": 440,
         "boss_emi_path": "BIN/BOSS/BOSS012.EMI",
         "boss_slot": 6,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7116,7 +7134,7 @@
         "boss_archive_id": 441,
         "boss_emi_path": "BIN/BOSS/BOSS013.EMI",
         "boss_slot": 7,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7183,7 +7201,7 @@
         "boss_archive_id": 442,
         "boss_emi_path": "BIN/BOSS/BOSS014.EMI",
         "boss_slot": 8,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7247,7 +7265,7 @@
         "boss_archive_id": 443,
         "boss_emi_path": "BIN/BOSS/BOSS015.EMI",
         "boss_slot": 9,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7310,7 +7328,7 @@
         "boss_archive_id": 441,
         "boss_emi_path": "BIN/BOSS/BOSS013.EMI",
         "boss_slot": 7,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7373,7 +7391,7 @@
         "boss_archive_id": 444,
         "boss_emi_path": "BIN/BOSS/BOSS017.EMI",
         "boss_slot": 10,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7438,7 +7456,7 @@
         "boss_archive_id": 445,
         "boss_emi_path": "BIN/BOSS/BOSS018.EMI",
         "boss_slot": 11,
-        "camera_yaw": 100,
+        "camera_offset_y": 100,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7501,7 +7519,7 @@
         "boss_archive_id": 446,
         "boss_emi_path": "BIN/BOSS/BOSS019.EMI",
         "boss_slot": 12,
-        "camera_yaw": 100,
+        "camera_offset_y": 100,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7564,7 +7582,7 @@
         "boss_archive_id": 447,
         "boss_emi_path": "BIN/BOSS/BOSS020.EMI",
         "boss_slot": 13,
-        "camera_yaw": 100,
+        "camera_offset_y": 100,
         "enemy_group": 5,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7627,7 +7645,7 @@
         "boss_archive_id": 448,
         "boss_emi_path": "BIN/BOSS/BOSS021.EMI",
         "boss_slot": 14,
-        "camera_yaw": 100,
+        "camera_offset_y": 100,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7693,7 +7711,7 @@
         "boss_archive_id": 449,
         "boss_emi_path": "BIN/BOSS/BOSS022.EMI",
         "boss_slot": 15,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7755,7 +7773,7 @@
         "boss_archive_id": 450,
         "boss_emi_path": "BIN/BOSS/BOSS023.EMI",
         "boss_slot": 16,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7821,7 +7839,7 @@
         "boss_archive_id": 451,
         "boss_emi_path": "BIN/BOSS/BOSS024.EMI",
         "boss_slot": 17,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7885,7 +7903,7 @@
         "boss_archive_id": 452,
         "boss_emi_path": "BIN/BOSS/BOSS025.EMI",
         "boss_slot": 18,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -7946,7 +7964,7 @@
         "boss_archive_id": 452,
         "boss_emi_path": "BIN/BOSS/BOSS025.EMI",
         "boss_slot": 18,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8007,7 +8025,7 @@
         "boss_archive_id": 453,
         "boss_emi_path": "BIN/BOSS/BOSS027.EMI",
         "boss_slot": 19,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8068,7 +8086,7 @@
         "boss_archive_id": 454,
         "boss_emi_path": "BIN/BOSS/BOSS028.EMI",
         "boss_slot": 20,
-        "camera_yaw": 229,
+        "camera_offset_y": 229,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8131,7 +8149,7 @@
         "boss_archive_id": 455,
         "boss_emi_path": "BIN/BOSS/BOSS029.EMI",
         "boss_slot": 21,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8194,7 +8212,7 @@
         "boss_archive_id": 456,
         "boss_emi_path": "BIN/BOSS/BOSS030.EMI",
         "boss_slot": 22,
-        "camera_yaw": 142,
+        "camera_offset_y": 142,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8259,7 +8277,7 @@
         "boss_archive_id": 457,
         "boss_emi_path": "BIN/BOSS/BOSS031.EMI",
         "boss_slot": 23,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8321,7 +8339,7 @@
         "boss_archive_id": 458,
         "boss_emi_path": "BIN/BOSS/BOSS032.EMI",
         "boss_slot": 24,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8386,7 +8404,7 @@
         "boss_archive_id": 459,
         "boss_emi_path": "BIN/BOSS/BOSS033.EMI",
         "boss_slot": 25,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8449,7 +8467,7 @@
         "boss_archive_id": 460,
         "boss_emi_path": "BIN/BOSS/BOSS034.EMI",
         "boss_slot": 26,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8514,7 +8532,7 @@
         "boss_archive_id": 461,
         "boss_emi_path": "BIN/BOSS/BOSS035.EMI",
         "boss_slot": 27,
-        "camera_yaw": 96,
+        "camera_offset_y": 96,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8577,7 +8595,7 @@
         "boss_archive_id": 462,
         "boss_emi_path": "BIN/BOSS/BOSS036.EMI",
         "boss_slot": 28,
-        "camera_yaw": 45,
+        "camera_offset_y": 45,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8641,7 +8659,7 @@
         "boss_archive_id": 463,
         "boss_emi_path": "BIN/BOSS/BOSS037.EMI",
         "boss_slot": 29,
-        "camera_yaw": 48,
+        "camera_offset_y": 48,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8701,7 +8719,7 @@
         "boss_archive_id": 464,
         "boss_emi_path": "BIN/BOSS/BOSS038.EMI",
         "boss_slot": 30,
-        "camera_yaw": 180,
+        "camera_offset_y": 180,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8767,7 +8785,7 @@
         "boss_archive_id": 436,
         "boss_emi_path": "BIN/BOSS/BOSS002.EMI",
         "boss_slot": 1,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8832,7 +8850,7 @@
         "boss_archive_id": 465,
         "boss_emi_path": "BIN/BOSS/BOSS040.EMI",
         "boss_slot": 31,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8896,7 +8914,7 @@
         "boss_archive_id": 460,
         "boss_emi_path": "BIN/BOSS/BOSS034.EMI",
         "boss_slot": 26,
-        "camera_yaw": 40,
+        "camera_offset_y": 40,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -8960,7 +8978,7 @@
         "boss_archive_id": 466,
         "boss_emi_path": "BIN/BOSS/BOSS042.EMI",
         "boss_slot": 38,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9023,7 +9041,7 @@
         "boss_archive_id": 462,
         "boss_emi_path": "BIN/BOSS/BOSS036.EMI",
         "boss_slot": 28,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9086,7 +9104,7 @@
         "boss_archive_id": 464,
         "boss_emi_path": "BIN/BOSS/BOSS038.EMI",
         "boss_slot": 30,
-        "camera_yaw": 132,
+        "camera_offset_y": 132,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9150,7 +9168,7 @@
         "boss_archive_id": 469,
         "boss_emi_path": "BIN/BOSS/BOSS049.EMI",
         "boss_slot": 32,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9213,7 +9231,7 @@
         "boss_archive_id": 467,
         "boss_emi_path": "BIN/BOSS/BOSS046.EMI",
         "boss_slot": 39,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9280,7 +9298,7 @@
         "boss_archive_id": 468,
         "boss_emi_path": "BIN/BOSS/BOSS047.EMI",
         "boss_slot": 40,
-        "camera_yaw": 126,
+        "camera_offset_y": 126,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9343,7 +9361,7 @@
         "boss_archive_id": 451,
         "boss_emi_path": "BIN/BOSS/BOSS024.EMI",
         "boss_slot": 17,
-        "camera_yaw": 30,
+        "camera_offset_y": 30,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9408,7 +9426,7 @@
         "boss_archive_id": 469,
         "boss_emi_path": "BIN/BOSS/BOSS049.EMI",
         "boss_slot": 32,
-        "camera_yaw": 45,
+        "camera_offset_y": 45,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9472,7 +9490,7 @@
         "boss_archive_id": 470,
         "boss_emi_path": "BIN/BOSS/BOSS050.EMI",
         "boss_slot": 33,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9535,7 +9553,7 @@
         "boss_archive_id": 471,
         "boss_emi_path": "BIN/BOSS/BOSS051.EMI",
         "boss_slot": 34,
-        "camera_yaw": 62,
+        "camera_offset_y": 62,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9599,7 +9617,7 @@
         "boss_archive_id": 472,
         "boss_emi_path": "BIN/BOSS/BOSS052.EMI",
         "boss_slot": 35,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9664,7 +9682,7 @@
         "boss_archive_id": 465,
         "boss_emi_path": "BIN/BOSS/BOSS040.EMI",
         "boss_slot": 31,
-        "camera_yaw": 0,
+        "camera_offset_y": 0,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9728,7 +9746,7 @@
         "boss_archive_id": 473,
         "boss_emi_path": "BIN/BOSS/BOSS054.EMI",
         "boss_slot": 36,
-        "camera_yaw": 33,
+        "camera_offset_y": 33,
         "enemy_group": 6,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -9792,7 +9810,7 @@
         "boss_archive_id": 474,
         "boss_emi_path": "BIN/BOSS/BOSS055.EMI",
         "boss_slot": 37,
-        "camera_yaw": 230,
+        "camera_offset_y": 230,
         "enemy_group": 7,
         "option_flags": [
           "BATTLE_OPT_KEEP_CAMERA",
@@ -10104,6 +10122,7 @@
   ],
   "provenance": {
     "preview_staging_defaults": [
+      "encounters[*].battle_arena.camera_offset_y",
       "encounters[*].party",
       "encounters[*].target.default_enemy_slot",
       "abilities[*].canonical_encounter_id",
@@ -10111,8 +10130,9 @@
       "abilities[*].fallback_open_encounter_id"
     ],
     "retail_decomp_tables": [
+      "camera_defaults",
       "encounters[*].field_area",
-      "encounters[*].battle_arena",
+      "encounters[*].battle_arena (except camera_offset_y)",
       "boss_roster",
       "party_archives",
       "areas",
