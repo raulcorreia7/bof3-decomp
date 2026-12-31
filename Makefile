@@ -20,7 +20,7 @@ CMAKE := cmake
 CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS) $(if $(1),--target $(1)) -- -l $(LOAD_LIMIT)
 
-.PHONY: help setup sync doctor build check check-fast gate test format lint clean distclean \
+.PHONY: help setup sync doctor build check check-fast gate test format format-check lint clean distclean \
   archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
 
 help: ## List the targets (default).
@@ -87,6 +87,9 @@ test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --
 
 format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 	tools/format.sh $(if $(filter 1,$(CHECK)),--check)
+
+format-check: ## Verify formatting across C, Python, TOML and Markdown.
+	$(MAKE) format CHECK=1
 
 lint: ## Verify formatting, include layers, seam hygiene, and branch hygiene.
 	tools/format.sh --check

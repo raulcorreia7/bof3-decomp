@@ -37,7 +37,12 @@ def test_parallel_ci_always_validates_docs_and_splits_jobs() -> None:
     doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     triggers = doc.get("on", doc.get(True))
     assert "paths-ignore" not in triggers["pull_request"]
-    assert triggers["pull_request"]["types"] == ["labeled"]
+    assert triggers["pull_request"]["types"] == [
+        "opened",
+        "synchronize",
+        "reopened",
+        "labeled",
+    ]
     assert "workflow_dispatch" in triggers and "workflow_call" in triggers
 
     changes_job = doc["jobs"]["changes"]
@@ -55,14 +60,7 @@ def test_parallel_ci_always_validates_docs_and_splits_jobs() -> None:
 
     checks_steps = doc["jobs"]["checks"]["steps"]
     dprint_action = next(s for s in checks_steps if "dprint/check@" in str(s))
-    assert dprint_action.get("if") == "runner.environment != 'self-hosted'"
-    dprint_local = next(
-        s
-        for s in checks_steps
-        if s.get("name") == "Check formatting with the preinstalled dprint"
-    )
-    assert dprint_local.get("if") == "runner.environment == 'self-hosted'"
-    assert "docs_only" not in dprint_local["if"]
+    assert "if" not in dprint_action
     no_sdk = next(s for s in checks_steps if "No SDK object in the tree" in str(s))
     assert "if" not in no_sdk
 

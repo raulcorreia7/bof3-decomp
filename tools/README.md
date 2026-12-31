@@ -12,6 +12,7 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 - List every image's C sources with no disc: `tools/build/emit_units.py [--output FILE]`
 - Describe every image with no disc: `tools/build/emit_images.py --output-dir DIR`
 - Export or verify the port manifest: `tools/build/port_manifest.py --check`
+- Export or verify the canonical encounter table: `tools/build/encounter_table.py --check`
 - Run every check before a push: `cmake --build build/cmake --target pre-push` ([pre-push](#pre-push))
 - Compare one function with retail: `tools/match.sh <target>@0x<ADDR>`
 - Rename a function or global everywhere: `tools/build/symbol.py rename OLD NEW` ([naming](../docs/naming.md))
