@@ -70,6 +70,7 @@ MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
     s32 pos_y;
     s16 result;
 
+    ReturnIfOob(route & BYTE_MASK, FACING_COUNT);
     masked = route & BYTE_MASK;
     slot   = route & BYTE_MASK;
     rate   = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, sub->move_mode, 0);
@@ -210,7 +211,12 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     MATRIX  matrix;
     s32     flags;
     u16     world;
+    PORT(AreaLoad* area = (AreaLoad*)AREA_LOAD_AT(g_GameArea.area_id);)
 
+    ReturnIfNull(out);
+    PORT(out[0] = out[1] = out[2] = 0;)
+    ReturnIfNull(area);
+    ReturnIfNull(area->route_points);
     PushMatrix();
     setVector(&rot, SELF(Actor)->angle.x, SELF(Actor)->angle.y, SELF(Actor)->angle.z);
     RotMatrix(&rot, &matrix);
@@ -285,7 +291,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
     delta = SELF(Actor)->vel.y;
     if (SELF(Actor)->vars[3] == 0x0A) {
         pos_x = SELF(Actor)->pos.x.fixed;
-        slot  = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
+        slot  = ((u32)(ACTOR_TURN_SLOT(g_CurrentActor) * 8)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) ||
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);

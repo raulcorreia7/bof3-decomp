@@ -202,18 +202,20 @@ MATCH void Scene_InitBeydStats(void) {
 
 /* func_801FD34C */
 MATCH s8 Scene_StepJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+    ReturnValueIfOob(SELF(Actor)->vars[1], SCENA06_JUMP_CALLBACKS_COUNT, 0);
+    ReturnValueIfNull(entry, 0);
     return g_SceneJumpCallbacks[SELF(Actor)->vars[1]](entry, dir_x, dir_y, vz_start, vz_delta, landing_script, flags);
 }
 
 /* func_801FD3BC */
-MATCH s8 Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 Scene_InitJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     u8  size;
     s32 abs_x;
     s32 abs_y;
     u8  span;
 
-    ReturnValueIfOob(entry->vars[1], ROUTE_SPEED_SCALE_COUNT, 0);
-    size = g_RouteSpeedScale[entry->vars[1]];
+    ReturnValueIfOob(((Actor*)entry)->vars[1], ROUTE_SPEED_SCALE_COUNT, 0);
+    size = g_RouteSpeedScale[((Actor*)entry)->vars[1]];
     if (size == 0) {
         return 0;
     }
@@ -243,7 +245,7 @@ MATCH s8 Scene_InitJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 
 }
 
 /* func_801FD568 */
-MATCH s8 Scene_FlyJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 Scene_FlyJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     Actor* work;
     s32    speed;
     s16    height;
@@ -269,12 +271,12 @@ MATCH s8 Scene_FlyJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
-            Port_OnZeroSpeedScale(g_RouteSpeedScale, entry->vars[1], ROUTE_SPEED_SCALE_COUNT, {
+            Port_OnZeroSpeedScale(g_RouteSpeedScale, ((Actor*)entry)->vars[1], ROUTE_SPEED_SCALE_COUNT, {
                 Actor_ApplyVelocity();
                 SELF(Actor)->vars[1] = 2;
                 return 1;
             });
-            SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[entry->vars[1]];
+            SELF(Actor)->counter = 0x10 / g_RouteSpeedScale[((Actor*)entry)->vars[1]];
             SELF(Actor)->param.value -= 1;
         } else {
             Actor_ApplyVelocity();
@@ -285,7 +287,7 @@ MATCH s8 Scene_FlyJumpMove(Actor* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 v
 }
 
 /* func_801FD748 */
-MATCH s8 Scene_LandJumpMove(s32 entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
+MATCH s8 Scene_LandJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags) {
     s16 distance;
     s16 z;
 

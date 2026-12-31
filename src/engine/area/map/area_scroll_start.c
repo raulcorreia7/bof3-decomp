@@ -9,6 +9,8 @@ MATCH void Area_SetFacingOffsetX(u8 route_index) {
     s32 x;
     s32 y;
 
+    ReturnIfOob(route_index, FACING_COUNT);
+    ReturnIfOob(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT);
     if ((route_index == 2) || (route_index == 6)) {
         g_AreaCameraSpeed = 4;
     } else {

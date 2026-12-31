@@ -6,9 +6,7 @@
 /* func_801BBE48 */
 MATCH void Party_UpdateFollower(void) {
     Party_RestoreFlashPalette();
-    /* Native builds skip the reserved follower modes instead of calling through NULL. */
-    ReturnIfNull(g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]);
-    g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_PartyFollowerModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801BBE98 */
@@ -53,8 +51,7 @@ MATCH void Party_FollowerStart(void) {
 
 /* func_801BBFB4 */
 MATCH void Party_FollowerRun(void) {
-    Callback handler = g_PartyFollowerStepHandlers[SELF(Actor)->header.step];
-    handler();
+    SYS_DISPATCH_BYTE(g_PartyFollowerStepHandlers, SELF(Actor)->header.step);
     Script_AnimStepLoop();
 }
 

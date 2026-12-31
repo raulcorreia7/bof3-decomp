@@ -10,6 +10,7 @@ MATCH void Actor_RequestRoute(u8 route_index) {
         return;
     }
     index = route_index * 2;
+    ReturnIfOob(index + 1, ROUTE_STEP_SCRATCH_COUNT);
     Script_Request(s_RouteStepScratch[index]);
     SELF(Actor)->mirror = s_RouteStepScratch[index + 1];
 }
@@ -37,7 +38,8 @@ MATCH void* Actor_FindExamineRecord(void) {
     Port_OnNull(run, return NULL);
     if (index < 0)
         return NULL;
-    work    = SELF(Actor);
+    work = SELF(Actor);
+    ReturnValueIfOob(work->direction, FACING_COUNT, NULL);
     /* Spelled run - -index: retail adds the scaled index before the base (&run[index] swaps the addu). */
     current = run - -index;
     for (; index >= 0; index--, current--) {

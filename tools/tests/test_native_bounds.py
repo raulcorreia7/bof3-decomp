@@ -72,6 +72,18 @@ uptr TestAddress(unsigned long address) {
 }
 
 static Actor actor;
+static int depth;
+void PushMatrix(void) { depth++; }
+void PopMatrix(void) { depth--; }
+MATRIX* RotMatrix(SVECTOR* v, MATRIX* m) { return m; }
+MATRIX* TransMatrix(MATRIX* m, VECTOR* v) { return m; }
+void SetRotMatrix(MATRIX* m) {}
+void SetTransMatrix(MATRIX* m) {}
+void RotTrans(SVECTOR* v, VECTOR* out, s32* flags) {
+    assert(depth == 1);
+    out->vx = v->vx; out->vy = v->vy; out->vz = v->vz;
+}
+
 static AreaLoad empty_area;
 static AreaLoad valid_area;
 static PartyMember current_member;
@@ -138,6 +150,8 @@ s32 Area_TestCellCodeAhead(u8 code) {
 int main(void) {
     TileRun run;
     ScriptState message = {0};
+    s32 offset[3] = {1, 2, 3};
+    u8 point[] = {1, 0, 0xFF, 0xFF, 2, 0};
     u8 callback = 7;
     u8* lists[] = {&callback};
 
@@ -171,6 +185,14 @@ int main(void) {
     COORD_FRAC(actor.pos.y) = 0;
     actor.voice_flags.scene_flag = 0;
 
+    g_GameArea.request_flags = AREA_LOAD_FLAG_WORLD_MAP;
+    s_RouteStepScratch[ROUTE_STEP_SCRATCH_COUNT - 1] = 1;
+    Actor_RequestRoute(ROUTE_STEP_SCRATCH_COUNT / 2 - 1);
+    assert(actor.mirror == 1);
+    Actor_RequestRoute(ROUTE_STEP_SCRATCH_COUNT / 2);
+    assert(actor.mirror == 1);
+    g_GameArea.request_flags = 0;
+
     empty_area.tile_runs = NULL;
     empty_area.last_run = 0;
     g_GameArea.area_id = 0;
@@ -189,6 +211,13 @@ int main(void) {
     valid_area.tile_runs = (u8*)&run;
     valid_area.last_run = 0;
     g_GameArea.area_id = 1;
+    actor.direction = FACING_COUNT;
+    assert(Actor_FindExamineRecord() == NULL);
+    Area_GetRoutePointOffset(offset, 0);
+    assert(offset[0] == 0 && offset[1] == 0 && offset[2] == 0);
+    valid_area.route_points = point;
+    Area_GetRoutePointOffset(offset, 255);
+    assert(depth == 0 && offset[0] == 512 && offset[1] == -512 && offset[2] == -4);
     actor.direction = 3;
     actor.header.mode = 2;
     actor.header.step = 5;
@@ -223,6 +252,8 @@ int main(void) {
     assert(Actor_FindExamineRecord() == NULL);
     g_GameArea.area_id = AREA_COUNT;
     assert(Actor_FindExamineRecord() == NULL);
+    Area_GetRoutePointOffset(offset, 1);
+    assert(depth == 0 && offset[0] == 0 && offset[1] == 0 && offset[2] == 0);
     g_GameArea.area_id = 0;
     g_GameRequest = GAME_REQUEST_IDLE;
     actor.header.step = 0;
@@ -309,6 +340,7 @@ def test_actor_find_examine_record_and_callers(
             "src/engine/state/mode/game_area_change.c",
         ],
         host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stdout + run.stderr
 
@@ -2258,6 +2290,100 @@ def test_scenario_row_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
             "src/engine/state/mode/game_scenario_update.c",
             "src/engine/state/scene/scene_run_scenario.c",
             "src/overlays/scenario/scena01/00/scenario_triggers.c",
+        ],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+
+_ROUTE_MOTION = """\
+#include <assert.h>
+#include "overlays/scenario/scena06/00/scenario_triggers.c"
+
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) { assert(address == SCRATCH_PAD); return (uptr)&scratch; }
+AreaCamera g_AreaCamera;
+AreaCameraMotion g_AreaCameraMotion;
+ScrollActor g_ScrollActor;
+Vec3S32 g_CameraOrbitOrigin, g_CameraOrbitStep;
+s32 g_CameraAngleStepFrames;
+const u8 g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT] = {0, 1, 2, 4, 8, 16};
+const Offset2 g_FacingOffsets[FACING_COUNT] = {[FACING_RIGHT] = {2048, 0}};
+s16 Area_HeightSample(s32 x, s32 y) { return 0; }
+s32 Area_HeightGet(s32 x, s32 y, u8 mode) { assert(mode < FACING_COUNT); return 0; }
+void Actor_ApplyVelocity(void) {}
+u32 Script_Request(u8 index) { return 0; }
+
+static int calls;
+static void climb(void) { calls++; }
+const Callback g_PartyLadderUpStepHandlers[PARTY_LADDER_UP_STEP_COUNT] = {climb};
+const Callback g_PartyLadderDownStepHandlers[PARTY_LADDER_DOWN_STEP_COUNT] = {climb};
+
+int main(void) {
+    Actor actor = {0};
+    Actor entry = {0};
+    ScriptState* route = &g_ScrollActor.script_state;
+    SELF_SET(&actor);
+
+    route->move_mode = 5;
+    assert(Camera_StepAngle(45, 2));
+    route->move_mode = 255;
+    assert(Camera_StepAngle(45, 2));
+    assert(!Camera_StepAngle(45, 2));
+    assert(g_AreaCamera.angle.vz == 512);
+    assert(!Camera_StepAngle(90, 1));
+    assert(g_AreaCamera.angle.vz == 1024);
+    route->move_mode = 3;
+    assert(!Camera_StepAngle(45, -1));
+    assert(g_AreaCamera.angle.vz == 512);
+
+    route->steps = 2;
+    Area_SetFacingOffsetX(FACING_RIGHT);
+    assert(g_PartyX == 65536 && g_AreaCameraSpeed == 32);
+    Area_SetFacingOffsetX(FACING_COUNT);
+    route->move_mode = 255;
+    Area_SetFacingOffsetX(FACING_RIGHT);
+    assert(g_PartyX == 65536);
+    route->move_mode = 3;
+    Area_MoveActorRoute(route, FACING_COUNT);
+    assert(actor.timer == 0);
+    Area_MoveActorRoute(route, FACING_RIGHT);
+    assert(actor.timer == 4 && actor.vel.x == 8192);
+
+    Party_LadderUpRun();
+    Party_LadderDownUpdate();
+    actor.vars[1] = 255;
+    Party_LadderUpRun();
+    Party_LadderDownUpdate();
+    assert(calls == 2);
+    assert(!Scene_StepJumpMove(&entry, 0, 0, 0, 0, GAME_NONE, 0));
+    actor.vars[1] = 0;
+    assert(!Scene_StepJumpMove(NULL, 0, 0, 0, 0, GAME_NONE, 0));
+    entry.vars[1] = 5;
+    assert(Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 1 && actor.counter == 1);
+    assert(Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 2);
+    assert(!Scene_StepJumpMove(&entry, 1, 0, 0, 0, GAME_NONE, 0));
+    assert(actor.vars[1] == 0);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires host gcc")
+def test_route_motion(tmp_path: Path, host_psyq_headers: Path) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "route-motion",
+        _ROUTE_MOTION,
+        [
+            "src/engine/camera/camera_turn.c",
+            "src/engine/area/map/area_scroll_start.c",
+            "src/engine/area/map/area_move_route.c",
+            "src/engine/party/party/party_script_walk.c",
+            "src/overlays/scenario/scena06/00/rhapala_dock.c",
         ],
         host_psyq_headers,
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],

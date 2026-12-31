@@ -108,8 +108,8 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
 
     scale     = 4;
     remaining = &g_CameraAngleStepFrames;
-    ReturnValueIfOob(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT, g_CameraAngleStepFrames != 0);
-    speed = g_RouteSpeedScale[g_ScrollActor.script_state.move_mode];
+    speed     = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_ScrollActor.script_state.move_mode, 0);
+    PORT(if (duration < 0) speed = 0;)
     if (*remaining == 0) {
         if (speed != 0) {
             if ((g_ScrollActor.base.direction != 2) && (g_ScrollActor.base.direction != 6)) {
