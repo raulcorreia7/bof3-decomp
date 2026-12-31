@@ -3,7 +3,6 @@ name: Pull request
 on:
   pull_request:
     types: [labeled, edited]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,10 +15,9 @@ jobs:
   check:
     if: >-
       ${{
-        github.event_name != 'pull_request'
-        || (github.event.pull_request.user.type != 'Bot'
+        github.event.pull_request.user.type != 'Bot'
           && (contains(github.event.pull_request.labels.*.name, 'ci')
-            || contains(github.event.pull_request.labels.*.name, 'full-ci')))
+            || contains(github.event.pull_request.labels.*.name, 'full-ci'))
       }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

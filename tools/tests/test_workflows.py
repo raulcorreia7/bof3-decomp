@@ -55,14 +55,7 @@ def test_parallel_ci_always_validates_docs_and_splits_jobs() -> None:
 
     checks_steps = doc["jobs"]["checks"]["steps"]
     dprint_action = next(s for s in checks_steps if "dprint/check@" in str(s))
-    assert dprint_action.get("if") == "runner.environment != 'self-hosted'"
-    dprint_local = next(
-        s
-        for s in checks_steps
-        if s.get("name") == "Check formatting with the preinstalled dprint"
-    )
-    assert dprint_local.get("if") == "runner.environment == 'self-hosted'"
-    assert "docs_only" not in dprint_local["if"]
+    assert "if" not in dprint_action
     no_sdk = next(s for s in checks_steps if "No SDK object in the tree" in str(s))
     assert "if" not in no_sdk
 
