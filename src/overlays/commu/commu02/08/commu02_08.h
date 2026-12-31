@@ -282,17 +282,19 @@ void Fairy_DrawMemberGrid(void);
 /* Stop the current selection BGM and request the scene cue once the scene is free, then play it when
  * the overlay is ready and step the scene event. A statement macro: the member declares s32 bgm_offset
  * and u8* step. */
-#define COMMU02_START_SCENE_BGM()                                                                                  \
-    if (g_CommuSubStep == 0) {                                                                                     \
-        if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                               \
-            SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence); \
-            SND_BGMRequest(g_Commu02SavedBGM);                                                                     \
-            g_CommuSubStep += 1;                                                                                   \
-        }                                                                                                          \
-    } else if (EMI_IsReady() != 0) {                                                                               \
-        SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);                              \
-        step  = &g_SaveData.scene_event.step;                                                                      \
-        *step = *step + 1;                                                                                         \
+#define COMMU02_START_SCENE_BGM()                                                                                      \
+    if (g_CommuSubStep == 0) {                                                                                         \
+        if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                                   \
+            PORT_WHEN(InBounds(g_SaveData.snd_bgm_id, BGM_TRACK_COUNT)) {                                              \
+                SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence); \
+            }                                                                                                          \
+            SND_BGMRequest(g_Commu02SavedBGM);                                                                         \
+            g_CommuSubStep += 1;                                                                                       \
+        }                                                                                                              \
+    } else if (EMI_IsReady() != 0) {                                                                                   \
+        SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);                                  \
+        step  = &g_SaveData.scene_event.step;                                                                          \
+        *step = *step + 1;                                                                                             \
     }
 
 void FairyCasino_HighLowUpdateStart(void);
