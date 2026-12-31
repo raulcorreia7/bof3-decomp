@@ -1,4 +1,5 @@
 #include "battle_03.h"
+#include "platform/bounds.h"
 #include "platform/port.h"
 
 /* The screen flash, the pose actor and the screen fade. */
@@ -599,21 +600,16 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
 }
 
 static inline void Battle_RefreshFormPanel(void) {
+    ReturnIfOob(SELF(PartyMember)->slot, BATTLE_PARTY_CHARACTERS_COUNT);
     Battle_RescaleStats(SELF(PartyMember)->slot);
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.hp =
         g_Game.members[SELF(PartyMember)->slot].chr.hp;
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.ap =
         g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar =
-        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp == 0 ? 0 :)
-            g_Game.members[SELF(PartyMember)->slot]
-                .chr.hp *
-        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar =
-        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap == 0 ? 0 :)
-            g_Game.members[SELF(PartyMember)->slot]
-                .chr.ap *
-        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar = DivSafe(
+        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp);
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar = DivSafe(
+        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap);
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
@@ -631,6 +627,8 @@ MATCH void Battle_RebuildFormBattler(void) {
     if (!EMI_IsReady()) {
         return;
     }
+    ReturnIfNull(g_BattleEffectBattler);
+    ReturnIfOob(g_BattleEffectBattler->slot, BATTLE_PARTY_CHARACTERS_COUNT);
     GFX_PaletteFreeFadeTarget(&g_Game.members[g_BattleEffectBattler->slot]);
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         g_Battle.living_party_count = 0;
@@ -641,7 +639,8 @@ MATCH void Battle_RebuildFormBattler(void) {
             }
         }
         g_UIPanelTasks[1].v.gauge.slot = g_Battle.party_count;
-        g_UIPanelTasks[1].pos.vx       = g_BattlePartyGaugePanelX[g_Battle.party_count - 1];
+        g_UIPanelTasks[1].pos.vx =
+            g_BattlePartyGaugePanelX[SafeIndex(g_Battle.party_count - 1, BATTLE_PARTY_CHARACTERS_COUNT, 0u)];
         for (i = 1; i < g_Battle.party_count; i++) {
             g_BattleEffects[(u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 0x11)].target.party = &g_Game.members[i];
         }
@@ -665,9 +664,11 @@ MATCH void Battle_RebuildFormBattler(void) {
               BATTLER_ACTION_SELECTED);
     }
 
-    slot                                                 = SELF(PartyMember)->slot;
-    facing                                               = g_Game.members[slot].facing;
-    g_Game.members[slot]                                 = s_BattleBattlerTemplates[slot];
+    slot   = SELF(PartyMember)->slot;
+    facing = g_Game.members[slot].facing;
+    PORT_WHEN((s_BattleBattlerTemplates[slot].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) != 0u) {
+        g_Game.members[slot] = s_BattleBattlerTemplates[slot];
+    }
     g_Game.members[SELF(PartyMember)->slot].header.mode  = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step  = 4;
     g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
@@ -743,10 +744,14 @@ MATCH static void Battle_StartFormRestore(void) {
     u8           i;
 
     saved = SELF(PartyMember);
+    ReturnIfNull(g_BattleEffectBattler);
+    ReturnIfOob(g_BattleEffectBattler->slot, BATTLE_PARTY_CHARACTERS_COUNT);
     SELF_SET(g_BattleEffectBattler);
-    g_GameState                                          = &g_Game.members[SELF(PartyMember)->slot];
-    SELF(PartyMember)->scale.x                           = 0;
-    g_Game.members[SELF(PartyMember)->slot]              = s_BattleBattlerTemplates[SELF(PartyMember)->slot];
+    g_GameState                = &g_Game.members[SELF(PartyMember)->slot];
+    SELF(PartyMember)->scale.x = 0;
+    PORT_WHEN((s_BattleBattlerTemplates[SELF(PartyMember)->slot].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) != 0u) {
+        g_Game.members[SELF(PartyMember)->slot] = s_BattleBattlerTemplates[SELF(PartyMember)->slot];
+    }
     g_Game.members[SELF(PartyMember)->slot].header.mode  = 6;
     g_Game.members[SELF(PartyMember)->slot].header.step  = 4;
     g_Game.members[SELF(PartyMember)->slot].sub.sub_step = 4;
