@@ -18,7 +18,7 @@ MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
         range = ((range_high & BYTE_MASK) - (range_low & BYTE_MASK)) + 1;
         do {
             i++;
-            sum += range_low + PORT_EXPR(RANDOM_MOD(range), Port_SafeMod(rand(), range));
+            sum += range_low + PORT_EXPR(RANDOM_MOD(range), ModSafe(rand(), range));
         } while ((i & BYTE_MASK) < count);
     }
     return sum;

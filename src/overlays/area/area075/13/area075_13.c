@@ -35,7 +35,7 @@ MATCH static void Area_RopeEffectFadeOut(void) {
     tint                    = SELF(Actor)->tint.rgb.r - 2;
     SELF(Actor)->tint.rgb.r = tint;
     /* FAKE: the shift preserves the retail zero test. */
-    if (Port_ShlI32(tint, 24) == 0) {
+    if (Shl32(tint, 24) == 0) {
         Actor_Clear();
     }
     if (!(SELF(Actor)->tint.rgb.r & 0x1F)) {

@@ -59,7 +59,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     g_ScratchEntryWord = (s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
                     Area_SetFacingOffsetX(value);
                     step                     = DivSafe(0x80, g_AreaCameraSpeed) * g_ScrollActor.script_state.steps;
-                    g_ScrollActor.base.vel.z = DivSafe(Port_ShlI32(g_ScratchPad.cells.halves[1] - *counter, 16), step);
+                    g_ScrollActor.base.vel.z = DivSafe(Shl32(g_ScratchPad.cells.halves[1] - *counter, 16), step);
                     state->flags |= ACTOR_INTERACTION_SCRIPT_RUNNING;
                 }
             }
@@ -88,8 +88,7 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
         case ACTOR_SCRIPT_MOTION_WAIT_WALK_ROUTE: {
             Actor* work;
 
-            if ((Port_ShlI32(Area_StepActorWalk(*(table + state->cursor + 1), *(table + state->cursor + 2)), 24)) !=
-                0) {
+            if ((Shl32(Area_StepActorWalk(*(table + state->cursor + 1), *(table + state->cursor + 2)), 24)) != 0) {
                 state->cursor--;
                 return ACTOR_SCRIPT_NO_FACING;
             }

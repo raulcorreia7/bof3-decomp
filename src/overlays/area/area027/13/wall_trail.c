@@ -235,7 +235,7 @@ MATCH static void Area_WallTrailPush(AreaTrail* trail) {
     } while ((i & BYTE_MASK) != 0);
     out[0] = trail->pos.x + FIXED_MUL(trail->radius, rcos(trail->angle));
     out[1] = trail->pos.y + FIXED_MUL(trail->radius, rsin(trail->angle));
-    out[2] = Port_ShlI32(trail->pos.z, 8);
+    out[2] = Shl32(trail->pos.z, 8);
     Camera_SetMatrix(scratch);
     Camera_ProjectPoint(out, trail->points);
 }
@@ -283,7 +283,7 @@ MATCH static void Area_WallTrailInit(AreaTrail* trail) {
 
     out[0] = trail->pos.x + FIXED_MUL(trail->radius, rcos(trail->angle));
     out[1] = trail->pos.y + FIXED_MUL(trail->radius, rsin(trail->angle));
-    out[2] = Port_ShlI32(trail->pos.z, 8);
+    out[2] = Shl32(trail->pos.z, 8);
     Camera_SetMatrix(scratch);
     Camera_ProjectPoint(out, trail->points);
     i = 1;

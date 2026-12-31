@@ -808,9 +808,9 @@ MATCH static void Area_DebrisInitMesh(void) {
         state[8]          = 0;
         state[9]          = 0;
         state[10]         = 0;
-        state[4]          = ((s32)Port_ShlI32(state[4], 16) >> 24);
-        state[5]          = ((Port_ShlI32(state[5], 16)) >> 24);
-        state[6]          = ((Port_ShlI32(state[6], 16)) >> 24);
+        state[4]          = ((s32)Shl32(state[4], 16) >> 24);
+        state[5]          = ((Shl32(state[5], 16)) >> 24);
+        state[6]          = ((Shl32(state[6], 16)) >> 24);
         dest->points[0].x = (dest->points[0].x - state[0]);
         dest->points[0].y = (dest->points[0].y - state[1]);
         dest->points[0].z = (dest->points[0].z - state[2]);

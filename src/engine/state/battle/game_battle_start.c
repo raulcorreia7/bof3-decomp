@@ -169,7 +169,9 @@ MATCH bool Game_BattleWalkMembersIn(void) {
                         break;
                     }
                 }
-                Port_OnOutOfBounds(order, PARTY_SLOT_COUNT, order = 0);
+                if (!InBounds(order, PARTY_SLOT_COUNT)) {
+                    order = 0;
+                }
                 g_Game.current->status.field.flags.unsigned_value &= 0xFE;
                 SELF(Actor)->draw_layer       = g_AreaDrawMode;
                 SELF(Actor)->pos.x            = g_AreaEncounterPlacement.party[order].x;

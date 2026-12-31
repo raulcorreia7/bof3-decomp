@@ -266,7 +266,7 @@ MATCH static void Scene_InitPlumePath(void) {
             Coord sample_x = {work->points[i].vx};
             Coord sample_y = {work->points[i].vy};
 
-            work->points[i].vz = Port_ShlI32((s16)Area_HeightSample(sample_x.fixed, sample_y.fixed), 8);
+            work->points[i].vz = Shl32((s16)Area_HeightSample(sample_x.fixed, sample_y.fixed), 8);
         }
         i++;
     } while (i < ARRAY_COUNT(work->points));

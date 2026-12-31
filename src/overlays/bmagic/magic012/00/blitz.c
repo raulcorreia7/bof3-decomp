@@ -158,8 +158,8 @@ MATCH static void BMagic_BlitzBoltBounce(void) {
     PartyMember* task;
 
     SELF(PartyMember)->timer += 1;
-    SELF(PartyMember)->pos.x.fixed += Port_ShlI32(rsin(SELF(PartyMember)->vars[0]), 13) >> 12;
-    angle = Port_ShlI32(rcos(SELF(PartyMember)->vars[0]), 13) >> 12;
+    SELF(PartyMember)->pos.x.fixed += Shl32(rsin(SELF(PartyMember)->vars[0]), 13) >> 12;
+    angle = Shl32(rcos(SELF(PartyMember)->vars[0]), 13) >> 12;
     task  = SELF(PartyMember);
     task->pos.y.fixed += angle;
     count           = task->arg.count - 1;

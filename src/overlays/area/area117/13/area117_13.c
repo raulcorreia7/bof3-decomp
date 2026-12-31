@@ -277,15 +277,15 @@ MATCH static void Area_FactoryEntranceDrawPanel(s32 tile, s32 offset) {
 
     vectors       = g_ScratchPadVectors;
     vectors[0].vx = vectors[1].vx = vectors[2].vx = vectors[3].vx =
-        Port_ShlI32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + 0x40;
-    vectors[0].vy = vectors[2].vy = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) + offset - 8;
-    vectors[1].vy = vectors[3].vy = Port_ShlI32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) - offset + 8;
-    x                             = Port_ShlI32(vectors[0].vx + 0x4000, 9);
-    y                             = Port_ShlI32(vectors[0].vy + 0x4000, 9);
+        Shl32(FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80, 7) + 0x40;
+    vectors[0].vy = vectors[2].vy = Shl32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) + offset - 8;
+    vectors[1].vy = vectors[3].vy = Shl32(FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80, 7) - offset + 8;
+    x                             = Shl32(vectors[0].vx + 0x4000, 9);
+    y                             = Shl32(vectors[0].vy + 0x4000, 9);
     vectors[0].vz                 = -Area_HeightSample(x, y) / 2 - (lower = offset - 0x40) + 8;
     vectors[2].vz                 = -Area_HeightSample(x, y) / 2 + (upper = offset + 0x40);
-    x1                            = Port_ShlI32(vectors[1].vx + 0x4000, 9);
-    y1                            = Port_ShlI32(vectors[1].vy + 0x4000, 9);
+    x1                            = Shl32(vectors[1].vx + 0x4000, 9);
+    y1                            = Shl32(vectors[1].vy + 0x4000, 9);
     vectors[1].vz                 = -Area_HeightSample(x1, y1) / 2 - lower + 8;
     vectors[3].vz                 = -Area_HeightSample(x1, y1) / 2 + upper;
     prim                          = GFX_CURSOR(POLY_FT4);
@@ -312,18 +312,18 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
     prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    shade                     = (g_FrameCount & 1) << 7;
-    prim->b0                  = shade;
-    prim->g0                  = shade;
-    prim->r0                  = shade;
-    g_ScratchPadVectors[0].vz = -Area_HeightSample(Port_ShlI32(g_ScratchPadVectors[0].vx + 0x4000, 9),
-                                                   Port_ShlI32(g_ScratchPadVectors[0].vy + 0x4000, 9)) /
-                                    2 +
-                                4 + (g_FrameCount % 48) * 2;
-    g_ScratchPadVectors[1].vz = -Area_HeightSample(Port_ShlI32(g_ScratchPadVectors[1].vx + 0x4000, 9),
-                                                   Port_ShlI32(g_ScratchPadVectors[1].vy + 0x4000, 9)) /
-                                    2 +
-                                4 + (g_FrameCount % 48) * 2;
+    shade    = (g_FrameCount & 1) << 7;
+    prim->b0 = shade;
+    prim->g0 = shade;
+    prim->r0 = shade;
+    g_ScratchPadVectors[0].vz =
+        -Area_HeightSample(Shl32(g_ScratchPadVectors[0].vx + 0x4000, 9), Shl32(g_ScratchPadVectors[0].vy + 0x4000, 9)) /
+            2 +
+        4 + (g_FrameCount % 48) * 2;
+    g_ScratchPadVectors[1].vz =
+        -Area_HeightSample(Shl32(g_ScratchPadVectors[1].vx + 0x4000, 9), Shl32(g_ScratchPadVectors[1].vy + 0x4000, 9)) /
+            2 +
+        4 + (g_FrameCount % 48) * 2;
     RotTransPers3(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], (s32*)&prim->x0,
                   (s32*)&prim->x1, (s32*)g_ScratchPad.screen, &depth, &flag);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(LINE_F2));

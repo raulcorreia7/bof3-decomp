@@ -178,14 +178,14 @@ MATCH void Actor_StartSlopeTurnRamp(Actor* actor, u8 facing) {
             if ((u8)facing != 3) {
                 slope = -slope;
             }
-            shifted = Port_ShlI32(slope, 16);
+            shifted = Shl32(slope, 16);
             angle_y = ratan2(shifted >> 16, 0x80);
         } else {
             slope   = rise;
-            shifted = Port_ShlI32(slope, 16);
+            shifted = Shl32(slope, 16);
             if ((u8)facing != 1) {
                 slope   = -slope;
-                shifted = Port_ShlI32(slope, 16);
+                shifted = Shl32(slope, 16);
             }
             angle_x              = ratan2(shifted >> 16, 0x80);
             SELF(Actor)->angle.y = 0;

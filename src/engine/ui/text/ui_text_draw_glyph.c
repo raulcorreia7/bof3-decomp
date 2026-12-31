@@ -24,10 +24,9 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 
 /* Rows the glyph loses for the current row offset. */
 #define ROW_OFFSET  g_TextRowOffsets[WINDOW->row_offset_index]
-#define GLYPH_BOTTOM                                                                                               \
-    (GLYPH_Y +                                                                                                     \
-     ((u16)((u16)WINDOW->window.cue_counter + 12) -                                                                \
-      ((s32)(((((s32)Port_ShlI32((u16)WINDOW->window.cue_counter, 0x10) >> 0xC) + 192) / 12) * ROW_OFFSET) >> 4)))
+#define GLYPH_BOTTOM                                                                                                   \
+    (GLYPH_Y + ((u16)((u16)WINDOW->window.cue_counter + 12) -                                                          \
+                ((s32)(((((s32)Shl32((u16)WINDOW->window.cue_counter, 0x10) >> 0xC) + 192) / 12) * ROW_OFFSET) >> 4)))
 #define GLYPH_RIGHT ((u16)WINDOW->window.cue_counter + (GLYPH_X + 8))
 
 /* Draws one glyph of the message text at the window's text cursor in a palette colour, then advances the cursor. */

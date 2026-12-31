@@ -231,7 +231,7 @@ MATCH static void Area_AngelTowerSparkShrink(void) {
     count                 = SELF(Actor)->sort_key - 1;
     SELF(Actor)->sort_key = count;
     SELF(Actor)->screen_x = scroll;
-    scroll                = Port_ShlI32(count, 16) == 0;
+    scroll                = Shl32(count, 16) == 0;
     if (scroll) {
         Actor_Clear();
     }
@@ -401,10 +401,10 @@ MATCH static void Area_AngelTowerSpinTrailsIn(void) {
         i = 0;
         do {
             x                         = g_AreaAngelTowerSpinCorners[i].x * 3;
-            x                         = (Port_ShlI32(x, 16) + 0x4B8000) >> 9;
+            x                         = (Shl32(x, 16) + 0x4B8000) >> 9;
             g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
             y                         = g_AreaAngelTowerSpinCorners[i].y * 3;
-            y                         = (Port_ShlI32(y, 16) + 0x568000) >> 9;
+            y                         = (Shl32(y, 16) + 0x568000) >> 9;
             g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
             g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
             Area_AngelTowerDrawTrail(0, 0x1E, i << 10, 0x10);
@@ -434,11 +434,11 @@ MATCH static void Area_AngelTowerSpinTrailsOut(void) {
     i = 0;
     do {
         x                         = g_AreaAngelTowerSpinCorners[i].x * 3;
-        x                         = (Port_ShlI32(x, 16) + 0x4B8000) >> 9;
+        x                         = (Shl32(x, 16) + 0x4B8000) >> 9;
         g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
 
         y                         = g_AreaAngelTowerSpinCorners[i].y * 3;
-        y                         = (Port_ShlI32(y, 16) + 0x568000) >> 9;
+        y                         = (Shl32(y, 16) + 0x568000) >> 9;
         g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
         g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
 
@@ -573,11 +573,11 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
         quad[0].vy = 0;
         quad[1].vx = 0;
         quad[0].vx = 0;
-        quad[2].vx = Port_ShlI32(g_AreaAngelTowerSpinCorners[i].x * 3, 7);
-        quad[2].vy = Port_ShlI32(g_AreaAngelTowerSpinCorners[i].y * 3, 7);
+        quad[2].vx = Shl32(g_AreaAngelTowerSpinCorners[i].x * 3, 7);
+        quad[2].vy = Shl32(g_AreaAngelTowerSpinCorners[i].y * 3, 7);
         next       = (i + 1) & 3;
-        quad[3].vx = Port_ShlI32(g_AreaAngelTowerSpinCorners[next].x * 3, 7);
-        quad[3].vy = Port_ShlI32(g_AreaAngelTowerSpinCorners[next].y * 3, 7);
+        quad[3].vx = Shl32(g_AreaAngelTowerSpinCorners[next].x * 3, 7);
+        quad[3].vy = Shl32(g_AreaAngelTowerSpinCorners[next].y * 3, 7);
         quad[1].vz = -0x240;
         quad[0].vz = -0x240;
         quad[3].vz = 0;

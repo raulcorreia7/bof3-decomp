@@ -154,7 +154,7 @@ MATCH static void Fairy_Commu01PickJob(void) {
     Fairy_DrawCellFrame(*row, 1);
     if (*row == 0) {
         ordinal = g_FairyJobOrdinal;
-        offset  = Port_ShlI32((s32)ordinal, 24) >> 21;
+        offset  = Shl32((s32)ordinal, 24) >> 21;
         Fairy_DrawCursor(offset + 0x28, 0x39, 0);
         Fairy_DrawChannelBox(offset + 0x30, 0x42, Fairy_FindJob(*row, g_FairyJobOrdinal), 0);
     } else {

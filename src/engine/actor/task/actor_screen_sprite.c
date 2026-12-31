@@ -3,7 +3,7 @@
 
 /* func_8019A3B8 */
 MATCH void Actor_ScreenSpriteUpdate(void) {
-    g_ActorScreenSpriteModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorScreenSpriteModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* FAKE: retail reads the screen origin as unsigned halfwords (lhu). */
@@ -62,7 +62,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
 
 /* func_8019A53C */
 MATCH void Actor_ScreenSpriteTypeUpdate(void) {
-    g_ActorScreenSpriteTypeHandlers[SELF(Actor)->vars[3]]();
+    SYS_DISPATCH_BYTE(g_ActorScreenSpriteTypeHandlers, SELF(Actor)->vars[3]);
 }
 
 /* func_8019A580 */
@@ -146,14 +146,14 @@ MATCH void Actor_ScreenSpriteEnd(void) {
 
 /* func_8019A804 */
 MATCH void Actor_ScreenSpriteDriftUpdate(void) {
-    g_ActorScreenSpriteDriftModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_ActorScreenSpriteDriftModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_8019A848 */
 MATCH void Actor_ScreenSpriteDriftTypeUpdate(void) {
     Actor* work;
 
-    g_ActorScreenSpriteDriftTypeHandlers[SELF(Actor)->vars[3]]();
+    SYS_DISPATCH_BYTE(g_ActorScreenSpriteDriftTypeHandlers, SELF(Actor)->vars[3]);
 
     work = SELF(Actor);
     work->screen_x += work->vel.x;

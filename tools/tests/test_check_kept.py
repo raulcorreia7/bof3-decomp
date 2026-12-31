@@ -128,6 +128,19 @@ def test_a_rename_to_an_absent_name_fails() -> None:
     assert rename_problems({"g_UIFlags": "g_UIFlags"}, before, after) == {
         "g_UIFlags": "Renamed: g_UIFlags -> g_UIFlags, but g_UIFlags is not in the tree"
     }
+    assert (
+        rename_problems({"g_UIFlags": "g_UIFlags"}, before, after, {"g_UIFlags"}) == {}
+    )
+
+
+def test_a_historical_rename_absent_from_before_is_ignored() -> None:
+    before = snapshot(
+        Entities(defines={"Port_InBounds": "(index)"}),
+        {"a.h": {"Port_InBounds"}},
+        defines={"Port_InBounds": "(index)"},
+    )
+    after = snapshot(Entities(), {"a.h": set()})
+    assert rename_problems({"Seam_InBounds": "Port_InBounds"}, before, after) == {}
 
 
 def test_a_removed_fake_helper_define_passes() -> None:

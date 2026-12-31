@@ -841,7 +841,7 @@ MATCH void Area_DesertMapLeaderTurn(void) {
     angle = &g_AreaCameraAngle.vz;
     /* The final step of a resumed turn can be shorter than 16 angle units. */
     PORT(delta = ((AREA189_HEADING(work->direction) - *angle + ANGLE_180) & ANGLE_MASK) - ANGLE_180;)
-    *angle = (*angle + PORT_EXPR((s8)work->param.value, Port_ClampS32(delta, -16, 16))) & ANGLE_MASK;
+    *angle = (*angle + PORT_EXPR((s8)work->param.value, ClampS32(delta, -16, 16))) & ANGLE_MASK;
     if (AREA189_HEADING(work->direction) == *angle) {
         g_Game.current->u.field.mode.value = 0;
         SELF(Actor)->header.step           = 2;

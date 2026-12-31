@@ -136,17 +136,19 @@ MATCH void GFX_PaletteUploadRows(void) {
     work        = SELF(Actor);
     table_index = work->palette_8bit;
     value       = work->clut_select;
-    divisor     = s_PaletteFadeRowDivisors[table_index];
-    quotient    = value / divisor;
-    remainder   = value % divisor;
-    flags       = work->active_flags;
-    stride      = s_PaletteFadeStrides[table_index];
-    product     = stride * remainder;
+    ReturnIfZero(ReadU8(s_PaletteFadeRowDivisors, PALETTE_FADE_TYPE_COUNT, table_index, 0));
+    divisor   = s_PaletteFadeRowDivisors[table_index];
+    quotient  = value / divisor;
+    remainder = value % divisor;
+    flags     = work->active_flags;
+    stride    = s_PaletteFadeStrides[table_index];
+    product   = stride * remainder;
     if ((flags & 0x4u) != 0u) {
         start = quotient + 0x10u;
     } else {
         start = quotient;
     }
+    ReturnIfOob(start & BYTE_MASK, AREA_PALETTE_ROWS);
     color_index = 1u;
     if (color_index < (s_PaletteFadeColorCounts[table_index] << 4)) {
         colors    = g_GraphicsPaletteDest + (start & BYTE_MASK) * 256u;
@@ -175,6 +177,8 @@ MATCH void GFX_PaletteUpdateAnimations(void) {
 MATCH u8 GFX_PaletteStartAnimation(u8* owner, u8* source_table) {
     u8 palette_slot;
 
+    ReturnValueIfNull(owner, GAME_NONE);
+    ReturnValueIfNull(source_table, GAME_NONE);
     for (palette_slot = 0u; palette_slot < PALETTE_ANIMATION_COUNT; palette_slot++) {
         if ((g_PaletteAnimations[palette_slot].flags & 0x1u) == 0u) {
             g_PaletteAnimations[palette_slot].flags              = 1u;
@@ -194,13 +198,19 @@ MATCH void GFX_PaletteStepAnimation(u8 palette_slot) {
     PaletteAnimationStep*     entry;
     u8                        id;
 
+    ReturnIfOob(palette_slot, PALETTE_ANIMATION_COUNT);
     slot = &g_PaletteAnimations[palette_slot];
-    id   = ((Actor*)slot->owner)->script_record;
+    ReturnIfNull(slot->owner);
+    ReturnIfNull(slot->source_table);
+    id = ((Actor*)slot->owner)->script_record;
+    ReturnIfOob(id, GAME_NONE);
     if (id != slot->last_script_record) {
+        ReturnIfNull(((PaletteAnimationStep**)slot->source_table)[id]);
         slot->current_entry      = ((PaletteAnimationStep**)slot->source_table)[id];
         slot->frames_left        = slot->current_entry->frames;
         slot->last_script_record = ((Actor*)slot->owner)->script_record;
     }
+    ReturnIfNull(slot->current_entry);
     if (slot->frames_left == 0) {
         PaletteAnimationStep* next;
 
@@ -242,6 +252,7 @@ MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot)
     owner     = (Actor*)slot_copy->owner;
     index     = owner->palette_8bit;
     value     = slot_copy->clut_select;
+    ReturnIfZero(ReadU8(s_PaletteSlotDivisors, PALETTE_FADE_TYPE_COUNT, index, 0));
     divisor   = s_PaletteSlotDivisors[index];
     quotient  = value / divisor;
     remainder = value % divisor;
@@ -257,6 +268,9 @@ MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot)
         start = quotient;
     }
     i = 0u;
+    ReturnIfOob(start & BYTE_MASK, AREA_PALETTE_ROWS);
+    PORT(if ((dest & BYTE_MASK) + entry->count > AREA_PALETTE_COLORS) return;)
+    PORT(if ((src & BYTE_MASK) + entry->count > AREA_PALETTE_COLORS) return;)
     if (entry->count != 0u) {
         base = g_GraphicsPaletteDest + ((start & BYTE_MASK) << 8);
         do {

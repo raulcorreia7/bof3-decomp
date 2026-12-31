@@ -376,7 +376,7 @@ MATCH void Scene_RunAngelTower(void) {
 MATCH static void Scene_ShakeTowerCamera(void) {
     u8 cam                   = g_SceneTowerShakeY[g_FrameCount & 0x3];
     g_AreaCameraRefreshCount = 2;
-    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + (Port_ShlI32(cam, 24) >> 22);
+    g_AreaCameraOffsetY      = g_AreaCameraOffsetY + (Shl32(cam, 24) >> 22);
 }
 
 /* func_801FD000 */

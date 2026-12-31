@@ -23,11 +23,12 @@ MATCH s8 Actor_StepScroll(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_
     }
     if (SELF(Actor)->counter == 0) {
         if (SELF(Actor)->param.value != 0) {
-            Port_OnZeroScrollSpeed(entry, g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, {
+            if (PORT_EXPR(0, ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, ((ScriptState*)entry)->move_mode, 0) ==
+                                 0)) {
                 SELF(Actor)->counter     = 1;
                 SELF(Actor)->param.value = 0;
                 return 1;
-            });
+            }
             SELF(Actor)->counter     = 0x10 / (s32)g_RouteSpeedScale[((u8*)entry)[4]];
             SELF(Actor)->param.value = SELF(Actor)->param.value - 1;
         } else {

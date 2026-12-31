@@ -15,7 +15,7 @@ MATCH void Party_UpdateLeader(void) {
         g_GameActionCooldown = countdown - 1;
     }
     Party_ReadFieldInput();
-    g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
+    SYS_DISPATCH_BYTE(g_PartyLeaderModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801B016C */
@@ -59,8 +59,7 @@ MATCH void Party_LeaderStart(void) {
 
 /* func_801B0320 */
 MATCH void Party_LeaderRun(void) {
-    Callback handler = g_PartyLeaderStepHandlers[SELF(Actor)->header.step];
-    handler();
+    SYS_DISPATCH_BYTE(g_PartyLeaderStepHandlers, SELF(Actor)->header.step);
     Script_AnimStepLoop();
 }
 
@@ -159,7 +158,7 @@ MATCH void Party_LeaderWalk(void) {
         return;
         {
         case_0:
-            if ((Port_ShlI32(Area_GetActorFacingStepX(), 0x18)) != 0) {
+            if ((Shl32(Area_GetActorFacingStepX(), 0x18)) != 0) {
                 g_Game.current->u.field.mode.value = 0;
                 Actor_RequestRoute(SELF(Actor)->direction);
                 goto next_step;

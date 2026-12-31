@@ -495,7 +495,7 @@ MATCH static void Scene_ShakeCameraY(s32 shift) {
     if (g_SceneShakeActive != 0) {
         offset                   = g_SceneShakeOffsets[g_FrameCount & 0x3];
         g_AreaCameraRefreshCount = 2;
-        g_AreaCameraOffsetY += Port_ShlI32(offset, shift);
+        g_AreaCameraOffsetY += Shl32(offset, shift);
     }
 }
 

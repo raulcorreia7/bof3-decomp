@@ -370,7 +370,7 @@ MATCH void Battle_UpdateBattlerGhost(void) {
     Callback handlers[BATTLE_GHOST_MODE_COUNT];
 
     handlers[0] = Battle_CopyBattlerGhost;
-    Port_ReturnIfOutOfBounds(SELF(PartyMember)->header.mode, 1);
+    ReturnIfOob(SELF(PartyMember)->header.mode, 1);
     handlers[SELF(PartyMember)->header.mode]();
 }
 
@@ -1176,8 +1176,8 @@ MATCH void Battle_SetPanelGauges(void) {
     u32            slot;
 
     p1                 = g_UIPanelCurrent;
-    p1->v.gauge.hp_bar = Port_SafeDiv(g_Game.members[p1->v.gauge.slot].chr.hp * BATTLE_BAR_SCALE_MAX,
-                                      g_Game.members[p1->v.gauge.slot].chr.stats.max_hp);
+    p1->v.gauge.hp_bar = DivSafe(g_Game.members[p1->v.gauge.slot].chr.hp * BATTLE_BAR_SCALE_MAX,
+                                 g_Game.members[p1->v.gauge.slot].chr.stats.max_hp);
     p2                 = g_UIPanelCurrent;
     slot               = p2->v.gauge.slot;
     if (g_Game.members[slot].chr.hp != 0) {
@@ -1313,7 +1313,7 @@ MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg
 /* func_801EA254 */
 MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta,
                                  s16* steps, s8* direction) {
-    Port_ReturnIfZeroDivisor(*max_value);
+    ReturnIfZero(*max_value);
     if (*last_max != *max_value) {
         if (*target >= *max_value) {
             *target = *max_value;
@@ -1390,10 +1390,10 @@ MATCH void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, voi
     s16 step_value;
     u8  counter_value;
 
-    Port_OnZeroDivisor(*budget_max, {
+    if (PORT_EXPR(0, *budget_max == 0)) {
         *clear_flag = 0u;
         return;
-    });
+    }
     limit         = (*share * BATTLE_BAR_SCALE_MAX) / *budget_max;
     step_value    = *step;
     counter_value = *counter;

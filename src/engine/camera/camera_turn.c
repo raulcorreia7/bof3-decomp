@@ -108,26 +108,26 @@ MATCH bool Camera_StepAngle(s16 degrees, s8 duration) {
 
     scale     = 4;
     remaining = &g_CameraAngleStepFrames;
-    ReturnValueIfOob(g_ScrollActor.script_state.move_mode, ROUTE_SPEED_SCALE_COUNT, g_CameraAngleStepFrames != 0);
-    speed = g_RouteSpeedScale[g_ScrollActor.script_state.move_mode];
+    speed     = ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, g_ScrollActor.script_state.move_mode, 0);
+    PORT(if (duration < 0) speed = 0;)
     if (*remaining == 0) {
         if (speed != 0) {
             if ((g_ScrollActor.base.direction != 2) && (g_ScrollActor.base.direction != 6)) {
                 scale = 8;
             }
             scale *= speed;
-            Port_OnZeroDivisor(scale, {
+            if (PORT_EXPR(0, scale == 0)) {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
-            });
+            }
             frames = duration * (128 / scale);
-            Port_OnZeroDivisor(frames, {
+            if (PORT_EXPR(0, frames == 0)) {
                 g_AreaCamera.angle.vz = DEG(degrees);
                 return g_CameraAngleStepFrames != 0;
-            });
+            }
             g_CameraAngleStepValue  = TO_COORD(g_AreaCamera.angle.vz);
             g_CameraAngleStepFrames = frames;
-            g_CameraAngleStepDelta  = Port_ShlI32((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF), 16) / frames;
+            g_CameraAngleStepDelta  = Shl32((DEG(degrees)) - (g_AreaCamera.angle.vz & 0x7FF), 16) / frames;
         } else {
             g_AreaCamera.angle.vz = DEG(degrees);
         }

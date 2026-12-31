@@ -37,10 +37,10 @@ MATCH void Actor_SetOptionFlags(u8* script) {
     }
     mode = g_CurrentActor->move_mode;
     if (mode != 0) {
-        Port_OnZeroSpeedScale(g_RouteSpeedScale, mode, ROUTE_SPEED_SCALE_COUNT, {
+        if (PORT_EXPR(0, ReadU8(g_RouteSpeedScale, ROUTE_SPEED_SCALE_COUNT, mode, 0) == 0)) {
             SELF(Actor)->counter = 1;
             return;
-        });
+        }
         SELF(Actor)->counter = (0x10 / g_RouteSpeedScale[mode]);
     }
 }
