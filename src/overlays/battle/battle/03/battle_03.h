@@ -558,7 +558,7 @@ s32         Battle_PickLearner(void);
 /* func_800AB910 */
 void        Battle_StartHitEffect(void);
 /* func_800ABBA4 */
-s32         Battle_InitEncounter(void);
+void        Battle_InitEncounter(void);
 /* func_800AC964 */
 void        Battle_PlaceEnemyPanels(void);
 void        Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);

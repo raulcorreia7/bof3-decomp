@@ -2698,3 +2698,144 @@ def test_battle_equip_immunity_null_and_enemy_guards(
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+_ENDING_ROLL_BOUNDS = """\
+#include <assert.h>
+#include <string.h>
+#include "overlays/scenario/scena17/00/scena17_00.h"
+
+static u8 prim_buf[4096];
+u8* g_GfxPrimCursor = prim_buf;
+Thread g_SysThreads[SYS_THREAD_COUNT];
+ScenarioState g_ScenarioState;
+
+static int xa_idle;
+static int ui_mode_calls;
+static u16 last_ui_mode;
+static int glyph_draws;
+static int logo_draws;
+static SPRT* pending_logo;
+static s16 last_logo_y;
+
+u8 SND_XAIsIdle(void) { return (u8)xa_idle; }
+void SetSprt16(SPRT_16* p) {
+    (void)p;
+    glyph_draws++;
+}
+void SetSprt(SPRT* p) {
+    logo_draws++;
+    pending_logo = p;
+}
+int GetGraphType(void) { return 0; }
+void SetDrawMode(DR_MODE* p, int dfe, int dtd, int tpage, RECT* tw) {
+    (void)p;
+    (void)dfe;
+    (void)dtd;
+    (void)tpage;
+    (void)tw;
+}
+void UI_ModeSet(u16 mode) {
+    ui_mode_calls++;
+    last_ui_mode = mode;
+    g_SysThreads[2].state = 1;
+}
+void GFX_AddPrim(u32 layer, u32 size) {
+    (void)size;
+    assert(layer == GFX_LAYER_UI);
+    if (pending_logo != NULL) {
+        last_logo_y = pending_logo->y0;
+        pending_logo = NULL;
+    }
+    g_GfxPrimCursor = prim_buf;
+}
+
+#include "overlays/scenario/scena17/00/scena17_00.c"
+/* ENDING_ROLL_DATA */
+
+int main(void) {
+    int frame;
+
+    /* 1. Line 344 scroll 21 advances to sentinel 345 and draws trailing index 350 ("   Presented by @"). */
+    memset((u8*)g_SysThreads, 0, sizeof(g_SysThreads));
+    memset((u8*)&g_ScenarioState, 0, sizeof(g_ScenarioState));
+    g_EndingRollLine = 344;
+    g_EndingRollScroll = 21;
+    glyph_draws = 0;
+    logo_draws = 0;
+    last_logo_y = -1;
+    assert(Scene_UpdateEndingRoll() == 0);
+    assert(g_EndingRollLine == 345 && g_EndingRollScroll == 0);
+    assert(glyph_draws == 11 && logo_draws == 1 && last_logo_y == 6 * 22 - 21);
+
+    /* 2. At sentinel line 345 with XA still playing, loop must not read index 360 yet still draw index 350 at y=110. */
+    g_ScenarioState.step = 1;
+    xa_idle = 0;
+    ui_mode_calls = 0;
+    glyph_draws = 0;
+    logo_draws = 0;
+    last_logo_y = -1;
+    Scene_WaitEndingXA();
+    assert(g_EndingRollLine == 345 && g_EndingRollScroll == 0);
+    assert(g_ScenarioState.step == 1 && ui_mode_calls == 0);
+    assert(glyph_draws == 11 && logo_draws == 1 && last_logo_y == 5 * 22);
+
+    /* 3. Once XA finishes at line 345, fade starts and step advances to Scene_EndingRollRun. */
+    xa_idle = 1;
+    glyph_draws = 0;
+    logo_draws = 0;
+    last_logo_y = -1;
+    Scene_WaitEndingXA();
+    assert(ui_mode_calls == 1 && last_ui_mode == UI_MODE_LONG_FADE_OUT);
+    assert(g_ScenarioState.step == 2 && g_SysThreads[2].state == 1);
+    assert(glyph_draws == 11 && logo_draws == 1 && last_logo_y == 5 * 22);
+
+    /* 4. During fade, Scene_EndingRollRun calls Scene_UpdateEndingRoll() every frame without OOB. */
+    for (frame = 0; frame < 3; frame++) {
+        glyph_draws = 0;
+        logo_draws = 0;
+        last_logo_y = -1;
+        Scene_EndingRollRun();
+        assert(g_ScenarioStagedActorSlot == 0 && g_ScenarioState.step == 2);
+        assert(glyph_draws == 11 && logo_draws == 1 && last_logo_y == 5 * 22);
+    }
+
+    /* 5. When fade completes, Scene_EndingRollRun advances the ending stage and resets step. */
+    g_SysThreads[2].state = 0;
+    Scene_EndingRollRun();
+    assert(g_ScenarioStagedActorSlot == 1 && g_ScenarioState.step == 0);
+
+    /* 6. Out-of-bounds line indices return finished cleanly with zero draws. */
+    g_EndingRollLine = SCENA17_ENDING_ROLL_TEXT_BYTES;
+    glyph_draws = 0;
+    logo_draws = 0;
+    assert(Scene_UpdateEndingRoll() == 1);
+    assert(glyph_draws == 0 && logo_draws == 0);
+
+    g_EndingRollLine = SCENA17_ENDING_ROLL_TEXT_BYTES + 40;
+    assert(Scene_UpdateEndingRoll() == 1);
+    assert(glyph_draws == 0 && logo_draws == 0);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires host gcc")
+def test_ending_roll_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
+    overlay_data = (
+        ROOT / "src/overlays/scenario/scena17/00/overlay_data_2.c"
+    ).read_text(encoding="utf-8")
+    start = overlay_data.index("/* D_801F97DC */")
+    end = overlay_data.index("/* D_801F9DBC */")
+    tail = overlay_data.index("/* D_801F9DD0 */")
+    roll_data = overlay_data[start:end] + "\n" + overlay_data[tail:]
+    harness = _ENDING_ROLL_BOUNDS.replace("/* ENDING_ROLL_DATA */", roll_data)
+    run = _build_and_run_bounds(
+        tmp_path,
+        "ending-roll-bounds",
+        harness,
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=address,undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr

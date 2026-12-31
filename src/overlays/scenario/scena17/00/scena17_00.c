@@ -802,11 +802,13 @@ MATCH static bool Scene_UpdateEndingRoll(void) {
     u8* text;
 
     for (i = 0; i < 16; i++) {
+        BreakIfOob(g_EndingRollLine + i, ARRAY_COUNT(g_EndingRollText));
         text = g_EndingRollText[g_EndingRollLine + i];
         if (text != (u8*)-1 && text != NULL) {
             Scene_DrawEndingRollLine(16, i * 22 - g_EndingRollScroll, text);
         }
     }
+    ReturnValueIfOob(g_EndingRollLine, ARRAY_COUNT(g_EndingRollText), 1);
     if (g_EndingRollText[g_EndingRollLine] != (u8*)-1) {
         g_EndingRollScroll += 1;
         if (g_EndingRollScroll == 22) {
