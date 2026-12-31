@@ -136,7 +136,7 @@ MATCH void GFX_PaletteUploadRows(void) {
     work        = SELF(Actor);
     table_index = work->palette_8bit;
     value       = work->clut_select;
-    Port_OnZeroEntry(s_PaletteFadeRowDivisors, table_index, PALETTE_FADE_TYPE_COUNT, return);
+    ReturnIfZero(ReadU8(s_PaletteFadeRowDivisors, PALETTE_FADE_TYPE_COUNT, table_index, 0));
     divisor   = s_PaletteFadeRowDivisors[table_index];
     quotient  = value / divisor;
     remainder = value % divisor;
@@ -252,7 +252,7 @@ MATCH static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot)
     owner     = (Actor*)slot_copy->owner;
     index     = owner->palette_8bit;
     value     = slot_copy->clut_select;
-    Port_OnZeroEntry(s_PaletteSlotDivisors, index, PALETTE_FADE_TYPE_COUNT, return);
+    ReturnIfZero(ReadU8(s_PaletteSlotDivisors, PALETTE_FADE_TYPE_COUNT, index, 0));
     divisor   = s_PaletteSlotDivisors[index];
     quotient  = value / divisor;
     remainder = value % divisor;

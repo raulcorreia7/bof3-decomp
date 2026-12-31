@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 #define PARTY_WALK_CELL_3_COUNT 3
 #define PARTY_WALK_CELL_5_COUNT 5

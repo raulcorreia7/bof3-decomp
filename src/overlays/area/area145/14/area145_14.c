@@ -1,6 +1,6 @@
 #include "area145_14.h"
 #include "hooks/viewport.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 #define AREA145_COLONY_SETUP_STREAM_BYTES         560
 #define AREA145_COLONY_SCRIPTS_COUNT              7

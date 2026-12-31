@@ -1,7 +1,7 @@
 /* FAKE: the area id read stays below the actor address; a plain read moves above it. */
 #define FAKE_DECL_GAME_AREA_ID_VOLATILE
 #include "engine/game/00/game_00.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 /* Claims the next actor slot, loads its scene record, and initializes its 16.16 position and ground height. */
 #define ACTOR_SPAWN_RECORD_HEAD(script, x_int, x_half, y_int, y_half)                                             \

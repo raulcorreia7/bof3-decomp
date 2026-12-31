@@ -35,7 +35,7 @@ MATCH void* Actor_FindExamineRecord(void) {
     ReturnValueIfNull(entry, NULL);
     index = entry->last_run;
     run   = (TileRun*)entry->tile_runs;
-    Port_OnNull(run, return NULL);
+    ReturnValueIfNull(run, NULL);
     if (index < 0)
         return NULL;
     work = SELF(Actor);

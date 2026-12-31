@@ -1390,10 +1390,10 @@ MATCH void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, voi
     s16 step_value;
     u8  counter_value;
 
-    Port_OnZeroDivisor(*budget_max, {
+    if (PORT_EXPR(0, *budget_max == 0)) {
         *clear_flag = 0u;
         return;
-    });
+    }
     limit         = (*share * BATTLE_BAR_SCALE_MAX) / *budget_max;
     step_value    = *step;
     counter_value = *counter;

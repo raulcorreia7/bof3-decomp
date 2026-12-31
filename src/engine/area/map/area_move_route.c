@@ -165,7 +165,9 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         work = &g_Actors[count];
         PORT(work = (i < ENTITY_MAX) ? &g_Actors[i] : &g_Actors[0];)
     } else {
-        Port_OnOutOfBounds(key, PARTY_ACTOR_COUNT, key = 0);
+        if (!InBounds(key, PARTY_ACTOR_COUNT)) {
+            key = 0;
+        }
         work = &g_PartyActors[key];
     }
     SELF_SET(work);

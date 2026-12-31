@@ -1,5 +1,5 @@
 #include "engine/game/00/game_00.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 u32 D_80195E74 = 0;
 
