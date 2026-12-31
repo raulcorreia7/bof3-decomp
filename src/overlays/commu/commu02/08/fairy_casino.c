@@ -29,9 +29,11 @@ MATCH void FairyCasino_StartBGM(void) {
         i--;
     }
     g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
-    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
-    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
-    SND_SeqStop(*cues, *sequences);
+    PORT_WHEN(InBounds(g_SaveData.snd_bgm_id, BGM_TRACK_COUNT)) {
+        cues      = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+        sequences = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+        SND_SeqStop(*cues, *sequences);
+    }
     SND_BGMRequest(BGM_COMMU02);
     g_CommuSubStep += 1;
 }
@@ -937,9 +939,11 @@ MATCH void FairyCasino_NumbersStartBGM(void) {
     u8* sequences;
 
     g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
-    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
-    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
-    SND_SeqStop(*cues, *sequences);
+    PORT_WHEN(InBounds(g_SaveData.snd_bgm_id, BGM_TRACK_COUNT)) {
+        cues      = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+        sequences = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+        SND_SeqStop(*cues, *sequences);
+    }
     SND_BGMRequest(BGM_COMMU02);
     g_CommuSubStep += 1;
 }
@@ -1154,7 +1158,7 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
     g_Commu02Scratch.bytes[(s8)g_Commu02Selection * 5 + 7] = blows;
     if (hits != 3) {
         TEXT_Format(g_TextVariables[0], g_CasinoFormatInt, hits);
-        TEXT_Format(&g_TextVariables[0][0x20], g_CasinoFormatInt, blows);
+        TEXT_Format(PORT_EXPR(&g_TextVariables[0][0x20], g_TextVariables[1]), g_CasinoFormatInt, blows);
         UI_MessageStartArea(MSG_AREA175_SHOW_HITS_BLOWS);
         g_CommuSubStep++;
     } else {
@@ -1511,8 +1515,10 @@ MATCH void Fairy_StartWordPhraseBGM(void) {
     bgm               = g_SaveData.snd_bgm_id;
     g_AreaDrawFlags   = 0;
     g_Commu02SavedBGM = bgm;
-    selection_offset  = bgm * BGM_TRACK_SIZE;
-    SND_SeqStop(g_SelectionSepSlots[selection_offset], g_SelectionSequences[selection_offset]);
+    PORT_WHEN(InBounds(bgm, BGM_TRACK_COUNT)) {
+        selection_offset = bgm * BGM_TRACK_SIZE;
+        SND_SeqStop(g_SelectionSepSlots[selection_offset], g_SelectionSequences[selection_offset]);
+    }
     SND_BGMRequest(0x67);
     while (EMI_IsReady() == 0) {
         SYS_ThreadWait(1);
@@ -1701,7 +1707,9 @@ MATCH void Fairy_WaitWordPhraseKey(void) {
 /* func_801D5978 */
 MATCH void Fairy_RestoreWordPhraseBGM(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
+        PORT_WHEN(InBounds(g_SaveData.snd_bgm_id, BGM_TRACK_COUNT)) {
+            SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
+        }
         SND_BGMRequest(g_Commu02SavedBGM);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1U);
@@ -2009,14 +2017,16 @@ MATCH void Fairy_NameFairyEntrySlideIn(void) {
     if (g_Commu02Tick == 0) {
         tbl  = g_FairySavedNames;
         dest = g_Commu02Scratch.bytes;
-        for (i = 0; i < 5; i++, dest++) {
-            letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
-            if (letter == 0) {
-                letter = 0xFF;
-            } else {
+        PORT_WHEN(InBounds(Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, FAIRY_JOB_COUNT)) {
+            for (i = 0; i < 5; i++, dest++) {
                 letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
+                if (letter == 0) {
+                    letter = 0xFF;
+                } else {
+                    letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
+                }
+                *dest = letter;
             }
-            *dest = letter;
         }
         g_NameEntryPosition = 0;
         g_NameEntryColumn   = 0;
@@ -2052,8 +2062,10 @@ MATCH void Fairy_NameFairyEntrySlideOut(void) {
     if (g_Commu02Tick == 4) {
         if (g_NameEntryDone != 0) {
             if (g_Commu02Scratch.bytes[0] == 0) {
-                for (i = 0; i < 5; i++) {
-                    g_Commu02Scratch.bytes[i] = g_Fairies[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
+                PORT_WHEN(InBounds(Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, FAIRY_JOB_COUNT)) {
+                    for (i = 0; i < 5; i++) {
+                        g_Commu02Scratch.bytes[i] = g_Fairies[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
+                    }
                 }
             }
             MESSAGE_START_WAIT(MSG_AREA175_ASK_LIKE_NICKNAME);
@@ -2342,14 +2354,16 @@ MATCH void Fairy_NameMemberEntrySlideIn(void) {
     if (g_Commu02Tick == 0) {
         chars = g_SaveData.characters;
         dest  = g_Commu02Scratch.bytes;
-        for (i = 0; i < 5; i++, dest++) {
-            letter = chars[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
-            if (letter == 0) {
-                letter = 0xFF;
-            } else {
+        PORT_WHEN(InBounds(Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, CHAR_INDEX_COUNT)) {
+            for (i = 0; i < 5; i++, dest++) {
                 letter = chars[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
+                if (letter == 0) {
+                    letter = 0xFF;
+                } else {
+                    letter = chars[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK].name[i];
+                }
+                *dest = letter;
             }
-            *dest = letter;
         }
         g_NameEntryPosition = 0;
         g_NameEntryColumn   = 0;
@@ -2386,9 +2400,12 @@ MATCH void Fairy_NameMemberEntrySlideOut(void) {
     if (g_Commu02Tick == 4) {
         if (g_NameEntryDone != 0) {
             if (g_Commu02Scratch.bytes[0] == 0) {
-                for (i = 0; i < 5; i++) {
-                    g_Commu02Scratch.bytes[i] =
-                        g_DefaultMemberNames[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK][i];
+                PORT_WHEN(
+                    InBounds(Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, PARTY_DEFAULT_MEMBER_COUNT)) {
+                    for (i = 0; i < 5; i++) {
+                        g_Commu02Scratch.bytes[i] =
+                            g_DefaultMemberNames[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK][i];
+                    }
                 }
             }
             MESSAGE_START_WAIT(MSG_AREA175_ASK_LIKE_NICKNAME);

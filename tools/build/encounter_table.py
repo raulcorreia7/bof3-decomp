@@ -1124,10 +1124,32 @@ ABILITY_SHOWCASE_OVERRIDES: dict[int, dict[str, object]] = {
         "target_side": "party",
         "notes": "Enemy-only Nue signature attack; stage in Mount Glaus (area 23) or Nue Cave (area 22).",
     },
+    64: {
+        "source": "natural",
+        "authentic_casters": ["Rei"],
+        "canonical_encounter_id": 47,
+        "fallback_open_encounter_id": 36,
+        "target_side": "self",
+        "notes": "Rei's Weretiger transformation ability.",
+    },
     105: {
         "canonical_encounter_id": 32,
         "fallback_open_encounter_id": 36,
         "notes": "Holy undead-slaying spell; Dragon Zombie (area 108) or Angler (area 75) provides an open battle arena.",
+    },
+    128: {
+        "source": "enemy_only",
+        "authentic_casters": ["Shroom"],
+        "canonical_encounter_id": 54,
+        "fallback_open_encounter_id": 47,
+        "notes": "Boss Shroom signature attack in Hidden Factory (encounter 54, area 119).",
+    },
+    139: {
+        "source": "enemy_only",
+        "authentic_casters": ["Chimera"],
+        "canonical_encounter_id": 50,
+        "fallback_open_encounter_id": 47,
+        "notes": "Boss Chimera signature ability in Myria Station (encounter 50, area 197).",
     },
     150: {
         "source": "enemy_only",
@@ -1147,11 +1169,11 @@ ABILITY_SHOWCASE_OVERRIDES: dict[int, dict[str, object]] = {
     },
     217: {
         "source": "dragon",
-        "authentic_casters": ["Whelp"],
-        "canonical_encounter_id": 1,
-        "fallback_open_encounter_id": 47,
+        "authentic_casters": ["Ryu (Adult)", "Ryu (Young)", "Whelp"],
+        "canonical_encounter_id": 47,
+        "fallback_open_encounter_id": 36,
         "target_side": "self",
-        "notes": "Requires Whelp or an active Dragon form.",
+        "notes": "Restores Ryu from an active Dragon form; stage in Sample 9 (encounter 47, area 165) matching Accession (#151).",
     },
 }
 

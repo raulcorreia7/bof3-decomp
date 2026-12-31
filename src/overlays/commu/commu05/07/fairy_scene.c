@@ -186,17 +186,20 @@ MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     names = g_FairySavedNames;
 next:
     if (i < g_FairyVillageUpdateCount) {
-        if (g_FairyUpdateMessages[g_FairyVillageUpdates[i].type][1] != 0) {
-            for (k = 0; k < 8; k++) {
+        if (g_FairyUpdateMessages[SafeIndex(g_FairyVillageUpdates[i].type, FAIRY_UPDATE_MSG_COUNT, 0u)][1] != 0) {
+            for (k = 0; k < PORT_EXPR(8, FAIRY_NAME_LENGTH); k++) {
                 /* FAKE: the loop weight lifts the name table base over x and y in the allocator (s2 above s3/s4). */
                 do {
-                    g_TextVariables[0][k] = names[g_FairyVillageUpdates[i].fairy][k];
+                    g_TextVariables[0][k] = names[SafeIndex(g_FairyVillageUpdates[i].fairy, FAIRY_JOB_COUNT, 0u)][k];
                 } while (0);
             }
             g_TextVariables[0][5] = 0;
         }
-        UI_TextDraw((s16)(x + 20), (s16)(y + 28 + j * 16), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyUpdateMessages[g_FairyVillageUpdates[i].type][0]));
+        UI_TextDraw(
+            (s16)(x + 20), (s16)(y + 28 + j * 16), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+            MESSAGE_TABLE_TEXT(
+                AREA_MESSAGE_TABLE,
+                g_FairyUpdateMessages[SafeIndex(g_FairyVillageUpdates[i].type, FAIRY_UPDATE_MSG_COUNT, 0u)][0]));
         i++;
         j++;
         if (j < 8) {
