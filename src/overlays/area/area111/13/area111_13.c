@@ -1,5 +1,5 @@
 #include "area111_13.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 #define AREA111_SETUP_STREAM_BYTES 408
 #define AREA111_SCRIPT_COUNT       4

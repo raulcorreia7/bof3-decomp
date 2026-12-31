@@ -2052,7 +2052,7 @@ MATCH static u32 Battle_CalcPartyDefense(void) {
         } while ((i & BYTE_MASK) < g_Battle.party_count);
     }
     half = total;
-    Port_OnZeroDivisor(g_Battle.party_count, return g_BattleCalcStats[0].defense >> 1u);
+    ReturnValueIfZero(g_Battle.party_count, g_BattleCalcStats[0].defense >> 1u);
     sum = half / g_Battle.party_count;
     return (sum + g_BattleCalcStats[0].defense) >> 1u;
 }

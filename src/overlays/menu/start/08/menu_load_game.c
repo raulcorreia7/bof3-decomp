@@ -1,5 +1,5 @@
 /* The load game steps: card scan, slot choice, verify and restore. */
-#include "common/bounds.h"
+#include "platform/bounds.h"
 #include "hooks/mods.h"
 #include "hooks/viewport.h"
 #include "start_08.h"

@@ -1,6 +1,6 @@
 /* The world map region lookup and steps, the clouds and the map actors. */
 #include "engine/game/00/game_00.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 /* returns the index of the handler row of g_GameAreaId, or WORLD_MAP_REGION_COUNT when no row matches. */
 /* func_8019A194 */

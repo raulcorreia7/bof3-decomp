@@ -1,6 +1,6 @@
 /* area135: one source file; the bytes show no boundary inside this image. */
 #include "area135_14.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 #include "platform/port.h"
 #include "common.h"
 

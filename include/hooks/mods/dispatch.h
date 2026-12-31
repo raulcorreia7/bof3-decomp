@@ -205,9 +205,6 @@
 #if MATCHING
   #define HOOK_SELECT(matching_expr, host_expr) (matching_expr)
   #define HOOK_LEVEL_LIMIT(default_count)       (default_count)
-  #ifndef HOOK_PROTO
-    #define HOOK_PROTO(params) ()
-  #endif
 #else
   #define HOOK_SELECT(matching_expr, host_expr) (host_expr)
 
@@ -221,9 +218,6 @@ PORT_HELPER static inline u32 Hook_LevelLimitValue(u32 default_count) {
 }
 
   #define HOOK_LEVEL_LIMIT(default_count)       Hook_LevelLimitValue((u32)(default_count))
-  #ifndef HOOK_PROTO
-    #define HOOK_PROTO(params) params
-  #endif
 #endif
 
 #if MATCHING || !defined(HOOK_BATTLE_POLL_SPAWN)

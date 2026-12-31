@@ -1597,12 +1597,11 @@ MATCH static void Battle_ApplyFormStats(u8 slot) {
  */
 /* func_800A805C */
 MATCH static u8 Battle_PickFormation(void) {
-    u8 slots[PARTY_SLOT_COUNT];
+    u8 slots[PARTY_SLOT_COUNT] PORT(= {0});
     u8 count; /* collected flag count; the swap below reuses its storage */
     u8 slot;
     u8 tries;
 
-    Port_ZeroInit(slots);
     count = 0;
     slot  = 0;
     do {

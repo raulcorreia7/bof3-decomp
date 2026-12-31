@@ -765,11 +765,18 @@ def kinds(name: str, snap: Snapshot) -> set[str]:
 
 
 def rename_problems(
-    renames: dict[str, str], before: Snapshot, after: Snapshot
+    renames: dict[str, str],
+    before: Snapshot,
+    after: Snapshot,
+    retired: set[str] = frozenset(),
 ) -> dict[str, str]:
     """Each `Renamed:` old name whose new name is absent from AFTER or is another kind of thing, and why."""
     problems = {}
     for old, new in sorted(renames.items()):
+        if old not in before.tokens and old not in before.names:
+            continue
+        if new in retired:
+            continue
         if new not in after.tokens and new not in after.names:
             problems[old] = f"Renamed: {old} -> {new}, but {new} is not in the tree"
             continue
@@ -918,7 +925,10 @@ def main(argv: list[str]) -> int:
         )
         after = Snapshot(after_entities, after_uses, after_defines, *addresses(head))
     kept_removed, removed = removals(base, head)
-    renamed = rename_problems(renaming.since(base, head), before, after)
+    retired_reasons = reasons(base, head)
+    renamed = rename_problems(
+        renaming.since(base, head), before, after, retired=set(retired_reasons)
+    )
     problems = sorted(
         set(
             compare(
@@ -926,7 +936,7 @@ def main(argv: list[str]) -> int:
             )
         )
         | set(renamed.values())
-        | set(fact_problems(reasons(base, head), before.defines, after))
+        | set(fact_problems(retired_reasons, before.defines, after))
     )
     for problem in problems:
         print(problem)

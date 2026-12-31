@@ -16,9 +16,6 @@
  */
 #if MATCHING
 
-  #ifndef HOOK_PROTO
-    #define HOOK_PROTO(decl) ()
-  #endif
   #ifndef HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
     #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS , s32 stale_a2, s32 stale_a3
   #endif
@@ -34,13 +31,11 @@
    * 1. Arithmetic & Packing
    * -------------------------------------------------------------------------- */
   #define PORT_EXPR(matching_expr, port_expr)            (matching_expr)
-  #define PORT_TO_COORD(n)                               ((n) << 16)
   #define PORT_TILE1_X0(tile)                            (*(s16*)&((u8*)(tile))[0x8])
   #define PORT_TILE1_Y0(tile)                            (*(s16*)&((u8*)(tile))[0xA])
   #define Port_ActorStateWordLE32(vel_x, battlers)       (*(u32*)(uptr)(vel_x))
   #define Port_EnemyBattlerIndex(slot, party_count)      (slot)
   #define Port_SafeShopCountMax(zenny, price, stack_max) ((zenny) / (u32)(price))
-  #define Port_SafeDivAssign(lhs, den)                   ((lhs) /= (den))
   #define Port_Offset32(base, i)                         (((u32*)(base))[i])
   #define Port_Offset16(base, i)                         (((u16*)(base))[i])
   #define Port_ReadLE16(ptr)                             (*(u16*)(ptr))
@@ -113,12 +108,6 @@
                                     is_blocked, next_random, none_val)                                         \
       ((void)0)
   #define Port_GuardPartyRemove(party_size, slot_count, field_order, char_id) ((void)0)
-  #define Port_OnNull(ptr, action)                                            ((void)0)
-  #define Port_OnOutOfBounds(idx, limit, action)                              ((void)0)
-  #define Port_OnZeroScrollSpeed(entry, scales, limit, on_invalid)            ((void)0)
-  #define Port_OnZeroEntry(values, index, limit, on_invalid)                  ((void)0)
-  #define Port_OnZeroDivisor(divisor, on_zero)                                ((void)0)
-  #define Port_ZeroInit(array)                                                ((void)0)
   #define Port_LoadRecord(type, dst, src)                                     ((dst) = *(type*)(src))
   #define Port_ZeroBytes(dst, bytes)                                          ((void)0)
   #define Port_SetDefaultU16(dst, value)                                      ((void)0)
@@ -141,7 +130,6 @@
 #else
 
   #define PORT_EXPR(matching_expr, port_expr) (port_expr)
-  #define PORT_TO_COORD(n)                    ((s32)((u32)(n) << 16))
   #define PORT_TILE1_X0(tile)                 ((tile)->x0)
   #define PORT_TILE1_Y0(tile)                 ((tile)->y0)
 
@@ -217,11 +205,11 @@ PORT_HELPER static inline void Port_WriteVolatileS32(volatile s32* ptr, s32 valu
   #define Port_S32Lvalue(var)                 (var)
   #define Port_PackedS8Top(bytes)             ((s32)(s8)(bytes)[3])
 
-PORT_HELPER static inline u32 Port_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
+PORT_HELPER static inline u32 Port_SafeShopCountMax(u32 zenny, s32 price, u32 stack_max) {
     return price <= 0 ? stack_max : zenny / (u32)price;
 }
 
-PORT_HELPER static inline u16 Port_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
+PORT_HELPER static inline u16 Port_MapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
     return grid != NULL && GridInBounds(x, y, width, height) ? grid[(size_t)y * (size_t)width + (size_t)x] : 0u;
 }
 
@@ -273,7 +261,7 @@ PORT_HELPER static inline int Port_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x
     return whole_x + 1 >= width || whole_y + 1 >= height;
 }
 
-PORT_HELPER static inline s32 Port_CompareEquipByteValue(s32 battler_index, u8 gear, s32 compare_value) {
+PORT_HELPER static inline s32 Port_CompareEquipByte(s32 battler_index, u8 gear, s32 compare_value) {
     return ((u32)(battler_index & 0xFFu) < 3u) ? (gear != (compare_value & 0xFF)) : 1;
 }
 
@@ -284,18 +272,7 @@ PORT_HELPER static inline s32 Port_CompareEquipByteValue(s32 battler_index, u8 g
         Port_PackBytesLE32((battlers)[(vel_x) + 1].header.flags, (battlers)[(vel_x) + 1].header.mode, \
                            (battlers)[(vel_x) + 1].header.step, (battlers)[(vel_x) + 1].sub_step)
   #endif
-  #define Port_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
-  #define Port_SafeShopCountMax(zenny, price, stack_max) Port_SafeShopCountMaxValue((zenny), (price), (stack_max))
-  #define Port_SafeDivAssign(lhs, den)            \
-      do {                                        \
-          s32 port_den__ = (s32)(den);            \
-          if (port_den__ != 0) {                  \
-              (lhs) = DivSafe((lhs), port_den__); \
-          }                                       \
-      } while (0)
-  #ifndef HOOK_PROTO
-    #define HOOK_PROTO(decl) decl
-  #endif
+  #define Port_EnemyBattlerIndex(slot, party_count) ((slot) - (party_count))
   #ifndef HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
     #define HOOK_ROCK_CELL_BLOCKED_EXTRA_PARAMS
   #endif
@@ -307,8 +284,7 @@ PORT_HELPER static inline s32 Port_CompareEquipByteValue(s32 battler_index, u8 g
         (Port_MapGridCell(AREA_MAP_GRID, (ix), (iy), AREA_MAP_BUNDLE->width, AREA_MAP_BUNDLE->height) == 0)
   #endif
 
-  #define Port_PackedS8(bytes, byte_index)           ((s32)(s8)(bytes)[byte_index])
-  #define Port_CompareEquipByte(idx, gear, expected) Port_CompareEquipByteValue((idx), (gear), (expected))
+  #define Port_PackedS8(bytes, byte_index) ((s32)(s8)(bytes)[byte_index])
   #define Port_AddPaletteFadeOffset(fade, slot, count, red, green, blue) \
       do {                                                               \
           u32 port_slot__ = (u32)(slot);                                 \
@@ -369,13 +345,11 @@ PORT_HELPER static inline void Port_ZeroBytesAndEnd(u8* bytes, u32 count, s8* en
     *end = 0;
 }
 
-PORT_HELPER static inline void Port_ClampU8Value(u8* value, u8 max_value) {
+PORT_HELPER static inline void Port_ClampU8(u8* value, u8 max_value) {
     *value = ClampU8((s32)*value, 0u, max_value);
 }
 
   #define Port_ClearHighLowGuesses(i, ptr, guesses, count, end) Port_ZeroBytesAndEnd((guesses), (count), (end))
-  #define Port_ClampU8(value, max_value)                        Port_ClampU8Value((value), (max_value))
-  #define Port_MapGridCell(grid, x, y, width, height) Port_ReadMapGridCell((grid), (x), (y), (width), (height))
 
 PORT_HELPER static inline int Port_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u32 fade_count,
                                                         int matches_owner, void (*free_fade)(u8), u8* flags,
@@ -616,50 +590,6 @@ PORT_HELPER static inline int Port_RunBattleEffectTarget(u8 type_index, u8 comba
           if (Port_IsPartyMemberMissing((party_size), (slot_count), (field_order), (char_id))) { \
               return;                                                                            \
           }                                                                                      \
-      } while (0)
-
-  #define Port_OnNull(ptr, action) \
-      do {                         \
-          if ((ptr) == NULL) {     \
-              action;              \
-          }                        \
-      } while (0)
-  #define Port_OnOutOfBounds(idx, limit, action)     \
-      do {                                           \
-          if (!InBounds((u32)(idx), (u32)(limit))) { \
-              action;                                \
-          }                                          \
-      } while (0)
-
-  #define Port_OnZeroScrollSpeed(entry, scales, limit, on_invalid)                                \
-      do {                                                                                        \
-          u8 port_scroll_mode__ = ((const u8*)(entry))[4];                                        \
-          if (!InBounds(port_scroll_mode__, (u32)(limit)) || (scales)[port_scroll_mode__] == 0) { \
-              on_invalid;                                                                         \
-          }                                                                                       \
-      } while (0)
-
-  #define Port_OnZeroEntry(values, index, limit, on_invalid)                          \
-      do {                                                                            \
-          u32 port_index__ = (u32)(index);                                            \
-          if (!InBounds(port_index__, (u32)(limit)) || (values)[port_index__] == 0) { \
-              on_invalid;                                                             \
-          }                                                                           \
-      } while (0)
-
-  #define Port_OnZeroDivisor(divisor, on_zero) \
-      do {                                     \
-          if ((divisor) == 0) {                \
-              on_zero;                         \
-          }                                    \
-      } while (0)
-
-  #define Port_ZeroInit(array)                                                            \
-      do {                                                                                \
-          u32 port_zero_i__;                                                              \
-          for (port_zero_i__ = 0u; port_zero_i__ < (u32)sizeof(array); port_zero_i__++) { \
-              ((u8*)(array))[port_zero_i__] = 0u;                                         \
-          }                                                                               \
       } while (0)
 
 /* A saved PS1 record may be backed by an unaligned byte array. */

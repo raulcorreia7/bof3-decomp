@@ -1,5 +1,5 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
-#include "common/bounds.h"
+#include "platform/bounds.h"
 #include "engine/game/00/game_00.h"
 
 PORT_HELPER static inline int AreaAction_HasScripts(void) {

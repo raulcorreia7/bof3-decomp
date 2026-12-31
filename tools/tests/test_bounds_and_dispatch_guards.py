@@ -49,6 +49,10 @@ static void* s_last_arg;
 
 static void handler_zero(void) { s_calls += 1; }
 static void handler_one(void* arg) { s_calls += 10; s_last_arg = arg; }
+static s32 check_zero_return(s32 val) {
+    ReturnValueIfZero(val, -1);
+    return val;
+}
 
 typedef void (*VoidFn)(void);
 typedef void (*ArgFn)(void*);
@@ -94,6 +98,8 @@ int main(void) {
     assert(ReadU8(actor_sel, 8, 2, 0u) == 50);
     assert(ReadU8(actor_sel, 8, 8, 9u) == 9);
     assert(ReadU8(actor_sel, 8, 0xFF, 0u) == 0);
+    assert(check_zero_return(0) == -1);
+    assert(check_zero_return(7) == 7);
 
     /* Checked indirect dispatch tables. */
     const VoidFn vtable[4] = {handler_zero, NULL, handler_zero, NULL};
@@ -302,20 +308,6 @@ int main(void) {
         Safety_ExpandRGB555(pixels, out, -3);
         Safety_ExpandRGB555(NULL, out, 4);
         assert(out[0] == 0xAA);
-    }
-    {
-        s32 failures = 0;
-        SAFETY_LOGO_CD_RETRY_BEGIN();
-        SAFETY_LOGO_CD_RETRY_RESET(failures);
-        failures = 1;
-        assert(!SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures));
-        SAFETY_LOGO_CD_RETRY_RESET(failures);
-        assert(failures == 0);
-        for (s32 r = 0; r < SAFETY_LOGO_CD_MAX_RETRIES; r++) {
-            SAFETY_LOGO_CD_RETRY_RESET(failures);
-            failures = 1;
-        }
-        assert(SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures));
     }
     {
         u16 pc = 0u;

@@ -1,7 +1,7 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
 #include "area/effects.h"
-#include "common/bounds.h"
+#include "platform/bounds.h"
 
 static void Scene_TraceGreyLineDraw(void);
 #include "menu/save_data.h"

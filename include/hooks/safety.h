@@ -65,24 +65,12 @@
           (dest) += 6;                                                    \
           (remaining) -= 6;                                               \
       }
-  #define SAFETY_GFX_RETURN_IF_BAD_IMAGE(ptr, w, h) ((void)0)
-  #define SAFETY_LZSS_BREAK_IF_FULL(written, count) ((void)0)
-
-  #define SAFETY_LOGO_CD_RETRY_BEGIN()              ((void)0)
-  #define SAFETY_LOGO_CD_RETRY_RESET(failures)      ((void)0)
-  #define SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures)  (0)
-  #define SAFETY_SYS_RUN_LOGO_EXE(path, exec_body) \
-      SYS_LoadExe(path);                           \
-      exec_body
+  #define SAFETY_GFX_RETURN_IF_BAD_IMAGE(ptr, w, h)                     ((void)0)
+  #define SAFETY_LZSS_BREAK_IF_FULL(written, count)                     ((void)0)
 
   #define SAFETY_SCRIPT_REV_PREP(pc, step_count, result)                ((void)0)
 
   #define SAFETY_SND_RETURN_IF_NO_SEP(voices, count, idx)               ((void)0)
-
-  #define SAFETY_EMI_DISPATCH_RING_STEP(steps, count, idx)              ((Callback)(steps)[(idx)])()
-  #define SAFETY_EMI_IF_RING_INDEX_VALID(idx, count, body)              body
-  #define SAFETY_EMI_TOC_NOT_NULL(ptr)                                  1
-  #define SAFETY_CD_READY_GUARD_SLOT(slot, count, label)                ((void)0)
 
   #define SAFETY_LEVEL_AT_MAX(current, limit)                           ((current) == (limit))
   #define SAFETY_SAT_ADD_U16(base, delta)                               ((u16)((base) + (delta)))
@@ -103,8 +91,7 @@
 #else
 
 enum {
-    SAFETY_RGB555_PAIR_BYTES   = 6,
-    SAFETY_LOGO_CD_MAX_RETRIES = 64
+    SAFETY_RGB555_PAIR_BYTES = 6
 };
 
 typedef void (*Safety_VoidAction)(void);
@@ -340,42 +327,6 @@ PORT_HELPER static inline void Safety_ExpandRGB555(const u32* pixels, u8* dest, 
           break;                                    \
       }
 
-  #if PSX_ABI
-    #define SAFETY_LOGO_CD_RETRY_BEGIN()             ((void)0)
-    #define SAFETY_LOGO_CD_RETRY_RESET(failures)     ((failures) = 0)
-    #define SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures) (0)
-  #else
-PORT_HELPER static inline u32* Safety_LogoCDRetryCounter(void) {
-    static u32 s_retries = 0u;
-    return &s_retries;
-}
-
-PORT_HELPER static inline void Safety_LogoCDRetryBegin(void) {
-    *Safety_LogoCDRetryCounter() = 0u;
-}
-
-PORT_HELPER static inline void Safety_LogoCDRetryReset(s32* failures) {
-    if (failures == NULL) {
-        return;
-    }
-    *failures = 0;
-    *Safety_LogoCDRetryCounter() += 1u;
-}
-
-PORT_HELPER static inline int Safety_LogoCDRetryExhausted(s32 failures) {
-    return failures != 0 && *Safety_LogoCDRetryCounter() >= (u32)SAFETY_LOGO_CD_MAX_RETRIES;
-}
-
-    #define SAFETY_LOGO_CD_RETRY_BEGIN()             Safety_LogoCDRetryBegin()
-    #define SAFETY_LOGO_CD_RETRY_RESET(failures)     Safety_LogoCDRetryReset(&(failures))
-    #define SAFETY_LOGO_CD_RETRY_EXHAUSTED(failures) Safety_LogoCDRetryExhausted((failures))
-  #endif
-
-  #define SAFETY_SYS_RUN_LOGO_EXE(path, exec_body) \
-      if (SYS_LoadExe(path) == 0) {                \
-          exec_body                                \
-      }
-
 PORT_HELPER static inline int Safety_ScriptRevPrep(u16* pc, u8 step_count, u8* result) {
     if (pc == NULL || result == NULL || step_count == 0u) {
         return 0;
@@ -403,26 +354,6 @@ PORT_HELPER static inline int Safety_SndSlotHasSep(const s8* voices, u32 count, 
           if (!Safety_SndSlotHasSep((voices), (u32)(count), (u32)(idx))) \
               return;                                                    \
       } while (0)
-
-PORT_HELPER static inline void Safety_EmiDispatchRingStep(const uptr* steps, u32 count, u32 index) {
-    if (steps != NULL && InBounds(index, count) && steps[index] != 0u) {
-        ((Safety_VoidAction)steps[index])();
-    }
-}
-
-  #define SAFETY_EMI_DISPATCH_RING_STEP(steps, count, idx) Safety_EmiDispatchRingStep((steps), (u32)(count), (u32)(idx))
-
-  #define SAFETY_EMI_IF_RING_INDEX_VALID(idx, count, body) \
-      if (InBounds((u32)(idx), (u32)(count))) {            \
-          body                                             \
-      }
-
-  #define SAFETY_EMI_TOC_NOT_NULL(ptr) ((ptr) != NULL)
-
-  #define SAFETY_CD_READY_GUARD_SLOT(slot, count, label) \
-      if (!InBounds((u32)(slot), (u32)(count))) {        \
-          goto label;                                    \
-      }
 
   #define SAFETY_LEVEL_AT_MAX(current, limit) ((current) >= (limit))
 

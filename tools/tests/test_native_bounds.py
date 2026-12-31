@@ -1099,7 +1099,19 @@ const u8 g_SpriteCellPartCounts[12]={1};
 const u8 g_SpriteCellTopV[20]={0},g_SpriteCellBottomV[20]={0};
 const u8 g_SpriteCellLeftU[12]={0},g_SpriteCellRightU[12]={0},g_SpriteCellCluts[12]={0};
 void SetPolyFT4(POLY_FT4*p){p->code=0x2c;}
+void SetPolyF4(POLY_F4*p){p->code=0x28;}
+void SetPolyG4(POLY_G4*p){p->code=0x38;}
+void SetDrawMode(DR_MODE*p,int dfe,int dtd,int tpage,RECT*tw){(void)p;(void)dfe;(void)dtd;(void)tpage;(void)tw;}
+void SetSemiTrans(void*p,int abe){(void)p;(void)abe;}
 void SetShadeTex(void*p,int tge){(void)p;(void)tge;}
+void PushMatrix(void){}
+void PopMatrix(void){}
+AreaCamera g_AreaCamera;
+MATRIX* RotMatrix(SVECTOR*r,MATRIX*m){(void)r;return m;}
+MATRIX* MulMatrix2(MATRIX*a,MATRIX*b){(void)a;return b;}
+void SetRotMatrix(MATRIX*m){(void)m;}
+void SetTransMatrix(MATRIX*m){(void)m;}
+void RotTrans(SVECTOR*v,VECTOR*o,s32*f){(void)v;o->vx=o->vy=o->vz=0;*f=0;}
 int GetGraphType(void){return 0;}
 s8 Area_TestCondition(s32 request){(void)request;return 1;}
 void Area_ApplyTileToQuad(u32 word,POLY_FT4 *prim,s32 mode){(void)word;(void)prim;(void)mode;}
@@ -1177,6 +1189,47 @@ static void check_records(void) {
     Area_DrawPartAnimation(parts, 128, 128);
     assert(packets == 1);
     g_FrameCount = 0;
+
+    /* Cell quad, Gouraud quad, and 3D part list bounds. */
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    g_GfxBufferIndex = GFX_BUFFER_COUNT;
+    Area_CellDrawQuad(1, 0);
+    g_GfxBufferIndex = 0;
+    Area_CellDrawQuad(1, DECOMP_CELL_STORAGE);
+    g_AreaCellPrims[1][1].pad2 = DECOMP_CELL_STORAGE;
+    Area_CellDrawQuad(2, 1);
+    g_AreaCellPrims[1][1].pad1 = DECOMP_CELL_STORAGE;
+    Area_CellDrawQuad(4, 1);
+    assert(packets == 0);
+    g_AreaCellPrims[1][1].pad2 = 2;
+    g_AreaCellPrims[1][1].pad1 = 3;
+    Area_CellDrawQuad(7, 1);
+    assert(packets == 3);
+
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 0;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    parts[0].head.count = 5;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    assert(packets == 2); /* Trailing layer draw mode only. */
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 9;
+    Area_DrawGouraudQuads(parts, 128, 128);
+    assert(packets == 3); /* Dithered draw mode + quad + trailing draw mode. */
+
+    packets = 0;
+    g_GfxPrimCursor = (u8*)buffer;
+    parts[0].head.count = 2;
+    Area_DrawParts(parts, 128, 128);
+    parts[0].head.count = 5;
+    Area_DrawParts(parts, 128, 128);
+    assert(packets == 0);
+    parts[0].head.count = 9;
+    Area_DrawParts(parts, 128, 128);
+    assert(packets == 1);
 }
 static int draw(int kind,int x,int y){
  POLY_FT4 buffer[8];ScenePart parts[6];u8 object[4]={0};u8 sprite[32]={0};
@@ -1353,6 +1406,9 @@ def test_area_part_packets(
         _extract_fn(cells, name)
         for name in (
             "Area_ApplyCellPatches",
+            "Area_CellDrawQuad",
+            "Area_DrawGouraudQuads",
+            "Area_DrawParts",
             "Area_DrawPartQuads",
             "Area_DrawQuad",
             "Area_DrawCellSpritePairs",

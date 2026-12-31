@@ -166,7 +166,9 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         work = &g_Actors[count];
         PORT(work = (i < ENTITY_MAX) ? &g_Actors[i] : &g_Actors[0];)
     } else {
-        Port_OnOutOfBounds(key, PARTY_ACTOR_COUNT, key = 0);
+        if (!InBounds(key, PARTY_ACTOR_COUNT)) {
+            key = 0;
+        }
         work = &g_PartyActors[key];
     }
     SELF_SET(work);
@@ -212,7 +214,7 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     MATRIX  matrix;
     s32     flags;
     u16     world;
-    PORT(AreaLoad* area = (AreaLoad*)SAFETY_AREA_LOAD(g_AreaLoads, g_GameArea.area_id);)
+    PORT(AreaLoad* area = (AreaLoad*)AREA_LOAD_AT(g_GameArea.area_id);)
 
     ReturnIfNull(out);
     PORT(out[0] = out[1] = out[2] = 0;)
