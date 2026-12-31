@@ -3236,6 +3236,99 @@ int main(void) {
 }
 """
 
+_RESTORE_FORM_NULL_PALETTE_UBSAN = """\
+#include <assert.h>
+#include <stdlib.h>
+#include "engine/gfx/palette/gfx_palette_load.c"
+#include "overlays/battle/battle/03/battle_screen_effects.c"
+
+static ScratchPad s_scratch;
+static u8 s_palette_arena[0x8000];
+static u8 s_palette_work[0x8000];
+uptr TestAddress(unsigned long address) {
+    if (address == SCRATCH_PAD) {
+        return (uptr)&s_scratch;
+    }
+    if (address == PSX_ARENA_PALETTE_WORK) {
+        return (uptr)s_palette_work;
+    }
+    return (uptr)s_palette_arena;
+}
+
+GameState g_Game;
+SaveData g_SaveData;
+BattleState g_Battle;
+PartyMember* g_BattleEffectBattler;
+PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
+BattleEffect g_BattleEffects[BATTLE_EFFECT_COUNT];
+AreaEncounterPlacement g_AreaEncounterPlacement;
+MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
+u8 g_GfxPalettePending;
+u16 g_BattleSavedFormAP;
+u16 g_BattleSavedFormStatus;
+s32 g_BattleSavedFormDamageFlags;
+u32 g_BattleSavedFormActionFlags;
+u8 g_BattlePartyGaugePanelX[BATTLE_PARTY_GAUGE_PANEL_COUNT] = {0, 1, 2, 3};
+
+s32 EMI_IsReady(void) { return 1; }
+void GFX_PaletteFreeFadeTarget(void* target) { (void)target; }
+u32 Battle_AllocEffect(BattleEffectMode mode, u32 kind) { (void)mode; (void)kind; return 0; }
+s16 Area_HeightSample(s32 x, s32 y) { (void)x; (void)y; return 0; }
+void Battle_RebuildPartyStats(void) {}
+void Battle_RescaleStats(u8 slot) { (void)slot; }
+void Script_Select(u8 idx) { (void)idx; }
+void Battle_StartStatusFade(u32 status) { (void)status; }
+void GFX_PaletteUploadRows(void) {}
+
+typedef struct DummySpriteSection {
+    CharacterSpritesSection header;
+    u32 offsets[2];
+    u16 colors[32];
+} DummySpriteSection;
+
+int main(void) {
+    DummySpriteSection sec = {0};
+    PartyMember effect = {0};
+
+    /* 1. GFX_PaletteLoad with NULL dest, NULL SELF, or NULL sprite_section must not SIGSEGV. */
+    g_GfxPalettePending = 0;
+    SELF_SET(NULL);
+    GFX_PaletteLoad(s_palette_arena, 0);
+    assert(g_GfxPalettePending == 0);
+    SELF_SET(&g_Game.members[0]);
+    ((Actor*)&g_Game.members[0])->sprite_section = NULL;
+    GFX_PaletteLoad(s_palette_arena, 0);
+    GFX_PaletteLoad(NULL, 0);
+    assert(g_GfxPalettePending == 0);
+
+    /* 2. Battle_RebuildFormBattler & Battle_StartFormRestore with all-zero s_BattleBattlerTemplates
+     * (direct #217 Restore Form cast without prior Accession) must preserve sprite_section and not SIGSEGV. */
+    sec.header.palette_offset = (u32)offsetof(DummySpriteSection, offsets);
+    sec.offsets[0] = (u32)(offsetof(DummySpriteSection, colors) - offsetof(DummySpriteSection, offsets));
+    g_Game.members[0].slot = 0;
+    g_Game.members[0].facing = 1;
+    g_Game.members[0].chr.character_id = CHAR_ID_WHELP;
+    ((Actor*)&g_Game.members[0])->sprite_section = &sec;
+    g_BattleEffectBattler = &g_Game.members[0];
+
+    effect.header.mode = 3;
+    SELF_SET(&effect);
+    Battle_RebuildFormBattler();
+    assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
+    assert(g_GfxPalettePending == 1);
+    assert(effect.header.mode == 4);
+
+    g_GfxPalettePending = 0;
+    effect.header.mode = 0;
+    SELF_SET(&effect);
+    Battle_StartFormRestore();
+    assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
+    assert(g_GfxPalettePending == 1);
+    assert(effect.header.mode == 1);
+    return 0;
+}
+"""
+
 
 def test_fairy_village_bgm_and_fishing_bounds(
     tmp_path: Path, host_psyq_headers: Path
@@ -3246,6 +3339,7 @@ def test_fairy_village_bgm_and_fishing_bounds(
         ("fairy-bgm-none-ubsan", _FAIRY_BGM_NONE_UBSAN),
         ("casino-bgm-none-ubsan", _CASINO_BGM_NONE_UBSAN),
         ("fishing-div-ubsan", _FISHING_DIV_UBSAN),
+        ("restore-form-null-palette-ubsan", _RESTORE_FORM_NULL_PALETTE_UBSAN),
     ]
     for name, source in cases:
         run = _build_and_run_bounds(
