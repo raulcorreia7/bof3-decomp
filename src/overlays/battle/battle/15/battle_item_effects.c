@@ -2679,8 +2679,10 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
     compare_byte = compare_value & BYTE_MASK;
     if ((battler_index & BYTE_MASK) < 3U) {
         entry = (u8*)(g_Game.current);
-        if (PORT_EXPR(*(entry + 0x86), g_Game.current->chr.equip.accessories[0]) == compare_byte ||
-            PORT_EXPR(*(entry + 0x87), g_Game.current->chr.equip.accessories[1]) == compare_byte) {
+        if (PORT_EXPR(*(entry + 0x86), (g_Game.current != NULL ? g_Game.current->chr.equip.accessories[0] : -1)) ==
+                compare_byte ||
+            PORT_EXPR(*(entry + 0x87), (g_Game.current != NULL ? g_Game.current->chr.equip.accessories[1] : -1)) ==
+                compare_byte) {
             return false;
         }
     }
@@ -2690,13 +2692,17 @@ MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
 /* func_800A3688 */
 MATCH static s32 Battle_LacksArmor(s32 battler_index, s32 compare_value) {
     return PORT_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x85),
-                     Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value));
+                     ((battler_index & BYTE_MASK) < 3U && g_Game.current != NULL)
+                         ? Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.armor, compare_value)
+                         : 1);
 }
 
 /* func_800A36BC */
 MATCH static u8 Battle_LacksHelmet(s32 battler_index, s32 compare_value) {
     return PORT_EXPR(Battle_CompareStatusByte(battler_index, compare_value, 0x84),
-                     Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value));
+                     ((battler_index & BYTE_MASK) < 3U && g_Game.current != NULL)
+                         ? Port_CompareEquipByte(battler_index, g_Game.current->chr.equip.helmet, compare_value)
+                         : 1);
 }
 
 /* Non-volatile scratchpad work cell (0x1F800044), read/saved/restored around

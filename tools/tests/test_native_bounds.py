@@ -2598,3 +2598,96 @@ def test_route_motion(tmp_path: Path, host_psyq_headers: Path) -> None:
         extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+_BATTLE_EQUIP_IMMUNITY = """\
+#include <assert.h>
+#include <string.h>
+#include "overlays/battle/battle/15/battle_15.h"
+
+GameState g_Game;
+SaveData g_SaveData;
+BattleState g_Battle;
+EnemyBattler g_BattleEnemyBattlers[8];
+BattleEffect g_BattleEffects[BATTLE_EFFECT_COUNT];
+volatile Ability g_Abilities[ABILITY_COUNT];
+Stats g_BattleCalcStats[BATTLE_CALC_STATS_COUNT];
+static ScratchPad scratch;
+uptr TestAddress(unsigned long address) { assert(address == SCRATCH_PAD); return (uptr)&scratch; }
+void Battle_StartStatusFade(u32 status) { (void)status; }
+void GFX_PaletteFreeFadeTarget(void* target) { (void)target; }
+void Battle_RestoreQueuedItem(u32 slot) { (void)slot; }
+void Battle_CancelTurn(u8 slot) { (void)slot; }
+
+#include "overlays/battle/battle/15/battle_item_effects.c"
+
+int main(void) {
+    /* 1. NULL g_Game.current on enemy and player slots must never deref NULL. */
+    memset((u8*)&g_Game, 0, sizeof(g_Game));
+    memset((u8*)&g_Battle, 0, sizeof(g_Battle));
+    memset((u8*)g_BattleEnemyBattlers, 0, sizeof(g_BattleEnemyBattlers));
+    g_Game.current = NULL;
+    assert(Battle_LacksAccessory(0, 9) == true);
+    assert(Battle_LacksAccessory(3, 9) == true);
+    assert(Battle_LacksArmor(0, 0x2B) == 1);
+    assert(Battle_LacksArmor(3, 0x2B) == 1);
+    assert(Battle_LacksArmor(7, 0x2B) == 1);
+    assert(Battle_LacksHelmet(0, 0x2B) == 1);
+    assert(Battle_LacksHelmet(3, 0x2B) == 1);
+    assert(Battle_LacksHelmet(7, 0x2B) == 1);
+    Battle_AddStatus(3, STATUS_BLIND);
+    assert((g_BattleEnemyBattlers[0].status & STATUS_BLIND) != 0);
+
+    /* 2. 64-bit struct-offset canary: chr.name[0..1] must NOT spoof helmet/armor. */
+    g_Game.current = &g_Game.members[0];
+    g_Game.members[0].chr.name[0] = 0x2B;
+    g_Game.members[0].chr.name[1] = 0x2B;
+    g_Game.members[0].chr.equip.helmet = 0;
+    g_Game.members[0].chr.equip.armor = 0;
+    assert(Battle_LacksHelmet(0, 0x2B) == 1);
+    assert(Battle_LacksArmor(0, 0x2B) == 1);
+    Battle_AddStatus(0, STATUS_BLIND);
+    assert((g_Game.members[0].chr.status & STATUS_BLIND) != 0);
+
+    /* 3. Sun Mask (0x2B) alone blocks STATUS_BLIND; armor and accessory=9 work independently. */
+    g_Game.members[0].chr.status = 0;
+    g_Battle.pending_status = 0;
+    g_Game.members[0].chr.name[0] = 0;
+    g_Game.members[0].chr.name[1] = 0;
+    g_Game.members[0].chr.equip.helmet = 0x2B;
+    g_Game.members[0].chr.equip.armor = 0x19;
+    g_Game.members[0].chr.equip.accessories[0] = 0;
+    g_Game.members[0].chr.equip.accessories[1] = 0;
+    assert(Battle_LacksHelmet(0, 0x2B) == 0);
+    assert(Battle_LacksArmor(0, 0x19) == 0);
+    assert(Battle_LacksAccessory(0, 9) == true);
+    Battle_AddStatus(0, STATUS_BLIND);
+    assert((g_Game.members[0].chr.status & STATUS_BLIND) == 0);
+
+    /* 4. Accessory=9 alone blocks STATUS_BLIND when helmet=0. */
+    g_Game.members[0].chr.status = 0;
+    g_Battle.pending_status = 0;
+    g_Game.members[0].chr.equip.helmet = 0;
+    g_Game.members[0].chr.equip.accessories[1] = 9;
+    assert(Battle_LacksHelmet(0, 0x2B) == 1);
+    assert(Battle_LacksAccessory(0, 9) == false);
+    Battle_AddStatus(0, STATUS_BLIND);
+    assert((g_Game.members[0].chr.status & STATUS_BLIND) == 0);
+    return 0;
+}
+"""
+
+
+@pytest.mark.skipif(not shutil.which("gcc"), reason="requires host gcc")
+def test_battle_equip_immunity_null_and_enemy_guards(
+    tmp_path: Path, host_psyq_headers: Path
+) -> None:
+    run = _build_and_run_bounds(
+        tmp_path,
+        "battle-equip-immunity",
+        _BATTLE_EQUIP_IMMUNITY,
+        [],
+        host_psyq_headers,
+        extra_flags=["-fsanitize=undefined", "-fno-sanitize-recover=all"],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
