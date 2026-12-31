@@ -194,6 +194,7 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
     s16 seq;
 
     seq = sequence;
+    ReturnIfOob(sep_slot, SND_SLOT_COUNT);
     SsSepStop(g_SelectionEffectVoices[sep_slot], seq);
     if (g_SndBGMMuted == 0u) {
         D_8018B418 = 0x1FFF;
@@ -208,6 +209,7 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
 /* Resolves the effect group's entry in the s8 table at g_SelectionEffectVoices and forwards it, with the caller's effect id, to SsSepStop. */
 /* func_8015D404 */
 MATCH void SND_SeqStop(s32 group, s16 sequence) {
+    ReturnIfOob(group & HALF_MASK, SND_SLOT_COUNT);
     SsSepStop(g_SelectionEffectVoices[group & HALF_MASK], sequence);
 }
 
@@ -217,6 +219,7 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
     u16 vA;
     u16 vB;
 
+    ReturnIfOob(group & HALF_MASK, SND_SLOT_COUNT);
     vA         = g_SndBGMVolumeA;
     vB         = g_SndBGMVolumeB;
     D_8018B418 = vA;
@@ -230,6 +233,7 @@ MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
     if (g_SndBGMMuted != 0) {
         return;
     }
+    ReturnIfOob(group & HALF_MASK, SND_SLOT_COUNT);
     D_8018B418 = 0x7FF;
     D_8018B41A = 0x7FF;
     SsSepSetCrescendo(g_SelectionEffectVoices[group & HALF_MASK], sequence, volume, time);
@@ -241,6 +245,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
     if (g_SndBGMMuted != 0) {
         return;
     }
+    ReturnIfOob(group & HALF_MASK, SND_SLOT_COUNT);
     D_8018B418 = 0x3FF;
     D_8018B41A = 0x3FF;
     SsSepSetDecrescendo(g_SelectionEffectVoices[group & HALF_MASK], sequence, volume, time);
@@ -250,6 +255,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
 /* func_8015D554 */
 MATCH void SND_SeqFadeOut(u32 effect_group, s32 effect_id, s32 cue_level, s32 cue_shape) {
     if (g_SndBGMMuted == 0) {
+        ReturnIfOob(effect_group & HALF_MASK, SND_SLOT_COUNT);
         D_8018B418 = 0x1F;
         D_8018B41A = 0x1F;
         SsSepSetDecrescendo(g_SelectionEffectVoices[effect_group & HALF_MASK], effect_id, cue_level, cue_shape);
@@ -857,6 +863,7 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
     u16 track_id;
 
+    ReturnValueIfOob(bgm_id & BYTE_MASK, BGM_TRACK_COUNT, 0);
     /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
     track_id = PORT_EXPR(*(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT)),
@@ -877,6 +884,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
     u32 index;
 
     if ((selection_id & BYTE_MASK) != GAME_NONE) {
+        ReturnIfOob(selection_id & BYTE_MASK, BGM_TRACK_COUNT);
         index = (selection_id & BYTE_MASK) * BGM_TRACK_SIZE;
         SND_SeqPlay(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], 0, 0);
         SND_SeqFadeIn(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], (u8)cue_level, (u8)cue_shape);
@@ -889,6 +897,7 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
 /* func_80161CD0 */
 MATCH void SND_BGMFadeOut(u8 selection_id, s32 cue_level, s32 cue_shape) {
     if (selection_id != GAME_NONE) {
+        ReturnIfOob(selection_id, BGM_TRACK_COUNT);
         SND_SeqFadeOut(g_BGMTracks[selection_id].sep_slot, g_BGMTracks[selection_id].sequence, cue_level & BYTE_MASK,
                        cue_shape & BYTE_MASK);
     }

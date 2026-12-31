@@ -629,8 +629,10 @@ MATCH static void Fairy_RunFarewellStream(void) {
     switch (*variant) {
         case 0:
             g_CommuChoiceSecondary = g_SndBGMId;
-            SND_SeqStop(g_SelectionSepSlots[g_CommuChoiceSecondary * BGM_TRACK_SIZE],
-                        g_SelectionSequences[g_CommuChoiceSecondary * BGM_TRACK_SIZE]);
+            PORT_WHEN(InBounds(g_CommuChoiceSecondary, BGM_TRACK_COUNT)) {
+                SND_SeqStop(g_SelectionSepSlots[g_CommuChoiceSecondary * BGM_TRACK_SIZE],
+                            g_SelectionSequences[g_CommuChoiceSecondary * BGM_TRACK_SIZE]);
+            }
             SND_XAStartStream(g_CommuChoicePrimary == 0 ? 8 : 10, 1);
             FAIRY_EVENT_STEP += 1;
             break;

@@ -1866,7 +1866,7 @@ MATCH void Fishing_CatchPageSlideIn(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
-        mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = BIT(ShiftMask(SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     if (SELF(FishingState)->timer == 0) {
@@ -1902,7 +1902,7 @@ MATCH void Fishing_CatchPageShow(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
-        mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
+        mask = BIT(ShiftMask(SELF(FishingState)->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
 }
@@ -2111,11 +2111,13 @@ MATCH void Fishing_RecordSlideIn(void) {
     Fishing_DrawRecordWindow(39, (s16)(SELF(FishingState)->timer * 60 + 64));
 
     if (SELF(FishingState)->timer == 0) {
-        index                               = Actor_FindFreeSpawned() & BYTE_MASK;
-        g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[index].type         = 0x1A;
-        g_SpawnedActors[index].header.mode  = 0x10;
-        g_SpawnedActors[index].header.step  = (u8)COORD_INT(SELF(Actor)->pos.z);
+        index = Actor_FindFreeSpawned() & BYTE_MASK;
+        PORT_WHEN(InBounds(index, ACTOR_SLOT_COUNT)) {
+            g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[index].type         = 0x1A;
+            g_SpawnedActors[index].header.mode  = 0x10;
+            g_SpawnedActors[index].header.step  = (u8)COORD_INT(SELF(Actor)->pos.z);
+        }
 
         work                = SELF(FishingState);
         work->handler_index = (u8)(work->handler_index + 1);
@@ -2134,7 +2136,7 @@ MATCH void Fishing_RecordShow(void) {
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
-        mask   = BIT(record->cue_index) & BYTE_MASK;
+        mask   = BIT(ShiftMask(record->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     Fishing_DrawRecordWindow(39, 64);
@@ -2549,14 +2551,16 @@ MATCH void Fishing_ScrollTitleBanner(void) {
         Script_Select(g_FishingBannerSteps[BANNER_INDEX].script_id);
         BANNER_TIMER = g_FishingBannerSteps[BANNER_INDEX].duration;
         if (g_FishingBannerSteps[BANNER_INDEX].delta == 0x50) {
-            entry                               = Actor_FindFreeSpawned() & BYTE_MASK;
-            g_SpawnedActors[entry].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[entry].type         = 0x1A;
-            g_SpawnedActors[entry].header.mode  = 0x10;
-            g_SpawnedActors[entry].header.step  = 2;
-            g_SpawnedActors[entry].sub_step     = 2;
-            g_SpawnedActors[entry].screen_x     = 0xF0;
-            g_SpawnedActors[entry].screen_y     = 0xA6;
+            entry = Actor_FindFreeSpawned() & BYTE_MASK;
+            PORT_WHEN(InBounds(entry, ACTOR_SLOT_COUNT)) {
+                g_SpawnedActors[entry].header.flags = ACTOR_FLAG_IN_USE;
+                g_SpawnedActors[entry].type         = 0x1A;
+                g_SpawnedActors[entry].header.mode  = 0x10;
+                g_SpawnedActors[entry].header.step  = 2;
+                g_SpawnedActors[entry].sub_step     = 2;
+                g_SpawnedActors[entry].screen_x     = 0xF0;
+                g_SpawnedActors[entry].screen_y     = 0xA6;
+            }
         }
         BANNER_INDEX += 1;
     } else {
@@ -3010,13 +3014,15 @@ MATCH static void Fishing_DrawRecordWindow(s16 panel_x, s16 panel_y) {
         if (SELF(FishingState)->step_index == 0) {
             scroll_pos = SELF(FishingState)->bounce_speed;
             if (scroll_pos == SELF(FishingState)->bounce_accel) {
-                SELF(FishingState)->timer            = 0U;
-                SELF(FishingState)->counter_08       = 0U;
-                member                               = Actor_FindFreeSpawned() & BYTE_MASK;
-                g_SpawnedActors[member].header.flags = ACTOR_FLAG_IN_USE;
-                g_SpawnedActors[member].type         = 0x1A;
-                g_SpawnedActors[member].header.mode  = 0x10;
-                g_SpawnedActors[member].header.step  = (u8)COORD_INT(SELF(FishingState)->bounce);
+                SELF(FishingState)->timer      = 0U;
+                SELF(FishingState)->counter_08 = 0U;
+                member                         = Actor_FindFreeSpawned() & BYTE_MASK;
+                PORT_WHEN(InBounds(member, ACTOR_SLOT_COUNT)) {
+                    g_SpawnedActors[member].header.flags = ACTOR_FLAG_IN_USE;
+                    g_SpawnedActors[member].type         = 0x1A;
+                    g_SpawnedActors[member].header.mode  = 0x10;
+                    g_SpawnedActors[member].header.step  = (u8)COORD_INT(SELF(FishingState)->bounce);
+                }
             } else {
                 if ((s8)SELF(FishingState)->counter_08 > 0) {
                     SELF(FishingState)->bounce_speed = scroll_pos - 1;
@@ -6972,8 +6978,8 @@ MATCH static void Fishing_ActorDrawScaled(void) {
     work              = SELF(Actor);
     work->pos.z.fixed = save;
     if (work->screen_depth < 0) {
-        work->scale.x = (0x4650000 / (work->screen_depth - COORD_INT(work->pos.z) * 2)) & ~0xFF;
-        work->scale.y = (0x4650000 / (work->screen_depth - COORD_INT(work->pos.z) * 2)) & ~0xFF;
+        work->scale.x = DivSafe(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
+        work->scale.y = DivSafe(0x4650000, work->screen_depth - COORD_INT(work->pos.z) * 2) & ~0xFF;
         return;
     }
     if (work->screen_depth > 0) {

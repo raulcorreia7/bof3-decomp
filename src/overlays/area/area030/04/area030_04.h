@@ -753,7 +753,10 @@ extern FishingSpecies g_FishingSpecies;
 /* Retail indexes g_FishingPullPatterns by cue_index * sizeof(FishingSceneCue), walking into
  * g_FishingSpecies.rows[cue_index - 1].pull_odds for species 1..22. Resolve the row in bounds on hosts. */
 PORT_HELPER static inline u8* Fishing_GetPullOdds(u8 cue_index) {
-    return (cue_index == 0) ? g_FishingPullPatterns : g_FishingSpecies.rows[cue_index - 1].pull_odds;
+    if (cue_index == 0 || cue_index > FISHING_SPECIES_ROW_COUNT) {
+        return g_FishingPullPatterns;
+    }
+    return g_FishingSpecies.rows[cue_index - 1].pull_odds;
 }
 
 /* D_801E2ACC */
@@ -1178,7 +1181,7 @@ static inline void Fishing_DrawCue(u8 accessory_cue) {
     mask = 0;
     if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
-        mask   = BIT(record->cue_index) & BYTE_MASK;
+        mask   = BIT(ShiftMask(record->cue_index)) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
     Fishing_ShopDrawEquipment(FISHING_EQUIP_PANEL_X, FISHING_PANEL_CONTENT_Y);
