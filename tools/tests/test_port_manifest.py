@@ -124,3 +124,64 @@ def test_pointer_alias_bounds(tmp_path: Path) -> None:
     data[0][2] = 20
     with pytest.raises(ValueError, match="handlers exceeds"):
         _image_ptr_aliases(tmp_path, units, data, [])
+
+
+def test_encounter_table_is_fresh_and_canonical() -> None:
+    from build.encounter_table import check_encounter_table
+
+    assert check_encounter_table(ROOT) == []
+    table = json.loads(
+        (ROOT / "exports/encounter_table.json").read_text(encoding="utf-8")
+    )
+    assert table["schema"] == "bof3.encounter-table/v1"
+    assert len(table["encounters"]) == 55
+    assert len(table["boss_roster"]) == 35
+    assert len(table["party_archives"]) == 19
+    assert len(table["abilities"]) == 228
+    assert len(table["areas"]) == 200
+
+    archives = {row["slot"]: set(row["members"]) for row in table["party_archives"]}
+    for enc in table["encounters"]:
+        party = enc["party"]
+        assert set(party["members"]).issubset(archives[party["party_archive_slot"]])
+
+    angler = table["encounters"][35]
+    assert angler["id"] == 36 and angler["enum_name"] == "BATTLE_ENC_ANGLER"
+    assert angler["field_area"]["area_id"] == 75
+    assert angler["battle_arena"]["origin_x"] == 34.0
+    assert angler["battle_arena"]["origin_y"] == 26.5
+    assert angler["battle_arena"]["origin_x_q16"] == 0x220000
+    assert angler["battle_arena"]["origin_y_q16"] == 0x1A8000
+    assert angler["battle_arena"]["party_warp_x"] == 34
+    assert angler["battle_arena"]["party_warp_y"] == 26
+    assert angler["battle_arena"]["camera_yaw"] == 45
+
+    gisshan = table["encounters"][29]
+    assert gisshan["id"] == 30 and gisshan["target"]["default_enemy_slot"] == 2
+    assert gisshan["target"]["primary_target"] == "Gisshan"
+
+    assert table["abilities"][0]["target_side"] == "none"
+    assert table["abilities"][3]["ap_cost"] == 12
+    assert (
+        table["abilities"][70]["ap_cost"] == 4
+        and table["abilities"][70]["target_side"] == "party"
+    )
+    assert (
+        table["abilities"][71]["ap_cost"] == 7
+        and table["abilities"][71]["target_side"] == "party"
+    )
+    for dragon_aid in (0x78, 0x79, 0x7A, 0x83):
+        assert table["abilities"][dragon_aid]["source"] == "dragon"
+    assert "Ryu (Dragon)" in table["abilities"][0x08]["authentic_casters"]
+
+    eye_beam = table["abilities"][150]
+    assert eye_beam["id"] == 150 and eye_beam["enum_name"] == "ABILITY_EYE_BEAM"
+    assert eye_beam["canonical_encounter_id"] == 28
+    assert eye_beam["canonical_area_id"] == 77
+    assert eye_beam["bmagic_emi_path"] == "BIN/BMAGIC/MAGIC150.EMI"
+    assert eye_beam["ability_type"] == "ABILITY_TYPE_ATTACK"
+
+    accession = table["abilities"][151]
+    assert accession["enum_name"] == "ABILITY_ACCESSION"
+    assert accession["canonical_encounter_id"] != 37
+    assert "provenance" in table

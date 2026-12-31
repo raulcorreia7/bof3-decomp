@@ -14,7 +14,9 @@ from build.native import emit_host_psyq_headers
 
 HOOK = r"""
 int Probe_Hook(int id, int value, ...);
+int Probe_Fix(int id);
 #define HOOK_VALUE(id, ...) Probe_Hook(id, __VA_ARGS__)
+#define HOOK_FIX(id) Probe_Fix(id)
 """
 
 PROBE = r"""
@@ -41,6 +43,7 @@ static int s_last_target;
 static int s_last_value;
 static int s_override_pct;
 static int s_use_override;
+static int s_fix_immunity_owner;
 
 int rand(void) {
     s_rng_calls++;
@@ -49,6 +52,12 @@ int rand(void) {
 
 void Battle_StartStatusFade(u32 status) { (void)status; }
 void GFX_PaletteFreeFadeTarget(void* target) { (void)target; }
+void Battle_RestoreQueuedItem(u32 slot) { (void)slot; }
+void Battle_CancelTurn(u8 slot) { (void)slot; }
+
+int Probe_Fix(int id) {
+    return (id == HOOK_FIX_STATUS_IMMUNITY_OWNER) ? s_fix_immunity_owner : 0;
+}
 
 int Probe_Hook(int id, int value, ...) {
     __builtin_va_list args;
@@ -86,6 +95,7 @@ static void Reset(void) {
     s_last_value = -999;
     s_override_pct = 0;
     s_use_override = 0;
+    s_fix_immunity_owner = 0;
 }
 
 int main(void) {
@@ -188,6 +198,98 @@ int main(void) {
     assert(Battle_PickAbility(0, 6) == 0);
     assert(s_hook_calls == 1 && s_last_mode == 3 && s_last_value == 70);
     assert(s_last_attacker == 0 && s_last_target == 6);
+
+    /* 5. Equipment status immunity (64-bit struct offset + HOOK_FIX_STATUS_IMMUNITY_OWNER + NULL/enemy guards). */
+    /* 5a. NULL g_Game.current with both fix=0 and fix=1 must never deref NULL or index OOB on enemies. */
+    Reset();
+    g_Game.current = NULL;
+    s_fix_immunity_owner = 0;
+    assert(Battle_LacksAccessory(0, 9) == true);
+    assert(Battle_LacksAccessory(3, 9) == true);
+    assert(Battle_LacksArmor(0, 0x2B) == 1);
+    assert(Battle_LacksArmor(3, 0x2B) == 1);
+    assert(Battle_LacksArmor(7, 0x2B) == 1);
+    assert(Battle_LacksHelmet(0, 0x2B) == 1);
+    assert(Battle_LacksHelmet(3, 0x2B) == 1);
+    assert(Battle_LacksHelmet(7, 0x2B) == 1);
+    Battle_AddStatus(3, STATUS_BLIND);
+    assert((g_BattleEnemyBattlers[0].status & STATUS_BLIND) != 0);
+
+    Reset();
+    g_Game.current = NULL;
+    s_fix_immunity_owner = 1;
+    assert(Battle_LacksAccessory(3, 9) == true);
+    assert(Battle_LacksArmor(7, 0x2B) == 1);
+    assert(Battle_LacksHelmet(7, 0x2B) == 1);
+    Battle_AddStatus(7, STATUS_BLIND);
+    assert((g_BattleEnemyBattlers[4].status & STATUS_BLIND) != 0);
+
+    /* 5b. 64-bit canary: chr.name[0..1]=0x2B must NOT spoof helmet/armor immunity in either mode. */
+    Reset();
+    g_Game.current = &g_Game.members[0];
+    g_Game.members[0].chr.name[0] = 0x2B;
+    g_Game.members[0].chr.name[1] = 0x2B;
+    g_Game.members[1].chr.name[0] = 0x2B;
+    g_Game.members[1].chr.name[1] = 0x2B;
+    s_fix_immunity_owner = 0;
+    assert(Battle_LacksHelmet(1, 0x2B) == 1 && Battle_LacksArmor(1, 0x2B) == 1);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) != 0);
+    g_Game.members[1].chr.status = 0;
+    g_Battle.pending_status = 0;
+    s_fix_immunity_owner = 1;
+    assert(Battle_LacksHelmet(1, 0x2B) == 1 && Battle_LacksArmor(1, 0x2B) == 1);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) != 0);
+
+    /* 5c. Mismatched g_Game.current=&members[0] vs target=1 wearing Sun Mask (0x2B) alone. */
+    Reset();
+    g_Game.current = &g_Game.members[0];
+    g_Game.members[0].chr.equip.helmet = 0;
+    g_Game.members[0].chr.equip.armor = 0;
+    g_Game.members[1].chr.equip.helmet = 0x2B;
+    g_Game.members[1].chr.equip.armor = 0x19;
+    s_fix_immunity_owner = 0; /* vanilla checks g_Game.current (members[0]) */
+    assert(Battle_LacksHelmet(1, 0x2B) == 1 && Battle_LacksArmor(1, 0x19) == 1);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) != 0);
+    g_Game.members[1].chr.status = 0;
+    g_Battle.pending_status = 0;
+    s_fix_immunity_owner = 1; /* fixed checks target members[1] */
+    assert(Battle_LacksHelmet(1, 0x2B) == 0 && Battle_LacksArmor(1, 0x19) == 0);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) == 0);
+    Battle_AddStatus(2, STATUS_BLIND);
+    assert((g_Game.members[2].chr.status & STATUS_BLIND) != 0);
+
+    /* 5d. Reverse mismatch: g_Game.current=&members[0] wears Sun Mask, target=1 does not. */
+    Reset();
+    g_Game.current = &g_Game.members[0];
+    g_Game.members[0].chr.equip.helmet = 0x2B;
+    s_fix_immunity_owner = 0;
+    assert(Battle_LacksHelmet(1, 0x2B) == 0);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) == 0);
+    g_Battle.pending_status = 0;
+    s_fix_immunity_owner = 1;
+    assert(Battle_LacksHelmet(1, 0x2B) == 1);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) != 0);
+
+    /* 5e. Isolated accessory=9 mismatch with fix=0 vs fix=1. */
+    Reset();
+    g_Game.current = &g_Game.members[0];
+    g_Game.members[1].chr.equip.accessories[1] = 9;
+    s_fix_immunity_owner = 0;
+    assert(Battle_LacksAccessory(1, 9) == true);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) != 0);
+    g_Game.members[1].chr.status = 0;
+    g_Battle.pending_status = 0;
+    s_fix_immunity_owner = 1;
+    assert(Battle_LacksAccessory(1, 9) == false);
+    Battle_AddStatus(1, STATUS_BLIND);
+    assert((g_Game.members[1].chr.status & STATUS_BLIND) == 0);
 
     return 0;
 }

@@ -5,7 +5,7 @@ name: ci
 
 on:
   pull_request:
-    types: [labeled]
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
   workflow_call:
 
@@ -64,19 +64,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - if: runner.environment != 'self-hosted'
-        uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
+      - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
         with:
           dprint-version: 0.66.2
           cache: true
-      - name: Check formatting with the preinstalled dprint
-        if: runner.environment == 'self-hosted'
-        run: dprint check
-      - if: needs.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
+      - if: needs.changes.outputs.docs_only != 'true'
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - if: needs.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
+      - if: needs.changes.outputs.docs_only != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
@@ -84,12 +80,7 @@ jobs:
       - name: Sync dev Python tools
         if: needs.changes.outputs.docs_only != 'true'
         run: |
-          if [ "${{ runner.environment }}" = "self-hosted" ] && [ -d /cache ]; then
-            echo "UV_CACHE_DIR=/cache/uv" >> "$GITHUB_ENV"
-            UV_CACHE_DIR=/cache/uv uv sync --locked --inexact --quiet --group dev
-          else
-            uv sync --locked --inexact --quiet --group dev
-          fi
+          uv sync --locked --inexact --quiet --group dev
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Run static format and gate checks
         if: needs.changes.outputs.docs_only != 'true'
@@ -227,17 +218,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: runner.environment != 'self-hosted'
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - name: Configure cache directories
-        run: |
-          if [ "${{ runner.environment }}" = "self-hosted" ] && [ -d /cache ]; then
-            echo "UV_CACHE_DIR=/cache/uv" >> "$GITHUB_ENV"
-          fi
-      - if: runner.environment != 'self-hosted'
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
           key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}

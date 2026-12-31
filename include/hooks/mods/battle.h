@@ -25,6 +25,10 @@
   #define HOOK_STOP_TURNS_RESTORE(turn_order, turn_count, base, slot, restore_item)                 ((void)0)
   #define HOOK_STEP_DRAGON_AP(countdown, ap_cost_expr, member, set_pending, count_out, retail_body) retail_body
   #define HOOK_IMMUNITY_OWNER_PTR(current, member)                                                  ((u8*)(current))
+  #define HOOK_COMPARE_EQUIP_BYTE(idx, current, member, field, expected)          \
+      (((idx) & BYTE_MASK) < 3U && (current) != NULL                              \
+           ? Port_CompareEquipByte((idx), (current)->chr.equip.field, (expected)) \
+           : 1)
   #define HOOK_REVIVE_IF(base, attacker, target, body)       \
       if ((RANDOM_MASK(3) != 0) && (((base) & 0x4000) != 0)) \
       body
@@ -193,6 +197,12 @@ PORT_HELPER static inline int Hook_StopTurnsRestore(int fix_enabled, u8* turn_or
 
   #define HOOK_IMMUNITY_OWNER_PTR(current, member)                                 \
       (HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER) ? (u8*)&(member) : (u8*)(current))
+  #define HOOK_COMPARE_EQUIP_BYTE(idx, current, member, field, expected)                                            \
+      (((idx) & BYTE_MASK) < 3U                                                                                     \
+           ? (HOOK_FIX(HOOK_FIX_STATUS_IMMUNITY_OWNER)                                                              \
+                  ? Port_CompareEquipByte((idx), (member).chr.equip.field, (expected))                              \
+                  : ((current) != NULL ? Port_CompareEquipByte((idx), (current)->chr.equip.field, (expected)) : 1)) \
+           : 1)
 
   #define HOOK_REVIVE_IF(base, attacker, target, body)                                                                \
       do {                                                                                                            \

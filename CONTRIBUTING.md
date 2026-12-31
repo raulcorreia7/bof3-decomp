@@ -35,8 +35,9 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
    breadcrumbs, and references update together. If you add or move a `.c` unit or header, re-run
    `cmake -G Ninja -B build/cmake -S .`. If you change symbol names or struct aliases, regenerate
    `exports/port_manifest.json` with `.venv/bin/python tools/build/port_manifest.py`.
-3. **Verify and gate.** Run `make check-<image>` (with `/` written as `+`) and `make format gate`
-   before pushing.
+3. **Verify and gate.** Run `make check-<image>` (with `/` written as `+`) during iteration.
+   Commit the changes before running `make format CHECK=1`, `make check-fast` and the full gate.
+   Use `make gate` for `main` and `tools/pre_push.sh origin/enhanced` for `enhanced`.
 4. **Commit and open a PR.** Branch from `main` (or `enhanced` only for `bof3-enhanced` hook and
    widescreen seams; general fixes land on `main` first and merge into `enhanced`; see
    [branches](docs/branches.md)). Keep one topic
@@ -46,6 +47,22 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 
 Never commit game data, extracted assets, executables, PsyQ objects, analysis databases, or build
 output; update generated files through their generator.
+
+## Gameplay and review evidence
+
+Preserve retail timing, controls, progression and presentation for valid inputs. Reproduce the
+failure, then compare the same inputs before and after the fix. For a stalled event, check that
+the next step runs once and that the ordinary path still takes the same number of frames.
+Report the 428 PS1 SHA-1 comparisons separately from native smoke and gameplay tests. Name
+the platforms exercised and any skipped checks.
+
+The decomp smoke target has no gameplay renderer or audio capture. For visual, runtime or UI
+changes in a downstream port, embed the matched before and after previews in the port PR and
+link the corresponding `bof3-previews` entry. Use the same save, inputs, camera and frame.
+Prefer game textures loaded from the player's retail data over placeholders. Keep extracted
+assets local. Capture lossless WebP stills, 2x crops and H.264/AAC MP4 clips at 1280x720 or
+higher with `+faststart` and a 3.5 MB limit per clip. Use the engine's original `--audio-out`
+track and omit audio only for genuinely silent scenes.
 
 ## Release cadence
 
@@ -72,7 +89,14 @@ Source is released under [CC0 1.0](LICENSE); third-party components keep their o
   retail-only fix downstream.
 - Mods target Enhanced and base hook/mod work on `enhanced`; pack sources live in
   `bof3-modpacks` and public releases in `bof3-mods`.
-- Keep boundaries explicit, interfaces shallow, modules small and cohesive, and subsystems
-  composable and replaceable at named seams. Use explicit state machines/data tables for
-  lifecycle, validate extension points, use simple domain names without unnecessary
-  `Bof3`/`BOF3_` prefixes, and test observable behavior deterministically.
+- Extend the existing subsystem, test harness and build target. Prefer native tools such as
+  `rg`, `fd` and Ninja. Remove dead wrappers, redundant macros and duplicate tests in the
+  affected area. Keep macros for matching constraints or shared operations that need them.
+- Follow [the include layers](config/include_layers.toml). Public headers include only their
+  own unit or lower layers. Format headers contain data layouts and assertions only.
+- Keep [host interfaces](docs/seams.md) narrow. Use C functions, plain data records, explicit
+  widths, lengths and ownership. Keep host types and allocation details behind the interface.
+  Preserve retail layout assertions and test both pointer widths when changing memory access.
+- Use explicit state machines or data tables for lifecycle transitions. Validate extension
+  points, use domain names without redundant `Bof3` or `BOF3_` prefixes and test observable
+  behavior deterministically.
