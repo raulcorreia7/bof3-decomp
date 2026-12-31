@@ -144,6 +144,26 @@ def test_encounter_table_is_fresh_and_canonical() -> None:
     for enc in table["encounters"]:
         party = enc["party"]
         assert set(party["members"]).issubset(archives[party["party_archive_slot"]])
+        assert "camera_yaw" not in enc["battle_arena"]
+        assert isinstance(enc["battle_arena"]["camera_offset_y"], int)
+
+    cam = table["camera_defaults"]
+    assert cam["angle"] == {
+        "source": "src/engine/area/map/area_cell.c:Area_InitMapRenderer",
+        "units": "psx_4096_per_turn",
+        "vx": -682,
+        "vy": 0,
+        "vz": 512,
+    }
+    assert cam["camera_offset_y"]["c_symbol"] == "g_AreaCameraOffsetY"
+    assert cam["camera_offset_y"]["field"] == "g_AreaCameraMotion.offset_y"
+    assert cam["camera_offset_y"]["type"] == "s16"
+    assert cam["camera_offset_y"]["units"] == "psx_view_matrix_y"
+    assert cam["camera_offset_y"]["retail_default"] == 0
+    assert (
+        cam["camera_offset_y"]["source"]
+        == "src/engine/camera/camera_update.c:Camera_Update"
+    )
 
     angler = table["encounters"][35]
     assert angler["id"] == 36 and angler["enum_name"] == "BATTLE_ENC_ANGLER"
@@ -154,7 +174,7 @@ def test_encounter_table_is_fresh_and_canonical() -> None:
     assert angler["battle_arena"]["origin_y_q16"] == 0x1A8000
     assert angler["battle_arena"]["party_warp_x"] == 34
     assert angler["battle_arena"]["party_warp_y"] == 26
-    assert angler["battle_arena"]["camera_yaw"] == 45
+    assert angler["battle_arena"]["camera_offset_y"] == 45
 
     gisshan = table["encounters"][29]
     assert gisshan["id"] == 30 and gisshan["target"]["default_enemy_slot"] == 2
@@ -184,4 +204,8 @@ def test_encounter_table_is_fresh_and_canonical() -> None:
     accession = table["abilities"][151]
     assert accession["enum_name"] == "ABILITY_ACCESSION"
     assert accession["canonical_encounter_id"] != 37
-    assert "provenance" in table
+    assert (
+        "encounters[*].battle_arena.camera_offset_y"
+        in table["provenance"]["preview_staging_defaults"]
+    )
+    assert "camera_defaults" in table["provenance"]["retail_decomp_tables"]
