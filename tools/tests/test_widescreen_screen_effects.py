@@ -173,7 +173,7 @@ int main(void) {
         /* 2. Contest ring max radius expands by 2 * margin. */
         assert(VIEWPORT_RING_MAX_RADIUS(384) == 384 + margin * 2);
 
-        /* 3. Arena disc/ring scaling keeps 0 at 0 and scales large discs proportionally. */
+        /* 3. Screen-space glows scale with the viewport. */
         assert(VIEWPORT_ARENA_RADIUS(0) == 0);
         assert(VIEWPORT_ARENA_RADIUS(0x160) >= (0x160 * (right - left)) / SCREEN_WIDTH);
         assert(VIEWPORT_ARENA_RADIUS(0x120) >= (0x120 * (right - left)) / SCREEN_WIDTH);
@@ -451,15 +451,25 @@ def test_widescreen_screen_effects_coverage(
 
 
 def test_widescreen_screen_effect_sites_clean() -> None:
+    # The GTE projects spell shadows from world units. Only screen effects grow with overscan.
+    for source in (ROOT / "src/overlays/bmagic").rglob("*.[ch]"):
+        text = source.read_text()
+        if "RotTransPers" not in text:
+            continue
+        assert "!MATCHING" not in text, source
+        for scaler in (
+            "VIEWPORT_ARENA_RADIUS",
+            "VIEWPORT_RING_MAX_RADIUS",
+            "VIEWPORT_IRIS_OUTER_RADIUS",
+            "VIEWPORT_MAX_MARGIN",
+            "DecompWs_ScaleWidth",
+        ):
+            assert scaler not in text, source
+
     sites = [
         "src/overlays/scenario/scena08/00/scene_frame.c",
         "src/overlays/area/area080/13/area080_13.c",
         "src/overlays/area/area085/13/area085_13.c",
-        "src/overlays/bmagic/shared/dome.h",
-        "src/overlays/bmagic/shared/BMagic_RingDraw.inc.c",
-        "src/overlays/bmagic/shared/BMagic_DrawDiscs.inc.c",
-        "src/overlays/bmagic/shared/BMagic_DarkRingQuads.inc.c",
-        "src/overlays/bmagic/shared/BMagic_DrawSubDisc.inc.c",
         "src/overlays/commu/commu02/08/fairy_casino.c",
         "src/overlays/scenario/scena17/00/scena17_00.c",
         "src/engine/area/map/area_cell_tiles.c",

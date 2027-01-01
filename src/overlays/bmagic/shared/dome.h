@@ -3,7 +3,6 @@
 
 /* Shared dome and shadow-disc effect helpers for magic056 (Sacrifice) and magic103 (Simoon). */
 
-#include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
 
 /* Copies the first two 16-color rows of arena palette row 26 into the working copy with STP set and color 0 cleared.
@@ -129,8 +128,8 @@
         }                                                                                                              \
     }
 
-/* Draws the 16-triangle subtractive shadow disc behind the battlers with post-grow `base_radius`. */
-#define BMAGIC_DRAW_SHADOW_DISC(base_radius)                                                                       \
+/* Draws the 16-triangle subtractive shadow disc behind the battlers at its post-growth radius. */
+#define BMAGIC_DRAW_SHADOW_DISC(radius)                                                                            \
     POLY_G3* prim;                                                                                                 \
     s32      depth;                                                                                                \
     s32      flag;                                                                                                 \
@@ -139,8 +138,7 @@
                                                                                                                    \
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256)); \
     if (SELF(PartyMember)->header.step >= 2) {                                                                     \
-        g_ScratchPad.cells.halves[0] =                                                                             \
-            FIXED_MUL((SELF(PartyMember)->arg.count * 4 + VIEWPORT_ARENA_RADIUS(base_radius)), rcos(ANGLE_180));   \
+        g_ScratchPad.cells.halves[0] = FIXED_MUL((SELF(PartyMember)->arg.count * 4 + (radius)), rcos(ANGLE_180));  \
     } else {                                                                                                       \
         scale                        = rcos(ANGLE_180) * 48;                                                       \
         g_ScratchPad.cells.halves[0] = FIXED_MUL(scale, SELF(PartyMember)->arg.count);                             \
