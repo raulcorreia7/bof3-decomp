@@ -21,7 +21,7 @@ Issues = "https://github.com/raulcorreia7/bof3-decomp/issues"
 [dependency-groups]
 # The tools CI and the gate run: tools/setup.sh --dev installs them into .venv, and CI puts .venv/bin on PATH.
 dev = [
-  "clang-format==23.1.5",
+  "clang-format==23.1.8",
   "ninja==1.13.2",
   "pyright==1.1.414",
   "pytest>=8.0",
