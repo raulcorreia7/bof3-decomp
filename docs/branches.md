@@ -36,23 +36,27 @@ Do not land `bof3-enhanced`-only gameplay hooks, widescreen extensions, or QoL s
 widescreen culling/layout seams, and QoL hooks). Every seam on `enhanced` must remain inert when
 `TARGET_PSX=1` (`MATCHING=1`) so `enhanced` stays 100% byte-matching with retail.
 
-## Dogfooding `main` into `enhanced`
+## Merge `main` into `enhanced`
 
-Whenever changes land on `main`, integrate them forward into `enhanced` with a merge commit; never
-rebase `enhanced` onto `main`, and never cherry-pick around the merge history:
+Keep both parents of each forward merge so the next integration starts at the last shared commit.
+Create a topic worktree from the current `enhanced` tip.
 
 ```sh
 git fetch origin
-git checkout -b merge/main-into-enhanced origin/enhanced
-git merge origin/main
+git worktree add -b merge/main-into-enhanced ../bof3-decomp-forward origin/enhanced
+cd ../bof3-decomp-forward
+git merge --no-ff origin/main
 ```
 
 1. Resolve any conflicts in favor of keeping `main`'s cleanups/renames while preserving
    `enhanced`'s hook/widescreen seams (update seam call sites to use the new symbol names).
-2. Regenerate any derived manifests if symbol names or hooks changed:
+2. Regenerate derived manifests if symbol names or hooks changed.
    - `.venv/bin/python tools/build/port_manifest.py`
-3. Verify the full gate on the merged branch:
-   - `make format`
-   - `make gate` (428/428 PS1 SHA-1 checks, `native-smoke`, `portability.py`, and tool tests)
-4. Push the merge branch and open a PR targeting `enhanced` with the `ci` label, wait for CI to
-   pass, and merge it.
+3. Check the committed merge against the correct base.
+   - `make format CHECK=1`
+   - `make check-fast`
+   - `tools/pre_push.sh origin/enhanced` (428 PS1 hashes, native smoke, portability and tool tests)
+4. Open a PR targeting `enhanced` with the `ci` label. Wait for the checks on the final revision,
+   then select **Create a merge commit**. Squashing or rebasing drops the second parent.
+5. After fetching, run `git merge-base --is-ancestor <merged-main-sha> origin/enhanced` before
+   updating downstream pins. A successful check confirms that the source commit is reachable.
