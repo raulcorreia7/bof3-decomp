@@ -324,9 +324,54 @@ def test_slus_data_skips_psyq_sdk_symbols() -> None:
     assert "g_SysStartupReturn" in text
 
 
-def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
+def _run_slot_driver(tmp_path, *units: str) -> None:
     import subprocess
+    import sys
 
+    cc = ["cc", "-std=gnu90", "-Wall", "-Wextra", "-Werror"]
+    sources = ["slots.c", *units, "driver.c"]
+    subprocess.run([*cc, *sources, "-o", "driver"], cwd=tmp_path, check=True)
+    subprocess.run(["./driver"], cwd=tmp_path, check=True)
+
+    if sys.platform != "linux":
+        return
+
+    # A linked executable keeps module globals reachable at exit. Unloading the
+    # shared object exposes leaked snapshots and overrides to LeakSanitizer.
+    cc.append("-fsanitize=address")
+    subprocess.run(
+        [*cc, "-shared", "-fPIC", "-Dmain=exercise", *sources, "-o", "slots.so"],
+        cwd=tmp_path,
+        check=True,
+    )
+    subprocess.run(
+        [*cc, "-x", "c", "-", "-ldl", "-o", "reload"],
+        input="""\
+#include <assert.h>
+#include <dlfcn.h>
+int main(void) {
+    int i;
+    for (i = 0; i < 3; ++i) {
+        void* first = dlopen("./slots.so", RTLD_NOW);
+        void* second = dlopen("./slots.so", RTLD_NOW);
+        int (*exercise)(void);
+        assert(first && second);
+        assert(dlclose(first) == 0);
+        exercise = (int (*)(void))dlsym(second, "exercise");
+        assert(exercise && exercise() == 0);
+        assert(dlclose(second) == 0);
+    }
+    return 0;
+}
+""",
+        text=True,
+        cwd=tmp_path,
+        check=True,
+    )
+    subprocess.run(["./reload"], cwd=tmp_path, check=True)
+
+
+def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
     from build.native import slots_header_text, slots_text
 
     root = repo_layout().root
@@ -378,28 +423,10 @@ def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
         "}\n",
         encoding="utf-8",
     )
-    exe = tmp_path / "test_slots"
-    subprocess.run(
-        [
-            "cc",
-            "-std=gnu90",
-            "-Wall",
-            "-Wextra",
-            "-Werror",
-            f"-I{tmp_path}",
-            str(tmp_path / "slots.c"),
-            str(driver),
-            "-o",
-            str(exe),
-        ],
-        check=True,
-    )
-    subprocess.run([str(exe)], check=True)
+    _run_slot_driver(tmp_path)
 
 
 def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
-    import subprocess
-
     from build.native import SlotExport, slots_header_text, slots_text
 
     root = repo_layout().root
@@ -486,23 +513,7 @@ def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
         "}\n",
         encoding="utf-8",
     )
-    exe = tmp_path / "test_overrides"
-    subprocess.run(
-        [
-            "cc",
-            "-std=gnu90",
-            "-Wall",
-            "-Wextra",
-            "-Werror",
-            f"-I{tmp_path}",
-            str(tmp_path / "slots.c"),
-            str(driver),
-            "-o",
-            str(exe),
-        ],
-        check=True,
-    )
-    subprocess.run([str(exe)], check=True)
+    _run_slot_driver(tmp_path)
 
 
 def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
@@ -566,8 +577,6 @@ def test_vital_item_counts_are_native_state() -> None:
 
 
 def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> None:
-    import subprocess
-
     from build.native import (
         parse_mutable_globals,
         pointer_chunk_symbol,
@@ -662,24 +671,7 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         "}\n",
         encoding="utf-8",
     )
-    exe = tmp_path / "test_state"
-    subprocess.run(
-        [
-            "cc",
-            "-std=gnu90",
-            "-Wall",
-            "-Wextra",
-            "-Werror",
-            f"-I{tmp_path}",
-            str(tmp_path / "slots.c"),
-            str(tmp_path / "unit.c"),
-            str(tmp_path / "driver.c"),
-            "-o",
-            str(exe),
-        ],
-        check=True,
-    )
-    subprocess.run([str(exe)], check=True)
+    _run_slot_driver(tmp_path, "unit.c")
 
 
 @pytest.mark.slow
