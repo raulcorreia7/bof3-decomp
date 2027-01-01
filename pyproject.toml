@@ -27,7 +27,7 @@ dev = [
   "pytest>=8.0",
   "pytest-xdist>=3.6",
   "ruff==0.17.8",
-  "shellcheck-py==0.11.0.1",
+  "shellcheck-py==0.12.0.1",
 ]
 matching = ["colorama>=0.4.6", "levenshtein>=0.27.0", "toml>=0.10.2", "watchdog>=6.0.0"]
 
