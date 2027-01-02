@@ -1,33 +1,32 @@
 # CI runners
 
-CI runs on the self-hosted Linux x64 runner selected by `SELF_HOSTED_LINUX_RUNNER`. GitHub-hosted
-runners are only a fallback for untrusted fork pull requests.
+Disc-free CI checks run on GitHub-hosted `ubuntu-24.04` runners, with optional self-hosted execution
+for the `native` job when configured.
 
 ## Runner policy
 
-- Trusted runs (`push`, `workflow_dispatch`, reusable `workflow_call`) use
-  `vars.SELF_HOSTED_LINUX_RUNNER`. An unset variable skips the job; it never falls back silently
-  to GitHub-hosted.
-- Pull requests from forks run on `ubuntu-24.04` and never run on self-hosted runners.
+- `changes`, `checks`, and `tests` in `ci.yml`, `pr.yml`, and `release.yml` run on `ubuntu-24.04`.
+- `native` in `ci.yml` uses `vars.SELF_HOSTED_LINUX_RUNNER` on trusted owner runs when set and
+  `vars.USE_GITHUB_HOSTED_RUNNERS != 'true'`; otherwise it falls back to `ubuntu-24.04`.
+- Pull requests from forks and `pull_request_target` runs always use `ubuntu-24.04` and never reach
+  a self-hosted runner.
 - Third-party actions stay pinned to a full commit SHA.
+- Pull request checks in `ci.yml` and `pr.yml` trigger when the PR carries the `ci` or `full-ci`
+  label.
 
-## Self-hosted environment
+## Caching and parallelism
 
-The self-hosted image already provides CMake, Ninja, ccache, `uv`/`uvx`, Python 3.12+, and
-dprint, with persistent caches. Workflows skip `astral-sh/setup-uv`,
-`dprint/check`, and ccache cache actions on `runner.environment == 'self-hosted'`, and use the
-preinstalled tools and persistent ccache instead. `HEAVY_JOBS=4` matches the current three-CPU
-quota on the self-hosted ephemeral runner.
-
-Toolchain downloads and the `~/.cache/bof3-cc` caches still use `actions/cache` so they survive
-on the ephemeral self-hosted workspace.
+- Self-hosted `native` runs use `/cache/uv` and `/cache/ccache` when `/cache` is present; hosted
+  runs use `actions/cache` for `.venv`, `.ccache`, and toolchains.
+- Parallel static checks in `ci.yml` run `tools/gate.txt` entries marked `needs=none` and `run=par`
+  with `HEAVY_JOBS="$(nproc)"`.
 
 ## Workflows
 
-| Workflow      | Runner selection                                       | Coverage                                                         |
-| ------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
-| `ci.yml`      | `SELF_HOSTED_LINUX_RUNNER`; fork PRs on `ubuntu-24.04` | disc-free checks, docs-only classification                       |
-| `pr.yml`      | `ubuntu-24.04`                                         | PR title/body rules                                              |
-| `release.yml` | `SELF_HOSTED_LINUX_RUNNER`                             | manual source verification and packaging (no release publishing) |
+| Workflow      | Runner selection                                                                 | Coverage                                                          |
+| ------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ci.yml`      | `ubuntu-24.04`; `native` prefers `SELF_HOSTED_LINUX_RUNNER` on trusted owner run | disc-free checks, docs-only classification, `native-smoke`, tests |
+| `pr.yml`      | `ubuntu-24.04`                                                                   | PR title/body rules and punctuation hygiene                       |
+| `release.yml` | `ubuntu-24.04`                                                                   | manual source verification and packaging (no release publishing)  |
 
-The retail-disc `check` target is still local-only; CI runs the disc-free checks.
+The retail-disc `check` target is local-only; CI runs the disc-free checks.

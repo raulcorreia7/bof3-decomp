@@ -1395,6 +1395,20 @@ def test_attribution_is_rejected_in_title_and_body() -> None:
     )
 
 
+def test_forbidden_dashes_rejected_in_prose_and_allowed_in_code() -> None:
+    for bad in ("a \u2014 b", "a \u2013 b", "a -- b"):
+        assert pr.problems(
+            "docs: refresh tool docs",
+            VALID_BODY.replace("Keep the rule visible.", bad),
+        )
+    assert pr.problems("docs: a \u2014 b", VALID_BODY)
+    cli_body = VALID_BODY.replace(
+        "Keep the rule visible.",
+        "Runs `pytest -- -k foo`.\n\n```sh\nnpm test -- --run\n```\n",
+    )
+    assert pr.problems("docs: refresh tool docs", cli_body) == []
+
+
 def test_main_reads_the_pull_request_environment(
     monkeypatch: pytest.MonkeyPatch, capsys
 ) -> None:

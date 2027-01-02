@@ -60,7 +60,7 @@ changes in a downstream port, embed the matched before and after previews in the
 link the corresponding `bof3-previews` entry. Use the same save, inputs, camera and frame.
 Prefer game textures loaded from the player's retail data over placeholders. Keep extracted
 assets local. Capture lossless WebP stills, 2x crops and H.264/AAC MP4 clips at 1280x720 or
-higher with `+faststart` and a 3.5 MB limit per clip. Use the engine's original `--audio-out`
+higher with `+faststart` and an 8 MB limit per clip. Use the engine's original `--audio-out`
 track and omit audio only for genuinely silent scenes.
 
 ## Release cadence

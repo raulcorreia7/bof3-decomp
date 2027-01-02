@@ -19,6 +19,21 @@ ATTRIBUTION = re.compile(
     re.IGNORECASE,
 )
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+FENCED_CODE = re.compile(r"```.*?```|~~~.*?~~~", re.DOTALL)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+FORBIDDEN_DASHES = (("\u2014", "em dash"), ("\u2013", "en dash"))
+
+
+def _dash_problems(field, value):
+    found = [
+        f"{field} contains {label} ({char!r}): use plain ASCII punctuation"
+        for char, label in FORBIDDEN_DASHES
+        if char in value
+    ]
+    prose = INLINE_CODE.sub("", FENCED_CODE.sub("", value))
+    if " -- " in prose:
+        found.append(f'{field} contains spaced double hyphen (" -- ") in prose')
+    return found
 
 
 def problems(title, body):
@@ -45,6 +60,7 @@ def problems(title, body):
             found.append(
                 f"{field} names {match[0]!r}: no attribution to a tool, model or co-author"
             )
+        found.extend(_dash_problems(field, value))
     return found
 
 
