@@ -4,8 +4,13 @@
 #include "hooks/mods.h"
 #include "platform/attributes.h"
 
-#if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN) || defined(HOOK_TEXT_OCCLUDE))
+#if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN) || defined(HOOK_TEXT_OCCLUDE) || \
+                 defined(HOOK_TEXT_SPRITE))
   #error "Host text hooks are invalid in a matching build"
+#endif
+
+#if !defined(BOF3_PORT) && (defined(HOOK_TEXT_OCCLUDE) || defined(HOOK_TEXT_SPRITE))
+  #error "Text occlusion requires a port build"
 #endif
 
 #ifndef HOOK_ITEM_RECORD
@@ -19,8 +24,11 @@
 /* Preserve submission order for hosts that draw translated glyphs in a later pass. */
 #ifndef HOOK_TEXT_OCCLUDE
   #define HOOK_TEXT_OCCLUDE(x, y, width, height, flags) ((void)0)
-#elif !defined(BOF3_PORT)
-  #error "Text occlusion requires a port build"
+#endif
+
+/* A panel frame can cover glyphs outside the window fill. */
+#ifndef HOOK_TEXT_SPRITE
+  #define HOOK_TEXT_SPRITE(x, y, sprite_id, flags, rect) ((void)0)
 #endif
 
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor

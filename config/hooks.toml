@@ -300,6 +300,7 @@ hook = [
   { name = "HOOK_ITEM_RECORD", kind = "named", header = "hooks/text.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_TEXT_DRAW_BEGIN", kind = "named", header = "hooks/text.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_TEXT_OCCLUDE", kind = "named", header = "hooks/text.h", tier = "internal", internal_reason = "host_only", context = "Opaque window x, y, width, height and frame flags in UI draw order", setting = "BOF3_PORT" },
+  { name = "HOOK_TEXT_SPRITE", kind = "named", header = "hooks/text.h", tier = "internal", internal_reason = "host_only", context = "UI sprite x, y, id, flags and source rectangle in UI draw order", setting = "BOF3_PORT" },
   { name = "HOOK_VIEWPORT_TOP", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "Vertical expansion is not supported by the current renderer." },
   { name = "HOOK_VIEWPORT_BOTTOM", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
   { name = "HOOK_VIEWPORT_HEIGHT", kind = "named", header = "hooks/viewport.h", tier = "internal", internal_reason = "host_only", context = "" },
