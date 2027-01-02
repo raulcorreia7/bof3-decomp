@@ -1,5 +1,6 @@
 /* The window, icon, frame and outline drawing. */
 #include "engine/game/00/game_00.h"
+#include "hooks/text.h"
 
 /* A window colour (D_80033A08 = g_AreaPaletteArena[1][4]): retail adds the style byte offset. */
 #define UI_WINDOW_COLOR(offset) Port_ReadLE16((u8*)&g_AreaPaletteArena[1][4] + (offset))
@@ -34,6 +35,7 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
         clut_y = STAGE_PALETTE_Y + 1;
         PSX_SET_SEMI_TRANSPARENT(prim);
     } else {
+        HOOK_TEXT_OCCLUDE(x, y, width, height, flags);
         clut_x = palette << 5;
         clut_y = 0x1E1;
     }

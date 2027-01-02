@@ -1,5 +1,6 @@
 /* The sprite rectangle and the sprite draw runs. */
 #include "engine/game/00/game_00.h"
+#include "hooks/text.h"
 
 /* func_801AF270 */
 MATCH UvRect* UI_SpriteGetRect(u8 sprite_id, u8 flags) {
@@ -15,6 +16,7 @@ MATCH void UI_SpriteDraw(s16 x, s16 y, u8 sprite_id, u8 flags) {
     SPRT*   sprt;
 
     rect = UI_SpriteGetRect(sprite_id, flags & 0x1);
+    HOOK_TEXT_SPRITE(x, y, sprite_id, flags, rect);
     sprt = GFX_CURSOR(SPRT);
 
     SetSprt(sprt);
