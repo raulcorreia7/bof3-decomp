@@ -4,8 +4,9 @@
 /* func_801A271C */
 /* Mode 5: counts down the wait the route script set, then returns to the saved mode. */
 /* func_801A271C */
-MATCH void Actor_RunRouteWait(Actor* record) {
-    u8 timer;
+MATCH void Actor_RunRouteWait(void* actor) {
+    Actor* record = actor;
+    u8     timer;
 
     timer = record->timer_75;
     if (timer == 0) {

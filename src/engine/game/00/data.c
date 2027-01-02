@@ -664,17 +664,17 @@ PORT(const) ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT] = {
 /* Field actor mode handlers by ActorMode, run by Actor_RunInteractions with header.mode; 11 rows. */
 /* D_801C83D8 */
 PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT] = {
-    /* ACTOR_MODE_WANDER */ (ActorModeCallback)Actor_UpdateWander,
-    /* ACTOR_MODE_FLEE */ (ActorModeCallback)Actor_RunFlee,
-    /* ACTOR_MODE_CHASE */ (ActorModeCallback)Actor_UpdateChase,
-    /* ACTOR_MODE_WANDER_HOME */ (ActorModeCallback)Actor_UpdateWanderHome,
-    /* ACTOR_MODE_ROUTE */ (ActorModeCallback)Actor_RunRoute,
-    /* ACTOR_MODE_ROUTE_WAIT */ (ActorModeCallback)Actor_RunRouteWait,
-    /* ACTOR_MODE_REQUEST_SCRIPT */ (ActorModeCallback)Actor_RunRequestScript,
-    /* ACTOR_MODE_ATTACH */ (ActorModeCallback)Actor_RunAttach,
+    /* ACTOR_MODE_WANDER */ Actor_UpdateWander,
+    /* ACTOR_MODE_FLEE */ Actor_RunFlee,
+    /* ACTOR_MODE_CHASE */ Actor_UpdateChase,
+    /* ACTOR_MODE_WANDER_HOME */ Actor_UpdateWanderHome,
+    /* ACTOR_MODE_ROUTE */ Actor_RunRoute,
+    /* ACTOR_MODE_ROUTE_WAIT */ Actor_RunRouteWait,
+    /* ACTOR_MODE_REQUEST_SCRIPT */ Actor_RunRequestScript,
+    /* ACTOR_MODE_ATTACH */ Actor_RunAttach,
     /* ACTOR_MODE_FADE_WHITE */ Game_FadeDispatchWhite,
     /* ACTOR_MODE_FADE_BLACK */ Game_FadeDispatchBlack,
-    /* ACTOR_MODE_TURN */ (ActorModeCallback)Actor_RunTurn,
+    /* ACTOR_MODE_TURN */ Actor_RunTurn,
 };
 
 /* D_801C8404 */
