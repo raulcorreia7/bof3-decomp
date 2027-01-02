@@ -13,6 +13,7 @@ Each page owns one topic. Modders start with [reproduce](reproduce.md) and
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | [build](build.md)               | Requirements, every `make` target, and the two build modes                      |
 | [branches](branches.md)         | `main` vs `enhanced` responsibilities and forward-merge (dogfood) workflow      |
+| [provenance](provenance.md)     | Source history, publication record and battle function comparison               |
 | [toolchain](toolchain.md)       | Set up, build, compile, inspect bytes and find twins                            |
 | [matching](matching.md)         | Match, diagnose and polish a function: gates, markers and labels                |
 | [conventions](conventions.md)   | Write the code: types, values, helpers and comments                             |

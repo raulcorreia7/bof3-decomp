@@ -98,17 +98,17 @@ Community research and PS1 decompilation tooling referenced by this project: [Bo
 
 ## Provenance
 
-This decompilation started over from a clean slate and contains no code from `loopyd`. Earlier work
-by `loopyd` prior to that restart was limited in scope, consisting mainly of an EMI extractor
-(`emi-ex`) alongside early code that required continuous cleanup and removal rather than being
-carried forward.
+See [docs/provenance.md](docs/provenance.md) for the history linking this repository's November 3,
+2026 import to the archived `rebof3-simple` tree. All 7,990 C files under `src/` match at
+import. The archive records contributions by Raúl Correia and `loopyd`.
 
-Separately, [loopyd/bof3-decompilation](https://github.com/loopyd/bof3-decompilation) is an
-unauthorized external project published from a snapshot of private `rebof3-simple` work (its
-earliest 324 commits from April to July 2026 are authored by `raulcorreia7`) without permission. A
-pull request to remove that private infrastructure
-([loopyd/bof3-decompilation#2](https://github.com/loopyd/bof3-decompilation/pull/2)) was closed
-without being merged. That repository is unaffiliated with this project.
+Of 214 direct definitions examined in the July 31 battle overlays, 16 nonempty function
+bodies match the import after normalization. At the January 2, 2027 snapshot of `main`,
+no nonempty bodies match. The only matches are 11 empty bodies. All 11 predate July 23.
+
+[loopyd/bof3-decompilation](https://github.com/loopyd/bof3-decompilation) is a separate project.
+Correia disputed permission to publish infrastructure in
+[PR 2](https://github.com/loopyd/bof3-decompilation/pull/2). It closed without merging.
 
 ## License
 
