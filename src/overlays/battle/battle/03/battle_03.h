@@ -123,12 +123,9 @@
 #define BATTLE_PARTY_CURSOR                    (g_Battle.selection)
 #define BATTLE_ENTRANCE_STEP                   (g_Battle.phase.sub_step)
 
-/* The fixed panel-task argument table preserves the caller's whole argument
- * block for the selected entry; no lifted caller names those seven words yet,
- * so they keep the panel-task spelling and the selector pointer it also
- * receives. No generic entry carries this contract. */
-typedef void (*BattlePanelTaskCallback)(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3,
-                                        void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
+/* HP and AP use the same scale, drain and fill steps. The steps read the panel's halfwords as signed. */
+typedef void (*BattlePanelTaskCallback)(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta,
+                                        s16* steps, u8* direction);
 
 /* The panel task's type byte (+0x02) selects one of these eight update
  * handlers; Battle_UpdatePanel copies the table and dispatches. */
@@ -228,10 +225,7 @@ typedef StepHandlers19 BattleBattlerEffectStepHandlers;
 
 ASSERT_PSX_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
 
-/* The form change effect's five step handlers, at 0x801D0F6C. */
-
-/* The panel task forwarder Battle_DispatchPanelTaskStep calls the routine its selector names
- * with the caller's seven words. */
+/* The gauge direction selects the next step from this table. */
 typedef struct {
     BattlePanelTaskCallback steps[BATTLE_PANEL_TASK_STEP_COUNT];
 } BattlePanelTaskStepHandlers;
@@ -1128,13 +1122,13 @@ extern void Battle_ShowMemberPanel(void);
 /* func_801E9FDC */
 extern void Battle_MovePanel(void);
 void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps,
-                           s8* direction);
+                           u8* direction);
 /* func_801EA530 */
-void Battle_DrainGaugeBar(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget,
+void Battle_DrainGaugeBar(u8* active_flag, s16* unused_a, s16* unused_b, s16* unused_c, s16* share, u8* budget,
                           s16* counter, u8* clear_flag);
 /* func_801EA59C */
-void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget,
-                         s16* step, u8* clear_flag);
+void Battle_FillGaugeBar(u8* counter, s16* budget_max, s16* unused_a, s16* unused_b, s16* share, u8* budget, s16* step,
+                         u8* clear_flag);
 /* func_801EA650 */
 void Battle_UpdateEventPanel(void);
 /* func_801EA728 */

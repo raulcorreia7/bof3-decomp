@@ -591,7 +591,7 @@ MATCH void Scene_RunShipBoarding(void) {
             }
             for (row = 0; row < 32; row++) {
                 column = 0;
-                line   = g_AreaPaletteCopy[0] + row * 256;
+                line   = g_AreaPaletteCopy[row];
                 for (; column < 256; column++) {
                     value        = line[column];
                     alpha        = value & 0x8000;

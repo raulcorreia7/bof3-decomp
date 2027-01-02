@@ -7,7 +7,8 @@ static s32 Actor_CheckAheadCells(Actor* record);
 static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused);
 
 /* func_801A0AE4 */
-MATCH void Actor_UpdateWander(Actor* record) {
+MATCH void Actor_UpdateWander(void* actor) {
+    Actor* record = actor;
     u8     result;
     u8     mode;
     u8     param;
@@ -72,7 +73,8 @@ MATCH void Actor_UpdateWander(Actor* record) {
 /* func_801A0CFC */
 /* Mode 1: walks away from the leader once the leader is inside the actor's box. */
 /* func_801A0CFC */
-MATCH void Actor_RunFlee(Actor* entity) {
+MATCH void Actor_RunFlee(void* actor) {
+    Actor* entity = actor;
     s32    value;
     Actor* work;
     u8     saved;
@@ -128,7 +130,8 @@ MATCH void Actor_RunFlee(Actor* entity) {
 /* func_801A0F24 */
 /* Mode 2: walks toward the leader once the leader is inside the actor's box. */
 /* func_801A0F24 */
-MATCH void Actor_UpdateChase(Actor* record) {
+MATCH void Actor_UpdateChase(void* actor) {
+    Actor* record = actor;
     u8     result;
     u8     mode;
     u8     param;
@@ -194,7 +197,8 @@ MATCH void Actor_UpdateChase(Actor* record) {
 /* func_801A114C */
 /* Mode 3: walks as mode 0 but turns only to facings that stay inside its box around the spawn position. */
 /* func_801A114C */
-MATCH void Actor_UpdateWanderHome(Actor* record) {
+MATCH void Actor_UpdateWanderHome(void* actor) {
+    Actor* record = actor;
     u8     result;
     u8     mode;
     u8     param;
@@ -427,7 +431,7 @@ MATCH void Actor_EndInteraction(Actor* record) {
 /* func_801A1A24 */
 /* Mode 6: raises the script request bit every frame unless the live flag is 8. */
 /* func_801A1A24 */
-MATCH void Actor_RunRequestScript(u8* record) {
+MATCH void Actor_RunRequestScript(void* record) {
     Actor* actor = SELF(Actor);
 
     if (actor->vars[3] != 8) {
