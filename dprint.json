@@ -9,7 +9,9 @@
     "/README.md",
     "/AGENTS.md",
     "/CONTRIBUTING.md",
+    "/llms.txt",
     "/docs/**/*.md",
+    "/tools/README.md",
     "/*.toml",
     "/config/**/*.toml",
     "/*.json"
@@ -19,7 +21,7 @@
     "asm",
     "src",
     "include",
-    "tools",
+    "tools/bof3-tools",
     "toolchains",
     "inputs",
     "work",

@@ -54,6 +54,9 @@ flowchart LR
 | `make test`           | Run the tool tests (`pytest`, from `setup --dev`)                        |
 | `make native`         | Optional: build the game C natively; print what blocks the link          |
 | `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)          |
+| `make format-check`   | Verify formatting across C, Python, TOML, and Markdown                   |
+| `make lint`           | Verify formatting, include layers, seam hygiene, and branch hygiene      |
+| `make check-fast`     | Run fast disc-free checks (`lint`, `test`, and `native-smoke`)           |
 | `make gate`           | Run the full pre-push verification suite (commit first)                  |
 | `make clean`          | Remove built objects, images, report, and `build.ninja`                  |
 | `make distclean`      | Also remove the CMake folder and `.venv`; keep disc and toolchains       |

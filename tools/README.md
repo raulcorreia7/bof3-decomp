@@ -30,30 +30,30 @@ and keeps the logs in `build/pre-push/`. Commit first: the checks compare commit
 uncommitted changes fails before any check runs. `BASE_REF` defaults to the newest of `public/main`,
 `origin/main` and `main`.
 
-| Check              | Fails when                                                                                                                                      | Needs    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `check`            | an image differs from its retail SHA-1                                                                                                          | disc     |
-| `check-headers`    | a public header does not compile alone                                                                                                          | compiler |
-| `objdiff`          | a unit has no compiled object, or the objdiff project cannot be written                                                                         | disc     |
-| `native`           | the native host program fails to compile, link, or boot to the first frame boundary                                                             | none     |
-| `psx-plain`        | a source does not build as plain C or references a symbol with no row or definition                                                             | compiler |
-| `check-tree`       | an added line breaks source-tree rules (asm labels, raw addresses, guards, K&R, enums, `.c` externs, signature mismatches)                      | none     |
-| `check-format`     | C, Python, TOML, Markdown or shell scripts fail formatting, type-checking or ShellCheck                                                         | none     |
-| `test`             | a tool test fails                                                                                                                               | none     |
-| `markers`          | a definition in `src/` lacks one status marker, or a change adds a `NON_MATCHING` draft                                                         | none     |
-| `linkage`          | a function's `static`/extern linkage or header prototype disagrees with its uses                                                                | none     |
-| `host-c32`         | a source fails host 32-bit C compilation or has an unkept signature hazard warning                                                              | compiler |
-| `portability`      | a platform `#if`, dialect syntax, or raw address appears outside the seam headers                                                               | none     |
-| `addrs`            | a symbol address recorded on `main` is removed                                                                                                  | none     |
-| `matches`          | a `MATCH` function at base is no longer inside `MATCH` C; prints the count at HEAD                                                              | none     |
-| `include-layers`   | a public header includes a higher/peer layer or a format header declares state/code                                                             | none     |
-| `message-ids`      | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`                                                            | none     |
-| `port-manifest`    | `exports/port_manifest.json` is stale relative to the committed config and sources                                                              | none     |
-| `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names an undefined address     | none     |
-| `array-sizes`      | a game array has an empty or literal bound                                                                                                      | none     |
-| `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                                                                      | none     |
-| `port-guards`      | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function                            | none     |
-| `branch-hygiene`   | a `HOOK_PROVIDER_ENABLED` guard lacks `#else`, a `HOOK_*` macro call omits `hooks/*.h`, or (`--diff`) `enhanced` drifts outside the allowlist   | none     |
+| Check              | Fails when                                                                                                                                    | Needs    |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| `check`            | an image differs from its retail SHA-1                                                                                                        | disc     |
+| `check-headers`    | a public header does not compile alone                                                                                                        | compiler |
+| `objdiff`          | a unit has no compiled object, or the objdiff project cannot be written                                                                       | disc     |
+| `native`           | the native host program fails to compile, link, or boot to the first frame boundary                                                           | none     |
+| `psx-plain`        | a source does not build as plain C or references a symbol with no row or definition                                                           | compiler |
+| `check-tree`       | an added line breaks source-tree rules (asm labels, raw addresses, guards, K&R, enums, `.c` externs, signature mismatches)                    | none     |
+| `check-format`     | C, Python, TOML, Markdown or shell scripts fail formatting, type-checking or ShellCheck                                                       | none     |
+| `test`             | a tool test fails                                                                                                                             | none     |
+| `markers`          | a definition in `src/` lacks one status marker, or a change adds a `NON_MATCHING` draft                                                       | none     |
+| `linkage`          | a function's `static`/extern linkage or header prototype disagrees with its uses                                                              | none     |
+| `host-c32`         | a source fails host 32-bit C compilation or has an unkept signature hazard warning                                                            | compiler |
+| `portability`      | a platform `#if`, dialect syntax, or raw address appears outside the seam headers                                                             | none     |
+| `addrs`            | a symbol address recorded on `main` is removed                                                                                                | none     |
+| `matches`          | a `MATCH` function at base is no longer inside `MATCH` C; prints the count at HEAD                                                            | none     |
+| `include-layers`   | a public header includes a higher/peer layer or a format header declares state/code                                                           | none     |
+| `message-ids`      | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`                                                          | none     |
+| `port-manifest`    | `exports/port_manifest.json` is stale relative to the committed config and sources                                                            | none     |
+| `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names an undefined address   | none     |
+| `array-sizes`      | a game array has an empty or literal bound                                                                                                    | none     |
+| `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                                                                    | none     |
+| `port-guards`      | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function                          | none     |
+| `branch-hygiene`   | a `HOOK_PROVIDER_ENABLED` guard lacks `#else`, a `HOOK_*` macro call omits `hooks/*.h`, or (`--diff`) `enhanced` drifts outside the allowlist | none     |
 
 ## Layout
 

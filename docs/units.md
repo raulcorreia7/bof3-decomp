@@ -75,8 +75,7 @@ object or `#include`d.
     folding removes the fills and breaks the match).
   - `Battle_CommandGridIconStart` in `battle/15` (defines `FAKE_DECL_SELF_VOLATILE`).
   - `sound` and `emi`: already single units that include cross-module bodies
-    (`Actor_PlayCueByDistance`, `CD_OnSync`); folding those bodies into the module folder violates
-    `config/naming_tags.toml`.
+    (`Actor_PlayCueByDistance`, `CD_OnSync`); keep them grouped there to preserve object boundaries.
 
 ## Data storage and `lui`-sharing caveat
 

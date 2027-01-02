@@ -17,7 +17,7 @@ evidence ([conventions: evidence](conventions.md#evidence)); without evidence, k
 
 ## Tags and the caller test
 
-The tag names the owning module or game part (enforced per folder by `config/naming_tags.toml`).
+The tag names the owning module or game part.
 
 **Caller test:** Use a shared layer tag (`SYS_`, `GFX_`, `SND_`, `EMI_`, `CD_`, `INPUT_`, `Actor_`,
 `Script_`, `Menu_`, `UI_`) only when multiple parts call the code. Code called by a single part takes

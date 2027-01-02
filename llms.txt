@@ -40,7 +40,6 @@ Key notes before reading or editing:
 - [cmake/native.cmake](cmake/native.cmake): CMake API (`decomp_prepare`, `decomp_target_game`, `decomp_target_slots`) for native host builds.
 - [tools/gate.txt](tools/gate.txt): canonical list of pre-push verification checks.
 - [config/link.toml](config/link.toml): resident images (`exe/slus_004_22` and `emi/etc/game/00`) visible to linked overlays.
-- [config/naming_tags.toml](config/naming_tags.toml): allowed function prefixes per source folder.
 - [config/include_layers.toml](config/include_layers.toml): public header include layers and pure format headers.
 - [config/kept/portability.toml](config/kept/portability.toml): kept `avoid-ub` and `direct-sdk` portability entries.
 
@@ -54,7 +53,7 @@ Key notes before reading or editing:
 - [include/platform/types.h](include/platform/types.h): fixed-width primitive types selected per target.
 - [include/platform/mem.h](include/platform/mem.h): memory address mapping (`PSX_ADDR`) and scratchpad task cell seam.
 - [include/platform/sdk.h](include/platform/sdk.h): selects `platform/psx/sdk.h` or native replacement via `PLATFORM_SDK_HEADER`.
-- [include/platform/attributes.h](include/platform/attributes.h): alignment, aliasing, and `PORT_HELPER`/`FIX_HELPER`/`PORT_HELPER`/`MOD_HELPER` qualifiers.
+- [include/platform/attributes.h](include/platform/attributes.h): alignment, aliasing, and `PORT_HELPER`/`FIX_HELPER`/`MOD_HELPER` qualifiers.
 - [include/platform/port.h](include/platform/port.h): `MATCHING=1` no-op vs `!MATCHING` inline safety helpers for retail defects.
 - [include/hooks/hooks.h](include/hooks/hooks.h): umbrella header including gameplay, runtime, overlay, and viewport hooks.
 - [include/hooks/gameplay.h](include/hooks/gameplay.h): optional host gameplay fix seams (for example `HOOK_FIX_BATTLE_ITEM_ROLLBACK`).
@@ -75,6 +74,9 @@ Key notes before reading or editing:
 - [bof3-mods](https://github.com/raulcorreia7/bof3-mods): public mod releases (targeting Enhanced).
 - [bof3-wiki](https://github.com/raulcorreia7/bof3-wiki): public game data and format reference wiki.
 - [bof3-status](https://github.com/raulcorreia7/bof3-status): public progress and status dashboard.
+- [bof3-previews](https://github.com/raulcorreia7/bof3-previews): pure-data visual before/after preview workbench.
+- [bof3-studio](https://github.com/raulcorreia7/bof3-studio): standalone Rust Axum Studio server.
+- [openbof3](https://github.com/raulcorreia7/openbof3): public modern C++23 engine reimplementation.
 
 ## Optional
 

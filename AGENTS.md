@@ -46,10 +46,15 @@ start lookup at [docs/README.md](docs/README.md) and [llms.txt](llms.txt).
 
 ## Tooling and verification
 
-- **Aggressive `tools/` zero-sprawl ablation:** Keep `tools/` lean and load-bearing. Prefer native
-  toolchain primitives (`CMake`, `Ninja`, `Makefile`, `rg`, `fd`, `ast-grep`) and existing scripts
-  over wrappers; delete obsolete matching-era scripts, dead helpers, empty baselines, and duplicate
-  tests whenever touching an area. Re-run `cmake -G Ninja -B build/cmake -S .` after adding or
+- **Physics-limit engineering on tooling and native hot paths:** compute hardware floors (memory
+  bandwidth, cycles per frame, core scaling, p99 latency) before optimizing; reject caches,
+  timeouts, limits, and caps as crutches until the underlying code is fast; keep only paired
+  measured wins.
+- **Aggressive `tools/` zero-sprawl ablation:** enforce `ripwire --quality-delta` 0 gating and
+  `ripwire --dead-code` 0 without waivers, `ast-grep` structural invariants, and continuous
+  deletion of dead scripts, stale docs, and duplicate tests. Keep `tools/` lean and load-bearing.
+  Prefer native toolchain primitives (`CMake`, `Ninja`, `Makefile`, `rg`, `fd`, `ast-grep`) and
+  existing scripts over wrappers. Re-run `cmake -G Ninja -B build/cmake -S .` after adding or
   moving `.c` units or headers.
 - **Shift-left gates (commit first):** Run `make format CHECK=1`, `make check-fast`, and the full
   gate `make gate` (`tools/pre_push.sh`, or `tools/pre_push.sh origin/enhanced` on `enhanced`)
@@ -74,7 +79,8 @@ start lookup at [docs/README.md](docs/README.md) and [llms.txt](llms.txt).
 - **Pure-data `bof3-previews`:** Decomp verifies parity via `make check-fast` and `make check`.
   Downstream visual PR proofs live in [bof3-previews](https://raulcorreia7.github.io/bof3-previews/)
   as pure JSON data (`site.json`, `public/previews/catalog.json`, and track manifests) with zero
-  source edits; local previews run via `make preview` or `bof3 studio`, and CI bundles reproduce
-  via `make preview-pr PR=<N>`. Companion repos: `bof3-classic`, `bof3-enhanced`, `bof3-modpacks`,
-  `bof3-mods`, `bof3-downloads`, `bof3-tools`, `bof3-player`, `bof3-wiki`, `bof3-status`,
-  `bof3-previews`.
+  source edits; in `bof3-previews`, run `make preview` for local previews and
+  `make preview-pr PR=<N>` to inspect CI bundles (`bof3 studio` runs from `bof3-tools`). Companion
+  repos: `bof3-classic`, `bof3-enhanced`, `bof3-modpacks`, `bof3-mods`, `bof3-downloads`,
+  `bof3-tools`, `bof3-player`, `bof3-wiki`, `bof3-status`, `bof3-previews`, `openbof3`,
+  `bof3-studio`.
