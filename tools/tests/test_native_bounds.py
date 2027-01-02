@@ -3323,26 +3323,45 @@ typedef struct DummySpriteSection {
 } DummySpriteSection;
 
 static void CheckGaugeSteps(void) {
+    static const struct {
+        u16 target, maximum;
+        u8 ticks, width, extra, step, direction;
+    } states[] = {
+        /* Ordinary damage drains its tail, then recovery fills at the same speed. */
+        {10, 55, 1, 10, 40, 2, 1},
+        {10, 55, 20, 10, 0, 2, 0},
+        {50, 55, 21, 50, 0, 2, 0},
+        /* Accession interrupts a drain. Restore Form returns to half health. */
+        {10, 55, 1, 10, 40, 2, 1},
+        {42, 42, 1, 55, 0, 0, 0},
+        {19, 42, 1, 24, 31, 1, 1},
+        {10, 20, 1, 27, 0, 0, 0},
+        {1, 5, 1, 11, 0, 0, 0},
+        /* A nonempty pool keeps its last pixel. Zero capacity cancels a fill. */
+        {1, 100, 1, 1, 0, 0, 0},
+        {80, 100, 1, 1, 0, 2, 2},
+        {0, 0, 1, 0, 0, 0, 0},
+    };
     u8 width = 50, extra = 0, direction = 0;
-    u16 max_hp = 55, last_max = 55, hp = 50, target = 10, step = 0;
-    int i;
+    u16 last_max = 55, value = 50, step = 0;
+    unsigned int i, tick;
 
-    Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
-    assert(hp == 10 && width == 10 && extra == 40 && step == 2 && direction == 1);
-    for (i = 0; i < 20; i++) {
-        Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
+    for (i = 0; i < ARRAY_COUNT(states); i++) {
+        u16 target = states[i].target;
+        u16 maximum = states[i].maximum;
+        for (tick = 0; tick < states[i].ticks; tick++) {
+            Battle_DispatchPanelTaskStep(&width, &maximum, &last_max, &value, &target, &extra, &step, &direction);
+        }
+        assert(value == states[i].target && target == value && last_max == states[i].maximum);
+        assert(width == states[i].width && extra == states[i].extra);
+        assert(step == states[i].step && direction == states[i].direction);
     }
-    assert(width == 10 && !extra && !direction);
-    target = 50;
-    for (i = 0; i < 21; i++) {
-        Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
-    }
-    assert(width == 50 && hp == target && !extra && !direction);
 }
 
 int main(void) {
     DummySpriteSection sec = {0};
     PartyMember effect = {0};
+    MenuPanelTask* panel = &g_UIPanelTasks[MENU_PANEL_BATTLER_FIRST];
 
     /* 1. GFX_PaletteLoad with NULL dest, NULL SELF, or NULL sprite_section must not SIGSEGV. */
     g_GfxPalettePending = 0;
@@ -3374,11 +3393,20 @@ int main(void) {
 
     g_GfxPalettePending = 0;
     effect.header.mode = 0;
+    g_Game.members[0].chr.hp = 10;
+    g_Game.members[0].chr.stats.max_hp = 20;
+    g_Game.members[0].chr.ap = 999;
+    g_Game.members[0].chr.stats.max_ap = 11;
+    panel->flags = panel->ap_extra_bar = 5;
+    panel->v.gauge.w = panel->v.gauge.h = 1;
     SELF_SET(&effect);
     Battle_StartFormRestore();
     assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
     assert(g_GfxPalettePending == 1);
     assert(effect.header.mode == 1);
+    assert(panel->v.gauge.hp_bar == 27 && panel->v.gauge.ap_bar == 55);
+    assert(!panel->flags && !panel->ap_extra_bar && !panel->v.gauge.w && !panel->v.gauge.h);
+    assert(g_Game.members[0].chr.ap == 999);
     CheckGaugeSteps();
     return 0;
 }
