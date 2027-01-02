@@ -4,7 +4,7 @@
 #include "hooks/mods.h"
 #include "platform/attributes.h"
 
-#if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN))
+#if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN) || defined(HOOK_TEXT_OCCLUDE))
   #error "Host text hooks are invalid in a matching build"
 #endif
 
@@ -14,6 +14,13 @@
 
 #ifndef HOOK_TEXT_DRAW_BEGIN
   #define HOOK_TEXT_DRAW_BEGIN(x, y, text) ((void)0)
+#endif
+
+/* Preserve submission order for hosts that draw translated glyphs in a later pass. */
+#ifndef HOOK_TEXT_OCCLUDE
+  #define HOOK_TEXT_OCCLUDE(x, y, width, height, flags) ((void)0)
+#elif !defined(BOF3_PORT)
+  #error "Text occlusion requires a port build"
 #endif
 
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor
