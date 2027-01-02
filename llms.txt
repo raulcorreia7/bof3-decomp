@@ -18,6 +18,7 @@ Key notes before reading or editing:
 - [docs/README.md](docs/README.md): documentation index routing readers to the owning page.
 - [docs/build.md](docs/build.md): requirements, `make` targets, and `TARGET_PSX=1` vs `TARGET_PSX=0` build modes.
 - [docs/branches.md](docs/branches.md): `main` vs `enhanced` responsibilities and forward-merge workflow.
+- [docs/provenance.md](docs/provenance.md) covers source history, publication and battle function comparisons.
 - [docs/toolchain.md](docs/toolchain.md): CMake host configuration, GCC 2.7.2 PSX identity, `maspsx` fork, PsyQ 3.7, and known compiler residuals.
 - [docs/matching.md](docs/matching.md): diagnosing diffs, jump tables, GCC 2.7.2 tactics, and known blockers.
 - [docs/conventions.md](docs/conventions.md): evidence standards, types, value formatting, SDK naming, and comments.
