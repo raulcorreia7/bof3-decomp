@@ -22,7 +22,7 @@ MATCH void GFX_PaletteReset(void) {
 
     for (row = AREA_PALETTE_ROWS - 4; row < AREA_PALETTE_ROWS; row++) {
         column   = 0;
-        row_base = (u16*)((u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW);
+        row_base = g_AreaPaletteArena[row];
         while (column < AREA_PALETTE_COLORS) {
             row_base[column] = 0;
             column++;
@@ -30,31 +30,30 @@ MATCH void GFX_PaletteReset(void) {
     }
 
     for (row = 0; row < AREA_PALETTE_ROWS; row++) {
-        memcpy((u8*)g_GraphicsPaletteDest + row * AREA_PALETTE_ROW, (u8*)g_AreaPaletteArena[0] + row * AREA_PALETTE_ROW,
-               AREA_PALETTE_ROW);
+        memcpy(g_AreaPaletteCopy[row], g_AreaPaletteArena[row], AREA_PALETTE_ROW);
     }
 }
 
 /* Copies 0x100 halfwords from the 0x80033800 bank into the 0x80037800 bank for the 0x200-stride slot selected by slot, then marks the copy complete. */
 /* func_8014E3A0 */
 MATCH void GFX_PaletteCopy(s32 slot) {
-    u32        count;
-    u16*       dest;
-    const u16* src;
-    u16*       base_dest;
-    const u16* base_src;
-    u32        offset;
+    u32               count;
+    u16*              dest;
+    const u16*        src;
+    PaletteRow*       base_dest;
+    const PaletteRow* base_src;
+    u32               row;
 
     count     = 0u;
-    base_dest = g_AreaPaletteCopy[0];
-    base_src  = g_AreaPaletteArena[0];
-    offset    = (slot & BYTE_MASK) * 0x100u;
-    dest      = base_dest + offset;
-    src       = base_src + offset;
+    base_dest = g_AreaPaletteCopy;
+    base_src  = g_AreaPaletteArena;
+    row       = slot & BYTE_MASK;
+    dest      = base_dest[row];
+    src       = base_src[row];
     do {
         *dest++ = *src++;
         count++;
-    } while (count < 256u);
+    } while (count < AREA_PALETTE_COLORS);
     g_GfxPalettePending = 1u;
 }
 

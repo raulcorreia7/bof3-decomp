@@ -12,19 +12,19 @@ s8   Actor_MovementStep(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_de
 /* func_8015C9CC */
 void Actor_ApplyVelocity(void);
 /* func_801A0AE4 */
-void Actor_UpdateWander(Actor* record);
+void Actor_UpdateWander(void* actor);
 /* func_801A0CFC */
-void Actor_RunFlee(Actor* entity);
+void Actor_RunFlee(void* actor);
 /* func_801A0F24 */
-void Actor_UpdateChase(Actor* record);
+void Actor_UpdateChase(void* actor);
 /* func_801A114C */
-void Actor_UpdateWanderHome(Actor* record);
+void Actor_UpdateWanderHome(void* actor);
 /* func_801A1384 */
 void Actor_RunRoute(void* entity);
 /* func_801A17A0 */
 s32  Actor_StartMessage(ScriptState* entry_record);
 /* func_801A1A24 */
-void Actor_RunRequestScript(u8* record);
+void Actor_RunRequestScript(void* record);
 /* func_801A1A58 */
 bool Actor_IsAheadInHomeBox(Actor* actor);
 /* func_801A225C */
@@ -36,7 +36,7 @@ u8   Actor_PaceByPartyStepDouble(Actor* value_a, u8 value_b, s32 flag_bits);
 /* func_801A246C */
 u8   Actor_PaceByPartyStepBit1(Actor* value_a, u8 value_b, s32 flag_bits);
 /* func_801A271C */
-void Actor_RunRouteWait(Actor* record);
+void Actor_RunRouteWait(void* actor);
 /* func_801A275C */
 void Actor_StartRouteWait(void* unused);
 /* func_801A2788 */
@@ -54,7 +54,7 @@ void Actor_RunAttach(void* work_index);
 /* func_801A3AC8 */
 bool Actor_IsAheadOccupied(Actor* record);
 /* func_801A3B7C */
-void Actor_RunTurn(Actor* entity);
+void Actor_RunTurn(void* entity);
 /* func_801A4AA8 */
 void Actor_ResetMotion(void);
 /* Actor_MovementUpdate */
