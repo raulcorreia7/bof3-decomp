@@ -27,13 +27,13 @@ MATCH bool Actor_IsAheadOccupied(Actor* record) {
 /* func_801A3B7C */
 /* Mode 10: turns the actor one facing at a time toward its target facing, then resumes the saved mode. */
 /* func_801A3B7C */
-MATCH void Actor_RunTurn(Actor* entity) {
+MATCH void Actor_RunTurn(void* entity) {
     u8  target;
     u8  current;
     s32 sel;
 
     if (SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) {
-        SELF(Actor)->direction = entity->target_direction;
+        SELF(Actor)->direction = ((Actor*)entity)->target_direction;
     }
 
     if (SELF(Actor)->counter != 0) {
@@ -41,7 +41,7 @@ MATCH void Actor_RunTurn(Actor* entity) {
         return;
     }
 
-    target  = entity->target_direction;
+    target  = ((Actor*)entity)->target_direction;
     current = SELF(Actor)->direction;
     if (target == current) {
         SELF(Actor)->header.mode = SELF(Actor)->vars[0];
@@ -52,9 +52,9 @@ MATCH void Actor_RunTurn(Actor* entity) {
                 return;
             }
         }
-        Area_MoveActorRoute((ScriptState*)&entity->interaction_flags, SELF(Actor)->direction);
+        Area_MoveActorRoute((ScriptState*)&((Actor*)entity)->interaction_flags, SELF(Actor)->direction);
         SELF(Actor)->direction |= 8u;
-        entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
+        ((Actor*)entity)->interaction_flags |= ACTOR_INTERACTION_MOVING;
         SELF(Actor)->counter = SELF(Actor)->timer >> 1;
         return;
     }
@@ -69,5 +69,5 @@ MATCH void Actor_RunTurn(Actor* entity) {
     SELF(Actor)->vel.y     = 0;
     SELF(Actor)->vel.x     = 0;
     SELF(Actor)->direction = (current + sel) & 0x7u;
-    entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
+    ((Actor*)entity)->interaction_flags |= ACTOR_INTERACTION_MOVING;
 }

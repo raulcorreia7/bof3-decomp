@@ -24,6 +24,7 @@ def _build_and_run_bounds(
     sources: list[str],
     sdk: Path,
     *,
+    compiler: str = "gcc",
     extra_flags: list[str] = (),
 ) -> subprocess.CompletedProcess[str]:
     prelude = tmp_path / "scratch.h"
@@ -32,7 +33,7 @@ def _build_and_run_bounds(
     harness.write_text(harness_text, encoding="utf-8")
     exe = tmp_path / name
     cmd = [
-        "gcc",
+        compiler,
         "-std=gnu89",
         "-DTARGET_PSX=0",
         "-D_LANGUAGE_C",
@@ -675,10 +676,13 @@ def test_party_and_gather_bounds_o3(
 _RENDER_HARNESS = """\
 #include <assert.h>
 #include "engine/game/00/game_00.h"
+#include "engine/gfx/palette/palette.h"
 
 static ScratchPad scratch;
+static PaletteBank arena;
 static PaletteBank colors;
 uptr TestAddress(unsigned long address) {
+    if (address == AREA_PALETTE_ARENA) return (uptr)arena;
     if (address == AREA_PALETTE_WORK) return (uptr)colors;
     assert(address == SCRATCH_PAD);
     return (uptr)&scratch;
@@ -704,7 +708,7 @@ static void Update(void) { calls += 2; }
 PORT(const) Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
 PORT(const) Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
 
-static void CheckFade(Callback dispatch, u8 flag) {
+static void CheckFade(ActorModeCallback dispatch, u8 flag) {
     static const u8 invalid_steps[] = {2, 255};
     unsigned int i;
 
@@ -719,13 +723,13 @@ static void CheckFade(Callback dispatch, u8 flag) {
 
         calls = 0;
         actor.vars[1] = 0;
-        dispatch();
+        dispatch(&actor);
         actor.vars[1] = 1;
-        dispatch();
+        dispatch(&actor);
         assert(calls == 3);
 
         actor.vars[1] = invalid_steps[i];
-        dispatch();
+        dispatch(&actor);
         assert(calls == 3);
         assert(actor.header.mode == ACTOR_MODE_WANDER && actor.vars[1] == 0);
         assert(actor.interaction_flags == ACTOR_INTERACTION_PENDING);
@@ -779,9 +783,20 @@ int main(void) {
     g_PaletteFades[1].table_index = 255;
     Actor_PaletteFadesApply();
     assert(!g_GfxPalettePending);
-    g_PaletteFades[1].table_index = 0;
+    g_PaletteFades[1].table_index = 1;
+    g_PaletteFades[1].saved_byte = 2;
+    g_PaletteFades[1].cell_index = 28;
+    colors[2][255] = 0x8421;
+    colors[28][0] = 0xffff;
     Actor_PaletteFadesApply();
     assert(g_GfxPalettePending);
+    assert(colors[28][0] == 0 && colors[28][255] == colors[2][255]);
+    arena[27][255] = 0x1234;
+    arena[28][255] = 0x4567;
+    GFX_PaletteCopy(28);
+    assert(colors[28][255] == 0x4567 && !colors[27][255]);
+    GFX_PaletteReset();
+    assert(colors[27][255] == 0x1234 && !colors[28][255] && !arena[28][255]);
     g_GfxPalettePending = 0;
     actor.palette_8bit = 7;
     GFX_PaletteUploadRows();
@@ -1038,8 +1053,12 @@ int main(void) {
     assert run.returncode == 0, run.stderr
 
 
-@pytest.mark.skipif(shutil.which("gcc") is None, reason="no host GCC")
-def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
+@pytest.mark.parametrize("compiler", ["gcc", "clang"])
+def test_native_render_bounds(
+    tmp_path: Path, host_psyq_headers: Path, compiler: str
+) -> None:
+    if not shutil.which(compiler):
+        pytest.skip(f"no host {compiler}")
     run = _build_and_run_bounds(
         tmp_path,
         "render-bounds",
@@ -1049,13 +1068,31 @@ def test_native_render_bounds(tmp_path: Path, host_psyq_headers: Path) -> None:
             "src/engine/actor/task/actor_spawned.c",
             "src/engine/gfx/palette/gfx_palette_cells.c",
             "src/engine/gfx/palette/gfx_palette_fade.c",
+            "src/engine/gfx/palette/gfx_palette_upload.c",
             "src/overlays/menu/start/08/menu_equip_windows.c",
             "src/engine/ui/text/ui_text_draw.c",
         ],
         host_psyq_headers,
+        compiler=compiler,
         extra_flags=[
             "-fsanitize=address,undefined,bounds",
             "-fno-sanitize-recover=all",
+        ],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
+    run = _build_and_run_bounds(
+        tmp_path,
+        "restore-form-ubsan",
+        _RESTORE_FORM_UBSAN,
+        ["src/overlays/battle/battle/03/battle_flow.c"],
+        host_psyq_headers,
+        compiler=compiler,
+        extra_flags=[
+            "-no-pie",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-Wl,--unresolved-symbols=ignore-in-object-files",
         ],
     )
     assert run.returncode == 0, run.stdout + run.stderr
@@ -2923,13 +2960,18 @@ void Actor_SpawnToss(u8 source_slot) { (void)source_slot; }
 
 #include "engine/area/action/area_action_run.c"
 #include "engine/state/mode/game_fade.c"
+#include "engine/actor/motion/actor_route_wait.c"
+
+PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT] = {
+    [ACTOR_MODE_ROUTE_WAIT] = Actor_RunRouteWait,
+    [ACTOR_MODE_FADE_WHITE] = Game_FadeDispatchWhite,
+    [ACTOR_MODE_FADE_BLACK] = Game_FadeDispatchBlack,
+};
 
 int main(void) {
     Actor actor = {0};
     ScriptState state = {0};
     u8 stream[4] = {0, 0, 0, 0};
-    ActorModeCallback fade_white = Game_FadeDispatchWhite;
-    ActorModeCallback fade_black = Game_FadeDispatchBlack;
     u32 flags[4] = {0};
 
     s_area_load.area_scripts = s_area_scripts;
@@ -2949,9 +2991,16 @@ int main(void) {
     AreaAction_Run(0);
     assert(s_area_action_calls == 1);
 
-    /* 3. ActorModeCallback dispatch of Game_FadeDispatchWhite/Black without UB. */
-    fade_white(&actor);
-    fade_black(&actor);
+    /* 3. A route waits one tick, requests its script and resumes the saved mode. */
+    actor.header.mode = ACTOR_MODE_ROUTE_WAIT;
+    actor.vars[0] = ACTOR_MODE_ROUTE;
+    actor.timer_75 = 1;
+    Actor_DispatchMode(actor.header.mode);
+    assert(!actor.timer_75 && (actor.interaction_flags & ACTOR_INTERACTION_SCRIPT_REQUEST));
+    Actor_DispatchMode(actor.header.mode);
+    assert(actor.header.mode == ACTOR_MODE_ROUTE);
+    Actor_DispatchMode(ACTOR_MODE_FADE_WHITE);
+    Actor_DispatchMode(ACTOR_MODE_FADE_BLACK);
     assert(s_fade_white_calls == 1 && s_fade_black_calls == 1);
 
     /* 4. Scenario actor thunks adapt 0-arg, 1-arg(Actor*), and 2-arg(s32) cleanly. */
@@ -2971,39 +3020,19 @@ int main(void) {
 def test_wasm_call_indirect_dispatch_safety(
     tmp_path: Path, host_psyq_headers: Path
 ) -> None:
-    prelude = tmp_path / "scratch.h"
-    prelude.write_text(_SCRATCH_PRELUDE, encoding="utf-8")
-    harness = tmp_path / "call-indirect-ubsan.c"
-    harness.write_text(_CALL_INDIRECT_UBSAN, encoding="utf-8")
-    exe = tmp_path / "call-indirect-ubsan"
-    cmd = [
-        "clang",
-        "-std=gnu90",
-        "-DTARGET_PSX=0",
-        "-D_LANGUAGE_C",
-        "-DLANGUAGE_C",
-        "-funsigned-char",
-        "-ffunction-sections",
-        "-fdata-sections",
-        "-Wl,--gc-sections",
-        "-fsanitize=function,address,undefined",
-        "-fno-sanitize-recover=all",
-        "-Wcast-function-type",
-        "-Wcast-function-type-strict",
-        "-Isrc",
-        "-Iinclude",
-        "-isystem",
-        str(host_psyq_headers),
-        "-include",
-        str(prelude),
-        str(harness),
-        "-o",
-        str(exe),
-    ]
-    build = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
-    assert build.returncode == 0, build.stderr
-    run = subprocess.run(
-        [str(exe)], capture_output=True, text=True, check=False, timeout=15
+    run = _build_and_run_bounds(
+        tmp_path,
+        "call-indirect-ubsan",
+        _CALL_INDIRECT_UBSAN,
+        [],
+        host_psyq_headers,
+        compiler="clang",
+        extra_flags=[
+            "-fsanitize=function,address,undefined",
+            "-fno-sanitize-recover=all",
+            "-Wcast-function-type",
+            "-Wcast-function-type-strict",
+        ],
     )
     assert run.returncode == 0, run.stdout + run.stderr
 
@@ -3243,7 +3272,7 @@ int main(void) {
 }
 """
 
-_RESTORE_FORM_NULL_PALETTE_UBSAN = """\
+_RESTORE_FORM_UBSAN = """\
 #include <assert.h>
 #include <stdlib.h>
 #include "engine/gfx/palette/gfx_palette_load.c"
@@ -3293,9 +3322,46 @@ typedef struct DummySpriteSection {
     u16 colors[32];
 } DummySpriteSection;
 
+static void CheckGaugeSteps(void) {
+    static const struct {
+        u16 target, maximum;
+        u8 ticks, width, extra, step, direction;
+    } states[] = {
+        /* Ordinary damage drains its tail, then recovery fills at the same speed. */
+        {10, 55, 1, 10, 40, 2, 1},
+        {10, 55, 20, 10, 0, 2, 0},
+        {50, 55, 21, 50, 0, 2, 0},
+        /* Accession interrupts a drain. Restore Form returns to half health. */
+        {10, 55, 1, 10, 40, 2, 1},
+        {42, 42, 1, 55, 0, 0, 0},
+        {19, 42, 1, 24, 31, 1, 1},
+        {10, 20, 1, 27, 0, 0, 0},
+        {1, 5, 1, 11, 0, 0, 0},
+        /* A nonempty pool keeps its last pixel. Zero capacity cancels a fill. */
+        {1, 100, 1, 1, 0, 0, 0},
+        {80, 100, 1, 1, 0, 2, 2},
+        {0, 0, 1, 0, 0, 0, 0},
+    };
+    u8 width = 50, extra = 0, direction = 0;
+    u16 last_max = 55, value = 50, step = 0;
+    unsigned int i, tick;
+
+    for (i = 0; i < ARRAY_COUNT(states); i++) {
+        u16 target = states[i].target;
+        u16 maximum = states[i].maximum;
+        for (tick = 0; tick < states[i].ticks; tick++) {
+            Battle_DispatchPanelTaskStep(&width, &maximum, &last_max, &value, &target, &extra, &step, &direction);
+        }
+        assert(value == states[i].target && target == value && last_max == states[i].maximum);
+        assert(width == states[i].width && extra == states[i].extra);
+        assert(step == states[i].step && direction == states[i].direction);
+    }
+}
+
 int main(void) {
     DummySpriteSection sec = {0};
     PartyMember effect = {0};
+    MenuPanelTask* panel = &g_UIPanelTasks[MENU_PANEL_BATTLER_FIRST];
 
     /* 1. GFX_PaletteLoad with NULL dest, NULL SELF, or NULL sprite_section must not SIGSEGV. */
     g_GfxPalettePending = 0;
@@ -3327,11 +3393,21 @@ int main(void) {
 
     g_GfxPalettePending = 0;
     effect.header.mode = 0;
+    g_Game.members[0].chr.hp = 10;
+    g_Game.members[0].chr.stats.max_hp = 20;
+    g_Game.members[0].chr.ap = 999;
+    g_Game.members[0].chr.stats.max_ap = 11;
+    panel->flags = panel->ap_extra_bar = 5;
+    panel->v.gauge.w = panel->v.gauge.h = 1;
     SELF_SET(&effect);
     Battle_StartFormRestore();
     assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
     assert(g_GfxPalettePending == 1);
     assert(effect.header.mode == 1);
+    assert(panel->v.gauge.hp_bar == 27 && panel->v.gauge.ap_bar == 55);
+    assert(!panel->flags && !panel->ap_extra_bar && !panel->v.gauge.w && !panel->v.gauge.h);
+    assert(g_Game.members[0].chr.ap == 999);
+    CheckGaugeSteps();
     return 0;
 }
 """
@@ -3346,7 +3422,6 @@ def test_fairy_village_bgm_and_fishing_bounds(
         ("fairy-bgm-none-ubsan", _FAIRY_BGM_NONE_UBSAN),
         ("casino-bgm-none-ubsan", _CASINO_BGM_NONE_UBSAN),
         ("fishing-div-ubsan", _FISHING_DIV_UBSAN),
-        ("restore-form-null-palette-ubsan", _RESTORE_FORM_NULL_PALETTE_UBSAN),
     ]
     for name, source in cases:
         run = _build_and_run_bounds(

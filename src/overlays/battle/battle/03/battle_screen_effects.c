@@ -603,6 +603,23 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
     return false;
 }
 
+#define BATTLE_BAR_SCALE_MAX 55
+
+static inline u8 Battle_FormGaugeWidth(u16 amount, u16 maximum) {
+    return ClampU8(DivSafe(amount * BATTLE_BAR_SCALE_MAX, maximum), amount && maximum, BATTLE_BAR_SCALE_MAX);
+}
+
+FIX_HELPER static inline void Battle_CancelGaugeAnimation(u8* delta, u16* steps, u8* direction) {
+    *direction = 0;
+    *delta     = 0;
+    *steps     = 0;
+}
+
+FIX_HELPER static inline void Battle_CancelFormAnimations(MenuPanelTask* panel) {
+    Battle_CancelGaugeAnimation(&panel->flags, &panel->u.battle.pad_08[0], &panel->v.gauge.w);
+    Battle_CancelGaugeAnimation(&panel->ap_extra_bar, &panel->u.battle.pad_08[1], &panel->v.gauge.h);
+}
+
 static inline void Battle_RefreshFormPanel(void) {
     ReturnIfOob(SELF(PartyMember)->slot, BATTLE_PARTY_CHARACTERS_COUNT);
     Battle_RescaleStats(SELF(PartyMember)->slot);
@@ -610,10 +627,12 @@ static inline void Battle_RefreshFormPanel(void) {
         g_Game.members[SELF(PartyMember)->slot].chr.hp;
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.ap =
         g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar = DivSafe(
-        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp);
-    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar = DivSafe(
-        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap);
+    /* A restored panel can draw before its first gauge update. */
+    PORT(Battle_CancelFormAnimations(&g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST]));
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar = Battle_FormGaugeWidth(
+        g_Game.members[SELF(PartyMember)->slot].chr.hp, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp);
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar = Battle_FormGaugeWidth(
+        g_Game.members[SELF(PartyMember)->slot].chr.ap, g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap);
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
@@ -880,11 +899,9 @@ MATCH u8 Battle_NextAilment(void) {
 /* Merged from battle_panel_update.c */
 /* The battle panels: party, enemy, member, event and message panels. */
 
-#define BATTLE_BAR_SCALE_MAX 55
-
 static u8   Battle_CountMessageChars(u8* message);
-static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3,
-                                         void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
+static void Battle_DispatchPanelTaskStep(u8* scale, void* max_value, void* last_max, void* value, void* target,
+                                         u8* delta, void* steps, u8* direction);
 static void Battle_LightPanel(void);
 static void Battle_DimPanel(void);
 static void Battle_DrawMessagePanel(void);
@@ -1303,14 +1320,29 @@ MATCH static void Battle_DimPanel(void) {
     task2->state = (task2->state - 1u);
 }
 
+/* A pending drain or fill is in pixels of the old maximum. Leave the new
+ * maximum for the scale step so it applies the usual rounding and cap. */
+FIX_HELPER static inline void Battle_RebaseGauge(u8* scale, const u16* max_value, u16* last_max, u16* value,
+                                                 const u16* target, u8* delta, u16* steps, u8* direction) {
+    if (*last_max == *max_value) {
+        return;
+    }
+    Battle_CancelGaugeAnimation(delta, steps, direction);
+    *value = *target < *max_value ? *target : *max_value;
+    if (*max_value == 0) {
+        *last_max = 0;
+        *scale    = 0;
+    }
+}
+
 /* func_801EA1E0 */
-MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3,
-                                               void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector) {
+MATCH static void Battle_DispatchPanelTaskStep(u8* scale, void* max_value, void* last_max, void* value, void* target,
+                                               u8* delta, void* steps, u8* direction) {
     BattlePanelTaskStepHandlers local;
 
+    PORT(Battle_RebaseGauge(scale, max_value, last_max, value, target, delta, steps, direction));
     local = g_BattlePanelTaskForwarders;
-    local.steps[*selector](panel_arg0, panel_arg1, panel_arg2, panel_arg3, panel_arg4, panel_arg5, panel_arg6,
-                           selector);
+    local.steps[*direction](scale, max_value, last_max, value, target, delta, steps, direction);
 }
 
 /* The scale byte that marks a full bar. */
@@ -1322,7 +1354,7 @@ MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg
 
 /* func_801EA254 */
 MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta,
-                                 s16* steps, s8* direction) {
+                                 s16* steps, u8* direction) {
     ReturnIfZero(*max_value);
     if (*last_max != *max_value) {
         if (*target >= *max_value) {
@@ -1375,7 +1407,7 @@ MATCH void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* 
 }
 
 /* func_801EA530 */
-MATCH void Battle_DrainGaugeBar(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget,
+MATCH void Battle_DrainGaugeBar(u8* active_flag, s16* unused_a, s16* unused_b, s16* unused_c, s16* share, u8* budget,
                                 s16* counter, u8* clear_flag) {
     s16 counter_value;
     u8  budget_value;
@@ -1394,7 +1426,7 @@ MATCH void Battle_DrainGaugeBar(u8* active_flag, void* unused_a, void* unused_b,
 }
 
 /* func_801EA59C */
-MATCH void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget,
+MATCH void Battle_FillGaugeBar(u8* counter, s16* budget_max, s16* unused_a, s16* unused_b, s16* share, u8* budget,
                                s16* step, u8* clear_flag) {
     s32 limit;
     s16 step_value;
