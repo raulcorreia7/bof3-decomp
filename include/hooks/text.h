@@ -5,11 +5,11 @@
 #include "platform/attributes.h"
 
 #if MATCHING && (defined(HOOK_ITEM_RECORD) || defined(HOOK_TEXT_DRAW_BEGIN) || defined(HOOK_TEXT_OCCLUDE) || \
-                 defined(HOOK_TEXT_SPRITE))
+                 defined(HOOK_TEXT_SPRITE) || defined(HOOK_TEXT_WINDOW_TILE))
   #error "Host text hooks are invalid in a matching build"
 #endif
 
-#if !defined(BOF3_PORT) && (defined(HOOK_TEXT_OCCLUDE) || defined(HOOK_TEXT_SPRITE))
+#if !defined(BOF3_PORT) && (defined(HOOK_TEXT_OCCLUDE) || defined(HOOK_TEXT_SPRITE) || defined(HOOK_TEXT_WINDOW_TILE))
   #error "Text occlusion requires a port build"
 #endif
 
@@ -29,6 +29,11 @@
 /* A panel frame can cover glyphs outside the window fill. */
 #ifndef HOOK_TEXT_SPRITE
   #define HOOK_TEXT_SPRITE(x, y, sprite_id, flags, rect) ((void)0)
+#endif
+
+/* Menu_DrawWindowFrame submits its tiled strips directly, outside UI_SpriteDraw. */
+#ifndef HOOK_TEXT_WINDOW_TILE
+  #define HOOK_TEXT_WINDOW_TILE(sprite, window) ((void)0)
 #endif
 
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor

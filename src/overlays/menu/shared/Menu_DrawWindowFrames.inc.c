@@ -1,3 +1,5 @@
+#include "hooks/text.h"
+
 /* Each image binds the entry, index and 4-byte cell tables in its table in config/symbols/<image>.toml and the image header declares them. */
 /* func_801D627C (bate), func_801D7224 (shisu), func_801DBD24 (shop), func_801DF21C (start/08) */
 MATCH void Menu_DrawClutStrip(u8 clut_index) {
@@ -90,6 +92,7 @@ MATCH void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height) {
     setWH(sprite, (sprite_w), (sprite_h));                                                                         \
     setClut(sprite, 176, STAGE_PALETTE_Y + 1);                                                                     \
     PSX_SET_NEUTRAL_RGB(sprite);                                                                                   \
+    HOOK_TEXT_WINDOW_TILE((sprite), &(window));                                                                    \
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT))
 
 /* The 8-pixel window frame of the camp, battle-camp, master and shop menus. */
