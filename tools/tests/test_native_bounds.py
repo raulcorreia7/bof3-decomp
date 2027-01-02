@@ -1081,6 +1081,22 @@ def test_native_render_bounds(
     )
     assert run.returncode == 0, run.stdout + run.stderr
 
+    run = _build_and_run_bounds(
+        tmp_path,
+        "restore-form-ubsan",
+        _RESTORE_FORM_UBSAN,
+        ["src/overlays/battle/battle/03/battle_flow.c"],
+        host_psyq_headers,
+        compiler=compiler,
+        extra_flags=[
+            "-no-pie",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-Wl,--unresolved-symbols=ignore-in-object-files",
+        ],
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+
 
 _VP_PREFIX = r"""
 #include <assert.h>
@@ -3249,7 +3265,7 @@ int main(void) {
 }
 """
 
-_RESTORE_FORM_NULL_PALETTE_UBSAN = """\
+_RESTORE_FORM_UBSAN = """\
 #include <assert.h>
 #include <stdlib.h>
 #include "engine/gfx/palette/gfx_palette_load.c"
@@ -3299,6 +3315,24 @@ typedef struct DummySpriteSection {
     u16 colors[32];
 } DummySpriteSection;
 
+static void CheckGaugeSteps(void) {
+    u8 width = 50, extra = 0, direction = 0;
+    u16 max_hp = 55, last_max = 55, hp = 50, target = 10, step = 0;
+    int i;
+
+    Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
+    assert(hp == 10 && width == 10 && extra == 40 && step == 2 && direction == 1);
+    for (i = 0; i < 20; i++) {
+        Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
+    }
+    assert(width == 10 && !extra && !direction);
+    target = 50;
+    for (i = 0; i < 21; i++) {
+        Battle_DispatchPanelTaskStep(&width, &max_hp, &last_max, &hp, &target, &extra, &step, &direction);
+    }
+    assert(width == 50 && hp == target && !extra && !direction);
+}
+
 int main(void) {
     DummySpriteSection sec = {0};
     PartyMember effect = {0};
@@ -3338,6 +3372,7 @@ int main(void) {
     assert(((Actor*)&g_Game.members[0])->sprite_section == &sec);
     assert(g_GfxPalettePending == 1);
     assert(effect.header.mode == 1);
+    CheckGaugeSteps();
     return 0;
 }
 """
@@ -3352,7 +3387,6 @@ def test_fairy_village_bgm_and_fishing_bounds(
         ("fairy-bgm-none-ubsan", _FAIRY_BGM_NONE_UBSAN),
         ("casino-bgm-none-ubsan", _CASINO_BGM_NONE_UBSAN),
         ("fishing-div-ubsan", _FISHING_DIV_UBSAN),
-        ("restore-form-null-palette-ubsan", _RESTORE_FORM_NULL_PALETTE_UBSAN),
     ]
     for name, source in cases:
         run = _build_and_run_bounds(
